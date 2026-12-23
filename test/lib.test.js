@@ -19,10 +19,11 @@ test('filtros combinam e o ano do select chega como texto', () => {
 });
 
 test('correções do aparelho valem sobre o catálogo e séries novas entram', () => {
-  const merged = mergeCatalog(shows, { a: { year: 2020 }, m: { title: 'Manual' } });
+  const merged = mergeCatalog(shows, { a: { year: 2020 }, 'manual-1': { title: 'Manual' }, saiu: { title: 'Fantasma' } });
+  assert.equal(merged.length, 3);
   assert.equal(merged.find((s) => s.id === 'a').year, 2020);
   assert.equal(merged.find((s) => s.id === 'a').title, 'Pousando no Amor');
-  assert.deepEqual(merged.find((s) => s.id === 'm').platforms, []);
+  assert.deepEqual(merged.find((s) => s.id === 'manual-1').platforms, []);
   assert.equal(shows[0].year, 2019);
 });
 

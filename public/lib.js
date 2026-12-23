@@ -10,6 +10,8 @@ export function normalize(text) {
 export function mergeCatalog(shows, custom = {}) {
   const byId = new Map(shows.map((s) => [s.id, s]));
   for (const [id, change] of Object.entries(custom)) {
+    // Correção de uma série que saiu do catálogo não recria a série.
+    if (!byId.has(id) && !id.startsWith('manual-')) continue;
     byId.set(id, { genres: [], platforms: [], unconfirmed: [], ...byId.get(id), ...change, id, edited: true });
   }
   return [...byId.values()];

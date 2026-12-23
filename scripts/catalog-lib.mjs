@@ -122,7 +122,8 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
   const pending = result.filter((s) => !s.imdbId);
   for (let i = 0; i < pending.length; i += 10) {
     await Promise.all(pending.slice(i, i + 10).map(async (show) => {
-      show.imdbId = (await get(`/tv/${show.tmdbId}/external_ids`)).imdb_id || null;
+      // Uma série com erro fica sem código agora e é tentada de novo na próxima semana.
+      show.imdbId = await get(`/tv/${show.tmdbId}/external_ids`).then((r) => r.imdb_id || null, () => null);
     }));
   }
 

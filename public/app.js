@@ -162,7 +162,8 @@ function openDetail(show) {
     try {
       const r = await fetchRatings(show);
       if (watched[show.id]) { Object.assign(watched[show.id], Object.fromEntries(Object.entries(r).filter(([, v]) => v))); save('watched', watched); render(); }
-      ratings.textContent = [r.imdb && `IMDb ${r.imdb}`, r.rt && `Rotten Tomatoes ${r.rt}`].filter(Boolean).join(' · ');
+      const shown = watched[show.id] ?? r;
+      ratings.textContent = [shown.imdb && `IMDb ${shown.imdb}`, shown.rt && `Rotten Tomatoes ${shown.rt}`].filter(Boolean).join(' · ');
       status.textContent = ratings.textContent ? '' : 'Ainda não há notas para esta série.';
     } catch (error) {
       status.textContent = error.message;
@@ -213,6 +214,18 @@ function openEditor(show) {
     show && custom[show.id] && catalog.shows.some((s) => s.id === show.id) && el('button', {
       type: 'button', textContent: 'Desfazer minhas correções',
       onclick: () => { delete custom[show.id]; save('custom', custom); changed(); dialog.close(); },
+    }),
+    show?.id.startsWith('manual-') && el('button', {
+      type: 'button', textContent: 'Excluir série',
+      onclick: () => {
+        if (!confirm('Excluir esta série e a sua nota?')) return;
+        delete custom[show.id];
+        delete watched[show.id];
+        save('custom', custom);
+        save('watched', watched);
+        changed();
+        dialog.close();
+      },
     }),
     el('button', { type: 'button', textContent: 'Cancelar', onclick: () => dialog.close() }),
   );

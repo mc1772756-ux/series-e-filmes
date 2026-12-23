@@ -24,7 +24,8 @@ async function networkFirst(request) {
   const cache = await caches.open(APP);
   try {
     const response = await fetch(request);
-    if (response.ok) await cache.put(request, response.clone());
+    // Falha ao salvar a cópia não pode descartar a resposta da internet.
+    if (response.ok) cache.put(request, response.clone()).catch(() => {});
     return response;
   } catch (error) {
     const saved = await cache.match(request, { ignoreSearch: true });
