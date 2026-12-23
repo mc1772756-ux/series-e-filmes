@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 9 * * 1' # segunda-feira, 6h em Brasília
+    - cron: '0 9 * * 1' # catálogo: segunda-feira, 6h em Brasília
+    - cron: '30 10 * * *' # notas: todo dia, por causa do limite diário do OMDb
   workflow_dispatch:
 
 permissions:
@@ -32,6 +33,7 @@ jobs:
       - run: npm test
       - name: Atualizar catálogo
         id: catalogo
+        if: github.event.schedule != '30 10 * * *'
         continue-on-error: true
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
@@ -41,10 +43,29 @@ jobs:
             exit 0
           fi
           node scripts/update-catalog.mjs
+      - name: Buscar notas
+        id: notas
+        # Em envios de código não consulta, para não gastar o limite do dia.
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: |
+          if [ -z "$OMDB_API_KEY" ]; then
+            echo "::warning::Falta o segredo OMDB_API_KEY. O catálogo fica sem notas novas."
+            exit 0
+          fi
+          node scripts/update-ratings.mjs
+      - name: Salvar catálogo
+        id: salvar
+        # Uma falha aqui não pode impedir a publicação do app.
+        continue-on-error: true
+        run: |
           if ! git diff --quiet public/data/catalog.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Atualiza catálogo" public/data/catalog.json
+            git pull --rebase
             git push
           fi
       - uses: actions/configure-pages@v6
@@ -54,7 +75,7 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v5
       - name: Avisar se o catálogo falhou
-        if: steps.catalogo.outcome == 'failure'
+        if: steps.catalogo.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure'
         run: |
-          echo "::error::O app foi publicado, mas o catálogo não foi atualizado."
+          echo "::error::O app foi publicado, mas o catálogo ou as notas não foram atualizados."
           exit 1

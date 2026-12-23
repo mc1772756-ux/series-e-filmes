@@ -1,7 +1,7 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
   parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
-  COLORS, parsePrefs, byStreaming, spotifyLinks,
+  COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
 } from './lib.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -84,6 +84,11 @@ function platformText(show) {
   ].join(' · ');
 }
 
+function ratingsText(show, w) {
+  const { imdb, rt } = bestRatings(show, w);
+  return [imdb && `IMDb ${imdb}`, rt && `Rotten Tomatoes ${rt}`].filter(Boolean).join(' · ');
+}
+
 function card(show) {
   const w = watched[show.id];
   const button = el('button', { type: 'button' },
@@ -93,12 +98,11 @@ function card(show) {
       isNew(show) && el('em', { textContent: ' Novo' }),
       el('small', { textContent: [show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
       el('small', { textContent: platformText(show) }),
+      ratingsText(show, w) && el('small', { textContent: ratingsText(show, w) }),
       wishlist[show.id] && el('small', { className: 'mine', textContent: '★ Quero ver' }),
       w && el('small', { className: 'mine', textContent: [
         '✓ Assistida',
         w.score !== null && w.score !== undefined && `minha nota ${w.score}`,
-        w.imdb && `IMDb ${w.imdb}`,
-        w.rt && `Rotten ${w.rt}`,
       ].filter(Boolean).join(' · ') }),
     ),
   );
@@ -149,8 +153,7 @@ function openDetail(show) {
   const w = watched[show.id];
   const status = el('p', { className: 'status', role: 'status' });
   const score = el('input', { inputMode: 'decimal', value: w?.score ?? '', placeholder: '0 a 10' });
-  const ratings = el('p', { textContent: w?.imdb || w?.rt
-    ? [w.imdb && `IMDb ${w.imdb}`, w.rt && `Rotten Tomatoes ${w.rt}`].filter(Boolean).join(' · ') : '' });
+  const ratings = el('p', { textContent: ratingsText(show, w) });
 
   const saveWatched = el('button', { type: 'button', textContent: w ? 'Salvar nota' : 'Marcar como assistida' });
   saveWatched.onclick = async () => {
@@ -165,16 +168,15 @@ function openDetail(show) {
     status.textContent = saved ? 'Salvo.' : 'Não foi salvo.';
     saveWatched.textContent = 'Salvar nota';
     remove.hidden = false;
-    if (!watched[show.id].imdb) await update();
+    if (!ratingsText(show, watched[show.id]) && load('omdbKey', '')) await update();
   };
 
   const update = async () => {
     status.textContent = 'Buscando notas…';
     try {
       const r = await fetchRatings(show);
-      if (watched[show.id]) { Object.assign(watched[show.id], Object.fromEntries(Object.entries(r).filter(([, v]) => v))); save('watched', watched); render(); }
-      const shown = watched[show.id] ?? r;
-      ratings.textContent = [shown.imdb && `IMDb ${shown.imdb}`, shown.rt && `Rotten Tomatoes ${shown.rt}`].filter(Boolean).join(' · ');
+      if (watched[show.id]) { Object.assign(watched[show.id], Object.fromEntries(Object.entries(r).filter(([, v]) => v)), { ratedAt: new Date().toISOString().slice(0, 10) }); save('watched', watched); render(); }
+      ratings.textContent = ratingsText(show, watched[show.id] ?? r);
       status.textContent = ratings.textContent ? '' : 'Ainda não há notas para esta série.';
     } catch (error) {
       status.textContent = error.message;

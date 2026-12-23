@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, parsePrefs, byStreaming, spotifyLinks } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -88,4 +88,11 @@ test('links do Spotify usam o título em inglês e escapam o texto', () => {
   const links = spotifyLinks({ title: 'Pousando no Amor', englishTitle: 'Crash Landing on You' });
   assert.equal(links.soundtrack, 'https://open.spotify.com/search/Crash%20Landing%20on%20You%20OST/albums');
   assert.equal(spotifyLinks({ title: 'A/B?' }).playlists, 'https://open.spotify.com/search/A%2FB%3F/playlists');
+});
+
+test('vale a nota mais recente', () => {
+  const show = { imdb: '8.0', rt: null, ratingsAt: '2026-12-10' };
+  assert.deepEqual(bestRatings(show, { imdb: '7.0', rt: '90%', ratedAt: '2026-12-01' }), { imdb: '8.0', rt: '90%' });
+  assert.equal(bestRatings(show, { imdb: '8.5', ratedAt: '2026-12-20' }).imdb, '8.5');
+  assert.equal(bestRatings({}, { imdb: '7.0' }).imdb, '7.0');
 });

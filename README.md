@@ -9,6 +9,10 @@ App web instalável (Android e iPhone) com doramas da Netflix, Prime Video, Disn
 3. **Settings → Secrets and variables → Actions → New repository secret**: nome `TMDB_API_KEY`.
 4. **Actions → Atualizar catálogo e publicar → Run workflow**.
 
+## Notas no catálogo
+
+Crie o segredo `OMDB_API_KEY` do mesmo jeito que o do TMDB. O robô busca até 950 notas por dia e renova cada uma depois de 30 dias. Notas do OMDb: CC BY-NC 4.0, uso não comercial.
+
 ## Instalar no celular
 
 Abra o endereço publicado. No iPhone (Safari): Compartilhar → Adicionar à Tela de Início. No Android (Chrome): menu → Instalar app.

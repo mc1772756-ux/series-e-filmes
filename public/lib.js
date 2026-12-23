@@ -93,6 +93,13 @@ export function parseScore(text) {
   return Number.isFinite(n) && n >= 0 && n <= 10 ? n : undefined;
 }
 
+// Vale a nota mais recente: a buscada no aparelho ou a do catálogo.
+export function bestRatings(show, mine) {
+  const newer = Boolean(mine?.ratedAt) && mine.ratedAt >= (show.ratingsAt ?? '');
+  const [first, second] = newer || !show.ratingsAt ? [mine, show] : [show, mine];
+  return { imdb: first?.imdb || second?.imdb || null, rt: first?.rt || second?.rt || null };
+}
+
 export function ratingsFromOmdb(data) {
   const imdb = data?.imdbRating && data.imdbRating !== 'N/A' ? data.imdbRating : null;
   const rt = data?.Ratings?.find((r) => r.Source === 'Rotten Tomatoes')?.Value ?? null;

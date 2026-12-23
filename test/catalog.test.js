@@ -50,3 +50,10 @@ test('recusa quando uma plataforma some', async () => {
   const previous = { shows: [{ id: 'tmdb-9', platforms: ['disney'] }] };
   await assert.rejects(buildCatalog(fakeGet([netflix]), previous), /disney caiu/);
 });
+
+test('atualizar o catálogo não apaga as notas', async () => {
+  const first = await buildCatalog(fakeGet([netflix]), { shows: [] }, new Date('2026-12-01'));
+  Object.assign(first.shows[0], { imdb: '8.0', rt: null, ratingsAt: '2026-12-01' });
+  const second = await buildCatalog(fakeGet([netflix]), first, new Date('2026-12-08'));
+  assert.deepEqual([second.shows[0].imdb, second.shows[0].rt, second.shows[0].ratingsAt], ['8.0', null, '2026-12-01']);
+});

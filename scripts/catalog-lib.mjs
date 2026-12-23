@@ -117,6 +117,8 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
     // Na primeira carga nada é "novo".
     show.firstSeen = before ? before.firstSeen ?? null : firstRun ? null : today;
     show.imdbId = before?.imdbId ?? null;
+    // As notas vêm de outra rotina; a atualização do catálogo não as apaga.
+    for (const field of ['imdb', 'rt', 'ratingsAt']) if (before?.[field] !== undefined) show[field] = before[field];
   }
 
   const pending = result.filter((s) => !s.imdbId);
