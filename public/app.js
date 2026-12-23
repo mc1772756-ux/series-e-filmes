@@ -13,6 +13,7 @@ import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
+import { createShelf } from './estante.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -75,6 +76,21 @@ function suggestions() {
   if (key !== suggested.key) suggested = { key, list: recommend(allShows(), ...mine.slice(0, 2), mine[3], mine[2], dismissed) };
   return suggested.list;
 }
+
+const shelf = createShelf({
+  el, load, save, genreLabel,
+  items: (list) => {
+    const byId = new Map(allShows().map((s) => [s.id, s]));
+    return Object.entries(list === 'wishlist' ? wishlist : watched)
+      .map(([id, w]) => ({ id, show: byId.get(id) ?? { ...w.show, id }, score: w.score, at: w.at ?? w.addedAt }));
+  },
+  open: (show) => openDetail(show),
+  summary: (id) => diary.summary(id),
+  synopsis: async (id) => { await loadDetails(); return details?.[id]?.o; },
+  // A estante tem a própria ordem.
+  changed: (on) => { $('#list').hidden = on; if (on) { $('#order').hidden = true; $('#more').hidden = true; } },
+  redraw: () => render(),
+});
 
 function fillSelect(select, label, entries) {
   const value = select.value;
@@ -285,6 +301,7 @@ function render() {
     ? 'Sua lista está vazia. Abra uma série e toque em "Quero ver".'
     : catalog.shows.length ? 'Nenhuma série com esses filtros.'
     : 'O catálogo ainda não foi baixado. Conecte à internet e abra o app de novo, ou adicione uma série.';
+  shelf.render(tab === 'watched' || tab === 'wishlist' ? tab : null, found.map((s) => s.id));
 }
 
 // Sinopses e índice só são carregados quando a busca por descrição é usada.
