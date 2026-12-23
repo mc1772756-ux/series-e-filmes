@@ -36,8 +36,11 @@ test('estação do hemisfério sul e noite', () => {
   assert.equal(estacaoDe(new Date(2026, 3, 1)), 'outono');
   assert.equal(estacaoDe(new Date(2026, 6, 1)), 'inverno');
   assert.equal(estacaoDe(new Date(2026, 9, 1)), 'primavera');
-  assert.ok(noite(new Date(2026, 0, 1, 20)));
-  assert.ok(!noite(new Date(2026, 0, 1, 12)));
+  // 20h, 12h, 5h59 e 6h em Brasília (UTC-3).
+  assert.ok(noite(new Date('2026-01-01T23:00:00Z')));
+  assert.ok(!noite(new Date('2026-01-01T15:00:00Z')));
+  assert.ok(noite(new Date('2026-01-01T08:59:00Z')));
+  assert.ok(!noite(new Date('2026-01-01T09:00:00Z')));
 });
 
 test('ajuste do fundo e nome em português do gênero histórico', () => {

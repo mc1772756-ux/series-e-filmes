@@ -29,7 +29,9 @@ export function estacaoDe(date = new Date()) {
   if (month >= 9 && month <= 11) return 'primavera';
   return 'verao';
 }
-export const noite = (date = new Date()) => date.getHours() >= 18 || date.getHours() < 6;
+// Dia e noite pelo relógio de Brasília, onde quer que o aparelho esteja.
+const brasilia = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hourCycle: 'h23' });
+export const noite = (date = new Date()) => { const hour = Number(brasilia.format(date)); return hour >= 18 || hour < 6; };
 
 // A aparência de Ajustes pede fundo por gênero? E por estação? Telas com tema de título consultam antes.
 export const porGenero = (aparencia = document.documentElement.dataset.aparencia) => aparencia === 'genero' || aparencia === 'ambos';

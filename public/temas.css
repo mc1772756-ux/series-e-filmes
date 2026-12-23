@@ -96,3 +96,11 @@ dialog[data-tema] > .cenario .ceu { opacity: .3; }
 @keyframes chover { from { transform: translateY(-100vh); } to { transform: translateY(100vh); } }
 @keyframes subir { from { transform: translate(0, 100vh); } to { transform: translate(-30px, -100vh); } }
 @keyframes piscar { 50% { opacity: .15; } }
+
+/* Dia e noite em Brasília: só o tom do fundo muda, por cima de qualquer aparência; claro ou escuro continua. */
+:root[data-hora=dia] { --hora: #ffaa780d; }
+:root[data-hora=noite] { --hora: #080c3059; }
+:root[data-mode=light][data-hora=dia] { --hora: #ffbe5a0d; }
+:root[data-mode=light][data-hora=noite] { --hora: #463c8c1a; }
+body::after { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--hora, transparent); }
+header, dialog { background-image: linear-gradient(var(--hora, transparent), var(--hora, transparent)); }

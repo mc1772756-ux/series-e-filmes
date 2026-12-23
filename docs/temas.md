@@ -40,6 +40,12 @@ Quando vários temas servem, a ordem é: terror, historico, fantasia, ficcao, mi
 - Animação só dentro de `@media (prefers-reduced-motion: no-preference)`.
 - `:root[data-efeitos=leve]`: fundo parado.
 
+## Dia e noite
+
+Em toda aparência, inclusive `normal`, `:root[data-hora]` é `dia` ou `noite` (horário de Brasília) e
+`--hora` é um véu sobre o fundo. Quem mudar o `--bg` base não precisa fazer nada; quem pintar um fundo
+opaco próprio perde o véu (some ao `background-image: linear-gradient(var(--hora), var(--hora))`).
+
 ## Aparência escolhida em Ajustes
 
 `prefs.look`, copiado em `:root[data-aparencia]`: `normal` (padrão), `genero`, `estacoes`, `ambos`

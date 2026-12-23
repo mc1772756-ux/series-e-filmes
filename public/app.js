@@ -6,7 +6,7 @@ import {
   countryName, isMovie, byMode, isDorama,
 } from './lib.js';
 import { createMap } from './mapa.js';
-import { aplicarTema, temaDe, temaDoGenero, estacaoDe, porGenero, porEstacao } from './temas.js';
+import { aplicarTema, temaDe, temaDoGenero, estacaoDe, porGenero, porEstacao, noite } from './temas.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
@@ -290,6 +290,8 @@ function paintTheme() {
   const genre = listing ? $('#genre').value : '';
   const theme = genre ? porGenero() && temaDoGenero(genre) : porEstacao() && estacaoDe();
   aplicarTema(document.documentElement, theme || null);
+  // Em toda aparência, o tom do fundo acompanha o dia e a noite.
+  document.documentElement.dataset.hora = noite() ? 'noite' : 'dia';
   paintThemeColor();
 }
 
@@ -820,6 +822,7 @@ function savePrefs() { const saved = save('prefs', prefs); applyLook(); applyNam
 $('#detail').addEventListener('close', (e) => { if (!e.target.open) aplicarTema(e.target, null); });
 // Voltou ao app depois de anoitecer ou mudar a estação.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) paintTheme(); });
+setInterval(paintTheme, 60_000);
 
 let audio = null;
 // Bolhas geradas no próprio aparelho, sem arquivo de som.
