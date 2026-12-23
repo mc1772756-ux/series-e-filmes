@@ -310,7 +310,7 @@ function paintDismissed() {
 
 function paintBadge() {
   const news = diary.newCount();
-  $('nav button[data-tab=diary]').textContent = news ? `Diário (${news})` : 'Diário';
+  $('nav button[data-tab=diary] span').textContent = news ? `Diário (${news})` : 'Diário';
   // Número no ícone do app instalado, onde o aparelho permitir.
   (news ? navigator.setAppBadge?.(news) : navigator.clearAppBadge?.())?.catch(() => {});
 }
@@ -431,7 +431,8 @@ function render() {
   const describing = !forYou && $('#by-description').checked;
   $('#ai-box').hidden = !describing;
   $('#by-description').parentElement.hidden = forYou;
-  $('#query').placeholder = describing ? 'Ex.: médica que volta no tempo' : 'Pesquisar pelo nome';
+  $('#query').placeholder = describing ? 'Ex.: médica que volta no tempo'
+    : prefs.doramaOnly ? 'Pesquisar doramas' : 'Pesquisar séries e filmes';
   $('#query').setAttribute('aria-label', $('#query').placeholder);
   // Na busca por descrição a ordem é a de semelhança, não a escolhida.
   $('#order').disabled = describing && Boolean(filters.query.trim());
@@ -606,7 +607,7 @@ function openDetail(show) {
   score.oninput = react;
   react();
 
-  const saveWatched = el('button', { type: 'button', textContent: w ? 'Salvar nota' : 'Marcar como assistido' });
+  const saveWatched = el('button', { type: 'button', className: 'wide main', textContent: w ? 'Salvar nota' : 'Marcar como assistido' });
   saveWatched.dataset.sound = 'none';
   saveWatched.onclick = async () => {
     const value = parseScore(score.value);
@@ -698,19 +699,19 @@ function openDetail(show) {
       el('h2', { textContent: show.title }),
       el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, isMovie(show) && 'Filme', show.year, countryName(show.country)].filter(Boolean).join(' · ') }),
       quick),
-    el('p', { textContent: [...categoriesOf(show)].map(genreLabel).join(', ') }),
-    el('p', { textContent: platformText(show) }),
+    el('p', { className: 'chips' }, ...[...[...categoriesOf(show)].map(genreLabel), platformText(show)]
+      .filter(Boolean).map((textContent) => el('span', { textContent }))),
     about,
-    el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
-    el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
+    el('p', { className: 'links' }, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify'),
+      el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } })),
     diary.section(show),
     guide,
     field('Minha nota', score),
     ratings,
     status,
-    saveWatched, refresh, remove,
-    el('button', { type: 'button', textContent: 'Corrigir dados', onclick: () => openEditor(show) }),
-    el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
+    el('div', { className: 'actions' }, saveWatched, refresh, remove,
+      el('button', { type: 'button', textContent: 'Corrigir dados', onclick: () => openEditor(show) }),
+      el('button', { type: 'button', className: 'wide', textContent: 'Fechar', onclick: () => dialog.close() })),
   );
   // O gênero do filtro, se o título for dele; senão o mais marcante do título.
   const chosen = $('#genre').value;
@@ -877,7 +878,11 @@ for (const button of document.querySelectorAll('nav button')) {
   button.onclick = () => {
     tab = button.dataset.tab;
     limit = PAGE;
-    for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b === button);
+    for (const b of document.querySelectorAll('nav button')) {
+      b.classList.toggle('on', b === button);
+      if (b === button) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    }
     changed();
     addCast();
     window.scrollTo(0, 0);
@@ -977,7 +982,6 @@ function applyLook() {
   root.dataset.efeitos = prefs.effects === 'auto' ? (weak ? 'leve' : 'completo') : prefs.effects;
   paintThemeColor();
   paintTopGuide();
-  $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
 }
 
 function applyName() {

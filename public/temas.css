@@ -46,7 +46,6 @@
 
 [data-tema]:not(:root) { color: var(--text); }
 [data-tema]:not(:root):not(dialog) { position: relative; isolation: isolate; background: var(--bg); }
-[data-tema] header { background: color-mix(in srgb, var(--bg) 64%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
 [data-tema]:not(:root):not(dialog) > .cenario { position: absolute; }
 .cenario { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -76,8 +75,6 @@ dialog[data-tema] > .cenario .ceu { opacity: .3; }
 /* Textos soltos sobre o desenho ganham fundo. */
 [data-tema] .bar > span, dialog[data-tema] label.check { background: var(--card); border-radius: 10px; padding: 4px 10px; }
 :root[data-tema][data-style=vitrine] #list button > div:last-child { background: var(--card); border-radius: 8px; padding: 4px 6px; }
-/* Na Vitrine o menu é fixo dentro do cabeçalho: desfoque ali o prenderia no alto da tela. */
-:root[data-tema][data-style=vitrine] header { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 .cenario i { position: absolute; width: 8px; height: 5px; border-radius: 50%; background: var(--cor); opacity: .5; }
 .cenario.pisca i { width: 3px; height: 3px; box-shadow: 0 0 6px 1px var(--cor); }
@@ -103,4 +100,4 @@ dialog[data-tema] > .cenario .ceu { opacity: .3; }
 :root[data-mode=light][data-hora=dia] { --hora: #ffbe5a0d; }
 :root[data-mode=light][data-hora=noite] { --hora: #463c8c1a; }
 body::after { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--hora, transparent); }
-header, dialog { background-image: linear-gradient(var(--hora, transparent), var(--hora, transparent)); }
+dialog { background-image: linear-gradient(var(--hora, transparent), var(--hora, transparent)); }

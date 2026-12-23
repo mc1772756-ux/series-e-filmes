@@ -155,7 +155,7 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
     const ids = Object.keys(diary).sort((a, b) => news.has(b) - news.has(a)
       || String(diary[b].updatedAt).localeCompare(String(diary[a].updatedAt)));
     if (!ids.length) {
-      return [el('p', { textContent: 'Seu diário está vazio. Abra uma série e marque um episódio, ou toque em "Acompanhar".' })];
+      return [el('div', { className: 'group' }, el('p', { textContent: 'Seu diário está vazio. Abra uma série e marque um episódio, ou toque em "Acompanhar".' }))];
     }
     const cards = ids.map((id) => {
       const show = byId.get(id) ?? { ...diary[id].show, id };
