@@ -145,11 +145,15 @@ export function searchVectors(ids, matrix, query, dims = DIMS) {
   }).sort((a, b) => b.score - a.score);
 }
 
-// Junta as duas listas pela posição, porque as pontuações não são comparáveis.
-export function fuse(text, meaning, depth = 100) {
-  const total = new Map();
-  for (const [list, weight] of [[text, 1], [meaning, 1.5]]) {
-    list.slice(0, depth).forEach(({ id }, rank) => total.set(id, (total.get(id) ?? 0) + weight / (20 + rank)));
+// Alterna as duas listas, para o melhor de cada uma ficar no topo: a IA entende a frase,
+// e o texto acerta palavras exatas que ela deixa passar.
+export function fuse(text, meaning, depth = 300) {
+  const seen = new Set();
+  const result = [];
+  for (let i = 0; i < depth; i++) {
+    for (const item of [meaning[i], text[i]]) {
+      if (item && !seen.has(item.id)) { seen.add(item.id); result.push(item); }
+    }
   }
-  return [...total].map(([id, score]) => ({ id, score })).sort((a, b) => b.score - a.score);
+  return result;
 }

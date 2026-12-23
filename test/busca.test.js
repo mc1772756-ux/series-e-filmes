@@ -32,7 +32,7 @@ test('funciona sem sinopses, pelo título e gênero', () => {
 test('ordena vetores e junta as duas buscas', () => {
   const matrix = Int8Array.from([127, 0, 0, 127]);
   assert.equal(searchVectors(['x', 'y'], matrix, [0, 1], 2)[0].id, 'y');
-  assert.equal(fuse([{ id: 'x' }], [{ id: 'y' }, { id: 'x' }])[0].id, 'x');
+  assert.deepEqual(fuse([{ id: 'x' }, { id: 'z' }], [{ id: 'y' }, { id: 'x' }]).map((r) => r.id), ['y', 'x', 'z']);
 });
 
 test('só recalcula vetor de série nova ou alterada', async () => {
