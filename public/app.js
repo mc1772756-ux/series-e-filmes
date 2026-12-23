@@ -497,7 +497,7 @@ function openDetail(show) {
   score.oninput = react;
   react();
 
-  const saveWatched = el('button', { type: 'button', textContent: w ? 'Salvar nota' : 'Marcar como assistido' });
+  const saveWatched = el('button', { type: 'button', className: 'wide main', textContent: w ? 'Salvar nota' : 'Marcar como assistido' });
   saveWatched.dataset.sound = 'none';
   saveWatched.onclick = async () => {
     const value = parseScore(score.value);
@@ -567,16 +567,16 @@ function openDetail(show) {
         .filter(Boolean).map((textContent) => el('span', { textContent }))),
     )),
     about,
-    el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
-    el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
+    el('p', { className: 'links' }, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify'),
+      el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } })),
     diary.section(show),
     guide,
     field('Minha nota', score),
     ratings,
     status,
-    saveWatched, wish, refresh, remove,
-    el('button', { type: 'button', textContent: 'Corrigir dados', onclick: () => openEditor(show) }),
-    el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
+    el('div', { className: 'actions' }, saveWatched, wish, refresh, remove,
+      el('button', { type: 'button', textContent: 'Corrigir dados', onclick: () => openEditor(show) }),
+      el('button', { type: 'button', className: 'wide', textContent: 'Fechar', onclick: () => dialog.close() })),
   );
   // O gênero do filtro, se o título for dele; senão o mais marcante do título.
   const chosen = $('#genre').value;
@@ -713,7 +713,11 @@ for (const button of document.querySelectorAll('nav button')) {
   button.onclick = () => {
     tab = button.dataset.tab;
     limit = PAGE;
-    for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b === button);
+    for (const b of document.querySelectorAll('nav button')) {
+      b.classList.toggle('on', b === button);
+      if (b === button) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    }
     changed();
     addCast();
     window.scrollTo(0, 0);

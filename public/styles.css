@@ -46,17 +46,18 @@ a.button { display: inline-block; margin: 4px 4px 0 0; padding: 9px 12px; border
 dialog { position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 100%; max-width: 720px; max-height: 92dvh; background: var(--card); color: var(--text); border: 0; border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; padding: 18px 18px calc(env(safe-area-inset-bottom) + 24px); }
 dialog::backdrop { background: #000a; }
 dialog[data-tema] { background-color: var(--bg); }
-.hero { display: flex; gap: 14px; align-items: flex-end; margin-bottom: 12px; }
+.hero { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
 .hero .poster { flex: 0 0 104px; height: 156px; border-radius: 10px; }
 .hero > div { min-width: 0; }
 .hero h2 { margin: 0 0 4px; font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
 .hero p { margin: 4px 0 0; }
+@media (max-width: 360px) { .hero .poster { flex-basis: 88px; height: 132px; } .hero h2 { font-size: 1.15rem; } }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips span { background: var(--line); border-radius: 6px; padding: 2px 9px; font-size: .75rem; }
 dialog label { display: grid; gap: 4px; margin: 8px 0; }
 dialog label:not(.check) > :is(input, select) { width: 100%; min-width: 0; }
 label.check { display: flex; align-items: center; gap: 10px; margin: 2px 0; min-height: 44px; }
-label.check input { flex: none; width: 20px; height: 20px; accent-color: var(--accent); }
+label.check input { flex: none; margin: 0; width: 20px; height: 20px; accent-color: var(--accent); }
 #colors { display: grid; grid-template-columns: repeat(5, 44px); gap: 10px; }
 #colors button { height: 44px; border-radius: 50%; padding: 0; }
 #colors button.on { outline: 3px solid var(--text); outline-offset: 2px; }
@@ -121,7 +122,6 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 
 /* Romântico */
 :root[data-style=romantico] body { background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--accent) 26%, var(--bg)), var(--bg) 70%) fixed, var(--bg); }
-:root[data-style=romantico] header { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 :root[data-style=romantico] .title { justify-content: center; flex-wrap: wrap; gap: 6px 12px; }
 :root[data-style=romantico] :is(h1, h2, #list strong, nav button) { font-family: Georgia, 'Times New Roman', serif; }
 :root[data-style=romantico] h1 { font-style: italic; font-weight: 400; font-size: 1.7rem; color: var(--accent); }
@@ -133,6 +133,19 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root[data-style=romantico] #list .poster { aspect-ratio: 3 / 4; border-radius: 90px 90px 10px 10px; }
 @media (max-width: 360px) { nav button { font-size: .6rem; } }
 
+/* Ficha do título */
+dialog p:empty { margin: 0; min-height: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links :is(a.button, button) { margin: 0; padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: none; font-size: .85rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.actions button { margin: 0; }
+.actions .wide { grid-column: 1 / -1; }
+.actions .main { background: var(--accent); color: var(--bg); font-weight: 600; }
+.episodes { margin-bottom: 10px; }
+:root[data-mode=light] dialog :is(button, a.button) { border-color: #cfcad6; }
+#diary-view li button { padding: 10px; border-radius: 14px; }
+:root[data-style=webtoon] #diary-view li button { border-radius: 6px; }
+
 /* Ajustes em blocos */
 #settings-view h2 { margin: 22px 4px 8px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
 .group { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 14px 10px; overflow-wrap: anywhere; }
@@ -143,6 +156,10 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 .group > button { margin: 4px 4px 0 0; }
 .group input[type=text] { width: 100%; }
 #colors button { border-color: var(--line); }
+/* Sobre o cenário, o título do bloco precisa de fundo. */
+:root[data-tema] #settings-view h2 { width: fit-content; padding: 3px 8px; border-radius: 8px; background: var(--card); }
+:root[data-style=webtoon] .group { border: 2.5px solid var(--text); border-radius: 6px; }
+:root[data-style=webtoon] #settings-view h2 { font-size: 1.05rem; color: var(--text); }
 
 /* Mapa do universo dorama */
 #map { max-width: 560px; }
