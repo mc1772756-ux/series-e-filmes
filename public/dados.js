@@ -67,7 +67,8 @@ async function sync({ vectors = false, onProgress = () => {} } = {}) {
   const worker = async (queue) => {
     for (let name; (name = queue.shift());) {
       try {
-        const res = await fetch(url(name), { cache: 'no-cache' });
+        // A marca no endereço evita receber a versão antiga guardada pelo servidor.
+        const res = await fetch(`${url(name)}?v=${remote[name][0]}`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(res.status);
         await cache.put(url(name), res);
         have[name] = remote[name];
@@ -83,25 +84,41 @@ async function sync({ vectors = false, onProgress = () => {} } = {}) {
   await Promise.all(Array.from({ length: PARALLEL }, () => worker(queue)));
   // Apaga o que saiu do catálogo.
   await Promise.all(Object.keys(local).filter((n) => !(n in remote)).map((n) => cache.delete(url(n))));
+  // Sobras do formato antigo só saem quando o novo chegou inteiro.
+  if (!failed) {
+    for (const request of await cache.keys?.() ?? []) {
+      const name = new URL(request.url).pathname.split('/data/')[1];
+      if (name && name !== 'manifest.json' && !(name in remote)) await cache.delete(request);
+    }
+  }
   await cache.put(url('manifest.json'), new Response(JSON.stringify({ files: have }))).catch(() => {});
   return { updated: pending.length - failed, failed };
 }
 
 const groups = (ids, keyOf) => [...new Set(ids.map(keyOf))];
-const readGroups = async (folder, keys) =>
-  Object.assign({}, ...await Promise.all(keys.map((k) => readDataJson(`${folder}/${k}.json`, {}))));
+
+// Junta os arquivos pedidos; `missing` diz se algum deles não existe.
+async function readGroups(folder, keys) {
+  const files = await Promise.all(keys.map((k) => readDataJson(`${folder}/${k}.json`)));
+  return { found: Object.assign({}, ...files), missing: files.includes(null) };
+}
 
 // { id: { o: sinopse } } dos títulos pedidos.
 export async function loadSynopses(ids) {
-  const found = await readGroups('sinopses', groups(ids.filter((id) => id.startsWith('tmdb-')), shardOf));
-  return Object.fromEntries(ids.filter((id) => found[id]).map((id) => [id, { o: found[id] }]));
+  const wanted = ids.filter((id) => id.startsWith('tmdb-'));
+  const { found, missing } = await readGroups('sinopses', groups(wanted, shardOf));
+  // Catálogo ainda no formato antigo (só doramas).
+  const old = missing ? await readDataJson('sinopses.json', {}) : {};
+  return Object.fromEntries(wanted.map((id) => [id, found[id] ? { o: found[id] } : old[id]]).filter(([, v]) => v));
 }
 
 // { people: {id: {name, photo}}, shows: {id: {cast, directors, writers}} } dos títulos pedidos.
 export async function loadCredits(ids) {
-  const found = await readGroups('elenco', groups(ids.filter((id) => id.startsWith('tmdb-')), shardOf));
-  const shows = Object.fromEntries(ids.filter((id) => found[id]).map((id) => [id, found[id]]));
-  const persons = Object.values(shows).flatMap((c) => [...c.cast, ...c.directors, ...c.writers]);
-  const people = await readGroups('pessoas', groups(persons, (id) => id % 64));
-  return { people, shows };
+  const wanted = ids.filter((id) => id.startsWith('tmdb-'));
+  const { found, missing } = await readGroups('elenco', groups(wanted, shardOf));
+  const old = missing ? await readDataJson('people.json') : null;
+  const shows = Object.fromEntries(wanted.map((id) => [id, found[id] ?? old?.shows?.[id]]).filter(([, v]) => v));
+  const persons = Object.values(shows).flatMap((c) => [...c.cast ?? [], ...c.directors ?? [], ...c.writers ?? []]);
+  const { found: people } = await readGroups('pessoas', groups(persons, (id) => id % 64));
+  return { people: { ...old?.people, ...people }, shows };
 }
