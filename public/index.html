@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="temas.css">
+  <link rel="stylesheet" href="estante.css">
 </head>
 <body>
   <header>
@@ -58,6 +59,11 @@
       <button id="city-open" type="button" hidden>🏙️ Minha cidade</button>
       <button id="retro" type="button" hidden>✨ Minha retrospectiva</button>
       <p id="empty" hidden></p>
+      <div id="view-toggle" role="group" aria-label="Forma de ver" hidden>
+        <button type="button" data-view="list">☰ Lista</button>
+        <button type="button" data-view="shelf">📀 Estante</button>
+      </div>
+      <div id="shelf" hidden></div>
       <ul id="list"></ul>
       <button id="more" hidden>Mostrar mais</button>
     </section>
@@ -124,6 +130,7 @@
   </main>
 
   <dialog id="detail"></dialog>
+  <dialog id="box" aria-label="Caixa de DVD"></dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>
