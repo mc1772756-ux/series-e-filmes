@@ -32,7 +32,7 @@ export function mainColor(data) {
     const [h, s, l] = toHsl(data[i], data[i + 1], data[i + 2]);
     // Preto, branco e cinza não dizem a cor do pôster.
     const weight = s * (1 - Math.abs(2 * l - 1));
-    if (weight < 0.15) continue;
+    if (weight < 0.05) continue;
     const b = buckets[Math.floor(((h + 15) % 360) / 30)];
     b.weight += weight;
     b.x += Math.cos((h * Math.PI) / 180) * weight;
@@ -40,7 +40,7 @@ export function mainColor(data) {
     b.s += s * weight;
   }
   const best = buckets.reduce((a, b) => (b.weight > a.weight ? b : a));
-  if (!best.weight || best.weight < pixels * 0.02) return null;
+  if (!best.weight || best.weight < pixels * 0.008) return null;
   return { hue: Math.round((Math.atan2(best.y, best.x) * 180) / Math.PI + 360) % 360, saturation: best.s / best.weight };
 }
 

@@ -42,3 +42,8 @@ test('inclinação é relativa ao descanso e tem limite', () => {
   assert.deepEqual(tiltFrom(rest, { beta: 40, gamma: 0 }), { x: 0, y: 0 });
   assert.deepEqual(tiltFrom(rest, { beta: 47.5, gamma: -60 }), { x: -1, y: 0.5 });
 });
+
+test('pôster escuro ainda dá a cor', () => {
+  const found = mainColor(pixels([[20, 55, 30], 100]));
+  assert.ok(found.hue > 110 && found.hue < 160, String(found?.hue));
+});
