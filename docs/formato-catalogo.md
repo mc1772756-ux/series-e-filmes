@@ -39,26 +39,37 @@ e, só em séries, `seasons, episodes`.
 - `themes`: em inglês, até 15 nos doramas e 8 nos demais.
 - `imdbId`, `imdb`, `rt`, `ratingsAt`: como hoje. A atualização do catálogo preserva as notas.
 
-## Detalhes (baixados só ao abrir um título)
+## Detalhes, para todos os títulos
 
-`data/detalhes/<k>.json`, com `k = tmdbId % 128` (de `0` a `127`), séries e filmes juntos, doramas inclusive:
+`k = Math.floor(tmdbId / 10000)` (só as faixas que existem têm arquivo).
 
-```json
-{ "shows": { "tmdb-m550": { "o": "sinopse", "cast": [287], "directors": [7467], "writers": [7468] } },
-  "people": { "287": { "name": "Brad Pitt", "photo": "/x.jpg" } } }
-```
+| arquivo | conteúdo |
+|---|---|
+| `data/sinopses/<k>.json` | `{ "<id>": "texto" }` |
+| `data/elenco/<k>.json` | `{ "<id>": { "cast": [ids], "directors": [ids], "writers": [ids] } }` |
+| `data/pessoas/<idDaPessoa % 64>.json` | `{ "<idDaPessoa>": { "name", "photo" } }` (cada pessoa uma vez só) |
+| `data/vetores/<k>.json` e `.bin` | busca por IA: `{ model, ids, hashes }` e os vetores na mesma ordem |
+| `data/episodes.json`, `data/episodes-series.json` | episódios dos doramas e das outras séries |
+| `data/links.json` | adaptações (só doramas) |
+| `data/manifest.json` | `{ files: { "<caminho>": [marca, bytes] } }` |
 
-Offline: o pedido é guardar o máximo no celular. O `sw.js` deve guardar os três arquivos de lista
-e, sem travar a instalação, os 128 de detalhes. Capas: só as das listas do usuário e as já vistas,
-com um botão em Ajustes para baixar todas.
+`data/sinopses.json`, `data/people.json` e `data/vetores.*` **deixam de existir**.
 
-Plataformas: `netflix, prime, disney, viki, globoplay`.
+## Como o app lê (`public/dados.js`, já no branch)
 
-## Outros arquivos
+- `readDataJson(nome, padrão)`: `readDataJson('series.json', { shows: [] })`. Cópia do aparelho primeiro.
+- `loadSynopses(ids)` devolve `{ id: { o } }`, o formato do antigo `sinopses.json`.
+- `loadCredits(ids)` devolve `{ people, shows }`, o formato do antigo `people.json`.
+- `syncData()`: chamar ao abrir, depois da tela pronta. Baixa só o que mudou e apaga o que saiu.
+  Devolve `{ updated, failed }` ou `null` sem internet; se `updated > 0`, releia as listas.
+- A cópia fica no cache `doramas-dados`: o `sw.js` não deve apagá-lo, nem guardar ou interceptar `data/`,
+  e precisa incluir `dados.js` nos arquivos do app.
 
-- `data/sinopses.json`, `data/people.json`, `data/links.json`, `data/vetores.*`: **só doramas**, como hoje
-  (mapa, elenco na recomendação, busca por descrição e busca por IA).
-- `data/episodes.json`: episódios dos doramas. `data/episodes-series.json`: das outras séries (mesmo formato).
+## Título que saiu das plataformas
+
+O robô o mantém por mais uma rodada (`missingSince`) e depois o apaga das listas e dos detalhes.
+Para o app, saiu = o id não está em nenhuma das três listas (só conclua isso com as três carregadas).
+O que estiver em assistidas, "Quero ver" ou Diário continua pela cópia `show` salva no aparelho.
 
 ## Quem mexe no quê
 

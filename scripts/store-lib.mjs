@@ -1,9 +1,13 @@
 // Onde cada título fica em public/data. Formato em docs/formato-catalogo.md.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 
 export const DATA = new URL('../public/data/', import.meta.url);
 export const LISTS = ['catalog', 'series', 'filmes'];
-export const SHARDS = 128;
+
+// Sinopses, elenco e vetores são repartidos pela faixa do número do TMDB: os títulos novos
+// caem nas últimas faixas, e o celular baixa de novo só o que mudou.
+export const shardOf = (show) => Math.floor(show.tmdbId / 10000);
+export const PEOPLE_SHARDS = 64;
 
 export const listOf = (show) => (show.dorama ? 'catalog' : show.type === 'movie' ? 'filmes' : 'series');
 
@@ -35,40 +39,50 @@ export async function writeLists({ shows, updatedAt, missingInBrazil }, dir = DA
   }
 }
 
-// Sinopses e elenco já gravados, para não consultar de novo o que não mudou.
-export async function readDetails(dir = DATA) {
-  const overviews = await readJson('sinopses.json', {}, dir);
-  const doramas = await readJson('people.json', { people: {}, shows: {} }, dir);
-  const all = { people: { ...doramas.people }, shows: { ...doramas.shows }, overviews };
-  for (let i = 0; i < SHARDS; i++) {
-    const shard = await readJson(`detalhes/${i}.json`, { people: {}, shows: {} }, dir);
-    Object.assign(all.people, shard.people);
-    for (const [id, { o, ...credits }] of Object.entries(shard.shows)) {
-      all.overviews[id] ??= { o };
-      if (credits.cast) all.shows[id] = credits;
-    }
-  }
-  return all;
+// Todos os arquivos .json de uma pasta, juntos. Pasta que não existe é vazia.
+async function readFolder(folder, dir) {
+  const names = await readdir(new URL(folder, dir)).catch((e) => { if (e.code === 'ENOENT') return []; throw e; });
+  const parts = await Promise.all(names.filter((n) => n.endsWith('.json')).map((n) => readJson(folder + n, undefined, dir)));
+  return Object.assign({}, ...parts);
 }
 
-// Elenco só dos títulos dados.
-function peopleOf(credits, people) {
-  const used = new Set(Object.values(credits).flatMap((c) => [...(c.cast ?? []), ...(c.directors ?? []), ...(c.writers ?? [])]));
-  return Object.fromEntries(Object.entries(people).filter(([id]) => used.has(Number(id))));
+// Grava uma pasta inteira: a faixa que ficou vazia desaparece.
+async function writeFolder(folder, files, dir) {
+  await rm(new URL(folder, dir), { recursive: true, force: true });
+  await mkdir(new URL(folder, dir), { recursive: true });
+  for (const [name, value] of files) await write(`${folder}${name}.json`, value, dir);
+}
+
+function group(entries, keyOf) {
+  const groups = new Map();
+  for (const [item, key, value] of entries) {
+    const shard = keyOf(item);
+    if (!groups.has(shard)) groups.set(shard, {});
+    groups.get(shard)[key] = value;
+  }
+  return groups;
+}
+
+// Sinopses e elenco já gravados, para não consultar de novo o que não mudou.
+// Os arquivos antigos, só de doramas (sinopses.json e people.json), valem como ponto de partida.
+export async function readDetails(dir = DATA) {
+  const old = await readJson('people.json', { people: {}, shows: {} }, dir);
+  const oldTexts = await readJson('sinopses.json', {}, dir);
+  const overviews = Object.fromEntries(Object.entries(oldTexts).map(([id, v]) => [id, v.o]));
+  return {
+    people: { ...old.people, ...await readFolder('pessoas/', dir) },
+    shows: { ...old.shows, ...await readFolder('elenco/', dir) },
+    overviews: { ...overviews, ...await readFolder('sinopses/', dir) },
+  };
 }
 
 export async function writeDetails(shows, { people, shows: credits }, overviews, dir = DATA) {
-  await mkdir(new URL('detalhes/', dir), { recursive: true });
-  const shards = Array.from({ length: SHARDS }, () => ({}));
-  for (const show of shows) {
-    shards[show.tmdbId % SHARDS][show.id] = { o: overviews[show.id]?.o ?? '', ...credits[show.id] };
-  }
-  for (const [i, titles] of shards.entries()) {
-    await write(`detalhes/${i}.json`, { shows: titles, people: peopleOf(titles, people) }, dir);
-  }
-  // Arquivos só dos doramas: mapa, recomendação e busca por descrição.
-  const doramas = shows.filter((s) => s.dorama);
-  const mine = Object.fromEntries(doramas.filter((s) => credits[s.id]).map((s) => [s.id, credits[s.id]]));
-  await write('people.json', { people: peopleOf(mine, people), shows: mine }, dir);
-  await write('sinopses.json', Object.fromEntries(doramas.map((s) => [s.id, { o: overviews[s.id]?.o ?? '' }])), dir);
+  const texts = shows.filter((s) => overviews[s.id]).map((s) => [s, s.id, overviews[s.id]]);
+  await writeFolder('sinopses/', group(texts, shardOf), dir);
+  const cast = shows.filter((s) => credits[s.id]).map((s) => [s, s.id, credits[s.id]]);
+  await writeFolder('elenco/', group(cast, shardOf), dir);
+  const used = new Set(cast.flatMap(([, , c]) => [...c.cast, ...c.directors, ...c.writers]));
+  const persons = [...used].filter((id) => people[id]).sort((a, b) => a - b).map((id) => [id, id, people[id]]);
+  await writeFolder('pessoas/', group(persons, (id) => id % PEOPLE_SHARDS), dir);
+  await Promise.all(['people.json', 'sinopses.json'].map((n) => rm(new URL(n, dir), { force: true })));
 }

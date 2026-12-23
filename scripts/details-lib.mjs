@@ -33,7 +33,7 @@ export function parseDetails(data) {
   }
   return {
     show: {
-      themes: (data.keywords?.results ?? []).map((k) => k.name).slice(0, 15),
+      themes: (data.keywords?.results ?? []).map((k) => k.name),
       seasons,
       episodes: seasons.reduce((sum, n) => sum + n, 0) || null,
       runtime: data.episode_run_time?.[0] || data.last_episode_to_air?.runtime || null,
@@ -55,13 +55,16 @@ export function parseMovie(data) {
   }
   return {
     show: {
-      themes: (data.keywords?.keywords ?? []).map((k) => k.name).slice(0, 15),
+      themes: (data.keywords?.keywords ?? []).map((k) => k.name),
       runtime: data.runtime || null,
     },
     credits: { cast: cast.map((p) => p.id), directors, writers },
     people,
   };
 }
+
+// Temas que viram categoria na tela ficam primeiro, para o corte não os perder.
+const CATEGORY = /horror|zombie|vampire|ghost|roman|histor|period|supernatural|fantasy/i;
 
 async function details(get, show) {
   const movie = show.type === 'movie';
@@ -70,7 +73,8 @@ async function details(get, show) {
   });
   const found = movie ? parseMovie(data) : parseDetails(data);
   // Fora dos doramas a lista é grande: menos temas por título para o celular.
-  if (!show.dorama) found.show.themes = found.show.themes.slice(0, 8);
+  const themes = [...found.show.themes].sort((a, b) => CATEGORY.test(b) - CATEGORY.test(a));
+  found.show.themes = themes.slice(0, show.dorama ? 15 : 8);
   found.show.imdbId = data.external_ids?.imdb_id || data.imdb_id || show.imdbId || null;
   found.show.country = show.country ?? data.origin_country?.[0] ?? data.production_countries?.[0]?.iso_3166_1 ?? null;
   return found;
