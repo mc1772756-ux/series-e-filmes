@@ -35,7 +35,16 @@ export async function readDataJson(name, fallback = null) {
 
 // Baixa o que mudou desde a última vez. `vectors` inclui os da busca por IA (depois disso
 // eles continuam atualizados). Chame ao abrir o app, depois da tela pronta.
-export async function syncData({ vectors = false, onProgress = () => {} } = {}) {
+export function syncData(options) {
+  // Uma de cada vez: duas juntas apagariam o registro uma da outra.
+  const next = running.then(() => sync(options));
+  running = next.catch(() => {});
+  return next;
+}
+
+let running = Promise.resolve();
+
+async function sync({ vectors = false, onProgress = () => {} } = {}) {
   const cache = await open();
   if (!cache) return null;
   let remote;

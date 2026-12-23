@@ -1,6 +1,8 @@
 // Lista dos arquivos de dados com a marca de cada um: o celular baixa só os que mudaram.
 import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // notas.json é a memória do robô; o app não lê.
 const SKIP = new Set(['manifest.json', 'notas.json']);
@@ -8,7 +10,7 @@ const SKIP = new Set(['manifest.json', 'notas.json']);
 export async function writeManifest(dir) {
   const names = (await readdir(dir, { recursive: true, withFileTypes: true }))
     .filter((e) => e.isFile())
-    .map((e) => `${e.parentPath}/${e.name}`.slice(dir.pathname.length).replace(/^\/+/, ''))
+    .map((e) => relative(fileURLToPath(dir), join(e.parentPath, e.name)).split(sep).join('/'))
     .filter((n) => !SKIP.has(n) && /\.(json|bin)$/.test(n))
     .sort();
   const files = {};
