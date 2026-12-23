@@ -156,3 +156,22 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root #list li button.dismiss { display: block; width: auto; align-self: center; padding: 6px 12px; border-radius: 99px; box-shadow: none; background: none; color: var(--soft); font-size: .8rem; text-align: center; }
 #dismissed .bar span { min-width: 0; overflow-wrap: anywhere; margin-right: 8px; }
 #dismissed .bar button { flex: none; }
+
+/* Cidade das Histórias */
+#city-open { width: 100%; margin-bottom: 10px; border-color: var(--accent); }
+#city { width: min(96vw, 520px); max-height: 94dvh; padding: 10px; }
+.city-bar { display: flex; justify-content: space-between; align-items: center; color: var(--accent); position: sticky; top: -10px; z-index: 1; background: var(--bg); margin: -10px -10px 0; padding: 10px; }
+.city-map { display: block; width: 100%; height: auto; border-radius: 14px; }
+.city-map .district, .city-map .sign { cursor: pointer; }
+.city-map .district:focus-visible { outline: none; }
+.city-map .district:focus-visible > polygon:first-child { stroke: #fff; stroke-width: 6; }
+.city-panel { scroll-margin-top: 60px; }
+.city-panel h3:focus { outline: none; }
+.city-panel ul { max-height: 40dvh; overflow-y: auto; gap: 6px; }
+.city-panel li, .city-panel li button { margin: 0; }
+.city-panel li button { min-height: 44px; align-items: center; }
+.city-panel li button span { min-width: 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .city-map .blink { animation: city-blink 1.6s steps(2, start) infinite; }
+  @keyframes city-blink { to { opacity: .15; } }
+}
