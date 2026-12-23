@@ -1,6 +1,6 @@
 const APP = 'doramas-app-v1';
 const POSTERS = 'doramas-capas-v1';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'mapa.js', 'mapa-lib.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'diary.js', 'diary-lib.js', 'mapa.js', 'mapa-lib.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -9,6 +9,7 @@ self.addEventListener('install', (event) => {
       await c.addAll(FILES);
       // Uma falha no catálogo não pode impedir a instalação.
       await c.add('data/catalog.json').catch(() => {});
+      await c.add('data/episodes.json').catch(() => {});
       // Dados do mapa: podem ainda não existir.
       await Promise.all(['data/people.json', 'data/links.json'].map((f) => c.add(f).catch(() => {})));
     })

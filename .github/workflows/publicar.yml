@@ -43,6 +43,17 @@ jobs:
             exit 0
           fi
           node scripts/update-catalog.mjs
+      - name: Atualizar episódios
+        id: episodios
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -z "$TMDB_API_KEY" ]; then
+            echo "::warning::Falta o segredo TMDB_API_KEY. As datas de episódios não foram atualizadas."
+            exit 0
+          fi
+          node scripts/update-episodes.mjs
       - name: Buscar notas
         id: notas
         # Em envios de código não consulta, para não gastar o limite do dia.
@@ -81,7 +92,7 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v5
       - name: Avisar se o catálogo falhou
-        if: steps.catalogo.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure' || steps.ligacoes.outcome == 'failure'
+        if: steps.catalogo.outcome == 'failure' || steps.episodios.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure' || steps.ligacoes.outcome == 'failure'
         run: |
           echo "::error::O app foi publicado, mas o catálogo ou as notas não foram atualizados."
           exit 1

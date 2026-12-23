@@ -4,6 +4,8 @@ import {
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
 } from './lib.js';
 import { createMap } from './mapa.js';
+import { isDiary, mergeDiary } from './diary-lib.js';
+import { createDiary } from './diary.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -40,6 +42,12 @@ function el(tag, props = {}, ...children) {
 }
 
 const allShows = () => mergeCatalog(catalog.shows, custom);
+
+const diary = createDiary({
+  el, load, save, play, poster, shows: allShows,
+  open: (show) => openDetail(show),
+  changed: () => render(),
+});
 
 function currentShows() {
   const shows = allShows();
@@ -100,6 +108,7 @@ function card(show) {
       el('small', { textContent: [show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
       el('small', { className: 'platforms', textContent: platformText(show) }),
       ratingsText(show, w) && el('small', { textContent: ratingsText(show, w) }),
+      diary.summary(show.id) && el('small', { className: 'mine', textContent: diary.summary(show.id) }),
       wishlist[show.id] && el('small', { className: 'mine', textContent: '★ Quero ver' }),
       w && el('small', { className: 'mine', textContent: [
         '✓ Assistida',
@@ -111,9 +120,22 @@ function card(show) {
   return el('li', {}, button);
 }
 
+function paintBadge() {
+  const news = diary.newCount();
+  $('nav button[data-tab=diary]').textContent = news ? `Diário (${news})` : 'Diário';
+  // Número no ícone do app instalado, onde o aparelho permitir.
+  (news ? navigator.setAppBadge?.(news) : navigator.clearAppBadge?.())?.catch(() => {});
+}
+
 function render() {
-  $('#list-view').hidden = tab === 'settings';
+  paintBadge();
+  $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
+  $('#diary-view').hidden = tab !== 'diary';
+  if (tab === 'diary') {
+    $('#diary-view').replaceChildren(...diary.view());
+    return;
+  }
   if (tab === 'settings') {
     $('#updated').textContent = catalog.updatedAt
       ? `Catálogo atualizado em ${new Date(catalog.updatedAt).toLocaleDateString('pt-BR')}, com ${catalog.shows.length} séries.`
@@ -219,6 +241,7 @@ function openDetail(show) {
     el('p', { textContent: platformText(show) }),
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
     el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
+    diary.section(show),
     field('Minha nota', score),
     ratings,
     status,
@@ -258,11 +281,11 @@ function openEditor(show) {
     show?.id.startsWith('manual-') && el('button', {
       type: 'button', textContent: 'Excluir série', className: 'delete-show',
       onclick: () => {
-        if (!confirm('Excluir esta série e a sua nota?')) return;
+        if (!confirm('Excluir esta série, a sua nota e os episódios marcados?')) return;
         delete custom[show.id];
         delete watched[show.id];
         delete wishlist[show.id];
-        const saved = [save('wishlist', wishlist), save('custom', custom), save('watched', watched)];
+        const saved = [save('wishlist', wishlist), save('custom', custom), save('watched', watched), diary.remove(show.id)];
         if (saved.every(Boolean)) play('remove');
         changed();
         dialog.close();
@@ -296,6 +319,7 @@ function openEditor(show) {
     }
     if (watched[id]) { watched[id].show = { ...watched[id].show, ...edited }; saved = save('watched', watched) && saved; }
     if (wishlist[id]) { wishlist[id].show = { ...wishlist[id].show, ...edited }; saved = save('wishlist', wishlist) && saved; }
+    saved = diary.edit(id, edited) && saved;
     if (saved) play('save');
     changed();
     dialog.close();
@@ -353,7 +377,7 @@ $('#omdb-key').value = load('omdbKey', '');
 $('#omdb-key').onchange = (e) => save('omdbKey', e.target.value.trim());
 
 $('#export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist })], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist, diary: diary.get() })], { type: 'application/json' }));
   el('a', { href: url, download: 'doramas-backup.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
@@ -361,7 +385,11 @@ $('#import').onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   try {
-    const data = parseBackup(await file.text());
+    const text = await file.text();
+    const data = parseBackup(text);
+    // Backups antigos não têm o diário.
+    const imported = JSON.parse(text).diary ?? {};
+    if (!isDiary(imported)) throw new Error('O arquivo não é um backup válido.');
     const repeated = Object.keys(data.watched).some((id) => id in watched)
       || Object.keys(data.custom).some((id) => id in custom)
       || Object.keys(data.wishlist).some((id) => id in wishlist);
@@ -375,8 +403,9 @@ $('#import').onchange = async (e) => {
     save('wishlist', wishlist);
     save('watched', watched);
     save('custom', custom);
+    const diarySaved = diary.set(mergeDiary(diary.get(), imported));
     changed();
-    alert('Backup importado.');
+    alert(diarySaved ? 'Backup importado.' : 'O backup foi importado, menos o diário de episódios.');
   } catch (error) {
     alert(error.message);
   }
@@ -454,10 +483,12 @@ applyLook();
 paintColors();
 
 async function loadCatalog() {
+  const episodes = diary.loadData();
   try {
     const res = await fetch('data/catalog.json', { cache: 'no-cache' });
     if (res.ok) catalog = await res.json();
   } catch { /* sem internet e sem cópia salva */ }
+  await episodes;
   changed();
 }
 
