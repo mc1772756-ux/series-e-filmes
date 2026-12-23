@@ -8,7 +8,7 @@ import {
 import { createMap } from './mapa.js';
 import { hero, askScore, paintFromPoster, startMotion, setMotion } from './cinema.js';
 import { createCards } from './cartoes.js';
-import { aplicarTema, temaDe, temaDoGenero, estacaoDe } from './temas.js';
+import { aplicarTema, temaDe, temaDoGenero, estacaoDe, porGenero, porEstacao } from './temas.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
@@ -255,7 +255,7 @@ const cards = createCards({
   undo: cardUndo,
   open: (show) => openDetail(show),
   info: (show) => [isMovie(show) && 'Filme', show.year, countryName(show.country), [...categoriesOf(show)].slice(0, 2).map(genreLabel).join(', ')].filter(Boolean).join(' · '),
-  theme: (element, show) => aplicarTema(element, show && temaDe(show)),
+  theme: (element, show) => aplicarTema(element, show && porGenero() ? temaDe(show) : null),
   changed: () => render(),
 });
 
@@ -348,11 +348,12 @@ function catalogSize() {
   return movies ? `${series} e ${count(movies, 'filme', 'filmes')}` : series;
 }
 
-// Gênero escolhido no filtro muda o visual; sem gênero, vale a estação do ano.
+// Conforme a aparência escolhida: o gênero do filtro muda o visual; sem gênero, vale a estação do ano.
 function paintTheme() {
   const listing = tab !== 'settings' && tab !== 'diary';
   const genre = listing ? $('#genre').value : '';
-  aplicarTema(document.documentElement, genre ? temaDoGenero(genre) : estacaoDe());
+  const theme = genre ? porGenero() && temaDoGenero(genre) : porEstacao() && estacaoDe();
+  aplicarTema(document.documentElement, theme || null);
   paintThemeColor();
 }
 
@@ -673,7 +674,7 @@ function openDetail(show) {
   );
   // O gênero do filtro, se o título for dele; senão o mais marcante do título.
   const chosen = $('#genre').value;
-  aplicarTema(dialog, (categoriesOf(show).has(chosen) && temaDoGenero(chosen)) || temaDe(show));
+  aplicarTema(dialog, porGenero() ? (categoriesOf(show).has(chosen) && temaDoGenero(chosen)) || temaDe(show) : null);
   dialog.classList.add('cinema');
   startMotion();
   paintFromPoster(dialog, show.poster);
@@ -912,6 +913,7 @@ function applyLook() {
   root.dataset.mode = prefs.mode;
   root.dataset.style = prefs.style;
   root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
+  root.dataset.aparencia = prefs.look;
   // Aparelho fraco começa com o fundo parado.
   const weak = (navigator.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2;
   root.dataset.efeitos = prefs.effects === 'auto' ? (weak ? 'leve' : 'completo') : prefs.effects;
@@ -970,6 +972,9 @@ for (const input of document.querySelectorAll('input[name=content]')) {
 for (const input of document.querySelectorAll('input[name=style]')) {
   input.onchange = () => { prefs.style = input.value; savePrefs(); };
 }
+for (const input of document.querySelectorAll('input[name=look]')) {
+  input.onchange = () => { prefs.look = input.value; savePrefs(); };
+}
 for (const input of document.querySelectorAll('input[name=effects]')) {
   input.onchange = () => { prefs.effects = input.value; savePrefs(); };
 }
@@ -1002,6 +1007,7 @@ function showPrefs() {
   for (const input of document.querySelectorAll('input[name=content]')) input.checked = (input.value === 'dorama') === prefs.doramaOnly;
   for (const input of document.querySelectorAll('input[name=style]')) input.checked = input.value === prefs.style;
   for (const input of document.querySelectorAll('input[name=mode]')) input.checked = input.value === prefs.mode;
+  for (const input of document.querySelectorAll('input[name=look]')) input.checked = input.value === prefs.look;
   for (const input of document.querySelectorAll('input[name=effects]')) input.checked = input.value === prefs.effects;
   for (const box of document.querySelectorAll('#streamings input')) box.checked = prefs.streamings.includes(box.value);
   paintColors();

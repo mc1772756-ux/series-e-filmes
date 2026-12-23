@@ -38,8 +38,15 @@ Quando vários temas servem, a ordem é: terror, historico, fantasia, ficcao, mi
 ## Movimento e celular fraco
 
 - Animação só dentro de `@media (prefers-reduced-motion: no-preference)`.
-- `:root[data-efeitos=leve]`: fundo parado. `:root[data-efeitos=desligado]`: sem tema nenhum
-  (`aplicarTema` não faz nada). A opção fica em Ajustes.
+- `:root[data-efeitos=leve]`: fundo parado.
+
+## Aparência escolhida em Ajustes
+
+`prefs.look`, copiado em `:root[data-aparencia]`: `normal` (padrão), `genero`, `estacoes`, `ambos`
+(lista `LOOKS` em `lib.js`). Os estilos (inclusive `webtoon`, em `data-style`) continuam à parte e combinam com ela. Uma aparência de fundo nova entra com mais um valor em `LOOKS` e mais um
+`input[name=look]` em `index.html`; o CSS dela usa `:root[data-aparencia=<valor>]`.
+`aplicarTema` sempre aplica o que receber. Tela que põe tema num título consulta antes
+`porGenero()` (de `temas.js`), para respeitar o `normal`.
 
 ## Ao juntar na main
 

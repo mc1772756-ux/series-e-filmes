@@ -31,6 +31,10 @@ export function estacaoDe(date = new Date()) {
 }
 export const noite = (date = new Date()) => date.getHours() >= 18 || date.getHours() < 6;
 
+// A aparência de Ajustes pede fundo por gênero? E por estação? Telas com tema de título consultam antes.
+export const porGenero = (aparencia = document.documentElement.dataset.aparencia) => aparencia === 'genero' || aparencia === 'ambos';
+export const porEstacao = (aparencia = document.documentElement.dataset.aparencia) => aparencia === 'estacoes' || aparencia === 'ambos';
+
 // Desenhos próprios. "chao" acompanha a largura da tela (600x200); "ceu" fica no canto (300x300).
 const path = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
 const circle = (x, y, r, fill, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
@@ -138,7 +142,7 @@ export function aplicarTema(element, id, { cenario = true, date = new Date() } =
   const root = document.documentElement;
   const host = element === root ? document.body : element;
   const old = host.querySelector(':scope > .cenario');
-  if (root.dataset.efeitos === 'desligado' || !SCENES[id]) {
+  if (!SCENES[id]) {
     delete element.dataset.tema;
     old?.remove();
     return;
