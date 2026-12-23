@@ -67,3 +67,13 @@ test('dados estragados do aparelho não quebram a retrospectiva', () => {
   assert.equal(r.count, 1);
   assert.deepEqual(r.countries, []);
 });
+
+test('filme conta pela duração e muda os textos dos cartões', () => {
+  const movie = show('f', { type: 'movie', runtime: 180, episodes: undefined, country: 'US' });
+  const r = run({ watched: { f: { score: 8, show: movie }, a: { show: show('a') } } });
+  assert.deepEqual([r.hours, r.count, r.movies], [13, 2, 1]);
+  const [first, genres] = retroCards(r);
+  assert.deepEqual([first.title, first.footnote, genres.rows[0].detail], ['Meu ano na tela', '1 série e 1 filme', '2 títulos']);
+  assert.equal(run({ watched: { f: { show: { title: 'f', type: 'movie' } } } }).hours, 2);
+  assert.equal(retroCards(run({ watched: { a: { show: show('a') } } }))[0].title, 'Meu ano em doramas');
+});

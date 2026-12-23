@@ -3,6 +3,7 @@ import {
   epKey, localDay, position, pendingKeys, hasNewEpisode, lastAired, markUpTo, unmark,
   releases, googleCalendarLink, toIcs,
 } from './diary-lib.js';
+import { isMovie } from './lib.js';
 
 const shortDate = (day) => new Date(day + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 const longDate = (day) => new Date(day + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -33,6 +34,8 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
 
   // Bloco "Episódios" dentro da janela da série.
   function section(show) {
+    // Filme não tem episódios: basta marcar como assistido.
+    if (isMovie(show)) return '';
     const box = el('section', { className: 'diary' });
     const note = el('p', { className: 'status', role: 'status' });
     let season = position(diary[show.id])?.season ?? 1;

@@ -63,12 +63,15 @@ export function byStreaming(shows, mine = []) {
   });
 }
 
+// Filme não tem temporada nem episódio. Sem o campo, é série.
+export const isMovie = (show) => show?.type === 'movie';
+
 // Busca no Spotify: abre o aplicativo ou o site, sem login neste app nem chave.
 export function spotifyLinks(show) {
   // O título em inglês é o mais usado nos álbuns de trilha.
   const name = show.englishTitle || show.title;
   const search = (query, kind) => `https://open.spotify.com/search/${encodeURIComponent(query)}/${kind}`;
-  return { soundtrack: search(`${name} OST`, 'albums'), playlists: search(name, 'playlists') };
+  return { soundtrack: search(`${name} ${isMovie(show) ? 'soundtrack' : 'OST'}`, 'albums'), playlists: search(name, 'playlists') };
 }
 
 export function normalize(text) {
