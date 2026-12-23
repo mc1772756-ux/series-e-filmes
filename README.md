@@ -13,6 +13,10 @@ App web instalável (Android e iPhone) com doramas da Netflix, Prime Video, Disn
 
 Crie o segredo `OMDB_API_KEY` do mesmo jeito que o do TMDB. O robô busca até 950 notas por dia e renova cada uma depois de 30 dias. Notas do OMDb: CC BY-NC 4.0, uso não comercial.
 
+## Diário de episódios
+
+Marque na série onde você parou. A aba **Diário** mostra os episódios que faltam e o calendário de lançamentos das séries acompanhadas. O robô atualiza as datas todo dia. Sem servidor, o app não envia avisos fechado: para isso, ponha os episódios no calendário do celular.
+
 ## Instalar no celular
 
 Abra o endereço publicado. No iPhone (Safari): Compartilhar → Adicionar à Tela de Início. No Android (Chrome): menu → Instalar app.
