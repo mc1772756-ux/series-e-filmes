@@ -1,0 +1,33 @@
+:root { color-scheme: dark; --bg: #1a1420; --card: #261e30; --accent: #ff7aa8; --text: #f4eef7; --soft: #b6a9c2; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, sans-serif; padding-bottom: env(safe-area-inset-bottom); }
+header { position: sticky; top: 0; background: var(--bg); padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; z-index: 1; }
+h1 { font-size: 1.3rem; margin: 0 0 8px; color: var(--accent); }
+h2 { font-size: 1.1rem; }
+nav { display: flex; gap: 6px; }
+nav button { flex: 1; }
+nav button.on { background: var(--accent); color: var(--bg); }
+main { max-width: 720px; margin: 0 auto; padding: 0 12px 24px; }
+input, select, button, .file { font: inherit; color: var(--text); background: var(--card); border: 1px solid #44364f; border-radius: 10px; padding: 9px 12px; }
+button { cursor: pointer; }
+#query { width: 100%; margin-bottom: 8px; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.filters select { min-width: 0; }
+.bar { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; color: var(--soft); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+li button { display: flex; gap: 12px; width: 100%; text-align: left; padding: 8px; }
+li small { display: block; color: var(--soft); }
+li small.mine, em { color: var(--accent); }
+.poster { position: relative; flex: 0 0 62px; height: 93px; border-radius: 6px; background: #382c45; display: grid; place-items: center; overflow: hidden; color: var(--soft); }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#more { width: 100%; margin-top: 10px; }
+.small { color: var(--soft); font-size: .85rem; }
+a { color: var(--accent); }
+dialog { background: var(--bg); color: var(--text); border: 1px solid #44364f; border-radius: 14px; width: min(92vw, 480px); max-height: 88dvh; }
+dialog label { display: grid; gap: 4px; margin: 8px 0; }
+dialog label.check { display: flex; align-items: center; gap: 8px; }
+dialog button { margin: 4px 4px 0 0; }
+fieldset { border: 1px solid #44364f; border-radius: 10px; }
+.status { color: var(--accent); min-height: 1.4em; }
+.file { display: block; margin-top: 8px; }
+[hidden] { display: none !important; }

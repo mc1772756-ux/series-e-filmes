@@ -1,0 +1,83 @@
+// Funções puras, usadas pelo app e pelos testes.
+export const PLATFORMS = { netflix: 'Netflix', prime: 'Prime Video', disney: 'Disney+', viki: 'Viki' };
+export const COUNTRIES = { KR: 'Coreia do Sul', JP: 'Japão', CN: 'China', TW: 'Taiwan', TH: 'Tailândia' };
+
+export function normalize(text) {
+  return String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+// Junta o catálogo com as correções e inclusões feitas no aparelho.
+export function mergeCatalog(shows, custom = {}) {
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  for (const [id, change] of Object.entries(custom)) {
+    byId.set(id, { genres: [], platforms: [], unconfirmed: [], ...byId.get(id), ...change, id, edited: true });
+  }
+  return [...byId.values()];
+}
+
+export function filterShows(shows, f = {}) {
+  const query = normalize(f.query);
+  return shows.filter((s) => {
+    if (query && ![s.title, s.originalTitle, s.englishTitle].some((t) => normalize(t).includes(query))) return false;
+    if (f.platform && !s.platforms?.includes(f.platform) && !s.unconfirmed?.includes(f.platform)) return false;
+    if (f.genre && !s.genres?.includes(f.genre)) return false;
+    if (f.country && s.country !== f.country) return false;
+    if (f.year && String(s.year) !== String(f.year)) return false;
+    return true;
+  });
+}
+
+export function sortShows(shows, order = 'recent') {
+  const byTitle = (a, b) => a.title.localeCompare(b.title, 'pt-BR');
+  return [...shows].sort(order === 'title' ? byTitle : (a, b) => (b.year || 0) - (a.year || 0) || byTitle(a, b));
+}
+
+export function isNew(show, now = new Date(), days = 30) {
+  return Boolean(show.firstSeen) && now - new Date(show.firstSeen) <= days * 86400000;
+}
+
+// Nota vazia vira null; aceita vírgula; fora de 0 a 10 é recusada (undefined).
+export function parseScore(text) {
+  const clean = String(text ?? '').trim().replace(',', '.');
+  if (!clean) return null;
+  const n = Number(clean);
+  return Number.isFinite(n) && n >= 0 && n <= 10 ? n : undefined;
+}
+
+export function ratingsFromOmdb(data) {
+  const imdb = data?.imdbRating && data.imdbRating !== 'N/A' ? data.imdbRating : null;
+  const rt = data?.Ratings?.find((r) => r.Source === 'Rotten Tomatoes')?.Value ?? null;
+  return { imdb, rt };
+}
+
+const isObject = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+const isList = (v) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
+const isShow = (v) => isObject(v) && [v.genres, v.platforms, v.unconfirmed].every(isList)
+  && (v.title === undefined || isText(v.title));
+const isScore = (v) => v === null || v === undefined || (typeof v === 'number' && v >= 0 && v <= 10);
+
+export function parseBackup(text) {
+  const invalid = new Error('O arquivo não é um backup válido.');
+  let data;
+  try { data = JSON.parse(text); } catch { throw invalid; }
+  if (!isObject(data) || !isObject(data.watched) || !isObject(data.custom)) throw invalid;
+  const watchedOk = Object.values(data.watched)
+    .every((w) => isObject(w) && isScore(w.score) && isShow(w.show) && isText(w.show.title));
+  // Uma série incluída à mão precisa de nome; uma correção pode mudar só outros campos.
+  const customOk = Object.entries(data.custom)
+    .every(([id, c]) => isShow(c) && (!id.startsWith('manual-') || isText(c.title)));
+  if (!watchedOk || !customOk) throw invalid;
+  return { watched: data.watched, custom: data.custom };
+}
+
+// Guarda só o que difere do catálogo, para o resto continuar sendo atualizado.
+export function correctionFor(original, edited) {
+  if (!original) return edited;
+  const same = (a, b) => JSON.stringify(Array.isArray(a) ? [...a].sort() : a ?? null)
+    === JSON.stringify(Array.isArray(b) ? [...b].sort() : b ?? null);
+  const change = Object.fromEntries(Object.entries(edited)
+    .filter(([key, value]) => key !== 'unconfirmed' && !same(value, original[key])));
+  if (change.platforms) change.unconfirmed = edited.unconfirmed;
+  return change;
+}

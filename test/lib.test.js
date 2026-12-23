@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor } from '../public/lib.js';
+
+const shows = [
+  { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
+  { id: 'b', title: 'Até o Fim', year: 2023, country: 'CN', genres: ['Comédia'], platforms: [], unconfirmed: ['viki'] },
+];
+const ids = (list) => list.map((s) => s.id);
+
+test('pesquisa ignora acentos e aceita o título em inglês', () => {
+  assert.deepEqual(ids(filterShows(shows, { query: 'ate o fim' })), ['b']);
+  assert.deepEqual(ids(filterShows(shows, { query: 'crash' })), ['a']);
+});
+
+test('filtros combinam e o ano do select chega como texto', () => {
+  assert.deepEqual(ids(filterShows(shows, { platform: 'viki', country: 'CN', year: '2023', genre: 'Comédia' })), ['b']);
+  assert.deepEqual(ids(filterShows(shows, { platform: 'netflix', year: '2023' })), []);
+});
+
+test('correções do aparelho valem sobre o catálogo e séries novas entram', () => {
+  const merged = mergeCatalog(shows, { a: { year: 2020 }, m: { title: 'Manual' } });
+  assert.equal(merged.find((s) => s.id === 'a').year, 2020);
+  assert.equal(merged.find((s) => s.id === 'a').title, 'Pousando no Amor');
+  assert.deepEqual(merged.find((s) => s.id === 'm').platforms, []);
+  assert.equal(shows[0].year, 2019);
+});
+
+test('ordem, novidades e nota', () => {
+  assert.deepEqual(ids(sortShows(shows)), ['b', 'a']);
+  assert.deepEqual(ids(sortShows(shows, 'title')), ['b', 'a']);
+  assert.equal(isNew({ firstSeen: '2026-12-20' }, new Date('2026-12-23')), true);
+  assert.equal(isNew({ firstSeen: null }), false);
+  assert.equal(parseScore('8,5'), 8.5);
+  assert.equal(parseScore(''), null);
+  assert.equal(parseScore('11'), undefined);
+});
+
+test('notas do OMDb e Rotten só quando existir', () => {
+  assert.deepEqual(ratingsFromOmdb({ imdbRating: '8.7', Ratings: [] }), { imdb: '8.7', rt: null });
+  assert.deepEqual(ratingsFromOmdb({ imdbRating: 'N/A', Ratings: [{ Source: 'Rotten Tomatoes', Value: '90%' }] }), { imdb: null, rt: '90%' });
+});
+
+test('backup inválido é recusado', () => {
+  for (const bad of ['x', '{}', '{"watched":{"a":1},"custom":{}}', '{"watched":{"a":{}},"custom":{}}']) {
+    assert.throws(() => parseBackup(bad), /backup válido/);
+  }
+  assert.deepEqual(parseBackup('{"watched":{},"custom":{}}'), { watched: {}, custom: {} });
+});
+
+test('backup com campos de tipo errado é recusado', () => {
+  for (const data of [
+    { watched: {}, custom: { a: { platforms: 'netflix' } } },
+    { watched: {}, custom: { 'manual-1': {} } },
+    { watched: { a: { score: 'abc', show: { title: 'x' } } }, custom: {} },
+  ]) assert.throws(() => parseBackup(JSON.stringify(data)), /backup válido/);
+});
+
+test('correção guarda só o que mudou', () => {
+  const original = { title: 'A', platforms: ['netflix'], imdbId: null };
+  assert.deepEqual(correctionFor(original, { title: 'B', platforms: ['netflix'], unconfirmed: [], imdbId: null }), { title: 'B' });
+});

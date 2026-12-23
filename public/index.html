@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meus Doramas</title>
+  <meta name="theme-color" content="#1a1420">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Doramas">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Meus Doramas</h1>
+    <nav>
+      <button data-tab="all" class="on">Catálogo</button>
+      <button data-tab="watched">Assistidas</button>
+      <button data-tab="settings">Ajustes</button>
+    </nav>
+  </header>
+  <main>
+    <section id="list-view">
+      <input id="query" type="search" placeholder="Pesquisar pelo nome" aria-label="Pesquisar pelo nome">
+      <div class="filters">
+        <select id="platform" aria-label="Plataforma"></select>
+        <select id="genre" aria-label="Gênero"></select>
+        <select id="country" aria-label="País"></select>
+        <select id="year" aria-label="Ano de lançamento"></select>
+        <select id="order" aria-label="Ordem">
+          <option value="recent">Mais recentes</option>
+          <option value="title">Nome A–Z</option>
+        </select>
+      </div>
+      <div class="bar"><span id="count"></span><button id="add">+ Adicionar série</button></div>
+      <p id="empty" hidden></p>
+      <ul id="list"></ul>
+      <button id="more" hidden>Mostrar mais</button>
+    </section>
+
+    <section id="settings-view" hidden>
+      <h2>Notas do IMDb e Rotten Tomatoes</h2>
+      <p>Cole sua chave gratuita do <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">OMDb</a>. Ela fica só neste aparelho.</p>
+      <input id="omdb-key" type="text" autocomplete="off" placeholder="Chave do OMDb" aria-label="Chave do OMDb">
+      <h2>Backup</h2>
+      <p>Suas notas ficam só neste aparelho. Exporte de vez em quando para não perdê-las.</p>
+      <button id="export">Exportar backup</button>
+      <label class="file">Importar backup <input id="import" type="file" accept=".json,application/json"></label>
+      <h2>Sobre o catálogo</h2>
+      <p id="updated"></p>
+      <p class="small">This product uses the TMDB API but is not endorsed or certified by TMDB. Disponibilidade por plataforma fornecida pela JustWatch.</p>
+    </section>
+  </main>
+
+  <dialog id="detail"></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
