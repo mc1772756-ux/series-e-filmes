@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { categoriesOf, filterShows, parsePrefs, genreLabel, genreKey } from '../public/lib.js';
+import { temaDe, temaDoGenero, estacaoDe, noite, TEMAS } from '../public/temas.js';
+
+const show = (genres, themes) => ({ genres, themes });
+
+test('um título entra em várias categorias, pelos gêneros e temas', () => {
+  const found = categoriesOf(show(['Drama'], ['zombie', 'high school', 'romance']));
+  assert.deepEqual([...found].sort(), ['Drama', 'Escolar', 'Romance', 'Terror']);
+});
+
+test('bromance, fantasma sozinho e "ghosting" não viram romance nem terror', () => {
+  assert.ok(!categoriesOf(show([], ['bromance'])).has('Romance'));
+  assert.deepEqual([...categoriesOf(show([], ['ghost']))], ['Fantasia']);
+  assert.ok(!categoriesOf(show([], ['ghosting'])).has('Terror'));
+});
+
+test('o filtro de gênero acha a categoria tirada dos temas', () => {
+  const list = [show(['Drama'], ['revenge']), show(['Drama'], [])];
+  assert.equal(filterShows(list, { genre: 'Vingança' }).length, 1);
+  assert.equal(filterShows(list, { genre: 'Drama' }).length, 2);
+});
+
+test('o tema mais marcante vence; Drama sozinho não tem tema', () => {
+  assert.equal(temaDe(show(['Comédia'], ['romance', 'horror'])), 'terror');
+  assert.equal(temaDe(show(['Comédia'], ['romance'])), 'comedia');
+  assert.equal(temaDe(show(['Drama'], [])), null);
+  assert.equal(temaDoGenero('Romance'), 'romance');
+  assert.equal(temaDoGenero('Drama'), null);
+  assert.equal(TEMAS.length, 8);
+});
+
+test('estação do hemisfério sul e noite', () => {
+  assert.equal(estacaoDe(new Date(2026, 11, 23)), 'verao');
+  assert.equal(estacaoDe(new Date(2026, 3, 1)), 'outono');
+  assert.equal(estacaoDe(new Date(2026, 6, 1)), 'inverno');
+  assert.equal(estacaoDe(new Date(2026, 9, 1)), 'primavera');
+  assert.ok(noite(new Date(2026, 0, 1, 20)));
+  assert.ok(!noite(new Date(2026, 0, 1, 12)));
+});
+
+test('ajuste do fundo e nome em português do gênero histórico', () => {
+  assert.equal(parsePrefs({}).effects, 'auto');
+  assert.equal(parsePrefs({ effects: 'leve' }).effects, 'leve');
+  assert.equal(genreLabel('História'), 'Histórico');
+  assert.equal(genreKey('Histórico'), 'História');
+});

@@ -1,8 +1,7 @@
 # Temas por gênero (contrato entre as telas)
 
-Branch de trabalho: `visual-generos`. **`public/temas.js` e `public/temas.css` ainda não existem**:
-este documento fixa os nomes, para as outras telas já poderem contar com eles.
-As perguntas de visual ao Mario estão abertas; elas mudam cores e desenhos, não estes nomes.
+Branch de trabalho: `visual-generos`. O código está em `public/temas.js`, `public/temas.css` e
+`categoriesOf` de `public/lib.js`. As estações mudam só o fundo, não as cores.
 
 ## Divisão
 

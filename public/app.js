@@ -2,9 +2,11 @@ import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
   BUBBLES, parseScore, ratingsFromOmdb, omdbError, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey, cleanDismissed,
+  categoriesOf,
   countryName, isMovie, byMode,
 } from './lib.js';
 import { createMap } from './mapa.js';
+import { aplicarTema, temaDe, temaDoGenero, estacaoDe } from './temas.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
@@ -113,7 +115,7 @@ function fillFilters() {
   if (key === filled) return;
   filled = key;
   const shows = byMode(allShows(), only);
-  const genres = [...new Set(shows.flatMap((s) => s.genres ?? []))].sort((a, b) => genreLabel(a).localeCompare(genreLabel(b), 'pt-BR'));
+  const genres = [...new Set(shows.flatMap((s) => [...categoriesOf(s)]))].sort((a, b) => genreLabel(a).localeCompare(genreLabel(b), 'pt-BR'));
   const countries = [...new Set(shows.map((s) => s.country).filter(Boolean))]
     .map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
   const years = [...new Set(shows.map((s) => s.year).filter(Boolean))].sort((a, b) => b - a);
@@ -274,8 +276,22 @@ function catalogSize() {
   return movies ? `${series} e ${count(movies, 'filme', 'filmes')}` : series;
 }
 
+// Gênero escolhido no filtro muda o visual; sem gênero, vale a estação do ano.
+function paintTheme() {
+  const listing = tab !== 'settings' && tab !== 'diary';
+  const genre = listing ? $('#genre').value : '';
+  aplicarTema(document.documentElement, genre ? temaDoGenero(genre) : estacaoDe());
+  paintThemeColor();
+}
+
+function paintThemeColor() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  $('meta[name=theme-color]').content = bg;
+}
+
 function render() {
   paintBadge();
+  paintTheme();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -546,7 +562,7 @@ function openDetail(show) {
   dialog.replaceChildren(
     el('h2', { textContent: show.title }),
     el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, isMovie(show) && 'Filme', show.year, countryName(show.country)].filter(Boolean).join(' · ') }),
-    el('p', { textContent: (show.genres ?? []).map(genreLabel).join(', ') }),
+    el('p', { textContent: [...categoriesOf(show)].map(genreLabel).join(', ') }),
     el('p', { textContent: platformText(show) }),
     about,
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
@@ -559,6 +575,9 @@ function openDetail(show) {
     el('button', { type: 'button', textContent: 'Corrigir dados', onclick: () => openEditor(show) }),
     el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
   );
+  // O gênero do filtro, se o título for dele; senão o mais marcante do título.
+  const chosen = $('#genre').value;
+  aplicarTema(dialog, (categoriesOf(show).has(chosen) && temaDoGenero(chosen)) || temaDe(show));
   if (!dialog.open) dialog.showModal();
   // A janela é reaproveitada: cada série começa do alto.
   dialog.scrollTop = 0;
@@ -566,6 +585,7 @@ function openDetail(show) {
 
 function openEditor(show) {
   const dialog = $('#detail');
+  aplicarTema(dialog, null);
   const title = el('input', { value: show?.title ?? '', required: true });
   const year = el('input', { type: 'number', min: 1950, max: 2100, value: show?.year ?? '' });
   const type = el('select', {}, new Option('Série', 'tv'), new Option('Filme', 'movie'));
@@ -779,7 +799,10 @@ function applyLook() {
   root.dataset.mode = prefs.mode;
   root.dataset.style = prefs.style;
   root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
-  $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
+  // Aparelho fraco começa com o fundo parado.
+  const weak = (navigator.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2;
+  root.dataset.efeitos = prefs.effects === 'auto' ? (weak ? 'leve' : 'completo') : prefs.effects;
+  paintThemeColor();
 }
 
 function applyName() {
@@ -788,7 +811,12 @@ function applyName() {
   $('h1').textContent = name;
 }
 
-function savePrefs() { const saved = save('prefs', prefs); applyLook(); applyName(); return saved; }
+function savePrefs() { const saved = save('prefs', prefs); applyLook(); applyName(); paintTheme(); return saved; }
+
+// Fechou a tela do título: o tema dele não passa para o próximo diálogo.
+$('#detail').addEventListener('close', (e) => { if (!e.target.open) aplicarTema(e.target, null); });
+// Voltou ao app depois de anoitecer ou mudar a estação.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) paintTheme(); });
 
 let audio = null;
 // Bolhas geradas no próprio aparelho, sem arquivo de som.
@@ -828,6 +856,9 @@ for (const input of document.querySelectorAll('input[name=content]')) {
 for (const input of document.querySelectorAll('input[name=style]')) {
   input.onchange = () => { prefs.style = input.value; savePrefs(); };
 }
+for (const input of document.querySelectorAll('input[name=effects]')) {
+  input.onchange = () => { prefs.effects = input.value; savePrefs(); };
+}
 for (const input of document.querySelectorAll('input[name=mode]')) {
   input.onchange = () => { prefs.mode = input.value; savePrefs(); paintColors(); };
 }
@@ -855,6 +886,7 @@ function showPrefs() {
   for (const input of document.querySelectorAll('input[name=content]')) input.checked = (input.value === 'dorama') === prefs.doramaOnly;
   for (const input of document.querySelectorAll('input[name=style]')) input.checked = input.value === prefs.style;
   for (const input of document.querySelectorAll('input[name=mode]')) input.checked = input.value === prefs.mode;
+  for (const input of document.querySelectorAll('input[name=effects]')) input.checked = input.value === prefs.effects;
   for (const box of document.querySelectorAll('#streamings input')) box.checked = prefs.streamings.includes(box.value);
   paintColors();
 }

@@ -28,11 +28,37 @@ export const byMode = (shows, doramaOnly) => (doramaOnly ? shows.filter(isDorama
 // O TMDB não traduz estes gêneros para o português.
 const GENRES = {
   'Action & Adventure': 'Ação e aventura', 'Sci-Fi & Fantasy': 'Ficção científica e fantasia',
-  'War & Politics': 'Guerra e política', 'Soap': 'Novela',
+  'War & Politics': 'Guerra e política', 'Soap': 'Novela', 'História': 'Histórico',
 };
 export const genreLabel = (genre) => (Object.prototype.hasOwnProperty.call(GENRES, genre) ? GENRES[genre] : genre);
 // Caminho de volta, para o que a pessoa digita em "Corrigir dados".
 export const genreKey = (label) => Object.keys(GENRES).find((k) => GENRES[k] === label) ?? label;
+
+// Categorias tiradas dos temas (palavras-chave do TMDB, em inglês): o TMDB não tem, por exemplo,
+// gênero de terror nem de romance para séries. Fantasma e vampiro sozinhos costumam ser fantasia.
+const FROM_THEMES = [
+  ['Terror', /horror|zombie|exorcis|haunted|slasher|vengeful ghost/],
+  ['Romance', /^(.* )?(romance|romcom)$|^romantic|^(love triangle|first love|love story)$/],
+  ['História', /^(historical|costume drama|period drama|wuxia|ancient (korea|china))|dynasty/],
+  ['Fantasia', /fantasy|supernatural|^(magic|reincarnation|time travel|xianxia|chinese mythology|ghost|vampire)$/],
+  ['Escolar', /high school|school life|college life|campus|school bullying|transfer student|^(school|university|college|student)$/],
+  ['Médico', /doctor|hospital|surgeon|^(medical|medical drama|nurse|medic|paramedic)$/],
+  ['Culinária', /^(female )?chef$|cuisine$|^(food|cooking|restaurant|culinary arts|food competition)$/],
+  ['Vingança', /revenge|vengeance/],
+];
+const categories = new WeakMap();
+// Gêneros do título mais as categorias dos temas. Um título pode ter várias.
+export function categoriesOf(show) {
+  let found = categories.get(show);
+  if (!found) {
+    const themes = (show.themes ?? []).map((t) => String(t).toLowerCase());
+    found = new Set([...(show.genres ?? []), ...FROM_THEMES.filter(([, re]) => themes.some((t) => re.test(t))).map(([name]) => name)]);
+    categories.set(show, found);
+  }
+  return found;
+}
+
+export const EFFECTS = ['auto', 'completo', 'leve', 'desligado'];
 
 // Passo a passo para quando o navegador não abre a instalação sozinho.
 export function installSteps(userAgent, touchPoints = 0) {
@@ -74,6 +100,7 @@ export function parsePrefs(saved) {
     color: Object.prototype.hasOwnProperty.call(COLORS, p.color) ? p.color : 'Rosa',
     sound: p.sound !== false,
     doramaOnly: p.doramaOnly === true,
+    effects: EFFECTS.includes(p.effects) ? p.effects : EFFECTS[0],
     streamings: Array.isArray(p.streamings) ? p.streamings.filter((s) => Object.prototype.hasOwnProperty.call(PLATFORMS, s)) : [],
   };
 }
@@ -132,7 +159,7 @@ export function filterShows(shows, f = {}) {
     if (query && !titles(s).includes(query)) return false;
     if (f.type && isMovie(s) !== (f.type === 'movie')) return false;
     if (f.platform && !s.platforms?.includes(f.platform) && !s.unconfirmed?.includes(f.platform)) return false;
-    if (f.genre && !s.genres?.includes(f.genre)) return false;
+    if (f.genre && !categoriesOf(s).has(f.genre)) return false;
     if (f.country && s.country !== f.country) return false;
     if (f.year && String(s.year) !== String(f.year)) return false;
     return true;
