@@ -55,7 +55,9 @@ async function loadVectors() {
 
 export function loadAI(onProgress = () => {}, onRetry = () => {}) {
   loading ??= (async () => {
-    const [{ pipeline, env }, { ids, matrix }] = await Promise.all([retry(loadLibrary, onRetry), loadVectors()]);
+    // Um depois do outro: se os vetores faltam, não sobra tentativa rodando ao fundo.
+    const { ids, matrix } = await loadVectors();
+    const { pipeline, env } = await retry(loadLibrary, onRetry);
     env.allowLocalModels = false;
     const files = new Map();
     // Arquivos já baixados ficam guardados: a nova tentativa só busca o que faltou.
