@@ -22,8 +22,18 @@ export function stem(word) {
   return w;
 }
 
-const words = (text) => normalize(text).split(/[^a-z0-9]+/)
-  .filter((w) => w && !STOP.has(w) && !STOP.has(w.replace(/s$/, ''))).map(stem);
+// As mesmas palavras se repetem em milhares de sinopses: cada uma é reduzida uma vez só.
+const reduced = new Map();
+function reduce(word) {
+  let found = reduced.get(word);
+  if (found === undefined) {
+    found = STOP.has(word) || STOP.has(word.replace(/s$/, '')) ? '' : stem(word);
+    reduced.set(word, found);
+  }
+  return found;
+}
+
+const words = (text) => normalize(text).split(/[^a-z0-9]+/).map(reduce).filter(Boolean);
 
 // Cada linha é um tema: expressões em português e em inglês que querem dizer quase o mesmo.
 const CONCEPTS = [
@@ -64,7 +74,17 @@ const CONCEPTS = [
   'suspense, misterio, segredo, thriller, mystery, secret',
   'pobre, rico, riqueza, divida, dinheiro, poor, rich, debt, money',
   'identidade falsa, disfarce, se passa por, finge ser, disguise, undercover, fake identity',
-].map((line) => line.split(',').map((phrase) => ` ${words(phrase).join(' ')} `));
+];
+// Expressões pela primeira palavra: o texto é percorrido uma vez, sem testar cada expressão nele.
+const PHRASES = new Map();
+CONCEPTS.forEach((line, concept) => {
+  for (const phrase of line.split(',')) {
+    const [first, ...rest] = words(phrase);
+    if (!first) continue;
+    if (!PHRASES.has(first)) PHRASES.set(first, []);
+    PHRASES.get(first).push({ concept, rest });
+  }
+});
 
 const COUNTRY_WORDS = {
   KR: 'coreia coreano sul korean', JP: 'japao japones japanese', CN: 'china chines chinese',
@@ -73,10 +93,13 @@ const COUNTRY_WORDS = {
 
 function terms(text) {
   const list = words(text);
-  const joined = ` ${list.join(' ')} `;
-  CONCEPTS.forEach((phrases, i) => {
-    if (phrases.some((p) => joined.includes(p))) list.push(`#${i}`);
-  });
+  const concepts = new Set();
+  for (let i = 0; i < list.length; i++) {
+    for (const { concept, rest } of PHRASES.get(list[i]) ?? []) {
+      if (rest.every((w, k) => list[i + 1 + k] === w)) concepts.add(concept);
+    }
+  }
+  for (const concept of concepts) list.push(`#${concept}`);
   return list;
 }
 
