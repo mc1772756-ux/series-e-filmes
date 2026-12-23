@@ -6,6 +6,7 @@ import {
 import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
+import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -127,6 +128,51 @@ function paintBadge() {
   (news ? navigator.setAppBadge?.(news) : navigator.clearAppBadge?.())?.catch(() => {});
 }
 
+let shownPhrase = '';
+// Os celulares carregam a lista de vozes aos poucos: pede logo para estar pronta no toque.
+window.speechSynthesis?.getVoices();
+
+function speak(phrase, status) {
+  const synth = window.speechSynthesis;
+  const missing = `Este aparelho não conseguiu falar ${phrase.language}. Instale a voz desse idioma nos ajustes de voz do celular ou tente com internet.`;
+  if (!synth || !window.SpeechSynthesisUtterance) { status.textContent = missing; return; }
+  const voice = pickVoice(synth.getVoices(), phrase.code);
+  if (voice === null) { status.textContent = missing; return; }
+  const utterance = new SpeechSynthesisUtterance(phrase.text);
+  utterance.lang = phrase.code;
+  if (voice) utterance.voice = voice;
+  utterance.rate = 0.85;
+  utterance.onerror = (e) => { if (!['canceled', 'interrupted'].includes(e.error)) status.textContent = missing; };
+  // Sem a lista de vozes, não há como saber se a do idioma existe: tenta e avisa.
+  status.textContent = voice ? '' : `Se não ouvir ${phrase.language}, instale a voz desse idioma no celular.`;
+  synth.cancel();
+  synth.speak(utterance);
+}
+
+function renderPhrase() {
+  const box = $('#phrase');
+  box.hidden = tab !== 'all';
+  const show = currentSeries(diary.get(), watched, allShows());
+  const phrase = dailyPhrase(show);
+  const key = [phrase.text, phrase.code, show?.title].join('|');
+  // Filtrar a lista não deve apagar o aviso nem recriar o cartão.
+  if (key === shownPhrase) return;
+  shownPhrase = key;
+  const status = el('p', { className: 'status', role: 'status' });
+  const listen = el('button', { type: 'button', textContent: '🔊 Ouvir', onclick: () => speak(phrase, status) });
+  // O som de bolha não pode tocar por cima da pronúncia.
+  listen.dataset.sound = 'none';
+  box.replaceChildren(
+    el('small', { textContent: `Frase do dia em ${phrase.language}` }),
+    el('p', { className: 'phrase-text', textContent: phrase.text, lang: phrase.code }),
+    el('small', { textContent: phrase.reading }),
+    el('p', { textContent: phrase.translation }),
+    listen,
+    el('small', { textContent: show ? `Por causa de: ${show.title}` : 'Marque um episódio ou uma série assistida para a frase acompanhar o que você vê.' }),
+    status,
+  );
+}
+
 function render() {
   paintBadge();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
@@ -142,6 +188,7 @@ function render() {
       : 'O catálogo ainda não foi gerado.';
     return;
   }
+  renderPhrase();
   const filters = Object.fromEntries(['query', 'platform', 'genre', 'country', 'year'].map((k) => [k, $('#' + k).value]));
   const found = sortShows(filterShows(currentShows(), filters), $('#order').value);
   $('#list').replaceChildren(...found.slice(0, limit).map(card));
