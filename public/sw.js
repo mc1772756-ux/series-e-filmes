@@ -1,4 +1,4 @@
-const APP = 'doramas-app-v21';
+const APP = 'doramas-app-v22';
 const POSTERS = 'doramas-capas-v1';
 // Dados e capas guardadas não mudam de nome a cada versão (os mesmos nomes de offline.js).
 const DATA = 'doramas-dados';
@@ -52,6 +52,11 @@ async function networkFirst(event) {
     // Redirecionamento de página segue como veio: não dá para copiar.
     if (response.type === 'opaqueredirect') return response;
     const copy = new Response(await response.blob(), response);
+    // Wifi com tela de login entrega a página dele no lugar de qualquer arquivo: vale a cópia salva.
+    if (copy.ok && (copy.headers.get('content-type') ?? '').includes('text/html')) {
+      const ours = request.mode === 'navigate' && (await copy.clone().text()).includes('src="app.js"');
+      if (!ours) return new Response(null, { status: 502 });
+    }
     // Falha ao salvar a cópia não pode descartar a resposta da internet.
     if (copy.ok) stored = cache.put(request, copy.clone()).catch(() => {});
     return copy;

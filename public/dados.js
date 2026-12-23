@@ -10,14 +10,18 @@ export const shardOf = (id) => Math.floor(idNumber(id) / 10000);
 // Sem Cache Storage (modo privado, por exemplo) o app segue pela internet.
 const open = async () => { try { return await globalThis.caches.open(DATA_CACHE); } catch { return null; } };
 
+// Wifi com tela de login responde 200 com uma página no lugar do arquivo.
+const usable = (res) => res.ok && !(res.headers.get('content-type') ?? '').includes('text/html');
+
 // Devolve o conteúdo do arquivo como Response, ou null se não há cópia nem internet.
 export async function readData(name) {
   const cache = await open();
   const saved = await cache?.match(url(name));
-  if (saved) return saved;
+  // Cópia estragada gravada por uma versão anterior é ignorada.
+  if (saved && usable(saved)) return saved;
   try {
     const res = await fetch(url(name), { cache: 'no-cache' });
-    if (!res.ok) return null;
+    if (!usable(res)) return null;
     await cache?.put(url(name), res.clone()).catch(() => {});
     return res;
   } catch {
@@ -59,7 +63,8 @@ async function sync({ vectors = false, onProgress = () => {} } = {}) {
   const wanted = Object.keys(remote).filter((n) => vectors || !n.startsWith('vetores/') || n in local);
   const pending = [];
   for (const name of wanted) {
-    if (local[name]?.[0] !== remote[name][0] || !(await cache.match(url(name)))) pending.push(name);
+    const copy = await cache.match(url(name));
+    if (local[name]?.[0] !== remote[name][0] || !copy || !usable(copy)) pending.push(name);
   }
   const have = Object.fromEntries(wanted.filter((n) => !pending.includes(n)).map((n) => [n, remote[n]]));
   let done = 0;
@@ -69,7 +74,7 @@ async function sync({ vectors = false, onProgress = () => {} } = {}) {
       try {
         // A marca no endereço evita receber a versão antiga guardada pelo servidor.
         const res = await fetch(`${url(name)}?v=${remote[name][0]}`, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(res.status);
+        if (!usable(res)) throw new Error(res.status);
         await cache.put(url(name), res);
         have[name] = remote[name];
       } catch {

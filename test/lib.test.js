@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, omdbError, parseBackup, cleanDismissed, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, omdbError, parseBackup, cleanDismissed, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey, cleanSaved } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -130,4 +130,13 @@ test('backup guarda o "Não me interessa" e aceita backups sem ele', () => {
     assert.deepEqual(parseBackup(JSON.stringify({ ...base, dismissed: bad })).dismissed, {});
   }
   assert.deepEqual(cleanDismissed({ x: {}, y: { title: 5 } }), { x: { title: 'x' }, y: { title: 'y' } });
+});
+
+test('cleanSaved tira o que não dá para mostrar e completa o resto', () => {
+  assert.deepEqual(cleanSaved('watched', 'oi'), {});
+  assert.deepEqual(cleanSaved('wishlist', { a: null, b: {} }), { b: { show: { title: 'b' } } });
+  assert.deepEqual(cleanSaved('custom', { 'manual-1': { year: 2000 }, c: { title: 5 } }), { 'manual-1': { year: 2000, title: 'Sem nome' }, c: {} });
+  assert.deepEqual(cleanSaved('diary', { d: { show: { title: 'D' } } }), { d: { show: { title: 'D' }, episodes: {} } });
+  const good = { e: { score: 8, show: { title: 'E', genres: ['Drama'] } } };
+  assert.deepEqual(cleanSaved('watched', good), good);
 });

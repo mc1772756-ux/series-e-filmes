@@ -2,7 +2,7 @@ import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
   BUBBLES, parseScore, ratingsFromOmdb, omdbError, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey, cleanDismissed,
-  categoriesOf,
+  categoriesOf, cleanSaved,
   countryName, isMovie, byMode, isDorama,
 } from './lib.js';
 import { createMap } from './mapa.js';
@@ -31,13 +31,19 @@ const load = (key, fallback) => {
   let raw = null;
   try {
     raw = localStorage.getItem('doramas.' + key);
-    return JSON.parse(raw) ?? fallback;
+    const value = JSON.parse(raw) ?? fallback;
+    const clean = cleanSaved(key, value);
+    if (JSON.stringify(clean) !== JSON.stringify(value)) keepDamaged(key, raw);
+    return clean;
   } catch {
-    // Dado ilegível: guarda uma cópia antes que um novo salvamento o apague.
-    try { if (raw) localStorage.setItem('doramas.' + key + '.danificado', raw); } catch { /* sem espaço */ }
+    keepDamaged(key, raw);
     return fallback;
   }
 };
+// Dado estragado: guarda uma cópia antes que um novo salvamento o apague.
+function keepDamaged(key, raw) {
+  try { if (raw) localStorage.setItem('doramas.' + key + '.danificado', raw); } catch { /* sem espaço */ }
+}
 const save = (key, value) => {
   try { localStorage.setItem('doramas.' + key, JSON.stringify(value)); return true; }
   catch { alert('Não foi possível salvar neste aparelho.'); return false; }
@@ -53,6 +59,8 @@ let wishlist = load('wishlist', {});
 let dismissed = cleanDismissed(load('dismissed', {}));
 let prefs = parsePrefs(load('prefs', {}));
 let tab = 'all';
+// Até a primeira tentativa de leitura terminar, lista vazia não é falha.
+let starting = true;
 let limit = PAGE;
 
 // Cria elementos sem innerHTML, para nenhum texto externo virar código.
@@ -408,7 +416,7 @@ function render() {
     paintSpace();
     $('#updated').textContent = catalog.updatedAt
       ? `Catálogo atualizado em ${new Date(catalog.updatedAt).toLocaleDateString('pt-BR')}, com ${catalogSize()}.`
-      : 'O catálogo ainda não foi gerado.';
+      : starting ? 'Carregando o catálogo…' : 'O catálogo ainda não foi gerado.';
     return;
   }
   renderPhrase();
@@ -460,6 +468,7 @@ function render() {
     : tab === 'wishlist' && !Object.keys(wishlist).length
     ? 'Sua lista está vazia. Abra um título e toque em "Quero ver".'
     : catalog.shows.length ? 'Nada encontrado com esses filtros.'
+    : starting ? 'Carregando o catálogo…'
     : 'O catálogo ainda não foi baixado. Conecte à internet e abra o app de novo, ou adicione um título.';
   shelf.render(tab === 'watched' || tab === 'wishlist' ? tab : null, found.map((s) => s.id));
 }
@@ -475,8 +484,10 @@ const RESULTS = 30;
 function byDescription(shows, query) {
   index ??= buildIndex(allShows(), details ?? {});
   const text = searchText(index, query);
-  const ranked = ai && meaning.query === query ? fuse(text, meaning.ranked, 300) : text;
   const byId = new Map(shows.map((s) => [s.id, s]));
+  // Filtra antes de juntar: senão o corte das duas listas esconde quem passa no filtro.
+  const inside = (list) => list.filter((r) => byId.has(r.id));
+  const ranked = ai && meaning.query === query ? fuse(inside(text), inside(meaning.ranked), 300) : text;
   return ranked.map((r) => byId.get(r.id)).filter(Boolean).slice(0, RESULTS);
 }
 
@@ -1197,6 +1208,7 @@ async function refresh() {
   await episodes;
   changed();
   await showLists(LISTS);
+  if (starting) { starting = false; changed(); }
   await addCast();
   keep(listPosters());
   await rememberAbout();
@@ -1206,7 +1218,10 @@ async function refresh() {
 
 let loading = null;
 function loadCatalog() {
-  loading ??= refresh().finally(() => { loading = null; });
+  loading ??= refresh().finally(() => {
+    loading = null;
+    if (starting) { starting = false; changed(); }
+  });
 }
 
 // Uma vez por catálogo novo: apaga as capas do que saiu das plataformas e não está nas suas listas.
