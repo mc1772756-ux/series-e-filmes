@@ -258,10 +258,8 @@ function openEditor(show) {
         delete custom[show.id];
         delete watched[show.id];
         delete wishlist[show.id];
-        save('wishlist', wishlist);
-        save('custom', custom);
-        save('watched', watched);
-        play('remove');
+        const saved = [save('wishlist', wishlist), save('custom', custom), save('watched', watched)];
+        if (saved.every(Boolean)) play('remove');
         changed();
         dialog.close();
       },
@@ -283,17 +281,18 @@ function openEditor(show) {
       imdbId: imdbId.value.trim() || null,
     };
     const original = catalog.shows.find((s) => s.id === id);
+    let saved = true;
     // Série que saiu do catálogo: a correção fica só na cópia das assistidas,
     // para não encobrir os dados novos se ela voltar.
     if (original || id.startsWith('manual-')) {
       const change = correctionFor(original, edited);
       if (Object.keys(change).length) custom[id] = change;
       else delete custom[id];
-      save('custom', custom);
+      saved = save('custom', custom);
     }
-    if (watched[id]) { watched[id].show = { ...watched[id].show, ...edited }; save('watched', watched); }
-    if (wishlist[id]) { wishlist[id].show = { ...wishlist[id].show, ...edited }; save('wishlist', wishlist); }
-    play('save');
+    if (watched[id]) { watched[id].show = { ...watched[id].show, ...edited }; saved = save('watched', watched) && saved; }
+    if (wishlist[id]) { wishlist[id].show = { ...wishlist[id].show, ...edited }; saved = save('wishlist', wishlist) && saved; }
+    if (saved) play('save');
     changed();
     dialog.close();
   };
