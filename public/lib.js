@@ -22,9 +22,13 @@ export const COLORS = {
   'Cinza': ['#c3c7cf', '#4a505c'],
 };
 
+// Estilos visuais; o primeiro é o padrão.
+export const STYLES = ['cartoes', 'vitrine', 'romantico'];
+
 export function parsePrefs(saved) {
   const p = saved && typeof saved === 'object' ? saved : {};
   return {
+    style: STYLES.includes(p.style) ? p.style : STYLES[0],
     mode: p.mode === 'light' ? 'light' : 'dark',
     color: Object.prototype.hasOwnProperty.call(COLORS, p.color) ? p.color : 'Rosa',
     sound: p.sound !== false,
