@@ -43,7 +43,7 @@ Quando vários temas servem, a ordem é: terror, historico, fantasia, ficcao, mi
 ## Aparência escolhida em Ajustes
 
 `prefs.look`, copiado em `:root[data-aparencia]`: `normal` (padrão), `genero`, `estacoes`, `ambos`
-(lista `LOOKS` em `lib.js`). Uma aparência nova (webtoon) entra com mais um valor em `LOOKS` e mais um
+(lista `LOOKS` em `lib.js`). Os estilos (inclusive `webtoon`, em `data-style`) continuam à parte e combinam com ela. Uma aparência de fundo nova entra com mais um valor em `LOOKS` e mais um
 `input[name=look]` em `index.html`; o CSS dela usa `:root[data-aparencia=<valor>]`.
 `aplicarTema` sempre aplica o que receber. Tela que põe tema num título consulta antes
 `porGenero()` (de `temas.js`), para respeitar o `normal`.
