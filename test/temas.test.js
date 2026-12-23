@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { categoriesOf, filterShows, parsePrefs, genreLabel, genreKey } from '../public/lib.js';
-import { temaDe, temaDoGenero, estacaoDe, noite, TEMAS } from '../public/temas.js';
+import { temaDe, temaDoGenero, estacaoDe, noite, TEMAS, porGenero, porEstacao } from '../public/temas.js';
 
 const show = (genres, themes) => ({ genres, themes });
 
@@ -45,4 +45,12 @@ test('ajuste do fundo e nome em português do gênero histórico', () => {
   assert.equal(parsePrefs({ effects: 'leve' }).effects, 'leve');
   assert.equal(genreLabel('História'), 'Histórico');
   assert.equal(genreKey('Histórico'), 'História');
+});
+
+test('a aparência vem em Normal e só as opções novas mudam o fundo', () => {
+  assert.equal(parsePrefs({}).look, 'normal');
+  assert.equal(parsePrefs({ look: 'x' }).look, 'normal');
+  assert.equal(parsePrefs({ look: 'ambos' }).look, 'ambos');
+  assert.deepEqual(['normal', 'genero', 'estacoes', 'ambos'].map((a) => [porGenero(a), porEstacao(a)]),
+    [[false, false], [true, false], [false, true], [true, true]]);
 });

@@ -58,7 +58,9 @@ export function categoriesOf(show) {
   return found;
 }
 
-export const EFFECTS = ['auto', 'completo', 'leve', 'desligado'];
+// Aparência escolhida em Ajustes; a primeira, o app como sempre foi, é o padrão.
+export const LOOKS = ['normal', 'genero', 'estacoes', 'ambos'];
+export const EFFECTS = ['auto', 'completo', 'leve'];
 
 // Passo a passo para quando o navegador não abre a instalação sozinho.
 export function installSteps(userAgent, touchPoints = 0) {
@@ -100,6 +102,7 @@ export function parsePrefs(saved) {
     color: Object.prototype.hasOwnProperty.call(COLORS, p.color) ? p.color : 'Rosa',
     sound: p.sound !== false,
     doramaOnly: p.doramaOnly === true,
+    look: LOOKS.includes(p.look) ? p.look : LOOKS[0],
     effects: EFFECTS.includes(p.effects) ? p.effects : EFFECTS[0],
     streamings: Array.isArray(p.streamings) ? p.streamings.filter((s) => Object.prototype.hasOwnProperty.call(PLATFORMS, s)) : [],
   };
