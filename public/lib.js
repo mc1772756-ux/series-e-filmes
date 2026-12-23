@@ -2,6 +2,18 @@
 export const PLATFORMS = { netflix: 'Netflix', prime: 'Prime Video', disney: 'Disney+', viki: 'Viki' };
 export const COUNTRIES = { KR: 'Coreia do Sul', JP: 'Japão', CN: 'China', TW: 'Taiwan', TH: 'Tailândia' };
 
+// Passo a passo para quando o navegador não abre a instalação sozinho.
+export function installSteps(userAgent, touchPoints = 0) {
+  // O iPad se apresenta como Mac; só o toque o diferencia.
+  const ios = /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1);
+  if (ios) {
+    return ['Abra este endereço no Safari.', 'Toque no botão Compartilhar (quadrado com seta para cima).',
+      'Escolha "Adicionar à Tela de Início".', 'Toque em "Adicionar".'];
+  }
+  return ['Abra este endereço no Chrome.', 'Toque no menu ⋮ no canto da tela.',
+    'Escolha "Instalar app" ou "Adicionar à tela inicial".', 'Confirme em "Instalar".'];
+}
+
 export function normalize(text) {
   return String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }

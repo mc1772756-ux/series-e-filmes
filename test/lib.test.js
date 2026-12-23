@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -60,4 +60,10 @@ test('backup com campos de tipo errado é recusado', () => {
 test('correção guarda só o que mudou', () => {
   const original = { title: 'A', platforms: ['netflix'], imdbId: null };
   assert.deepEqual(correctionFor(original, { title: 'B', platforms: ['netflix'], unconfirmed: [], imdbId: null }), { title: 'B' });
+});
+
+test('passo a passo certo para iPhone, iPad e Android', () => {
+  assert.match(installSteps('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)')[0], /Safari/);
+  assert.match(installSteps('Mozilla/5.0 (Macintosh)', 5)[0], /Safari/);
+  assert.match(installSteps('Mozilla/5.0 (Linux; Android 15)', 5)[0], /Chrome/);
 });

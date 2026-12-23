@@ -1,6 +1,6 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
-  parseScore, ratingsFromOmdb, parseBackup, correctionFor,
+  parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
 } from './lib.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -261,6 +261,33 @@ function openEditor(show) {
 }
 
 function changed() { fillFilters(); render(); }
+
+let installPrompt = null;
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+$('#install').hidden = installed();
+
+// O Chrome avisa quando dá para instalar direto; o Safari não tem esse aviso.
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  installPrompt = event;
+});
+window.addEventListener('appinstalled', () => { $('#install').hidden = true; });
+
+$('#install').onclick = async () => {
+  if (installPrompt) {
+    const prompt = installPrompt;
+    installPrompt = null; // cada aviso só pode ser usado uma vez
+    await prompt.prompt();
+    return;
+  }
+  const dialog = $('#detail');
+  dialog.replaceChildren(
+    el('h2', { textContent: 'Instalar no celular' }),
+    el('ol', {}, ...installSteps(navigator.userAgent, navigator.maxTouchPoints).map((t) => el('li', { textContent: t }))),
+    el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
+  );
+  dialog.showModal();
+};
 
 for (const button of document.querySelectorAll('nav button')) {
   button.onclick = () => {
