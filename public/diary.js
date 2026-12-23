@@ -62,7 +62,7 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
       }
       const stamp = { at: before.checked ? null : new Date().toISOString(), min: info?.runtime ?? null };
       const result = markUpTo(entry, info, toSeason, episode, stamp);
-      if (result.removed > 1 && !confirm(`Voltar para ${label(toSeason, episode)} desmarca ${result.removed} episódios. Continuar?`)) return;
+      if (result.removed && !confirm(`Voltar para ${label(toSeason, episode)} desmarca o que vem depois (${result.removed}). Continuar?`)) return;
       if (apply(result.entry, result.added ? 'save' : 'remove')) note.textContent = `Parou em ${label(toSeason, episode)}.`;
     }
 
@@ -77,7 +77,7 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
       const parts = [el('h3', { textContent: 'Episódios' })];
       if (at) parts.push(el('p', { textContent: `Você parou em ${label(at.season, at.episode)}.` }));
 
-      if (seasonCount && (info.seasons?.length || info.last)) {
+      if (info.seasons?.length) {
         season = Math.min(season, seasonCount);
         if (seasonCount > 1) {
           const select = el('select', { ariaLabel: 'Temporada' }, ...Array.from({ length: seasonCount }, (_, i) => new Option(`Temporada ${i + 1}`, i + 1)));

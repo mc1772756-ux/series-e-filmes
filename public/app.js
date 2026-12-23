@@ -399,9 +399,9 @@ $('#import').onchange = async (e) => {
     save('wishlist', wishlist);
     save('watched', watched);
     save('custom', custom);
-    diary.set(mergeDiary(diary.get(), imported));
+    const diarySaved = diary.set(mergeDiary(diary.get(), imported));
     changed();
-    alert('Backup importado.');
+    alert(diarySaved ? 'Backup importado.' : 'O backup foi importado, menos o diário de episódios.');
   } catch (error) {
     alert(error.message);
   }
