@@ -8,6 +8,7 @@ import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
 import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
+import { openMarathon } from './marathon.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -424,6 +425,9 @@ for (const id of ['query', 'platform', 'genre', 'country', 'year', 'order']) {
 $('#more').onclick = () => { limit += PAGE; render(); };
 $('#add').onclick = () => openEditor(null);
 $('#retro').onclick = () => openRetro({ dialog: $('#detail'), el, watched, diary: load('diary', {}), shows: allShows() });
+$('#marathon').onclick = () => openMarathon({
+  dialog: $('#detail'), el, load, save, shows: allShows(), streamings: prefs.streamings,
+});
 
 $('#omdb-key').value = load('omdbKey', '');
 $('#omdb-key').onchange = (e) => save('omdbKey', e.target.value.trim());

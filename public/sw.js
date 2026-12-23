@@ -1,6 +1,6 @@
-const APP = 'doramas-app-v5';
+const APP = 'doramas-app-v6';
 const POSTERS = 'doramas-capas-v1';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'phrases.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'phrases.js', 'planner.js', 'marathon.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
