@@ -59,3 +59,11 @@ test('cartão sem dados não aparece', () => {
   const cards = retroCards(run({ watched: { a: { score: null, show: show('a') } } }));
   assert.deepEqual(cards.map((c) => c.slug), ['horas', 'generos', 'paises']);
 });
+
+test('dados estragados do aparelho não quebram a retrospectiva', () => {
+  const watched = { a: null, b: { at: 5, show: show('b', { country: 'constructor' }) } };
+  assert.deepEqual(retroYears(watched), [2026]);
+  const r = run({ watched, people: { people: {}, shows: { b: { cast: 7 } } } });
+  assert.equal(r.count, 1);
+  assert.deepEqual(r.countries, []);
+});

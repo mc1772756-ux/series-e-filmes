@@ -7,8 +7,9 @@ export const UNDATED_YEAR = 2026;
 const EPISODES = 16;
 const MINUTES = 60;
 
+// Só texto é data: números e outros valores de um arquivo alterado não contam como 1970.
 const yearOf = (iso) => {
-  const year = new Date(iso ?? '').getFullYear();
+  const year = new Date(typeof iso === 'string' ? iso : '').getFullYear();
   return Number.isNaN(year) ? null : year;
 };
 const positive = (n) => (Number.isFinite(n) && n > 0 ? n : null);
@@ -16,7 +17,7 @@ const watchedYear = (w) => yearOf(w.at) ?? UNDATED_YEAR;
 const episodesOf = (diary, id) => Object.values(diary?.[id]?.episodes ?? {}).filter(Boolean);
 
 export function retroYears(watched, diary = {}) {
-  const years = new Set(Object.values(watched).map(watchedYear));
+  const years = new Set(Object.values(watched).filter(Boolean).map(watchedYear));
   for (const id of Object.keys(diary)) {
     for (const e of episodesOf(diary, id)) if (yearOf(e.at)) years.add(yearOf(e.at));
   }
@@ -39,7 +40,7 @@ function minutesInYear(show, w, episodes, year) {
 // Os mais frequentes primeiro; empate em ordem alfabética.
 function top(names, limit) {
   const counts = new Map();
-  for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1);
+  for (const name of names.filter((n) => typeof n === 'string' && n)) counts.set(name, (counts.get(name) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
     .slice(0, limit).map(([name, count]) => ({ name, count }));
 }
@@ -55,14 +56,17 @@ export function retrospective({ watched, diary = {}, shows = [], people = null, 
     if (minutes !== null) list.push({ id, show, minutes, score: w?.score ?? null });
   }
   // Só o elenco principal (os primeiros da lista), para figurantes não contarem.
-  const actors = list.flatMap(({ id }) => [...new Set(people?.shows?.[id]?.cast?.slice(0, 5) ?? [])])
-    .map((person) => people.people?.[person]?.name).filter(Boolean);
+  const mainCast = (id) => {
+    const cast = people?.shows?.[id]?.cast;
+    return Array.isArray(cast) ? [...new Set(cast.slice(0, 5))] : [];
+  };
+  const actors = list.flatMap(({ id }) => mainCast(id)).map((person) => people.people?.[person]?.name);
   return {
     year,
     count: list.length,
     hours: Math.round(list.reduce((sum, s) => sum + s.minutes, 0) / 60),
     genres: top(list.flatMap((s) => s.show.genres ?? []), 5),
-    countries: top(list.map((s) => COUNTRIES[s.show.country]).filter(Boolean), 5),
+    countries: top(list.map((s) => COUNTRIES[s.show.country]), 5),
     actors: top(actors, 5),
     favorites: list.filter((s) => typeof s.score === 'number')
       .sort((a, b) => b.score - a.score || a.show.title.localeCompare(b.show.title, 'pt-BR'))
