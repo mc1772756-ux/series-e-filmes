@@ -54,6 +54,14 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 .retro-card { margin: 0; text-align: center; }
 .retro-card canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
 
+/* Frase do dia */
+#phrase { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+#phrase small { display: block; color: var(--soft); }
+#phrase p { margin: 4px 0; }
+#phrase .phrase-text { font-size: 1.5rem; }
+#phrase button { margin: 4px 0 8px; border-color: var(--accent); }
+#phrase .status { min-height: 0; margin: 0; }
+
 /* Estilos escolhidos em Ajustes */
 #list small.platforms:empty { display: none; }
 #list .poster span { font-size: 2rem; }

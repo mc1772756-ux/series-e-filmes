@@ -25,6 +25,10 @@ Abra o endereço publicado. No iPhone (Safari): Compartilhar → Adicionar à Te
 
 Crie uma chave em https://www.omdbapi.com/apikey.aspx e cole em **Ajustes** no app.
 
+## Frase do dia
+
+No topo do Catálogo, uma frase simples no idioma da última série assistida, com leitura, tradução e áudio. O áudio usa a voz do próprio celular: sem a voz do idioma instalada, o app avisa. As frases foram escritas para o app e ainda não passaram por revisão de falantes nativos.
+
 ## Limites
 
 - O catálogo depende do TMDB e da JustWatch e pode ter falhas, sobretudo no Viki. Use **Corrigir dados** ou **Adicionar série**.
