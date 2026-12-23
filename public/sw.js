@@ -27,10 +27,13 @@ self.addEventListener('activate', (event) => {
       // Os arquivos da IA só são baixados quando usados: passam para a versão nova, para seguirem offline.
       const cache = await caches.open(APP);
       for (const name of old) {
-        const before = await caches.open(name);
-        for (const request of await before.keys()) {
-          if (request.url.includes('/data/vetores.') && !(await cache.match(request))) await cache.put(request, await before.match(request));
-        }
+        // Falha aqui (falta de espaço, por exemplo) não pode travar a troca de versão.
+        try {
+          const before = await caches.open(name);
+          for (const request of await before.keys()) {
+            if (request.url.includes('/data/vetores.') && !(await cache.match(request))) await cache.put(request, await before.match(request));
+          }
+        } catch { /* a IA baixa os arquivos de novo quando houver internet */ }
       }
       await Promise.all(old.map((k) => caches.delete(k)));
     })
@@ -48,6 +51,8 @@ async function networkFirst(event) {
   let stored;
   // A resposta só vale depois de baixada inteira: internet fraca costuma travar no meio.
   const network = fetch(request, { cache: 'no-cache' }).then(async (response) => {
+    // Redirecionamento de página segue como veio: não dá para copiar.
+    if (response.type === 'opaqueredirect') return response;
     const copy = new Response(await response.blob(), response);
     // Falha ao salvar a cópia não pode descartar a resposta da internet.
     if (copy.ok) stored = cache.put(request, copy.clone()).catch(() => {});
@@ -70,7 +75,7 @@ async function networkFirst(event) {
   const response = await Promise.race([network.catch(() => null), slow]);
   clearTimeout(timer);
   // Erro do servidor (inclusive um 404 no meio de uma publicação) não vale mais que a cópia.
-  return response?.ok ? response : useSaved();
+  return response?.ok || response?.type === 'opaqueredirect' ? response : useSaved();
 }
 
 // Capas não mudam: cópia salva primeiro, com limite de quantidade.
