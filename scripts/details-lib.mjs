@@ -1,0 +1,72 @@
+// Detalhes de cada série no TMDB: temas, temporadas, duração e quem fez.
+// É a única coleta desses dados; outras partes do app só leem.
+
+const byEpisodes = (a, b) => (b.total_episode_count ?? 0) - (a.total_episode_count ?? 0);
+const unique = (ids) => [...new Set(ids)];
+
+function crewIds(crew, department, jobs) {
+  return [...crew].sort(byEpisodes)
+    .filter((p) => p.department === department && (!jobs || p.jobs?.some((j) => jobs.includes(j.job))))
+    .map((p) => p.id);
+}
+
+export function parseDetails(data) {
+  const cast = (data.aggregate_credits?.cast ?? []).slice(0, 12);
+  const crew = data.aggregate_credits?.crew ?? [];
+  const created = data.created_by ?? [];
+  const directors = unique(crewIds(crew, 'Directing', ['Director', 'Series Director'])).slice(0, 6);
+  const writers = unique([...created.map((p) => p.id), ...crewIds(crew, 'Writing')]).slice(0, 6);
+  // A temporada 0 é a dos especiais.
+  const seasons = (data.seasons ?? []).filter((s) => s.season_number > 0 && s.episode_count > 0)
+    .sort((a, b) => a.season_number - b.season_number).map((s) => s.episode_count);
+
+  const used = new Set([...cast.map((p) => p.id), ...directors, ...writers]);
+  const people = {};
+  for (const p of [...cast, ...crew, ...created]) {
+    if (used.has(p.id) && p.name) people[p.id] = { name: p.name, photo: p.profile_path ?? null };
+  }
+  return {
+    show: {
+      themes: (data.keywords?.results ?? []).map((k) => k.name).slice(0, 15),
+      seasons,
+      episodes: seasons.reduce((sum, n) => sum + n, 0) || null,
+      runtime: data.episode_run_time?.[0] || data.last_episode_to_air?.runtime || null,
+    },
+    credits: { cast: cast.map((p) => p.id), directors, writers },
+    people,
+  };
+}
+
+// Completa as séries (altera os objetos) e devolve o novo conteúdo de people.json.
+export async function addDetails(get, shows, previous = { people: {}, shows: {} }, now = new Date()) {
+  const recent = now.getUTCFullYear() - 1;
+  const people = { ...previous.people };
+  const credits = {};
+  for (const show of shows) {
+    if (previous.shows?.[show.id]) credits[show.id] = previous.shows[show.id];
+  }
+  // Série nova, ou recente que ainda pode ganhar episódios e elenco.
+  const pending = shows.filter((s) => !credits[s.id] || !s.seasons || s.year >= recent);
+  let failed = 0;
+  for (let i = 0; i < pending.length; i += 10) {
+    await Promise.all(pending.slice(i, i + 10).map(async (show) => {
+      try {
+        const found = parseDetails(await get(`/tv/${show.tmdbId}`, {
+          language: 'en-US', append_to_response: 'aggregate_credits,keywords',
+        }));
+        Object.assign(show, found.show);
+        credits[show.id] = found.credits;
+        Object.assign(people, found.people);
+      } catch {
+        // Fica o que já havia; tenta de novo na próxima atualização.
+        failed++;
+      }
+    }));
+  }
+  const used = new Set(Object.values(credits).flatMap((c) => [...c.cast, ...c.directors, ...c.writers]));
+  return {
+    people: { people: Object.fromEntries(Object.entries(people).filter(([id]) => used.has(Number(id)))), shows: credits },
+    asked: pending.length,
+    failed,
+  };
+}

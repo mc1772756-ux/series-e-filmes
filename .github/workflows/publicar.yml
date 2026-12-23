@@ -61,10 +61,10 @@ jobs:
         # Uma falha aqui não pode impedir a publicação do app.
         continue-on-error: true
         run: |
-          if ! git diff --quiet public/data/catalog.json; then
+          if ! git diff --quiet public/data; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Atualiza catálogo" public/data/catalog.json
+            git commit -m "Atualiza catálogo" public/data/catalog.json public/data/people.json
             git pull --rebase
             git push
           fi
