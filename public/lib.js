@@ -2,6 +2,15 @@
 export const PLATFORMS = { netflix: 'Netflix', prime: 'Prime Video', disney: 'Disney+', viki: 'Viki' };
 export const COUNTRIES = { KR: 'Coreia do Sul', JP: 'Japão', CN: 'China', TW: 'Taiwan', TH: 'Tailândia' };
 
+// O TMDB não traduz estes gêneros para o português.
+const GENRES = {
+  'Action & Adventure': 'Ação e aventura', 'Sci-Fi & Fantasy': 'Ficção científica e fantasia',
+  'War & Politics': 'Guerra e política', 'Soap': 'Novela',
+};
+export const genreLabel = (genre) => (Object.prototype.hasOwnProperty.call(GENRES, genre) ? GENRES[genre] : genre);
+// Caminho de volta, para o que a pessoa digita em "Corrigir dados".
+export const genreKey = (label) => Object.keys(GENRES).find((k) => GENRES[k] === label) ?? label;
+
 // Passo a passo para quando o navegador não abre a instalação sozinho.
 export function installSteps(userAgent, touchPoints = 0) {
   // O iPad se apresenta como Mac; só o toque o diferencia.

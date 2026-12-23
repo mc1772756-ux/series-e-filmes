@@ -1,7 +1,7 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
   BUBBLES, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
-  COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
+  COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey,
 } from './lib.js';
 import { createMap } from './mapa.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
@@ -80,12 +80,12 @@ function fillSelect(select, label, entries) {
 
 function fillFilters() {
   const shows = allShows();
-  const genres = [...new Set(shows.flatMap((s) => s.genres ?? []))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const genres = [...new Set(shows.flatMap((s) => s.genres ?? []))].sort((a, b) => genreLabel(a).localeCompare(genreLabel(b), 'pt-BR'));
   const years = [...new Set(shows.map((s) => s.year).filter(Boolean))].sort((a, b) => b - a);
   const mine = (tab === 'all' || tab === 'foryou') && prefs.streamings.length;
   fillSelect($('#platform'), mine ? 'Meus streamings' : 'Todas as plataformas',
     Object.entries(PLATFORMS).filter(([id]) => !mine || prefs.streamings.includes(id)));
-  fillSelect($('#genre'), 'Todos os gêneros', genres.map((g) => [g, g]));
+  fillSelect($('#genre'), 'Todos os gêneros', genres.map((g) => [g, genreLabel(g)]));
   fillSelect($('#country'), 'Todos os países', Object.entries(COUNTRIES));
   fillSelect($('#year'), 'Todos os anos', years.map((y) => [y, String(y)]));
 }
@@ -322,7 +322,7 @@ function openDetail(show) {
   dialog.replaceChildren(
     el('h2', { textContent: show.title }),
     el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
-    el('p', { textContent: (show.genres ?? []).join(', ') }),
+    el('p', { textContent: (show.genres ?? []).map(genreLabel).join(', ') }),
     el('p', { textContent: platformText(show) }),
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
     el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
@@ -343,7 +343,7 @@ function openEditor(show) {
   const year = el('input', { type: 'number', min: 1950, max: 2100, value: show?.year ?? '' });
   const country = el('select', {}, ...Object.entries(COUNTRIES).map(([v, t]) => new Option(t, v)));
   country.value = show?.country ?? 'KR';
-  const genres = el('input', { value: (show?.genres ?? []).join(', '), placeholder: 'Drama, Comédia' });
+  const genres = el('input', { value: (show?.genres ?? []).map(genreLabel).join(', '), placeholder: 'Drama, Comédia' });
   const boxes = Object.entries(PLATFORMS).map(([value, name]) =>
     el('label', { className: 'check' },
       el('input', { type: 'checkbox', value, checked: show?.platforms?.includes(value) ?? false }), name));
@@ -387,7 +387,7 @@ function openEditor(show) {
       title: title.value.trim(),
       year: Number(year.value) || null,
       country: country.value,
-      genres: genres.value.split(',').map((g) => g.trim()).filter(Boolean),
+      genres: genres.value.split(',').map((g) => g.trim()).filter(Boolean).map(genreKey),
       platforms,
       unconfirmed: (show?.unconfirmed ?? []).filter((p) => !platforms.includes(p)),
       imdbId: imdbId.value.trim() || null,
@@ -489,12 +489,13 @@ $('#import').onchange = async (e) => {
     watched = { ...watched, ...data.watched };
     custom = { ...custom, ...data.custom };
     wishlist = { ...wishlist, ...data.wishlist };
-    save('wishlist', wishlist);
-    save('watched', watched);
-    save('custom', custom);
+    // Assistida não fica também em "Quero ver".
+    for (const id of Object.keys(watched)) delete wishlist[id];
+    const listsSaved = [save('wishlist', wishlist), save('watched', watched), save('custom', custom)].every(Boolean);
     const diarySaved = diary.set(mergeDiary(diary.get(), imported));
     changed();
-    alert(diarySaved ? 'Backup importado.' : 'O backup foi importado, menos o diário de episódios.');
+    alert(!listsSaved ? 'O backup não pôde ser salvo neste aparelho. Libere espaço e importe de novo.'
+      : diarySaved ? 'Backup importado.' : 'O backup foi importado, menos o diário de episódios.');
   } catch (error) {
     alert(error.message);
   }
@@ -593,11 +594,9 @@ async function loadCatalog() {
 }
 
 changed();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(loadCatalog, loadCatalog);
-} else {
-  loadCatalog();
-}
+// O catálogo não espera a instalação do modo offline, que pode demorar ou falhar.
+navigator.serviceWorker?.register('sw.js').catch(() => {});
+loadCatalog();
 navigator.storage?.persist?.();
 // App reaberto depois de dias em segundo plano: busca as novidades.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadCatalog(); });

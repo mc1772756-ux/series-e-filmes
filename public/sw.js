@@ -1,4 +1,4 @@
-const APP = 'doramas-app-v7';
+const APP = 'doramas-app-v8';
 const POSTERS = 'doramas-capas-v1';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'recommend.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'phrases.js', 'planner.js', 'marathon.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
@@ -6,12 +6,13 @@ const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'recommend.
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(APP)
     .then(async (c) => {
-      await c.addAll(FILES);
+      // O GitHub Pages guarda arquivos por 10 minutos: sem isto, a instalação mistura versões.
+      await c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })));
       // Uma falha no catálogo não pode impedir a instalação.
-      await c.add('data/catalog.json').catch(() => {});
-      await c.add('data/episodes.json').catch(() => {});
+      await c.add(new Request('data/catalog.json', { cache: 'reload' })).catch(() => {});
+      await c.add(new Request('data/episodes.json', { cache: 'reload' })).catch(() => {});
       // Elenco e adaptações (mapa e retrospectiva).
-      await Promise.all(['data/people.json', 'data/links.json'].map((f) => c.add(f).catch(() => {})));
+      await Promise.all(['data/people.json', 'data/links.json'].map((f) => c.add(new Request(f, { cache: 'reload' })).catch(() => {})));
     })
     .then(() => self.skipWaiting()));
 });
@@ -26,7 +27,7 @@ self.addEventListener('activate', (event) => {
 async function networkFirst(request) {
   const cache = await caches.open(APP);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: 'no-cache' });
     // Falha ao salvar a cópia não pode descartar a resposta da internet.
     if (response.ok) cache.put(request, response.clone()).catch(() => {});
     return response;

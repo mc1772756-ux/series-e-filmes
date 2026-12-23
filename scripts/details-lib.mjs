@@ -17,8 +17,14 @@ export function parseDetails(data) {
   const directors = unique(crewIds(crew, 'Directing', ['Director', 'Series Director'])).slice(0, 6);
   const writers = unique([...created.map((p) => p.id), ...crewIds(crew, 'Writing')]).slice(0, 6);
   // A temporada 0 é a dos especiais.
-  const seasons = (data.seasons ?? []).filter((s) => s.season_number > 0 && s.episode_count > 0)
-    .sort((a, b) => a.season_number - b.season_number).map((s) => s.episode_count);
+  const listed = (data.seasons ?? []).filter((s) => s.season_number > 0 && s.episode_count > 0)
+    .sort((a, b) => a.season_number - b.season_number);
+  // A posição é o número da temporada: uma temporada sem episódios vira 0, para as seguintes não mudarem.
+  // Há séries numeradas por ano (2024, 2025); essas ficam em sequência.
+  const last = listed.at(-1)?.season_number ?? 0;
+  const seasons = last <= 100
+    ? Array.from({ length: last }, (_, i) => listed.find((s) => s.season_number === i + 1)?.episode_count ?? 0)
+    : listed.map((s) => s.episode_count);
 
   const used = new Set([...cast.map((p) => p.id), ...directors, ...writers]);
   const people = {};

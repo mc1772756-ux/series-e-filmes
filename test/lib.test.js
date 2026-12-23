@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -106,4 +106,10 @@ test('sons: salvar sobe, remover desce e todos são curtos', () => {
   assert.ok(BUBBLES.save.every((b) => b.to > b.from));
   assert.ok(BUBBLES.remove.every((b) => b.to < b.from));
   assert.ok(Object.values(BUBBLES).flat().every((b) => b.from > 0 && b.to > 0 && b.at >= 0 && b.length > 0.01 && b.at + b.length < 0.3));
+});
+
+test('gêneros sem tradução no TMDB aparecem em português e voltam ao salvar', () => {
+  assert.equal(genreLabel('Action & Adventure'), 'Ação e aventura');
+  assert.equal(genreKey(genreLabel('Sci-Fi & Fantasy')), 'Sci-Fi & Fantasy');
+  assert.equal(genreLabel('constructor'), 'constructor');
 });

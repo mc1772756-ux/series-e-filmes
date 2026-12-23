@@ -43,6 +43,7 @@ dialog button { margin: 4px 4px 0 0; }
 fieldset { border: 1px solid var(--line); border-radius: 10px; }
 .status { color: var(--accent); min-height: 1.4em; }
 .file { display: block; margin-top: 8px; }
+.file input { display: block; width: 100%; border: 0; padding: 4px 0 0; }
 [hidden] { display: none !important; }
 
 /* Diário de episódios */
