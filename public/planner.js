@@ -54,8 +54,8 @@ export function buildQueue({ shows = [], wishlist = {}, watched = {}, diary = {}
 
   const queue = [];
   for (const [id, { copy, watching }] of entries) {
-    // "Assistidas" sem estar no diário significa série terminada.
-    if (!watching && watched[id]) continue;
+    // Marcada como assistida, não volta à agenda, mesmo com episódios sem marcar no diário.
+    if (watched[id]) continue;
     const show = { ...(byId.get(id) ?? copy ?? {}), id };
     if (!byStreaming([show], streamings).length) continue;
     // Temporadas e duração vêm do catálogo; episodes.json só traz as datas.

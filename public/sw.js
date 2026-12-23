@@ -1,4 +1,4 @@
-const APP = 'doramas-app-v9';
+const APP = 'doramas-app-v10';
 const POSTERS = 'doramas-capas-v1';
 // Biblioteca da IA opcional; o modelo em si fica no cache 'transformers-cache'.
 const AI = 'doramas-ia';
@@ -26,19 +26,38 @@ self.addEventListener('activate', (event) => {
     .then(() => self.clients.claim()));
 });
 
-// App e catálogo: internet primeiro, cópia salva quando estiver offline.
-async function networkFirst(request) {
+// App e catálogo: internet primeiro. Sem internet, ou se ela demorar, vale a cópia salva.
+const SLOW = 3000;
+// Telas abertas pela cópia salva: o resto vem dela também, na hora e sem misturar versões.
+const fromCopy = new Set();
+
+async function networkFirst(event) {
+  const { request } = event;
   const cache = await caches.open(APP);
-  try {
-    const response = await fetch(request, { cache: 'no-cache' });
+  let stored;
+  // A resposta só vale depois de baixada inteira: internet fraca costuma travar no meio.
+  const network = fetch(request, { cache: 'no-cache' }).then(async (response) => {
+    const copy = new Response(await response.blob(), response);
     // Falha ao salvar a cópia não pode descartar a resposta da internet.
-    if (response.ok) cache.put(request, response.clone()).catch(() => {});
-    return response;
-  } catch (error) {
-    const saved = await cache.match(request, { ignoreSearch: true });
-    if (saved) return saved;
-    throw error;
-  }
+    if (copy.ok) stored = cache.put(request, copy.clone()).catch(() => {});
+    return copy;
+  });
+  // Mesmo que a tela já tenha a cópia antiga, o download continua e a atualiza.
+  event.waitUntil(network.then(() => stored).catch(() => {}));
+
+  const saved = await cache.match(request, { ignoreSearch: true });
+  // Os dois arquivos da IA precisam ser da mesma versão: esperam a internet.
+  if (!saved || request.url.includes('/data/vetores.')) return network.catch((error) => { if (saved) return saved; throw error; });
+
+  const page = request.mode === 'navigate';
+  const data = request.url.includes('/data/');
+  if (!page && fromCopy.has(event.clientId)) return saved;
+  const useSaved = () => { if (page) fromCopy.add(event.resultingClientId); return saved; };
+  let timer;
+  const slow = new Promise((resolve) => { timer = setTimeout(() => resolve(null), page || data ? SLOW : SLOW * 3); });
+  const response = await Promise.race([network.catch(() => null), slow]);
+  clearTimeout(timer);
+  return response && response.status < 500 ? response : useSaved();
 }
 
 // Capas não mudam: cópia salva primeiro, com limite de quantidade.
@@ -68,7 +87,7 @@ async function cacheAlways(request) {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
-  if (url.origin === self.location.origin) event.respondWith(networkFirst(event.request));
+  if (url.origin === self.location.origin) event.respondWith(networkFirst(event));
   else if (url.hostname === 'image.tmdb.org') event.respondWith(cacheFirst(event.request));
   else if (url.hostname === 'cdn.jsdelivr.net') event.respondWith(cacheAlways(event.request));
 });

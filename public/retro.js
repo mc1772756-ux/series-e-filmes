@@ -30,10 +30,10 @@ function minutesInYear(show, w, episodes, year) {
   const total = (list) => list.reduce((sum, e) => sum + (positive(e.min) ?? runtime ?? MINUTES), 0);
   const inYear = episodes.filter((e) => yearOf(e.at) === year);
   if (!w || watchedYear(w) !== year) return inYear.length ? total(inYear) : null;
-  // Série terminada no ano: conta inteira, menos o que o diário data em outros anos.
+  // Série terminada no ano: conta inteira, menos o visto antes e o que o diário data em outros anos.
   const seasons = Array.isArray(show.seasons) ? show.seasons.reduce((a, b) => a + b, 0) : 0;
   const count = positive(show.episodes) ?? positive(seasons) ?? EPISODES;
-  const others = episodes.filter((e) => yearOf(e.at) && yearOf(e.at) !== year);
+  const others = episodes.filter((e) => yearOf(e.at) !== year);
   return Math.max(total(inYear), count * (runtime ?? MINUTES) - total(others));
 }
 
@@ -82,7 +82,7 @@ export function retroCards(r) {
   const ranking = (slug, title, rows, detail) => rows.length
     && { slug, title, rows: rows.map((row) => ({ name: row.name, detail: detail(row) })) };
   return [
-    { slug: 'horas', title: 'Meu ano em doramas', big: String(r.hours), caption: r.hours === 1 ? 'hora, mais ou menos' : 'horas, mais ou menos', footnote: series(r.count) },
+    r.hours > 0 && { slug: 'horas', title: 'Meu ano em doramas', big: String(r.hours), caption: r.hours === 1 ? 'hora, mais ou menos' : 'horas, mais ou menos', footnote: series(r.count) },
     ranking('generos', 'Meus gêneros', r.genres, (g) => series(g.count)),
     ranking('paises', 'Meus países', r.countries, (c) => series(c.count)),
     ranking('atores', 'Quem eu mais vi', r.actors, (a) => series(a.count)),

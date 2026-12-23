@@ -11,6 +11,7 @@ import { buildIndex, searchText, fuse } from './busca.js';
 import { loadAI, removeAI, AIError } from './ia.js';
 import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
+import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -559,7 +560,7 @@ $('#ai-off').onclick = async () => {
 };
 
 $('#export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist, diary: diary.get() })], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist, diary: diary.get(), prefs, marathon: parseMarathon(load('marathon', {})) })], { type: 'application/json' }));
   el('a', { href: url, download: 'doramas-backup.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
@@ -569,8 +570,8 @@ $('#import').onchange = async (e) => {
   try {
     const text = await file.text();
     const data = parseBackup(text);
-    // Backups antigos não têm o diário.
-    const imported = JSON.parse(text).diary ?? {};
+    // Backups antigos não têm o diário nem os ajustes.
+    const { diary: imported = {}, prefs: look, marathon } = JSON.parse(text);
     if (!isDiary(imported)) throw new Error('O arquivo não é um backup válido.');
     const repeated = Object.keys(data.watched).some((id) => id in watched)
       || Object.keys(data.custom).some((id) => id in custom)
@@ -586,8 +587,13 @@ $('#import').onchange = async (e) => {
     for (const id of Object.keys(watched)) delete wishlist[id];
     const listsSaved = [save('wishlist', wishlist), save('watched', watched), save('custom', custom)].every(Boolean);
     const diarySaved = diary.set(mergeDiary(diary.get(), imported));
+    let settingsSaved = true;
+    if ((look || marathon) && confirm('Trazer também os ajustes do backup (streamings, visual, sons e tempo de maratona)?')) {
+      if (look) { prefs = parsePrefs(look); settingsSaved = savePrefs(); showPrefs(); }
+      if (marathon) settingsSaved = save('marathon', parseMarathon(marathon)) && settingsSaved;
+    }
     changed();
-    alert(!listsSaved ? 'O backup não pôde ser salvo neste aparelho. Libere espaço e importe de novo.'
+    alert(!listsSaved || !settingsSaved ? 'O backup não pôde ser salvo neste aparelho. Libere espaço e importe de novo.'
       : diarySaved ? 'Backup importado.' : 'O backup foi importado, menos o diário de episódios.');
   } catch (error) {
     alert(error.message);
@@ -604,7 +610,7 @@ function applyLook() {
   $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
 }
 
-function savePrefs() { save('prefs', prefs); applyLook(); }
+function savePrefs() { const saved = save('prefs', prefs); applyLook(); return saved; }
 
 let audio = null;
 // Bolhas geradas no próprio aparelho, sem arquivo de som.
@@ -634,14 +640,11 @@ document.addEventListener('click', (e) => {
   if (button) play(button.dataset.sound ?? (button.closest('nav') ? 'nav' : 'tap'));
 }, true);
 
-$('#sound').checked = prefs.sound;
 $('#sound').onchange = (e) => { prefs.sound = e.target.checked; savePrefs(); play('tap'); };
 for (const input of document.querySelectorAll('input[name=style]')) {
-  input.checked = input.value === prefs.style;
   input.onchange = () => { prefs.style = input.value; savePrefs(); };
 }
 for (const input of document.querySelectorAll('input[name=mode]')) {
-  input.checked = input.value === prefs.mode;
   input.onchange = () => { prefs.mode = input.value; savePrefs(); paintColors(); };
 }
 function paintColors() {
@@ -655,15 +658,23 @@ function paintColors() {
   }));
 }
 $('#streamings').append(...Object.entries(PLATFORMS).map(([value, name]) => {
-  const box = el('input', { type: 'checkbox', value, checked: prefs.streamings.includes(value) });
+  const box = el('input', { type: 'checkbox', value });
   box.onchange = () => {
     prefs.streamings = [...document.querySelectorAll('#streamings input:checked')].map((i) => i.value);
     savePrefs();
   };
   return el('label', { className: 'check' }, box, name);
 }));
+// Deixa a tela de Ajustes igual ao que está salvo.
+function showPrefs() {
+  $('#sound').checked = prefs.sound;
+  for (const input of document.querySelectorAll('input[name=style]')) input.checked = input.value === prefs.style;
+  for (const input of document.querySelectorAll('input[name=mode]')) input.checked = input.value === prefs.mode;
+  for (const box of document.querySelectorAll('#streamings input')) box.checked = prefs.streamings.includes(box.value);
+  paintColors();
+}
 applyLook();
-paintColors();
+showPrefs();
 
 async function loadCatalog() {
   const episodes = diary.loadData();

@@ -31,8 +31,8 @@ test('o diário conta episódios do ano e não repete a série já marcada', () 
   // Só o diário: os dois episódios datados de 2026 (90 + 60 minutos).
   assert.equal(run({ diary }).hours, 3);
   assert.equal(run({ diary }).count, 1);
-  // Marcada como assistida: a série inteira, menos o episódio de 2025.
-  assert.equal(run({ diary, watched: { a: { show: show('a') } } }).hours, 9);
+  // Marcada como assistida: a série inteira, menos o episódio de 2025 e o visto antes.
+  assert.equal(run({ diary, watched: { a: { show: show('a') } } }).hours, 8);
   assert.equal(run({ diary, year: 2024 }).count, 0);
 });
 

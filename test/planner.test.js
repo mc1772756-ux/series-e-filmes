@@ -75,3 +75,10 @@ test('série que ainda não estreou só entra com data', () => {
   });
   assert.deepEqual(codes(planWeek(queue, all(600), monday)).slice(0, 3), [[], ['a1x1'], []]);
 });
+
+test('série marcada como assistida não volta à agenda, mesmo começada no diário', () => {
+  const show = { id: 'a', title: 'A', seasons: [3] };
+  const diary = { a: { show, episodes: { '1x1': { at: null, min: null } } } };
+  assert.equal(buildQueue({ shows: [show], diary }).length, 1);
+  assert.equal(buildQueue({ shows: [show], diary, watched: { a: { show } } }).length, 0);
+});
