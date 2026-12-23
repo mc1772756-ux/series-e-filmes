@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { saveData, keepCovers, pruneCovers, formatBytes, coverUrl, DATA_FILES, DATA, KEPT, BROWSED } from '../public/offline.js';
+import { keepCovers, pruneCovers, formatBytes, coverUrl, KEPT, BROWSED } from '../public/offline.js';
 
 function fakeStore(limit = Infinity) {
   const boxes = new Map();
@@ -22,23 +22,6 @@ function fakeStore(limit = Infinity) {
   };
 }
 const ok = { ok: true, status: 200 };
-
-test('os dados incluem as três listas e os 128 arquivos de detalhes', () => {
-  assert.equal(DATA_FILES.length, 136);
-  for (const f of ['data/catalog.json', 'data/series.json', 'data/filmes.json', 'data/detalhes/127.json']) assert.ok(DATA_FILES.includes(f));
-});
-
-test('arquivo que ainda não existe não conta como falha; erro e falta de rede contam', async () => {
-  const store = fakeStore();
-  const fetchImpl = async (url) => {
-    if (url === 'b') return { ok: false, status: 404 };
-    if (url === 'c') return { ok: false, status: 500 };
-    if (url === 'd') throw new Error('sem rede');
-    return ok;
-  };
-  assert.equal(await saveData({ files: ['a', 'b', 'c', 'd'], fetchImpl, store }), 2);
-  assert.deepEqual([...store.boxes.get(DATA).keys()], ['a']);
-});
 
 test('capas repetidas, vazias ou já guardadas não são baixadas', async () => {
   const store = fakeStore();
@@ -69,20 +52,6 @@ test('tamanhos em MB e GB', () => {
   assert.equal(formatBytes(312_000_000), '312 MB');
   assert.equal(formatBytes(1_500_000_000), '1,5 GB');
   assert.equal(formatBytes(undefined), '');
-});
-
-test('só o que mudou ou falhou é baixado de novo', async () => {
-  const store = fakeStore();
-  const saved = {};
-  const asked = [];
-  let broken = true;
-  const fetchImpl = async (url) => { asked.push(url); if (url === 'b' && broken) throw new Error('sem rede'); return ok; };
-  const run = (stamps) => saveData({ files: ['a', 'b'], stamps, saved, fetchImpl, store });
-  assert.equal(await run({ a: '1', b: '1' }), 1);
-  broken = false;
-  await run({ a: '1', b: '1' });
-  await run({ a: '2', b: '1' });
-  assert.deepEqual(asked, ['a', 'b', 'b', 'a']);
 });
 
 test('saem só as capas que não estão no catálogo nem nas listas', async () => {

@@ -1,6 +1,6 @@
 // Desenha os cartões verticais (formato Stories) e compartilha ou salva a imagem.
 import { retrospective, retroCards, retroYears } from './retro.js';
-import { loadCredits } from './details.js';
+import { loadCredits } from './dados.js';
 
 const W = 1080;
 const H = 1920;
@@ -90,17 +90,8 @@ async function preview(card, year, el) {
 }
 
 export async function openRetro({ dialog, el, watched, diary, shows }) {
-  let people = null;
-  try {
-    const res = await fetch('data/people.json', { cache: 'no-cache' });
-    if (res.ok) people = await res.json();
-  } catch { /* sem o elenco, o cartão de atores não aparece */ }
-
-  // Filmes e séries fora dos doramas têm o elenco em arquivos à parte.
-  const byId = new Map(shows.map((s) => [s.id, s]));
-  const seen = [...new Set([...Object.keys(watched), ...Object.keys(diary)])]
-    .map((id) => byId.get(id) ?? watched[id]?.show ?? diary[id]?.show);
-  people = await loadCredits(seen, people);
+  // Sem o elenco, o cartão de atores não aparece.
+  const people = await loadCredits([...new Set([...Object.keys(watched), ...Object.keys(diary)])]);
 
   const years = retroYears(watched, diary);
   const current = new Date().getFullYear();
