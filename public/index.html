@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="temas.css">
   <link rel="stylesheet" href="estante.css">
+  <link rel="stylesheet" href="cinema.css">
 </head>
 <body>
   <header>
@@ -58,6 +59,7 @@
       <div class="bar"><span id="count"></span><button id="add">+ Adicionar título</button></div>
       <button id="city-open" type="button" hidden>🏙️ Minha cidade</button>
       <button id="retro" type="button" hidden>✨ Minha retrospectiva</button>
+      <button id="cards-open" type="button" hidden>🃏 Ver em cartões</button>
       <p id="empty" hidden></p>
       <div id="view-toggle" role="group" aria-label="Forma de ver" hidden>
         <button type="button" data-view="list">☰ Lista</button>
@@ -107,6 +109,7 @@
       <label class="check"><input type="radio" name="effects" value="auto"> Automático: parado em aparelho fraco</label>
       <label class="check"><input type="radio" name="effects" value="completo"> Com movimento</label>
       <label class="check"><input type="radio" name="effects" value="leve"> Parado</label>
+      <label class="check"><input type="checkbox" id="motion"> Capa que se move ao inclinar o celular</label>
       <h2>Sons</h2>
       <label class="check"><input type="checkbox" id="sound"> Som nos botões</label>
       <h2>Notas do IMDb e Rotten Tomatoes</h2>
@@ -131,6 +134,7 @@
 
   <dialog id="detail"></dialog>
   <dialog id="box" aria-label="Caixa de DVD"></dialog>
+  <dialog id="cards" aria-label="Cartões"></dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>

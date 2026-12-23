@@ -8,6 +8,8 @@ import {
 import { createMap } from './mapa.js';
 import { aplicarTema, temaDe, temaDoGenero, estacaoDe, porGenero, porEstacao, noite } from './temas.js';
 import { createCity } from './cidade.js';
+import { hero, askScore, paintFromPoster, startMotion, setMotion } from './cinema.js';
+import { createCards } from './cartoes.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
@@ -205,6 +207,79 @@ function dismiss(show) {
   render();
 }
 
+// Marca como assistido (nota pode ser null). Usada pela tela do título e pelos cartões.
+function setWatched(show, score) {
+  // A data é a da primeira marcação; mudar a nota depois não muda o ano.
+  const at = watched[show.id] ? {} : { at: new Date().toISOString() };
+  watched[show.id] = { ...watched[show.id], ...at, score, show };
+  const saved = save('watched', watched);
+  // Depois de assistida, sai da lista "Quero ver".
+  if (saved && wishlist[show.id]) { delete wishlist[show.id]; save('wishlist', wishlist); }
+  keep([show.poster]);
+  rememberAbout();
+  return saved;
+}
+
+function toggleWish(show) {
+  if (wishlist[show.id]) delete wishlist[show.id];
+  else wishlist[show.id] = { show, addedAt: new Date().toISOString() };
+  const saved = save('wishlist', wishlist);
+  keep([show.poster]);
+  rememberAbout();
+  return saved;
+}
+
+// Os cartões guardam como o título estava, para o "Desfazer".
+const before = new Map();
+function cardAction(way, show, score) {
+  const lists = { watched, wishlist, dismissed };
+  before.set(show.id, Object.fromEntries(Object.entries(lists).map(([name, list]) => [name, list[show.id]])));
+  let saved = true;
+  if (way === 'right') saved = wishlist[show.id] ? true : toggleWish(show);
+  else if (way === 'up') saved = setWatched(show, score);
+  else {
+    dismissed = { ...dismissed, [show.id]: { title: show.title || show.id, at: new Date().toISOString() } };
+    saved = save('dismissed', dismissed);
+  }
+  if (saved) play(way === 'left' ? 'remove' : 'save');
+  return saved;
+}
+function cardUndo(show) {
+  const was = before.get(show.id);
+  for (const [name, list] of Object.entries({ watched, wishlist, dismissed })) {
+    if (was?.[name]) list[show.id] = was[name];
+    else delete list[show.id];
+    save(name, list);
+  }
+  play('remove');
+}
+
+// Ainda sem decisão: entra no monte.
+const pending = (s) => !watched[s.id] && !wishlist[s.id] && !Object.hasOwn(dismissed, s.id) && !diary.get()[s.id];
+
+// O monte dos cartões: as sugestões; sem gosto conhecido ainda, os populares.
+function cardList() {
+  const filters = Object.fromEntries(['query', 'type', 'platform', 'genre', 'country', 'year'].map((k) => [k, $('#' + k).value]));
+  const rank = new Map(suggestions().map((r, i) => [r.show.id, i]));
+  let shows = filterShows(byMode(allShows(), prefs.doramaOnly).filter((s) => rank.has(s.id) && pending(s)), filters)
+    .sort((a, b) => rank.get(a.id) - rank.get(b.id));
+  const title = shows.length ? 'Para você' : 'Populares para começar';
+  if (!shows.length) shows = filterShows(catalogList('popular'), filters).filter(pending);
+  return { title, shows: shows.slice(0, 30) };
+}
+
+const cards = createCards({
+  dialog: $('#cards'), el,
+  list: cardList,
+  pending,
+  act: cardAction,
+  undo: cardUndo,
+  open: (show) => openDetail(show),
+  info: (show) => [isMovie(show) && 'Filme', show.year, countryName(show.country), [...categoriesOf(show)].slice(0, 2).map(genreLabel).join(', ')].filter(Boolean).join(' · '),
+  theme: (element, show) => aplicarTema(element, show && porGenero() ? temaDe(show) : null),
+  changed: () => render(),
+});
+
 // Lista em Ajustes para desfazer o "Não me interessa".
 function paintDismissed() {
   const titles = new Map(allShows().map((s) => [s.id, s.title]));
@@ -376,6 +451,7 @@ function render() {
   $('#more').hidden = found.length <= limit;
   $('#city-open').hidden = tab !== 'watched';
   $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
+  $('#cards-open').hidden = !forYou || !allShows().length;
   $('#empty').hidden = found.length > 0;
   $('#empty').textContent = forYou && !hasTaste(watched, wishlist, diary.get())
     ? 'Para receber sugestões, abra no Catálogo alguns títulos que você já viu e dê nota (a partir de 7 conta como gostei), ou toque em "Quero ver" nos que chamaram sua atenção.'
@@ -524,17 +600,10 @@ function openDetail(show) {
   saveWatched.onclick = async () => {
     const value = parseScore(score.value);
     if (value === undefined) { status.textContent = 'A nota deve ser um número de 0 a 10.'; return; }
-    // A data é a da primeira marcação; mudar a nota depois não muda o ano.
-    const at = watched[show.id] ? {} : { at: new Date().toISOString() };
-    watched[show.id] = { ...watched[show.id], ...at, score: value, show };
-    const saved = save('watched', watched);
-    // Depois de assistida, sai da lista "Quero ver".
-    if (saved && wishlist[show.id]) { delete wishlist[show.id]; save('wishlist', wishlist); }
+    const saved = setWatched(show, value);
     wish.hidden = true;
     render();
-    if (saved) play('save');
-    keep([show.poster]);
-    rememberAbout();
+    if (saved) { play('save'); paintQuick(); }
     status.textContent = saved ? 'Salvo.' : 'Não foi salvo.';
     saveWatched.textContent = 'Salvar nota';
     remove.hidden = false;
@@ -558,12 +627,8 @@ function openDetail(show) {
   const wish = el('button', { type: 'button', textContent: wishText(), hidden: Boolean(w) && !wishlist[show.id] });
   wish.dataset.sound = 'none';
   wish.onclick = () => {
-    if (wishlist[show.id]) delete wishlist[show.id];
-    else wishlist[show.id] = { show, addedAt: new Date().toISOString() };
-    if (save('wishlist', wishlist)) play(wishlist[show.id] ? 'save' : 'remove');
+    if (toggleWish(show)) play(wishlist[show.id] ? 'save' : 'remove');
     wish.textContent = wishText();
-    keep([show.poster]);
-    rememberAbout();
     render();
   };
 
@@ -581,9 +646,47 @@ function openDetail(show) {
   fillAbout(about, show);
   const link = (href, textContent) => el('a', { href, textContent, target: '_blank', rel: 'noopener', className: 'button' });
 
+  wish.className = 'main';
+  const seen = el('button', { type: 'button', textContent: '✓ Já vi' });
+  const skip = el('button', { type: 'button' });
+  seen.dataset.sound = skip.dataset.sound = 'none';
+  const quick = el('div', { className: 'quick' }, wish, seen, skip);
+  function paintQuick() {
+    seen.hidden = skip.hidden = Boolean(watched[show.id]);
+    skip.textContent = Object.hasOwn(dismissed, show.id) ? '↶ Voltar a sugerir' : '✕ Não me interessa';
+  }
+  seen.onclick = () => {
+    if (dialog.querySelector('.ask')) return;
+    const ask = askScore(el, show, (value) => {
+      if (!setWatched(show, value)) return false;
+      play('save');
+      render();
+      openDetail(show);
+      // A janela foi refeita: devolve o foco e confirma que salvou.
+      dialog.querySelector('.close').focus();
+      dialog.querySelector('p.status').textContent = 'Salvo.';
+      return true;
+    });
+    quick.after(ask);
+    ask.querySelector('input').focus({ preventScroll: true });
+    ask.scrollIntoView({ block: 'center' });
+  };
+  skip.onclick = () => {
+    if (Object.hasOwn(dismissed, show.id)) {
+      delete dismissed[show.id];
+      if (save('dismissed', dismissed)) play('save');
+      render();
+    } else dismiss(show);
+    paintQuick();
+  };
+  paintQuick();
+
   dialog.replaceChildren(
-    el('h2', { textContent: show.title }),
-    el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, isMovie(show) && 'Filme', show.year, countryName(show.country)].filter(Boolean).join(' · ') }),
+    el('button', { type: 'button', className: 'close', textContent: '✕', ariaLabel: 'Fechar', onclick: () => dialog.close() }),
+    hero(el, show,
+      el('h2', { textContent: show.title }),
+      el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, isMovie(show) && 'Filme', show.year, countryName(show.country)].filter(Boolean).join(' · ') }),
+      quick),
     el('p', { textContent: [...categoriesOf(show)].map(genreLabel).join(', ') }),
     el('p', { textContent: platformText(show) }),
     about,
@@ -594,20 +697,36 @@ function openDetail(show) {
     field('Minha nota', score),
     ratings,
     status,
-    saveWatched, wish, refresh, remove,
+    saveWatched, refresh, remove,
     el('button', { type: 'button', textContent: 'Corrigir dados', onclick: () => openEditor(show) }),
     el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
   );
   // O gênero do filtro, se o título for dele; senão o mais marcante do título.
   const chosen = $('#genre').value;
   aplicarTema(dialog, porGenero() ? (categoriesOf(show).has(chosen) && temaDoGenero(chosen)) || temaDe(show) : null);
+  dialog.classList.add('cinema');
+  startMotion();
+  paintFromPoster(dialog, show.poster);
   if (!dialog.open) dialog.showModal();
   // A janela é reaproveitada: cada série começa do alto.
   dialog.scrollTop = 0;
 }
 
+// A mesma janela serve a outras telas: ao sair do título, volta ao tamanho normal.
+function plainDialog(dialog) {
+  dialog.classList.remove('cinema');
+  paintFromPoster(dialog, null);
+}
+$('#detail').addEventListener('close', () => {
+  // Fechar e reabrir na hora (título para título) não desfaz a tela cheia.
+  if ($('#detail').open) return;
+  plainDialog($('#detail'));
+  cards.refresh();
+});
+
 function openEditor(show) {
   const dialog = $('#detail');
+  plainDialog(dialog);
   aplicarTema(dialog, null);
   const title = el('input', { value: show?.title ?? '', required: true });
   const year = el('input', { type: 'number', min: 1950, max: 2100, value: show?.year ?? '' });
@@ -760,6 +879,7 @@ for (const id of ['query', 'type', 'platform', 'genre', 'country', 'year', 'orde
     render();
   });
 }
+$('#cards-open').onclick = () => { startMotion(); cards.open(); };
 $('#more').onclick = () => { limit += PAGE; render(); };
 $('#add').onclick = () => openEditor(null);
 $('#city-open').onclick = openCity;
@@ -891,6 +1011,7 @@ document.addEventListener('click', (e) => {
   if (button) play(button.dataset.sound ?? (button.closest('nav') ? 'nav' : 'tap'));
 }, true);
 
+$('#motion').onchange = (e) => { prefs.motion = e.target.checked; savePrefs(); setMotion(prefs.motion); startMotion(); };
 $('#sound').onchange = (e) => { prefs.sound = e.target.checked; savePrefs(); play('tap'); };
 for (const input of document.querySelectorAll('input[name=content]')) {
   input.onchange = () => {
@@ -931,6 +1052,8 @@ $('#streamings').append(...Object.entries(PLATFORMS).map(([value, name]) => {
 // Deixa a tela de Ajustes igual ao que está salvo.
 function showPrefs() {
   $('#sound').checked = prefs.sound;
+  $('#motion').checked = prefs.motion;
+  setMotion(prefs.motion);
   for (const input of document.querySelectorAll('input[name=content]')) input.checked = (input.value === 'dorama') === prefs.doramaOnly;
   for (const input of document.querySelectorAll('input[name=style]')) input.checked = input.value === prefs.style;
   for (const input of document.querySelectorAll('input[name=mode]')) input.checked = input.value === prefs.mode;

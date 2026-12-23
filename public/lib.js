@@ -101,6 +101,7 @@ export function parsePrefs(saved) {
     mode: p.mode === 'light' ? 'light' : 'dark',
     color: Object.prototype.hasOwnProperty.call(COLORS, p.color) ? p.color : 'Rosa',
     sound: p.sound !== false,
+    motion: p.motion !== false,
     doramaOnly: p.doramaOnly === true,
     look: LOOKS.includes(p.look) ? p.look : LOOKS[0],
     effects: EFFECTS.includes(p.effects) ? p.effects : EFFECTS[0],

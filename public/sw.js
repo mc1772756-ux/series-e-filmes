@@ -1,11 +1,11 @@
-const APP = 'doramas-app-v20';
+const APP = 'doramas-app-v21';
 const POSTERS = 'doramas-capas-v1';
 // Dados e capas guardadas não mudam de nome a cada versão (os mesmos nomes de offline.js).
 const DATA = 'doramas-dados';
 const KEPT = 'doramas-capas-fixas';
 // Biblioteca da IA opcional; o modelo em si fica no cache 'transformers-cache'.
 const AI = 'doramas-ia';
-const FILES = ['./', 'index.html', 'styles.css', 'temas.css', 'temas.js', 'app.js', 'lib.js', 'offline.js', 'dados.js', 'busca.js', 'details.js', 'ia.js', 'recommend.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'cidade.js', 'cidade-lib.js', 'phrases.js', 'planner.js', 'marathon.js', 'estante.js', 'estante-lib.js', 'estante.css', 'webtoon.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'styles.css', 'temas.css', 'temas.js', 'cinema.css', 'cinema.js', 'cinema-lib.js', 'cartoes.js', 'app.js', 'lib.js', 'offline.js', 'dados.js', 'busca.js', 'details.js', 'ia.js', 'recommend.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'cidade.js', 'cidade-lib.js', 'phrases.js', 'planner.js', 'marathon.js', 'estante.js', 'estante-lib.js', 'estante.css', 'webtoon.js', 'manifest.webmanifest',
   'fonts/bangers-latin-400-normal.woff2', 'fonts/comic-neue-latin-400-normal.woff2', 'fonts/comic-neue-latin-700-normal.woff2',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
