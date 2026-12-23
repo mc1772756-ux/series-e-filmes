@@ -3,6 +3,7 @@ import {
   BUBBLES, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
 } from './lib.js';
+import { createMap } from './mapa.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -148,6 +149,8 @@ function field(label, input) {
   return el('label', {}, label, input);
 }
 
+const openMap = createMap(() => ({ shows: allShows(), watched, wishlist }), (show) => openDetail(show));
+
 function openDetail(show) {
   const dialog = $('#detail');
   const w = watched[show.id];
@@ -215,6 +218,7 @@ function openDetail(show) {
     el('p', { textContent: (show.genres ?? []).join(', ') }),
     el('p', { textContent: platformText(show) }),
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
+    el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
     field('Minha nota', score),
     ratings,
     status,
