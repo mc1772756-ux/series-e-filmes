@@ -98,8 +98,10 @@ export function createShelf({ el, load, save, items, open, summary, genreLabel, 
   function cover(show) {
     if (!show.poster) return null;
     const img = el('img', { alt: '', crossOrigin: 'anonymous', draggable: false });
-    img.onerror = () => img.remove();
-    img.src = 'https://image.tmdb.org/t/p/w342' + show.poster;
+    const url = (size) => `https://image.tmdb.org/t/p/${size}${show.poster}`;
+    // Offline, vale a capa menor que a lista já guardou.
+    img.onerror = () => { img.onerror = () => img.remove(); img.src = url('w185'); };
+    img.src = url('w342');
     return img;
   }
 
@@ -126,7 +128,7 @@ export function createShelf({ el, load, save, items, open, summary, genreLabel, 
     const closed = () => {
       dialog.replaceChildren(
         stage,
-        el('p', { className: 'small hint', textContent: lite ? '' : 'Gire a caixa com o dedo ou com as setas.' }),
+        el('p', { className: 'small hint', textContent: lite ? show.title : 'Gire a caixa com o dedo ou com as setas.' }),
         el('div', { className: 'actions' },
           el('button', { type: 'button', className: 'main', textContent: 'Abrir caixa', onclick: opened }),
           el('button', { type: 'button', textContent: 'Guardar', onclick: close })));
@@ -158,7 +160,11 @@ export function createShelf({ el, load, save, items, open, summary, genreLabel, 
     closed();
     if (!dialog.open) dialog.showModal();
     themes ??= await import('./temas.js').catch(() => false);
-    if (themes) themes.aplicarTema(dialog, themes.temaDe(show), { cenario: false });
+    if (themes) {
+      // Com o visual "normal" escolhido nos temas, a caixa não muda de cor.
+      const off = themes.porGenero && !themes.porGenero();
+      themes.aplicarTema(dialog, off ? null : themes.temaDe(show), { cenario: false });
+    }
   }
 
   function spin(stage, box) {
@@ -191,6 +197,7 @@ export function createShelf({ el, load, save, items, open, summary, genreLabel, 
         ? { ...state.mine, [list]: fullOrder(list) } : state.mine;
       keep({ order: { ...state.order, [list]: order.value }, mine });
       redraw();
+      root.querySelector('select')?.focus(); // a lista foi recriada
     };
     root.replaceChildren(
       ...(sorted.length ? [order] : []),
@@ -200,10 +207,16 @@ export function createShelf({ el, load, save, items, open, summary, genreLabel, 
 
   let width = 0;
   addEventListener('resize', () => {
-    if (!root.hidden && root.clientWidth !== width) paint(shown.list, shown.ids);
+    // Com a aba escondida a largura é zero; ao voltar, render() mede de novo.
+    if (root.hidden || !root.clientWidth || root.clientWidth === width) return;
+    width = root.clientWidth;
+    paint(shown.list, shown.ids);
   });
 
   return {
+    backup: () => ({ order: state.order, mine: state.mine }),
+    // Traz a arrumação de um backup sem trocar entre lista e estante.
+    restore(saved) { const { order, mine } = parseShelf(saved); keep({ order, mine }); },
     // list: 'watched', 'wishlist' ou null (outra aba). ids: o que passou pelos filtros.
     // Devolve true quando a estante está no lugar da lista.
     render(list, ids) {

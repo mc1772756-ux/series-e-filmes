@@ -622,7 +622,7 @@ $('#ai-off').onclick = async () => {
 };
 
 $('#export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist, dismissed, diary: diary.get(), prefs, marathon: parseMarathon(load('marathon', {})) })], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist, dismissed, diary: diary.get(), prefs, marathon: parseMarathon(load('marathon', {})), estante: shelf.backup() })], { type: 'application/json' }));
   el('a', { href: url, download: 'doramas-backup.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
@@ -633,7 +633,7 @@ $('#import').onchange = async (e) => {
     const text = await file.text();
     const data = parseBackup(text);
     // Backups antigos não têm o diário nem os ajustes.
-    const { diary: imported = {}, prefs: look, marathon } = JSON.parse(text);
+    const { diary: imported = {}, prefs: look, marathon, estante } = JSON.parse(text);
     if (!isDiary(imported)) throw new Error('O arquivo não é um backup válido.');
     const repeated = Object.keys(data.watched).some((id) => id in watched)
       || Object.keys(data.custom).some((id) => id in custom)
@@ -650,6 +650,7 @@ $('#import').onchange = async (e) => {
     for (const id of Object.keys(watched)) delete wishlist[id];
     const listsSaved = [save('wishlist', wishlist), save('watched', watched), save('custom', custom), save('dismissed', dismissed)].every(Boolean);
     const diarySaved = diary.set(mergeDiary(diary.get(), imported));
+    if (estante) shelf.restore(estante);
     let settingsSaved = true;
     if ((look || marathon) && confirm('Trazer também os ajustes do backup (streamings, visual, sons e tempo de maratona)?')) {
       if (look) { prefs = parsePrefs(look); settingsSaved = savePrefs(); showPrefs(); }
