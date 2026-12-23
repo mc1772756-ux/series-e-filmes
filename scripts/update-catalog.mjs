@@ -8,7 +8,10 @@ if (!key) {
 }
 const file = new URL('../public/data/catalog.json', import.meta.url);
 const previous = JSON.parse(await readFile(file, 'utf8'));
-const catalog = await buildCatalog(createClient(key), previous);
+const detailsFile = new URL('../public/data/sinopses.json', import.meta.url);
+const previousDetails = await readFile(detailsFile, 'utf8').then(JSON.parse, (e) => { if (e.code === 'ENOENT') return {}; throw e; });
+const { details, ...catalog } = await buildCatalog(createClient(key), previous, new Date(), previousDetails);
+await writeFile(detailsFile, JSON.stringify(details) + '\n');
 await writeFile(file, JSON.stringify(catalog) + '\n');
 
 const count = (p, field) => catalog.shows.filter((s) => s[field].includes(p)).length;

@@ -23,6 +23,7 @@ Crie uma chave em https://www.omdbapi.com/apikey.aspx e cole em **Ajustes** no a
 
 ## Limites
 
+- A busca por descrição usa as sinopses do TMDB. A IA opcional (multilingual-e5-small) baixa cerca de 140 MB uma vez e pode não caber em celulares com pouca memória.
 - O catálogo depende do TMDB e da JustWatch e pode ter falhas, sobretudo no Viki. Use **Corrigir dados** ou **Adicionar série**.
 - Capas ficam disponíveis offline depois de vistas uma vez.
 - As notas ficam só no aparelho. Exporte o backup de vez em quando.

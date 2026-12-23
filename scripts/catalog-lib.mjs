@@ -52,11 +52,13 @@ async function discover(get, params) {
 
 const isLatin = (text) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(text);
 
-export async function buildCatalog(get, previous = { shows: [] }, now = new Date()) {
+// previousDetails guarda sinopses e palavras-chave já buscadas, para a busca por descrição.
+export async function buildCatalog(get, previous = { shows: [] }, now = new Date(), previousDetails = {}) {
   const today = now.toISOString().slice(0, 10);
   const genreList = await get('/genre/tv/list', { language: 'pt-BR' });
   const genreNames = new Map(genreList.genres.map((g) => [g.id, g.name]));
   const shows = new Map();
+  const overviews = new Map();
   const br = await providerIds(get, 'BR');
   const us = await providerIds(get, 'US');
 
@@ -81,11 +83,13 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
       };
       const portuguese = await discover(get, { ...params, language: 'pt-BR' });
       if (!portuguese.length) continue;
-      const english = new Map((await discover(get, { ...params, language: 'en-US' })).map((s) => [s.id, s.name]));
+      const englishItems = new Map((await discover(get, { ...params, language: 'en-US' })).map((s) => [s.id, s]));
       for (const item of portuguese) {
         let show = shows.get(item.id);
         if (!show) {
-          const englishTitle = english.get(item.id) ?? null;
+          const englishTitle = englishItems.get(item.id)?.name ?? null;
+          // Sem sinopse em português, fica a em inglês.
+          overviews.set(`tmdb-${item.id}`, item.overview || englishItems.get(item.id)?.overview || '');
           // Sem tradução, o TMDB devolve o título em coreano, chinês etc.
           const title = isLatin(item.name) ? item.name : englishTitle || item.name;
           show = {
@@ -141,5 +145,20 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
     }
   }
   result.sort((a, b) => a.tmdbId - b.tmdbId);
-  return { updatedAt: now.toISOString(), missingInBrazil: missing, shows: result };
+
+  const details = {};
+  for (const show of result) {
+    details[show.id] = { o: overviews.get(show.id) };
+    const known = previousDetails[show.id]?.k;
+    if (known) details[show.id].k = known;
+  }
+  const untagged = result.filter((s) => !details[s.id].k);
+  for (let i = 0; i < untagged.length; i += 10) {
+    await Promise.all(untagged.slice(i, i + 10).map(async (show) => {
+      // Falha aqui não derruba o catálogo; tenta de novo na próxima semana.
+      const keywords = await get(`/tv/${show.tmdbId}/keywords`).then((r) => r.results?.map((k) => k.name), () => null);
+      if (keywords) details[show.id].k = keywords;
+    }));
+  }
+  return { updatedAt: now.toISOString(), missingInBrazil: missing, shows: result, details };
 }

@@ -1,6 +1,8 @@
 const APP = 'doramas-app-v1';
 const POSTERS = 'doramas-capas-v1';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'manifest.webmanifest',
+// Biblioteca da IA opcional; o modelo em si fica no cache 'transformers-cache'.
+const AI = 'doramas-ia';
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'busca.js', 'ia.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -9,13 +11,14 @@ self.addEventListener('install', (event) => {
       await c.addAll(FILES);
       // Uma falha no catálogo não pode impedir a instalação.
       await c.add('data/catalog.json').catch(() => {});
+      await c.add('data/sinopses.json').catch(() => {});
     })
     .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('doramas-') && k !== APP && k !== POSTERS).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('doramas-') && k !== APP && k !== POSTERS && k !== AI).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -48,9 +51,20 @@ async function cacheFirst(request) {
   return response;
 }
 
+// Arquivos de versão fixa: cópia salva primeiro, sem limite.
+async function cacheAlways(request) {
+  const cache = await caches.open(AI);
+  const saved = await cache.match(request);
+  if (saved) return saved;
+  const response = await fetch(request);
+  if (response.ok) cache.put(request, response.clone()).catch(() => {});
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
   if (url.origin === self.location.origin) event.respondWith(networkFirst(event.request));
   else if (url.hostname === 'image.tmdb.org') event.respondWith(cacheFirst(event.request));
+  else if (url.hostname === 'cdn.jsdelivr.net') event.respondWith(cacheAlways(event.request));
 });

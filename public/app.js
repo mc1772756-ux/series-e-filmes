@@ -3,6 +3,8 @@ import {
   BUBBLES, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
 } from './lib.js';
+import { buildIndex, searchText, fuse } from './busca.js';
+import { loadAI, removeAI, AIError } from './ia.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -120,7 +122,15 @@ function render() {
     return;
   }
   const filters = Object.fromEntries(['query', 'platform', 'genre', 'country', 'year'].map((k) => [k, $('#' + k).value]));
-  const found = sortShows(filterShows(currentShows(), filters), $('#order').value);
+  const describing = $('#by-description').checked;
+  $('#ai-box').hidden = !describing;
+  $('#query').placeholder = describing ? 'Ex.: médica que volta no tempo' : 'Pesquisar pelo nome';
+  $('#query').setAttribute('aria-label', $('#query').placeholder);
+  // Na busca por descrição a ordem é a de semelhança, não a escolhida.
+  $('#order').disabled = describing && Boolean(filters.query.trim());
+  const found = describing && filters.query.trim()
+    ? byDescription(filterShows(currentShows(), { ...filters, query: '' }), filters.query)
+    : sortShows(filterShows(currentShows(), filters), $('#order').value);
   $('#list').replaceChildren(...found.slice(0, limit).map(card));
   $('#count').textContent = `${found.length} ${found.length === 1 ? 'série' : 'séries'}`;
   $('#more').hidden = found.length <= limit;
@@ -131,6 +141,65 @@ function render() {
     ? 'Sua lista está vazia. Abra uma série e toque em "Quero ver".'
     : catalog.shows.length ? 'Nenhuma série com esses filtros.'
     : 'O catálogo ainda não foi baixado. Conecte à internet e abra o app de novo, ou adicione uma série.';
+}
+
+// Sinopses e índice só são carregados quando a busca por descrição é usada.
+let details = null;
+let detailsFor = null;
+let index = null;
+let ai = null;
+let meaning = { query: null, ranked: [] };
+const RESULTS = 30;
+
+function byDescription(shows, query) {
+  index ??= buildIndex(allShows(), details ?? {});
+  const text = searchText(index, query);
+  const ranked = ai && meaning.query === query ? fuse(text, meaning.ranked, 300) : text;
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  return ranked.map((r) => byId.get(r.id)).filter(Boolean).slice(0, RESULTS);
+}
+
+async function loadDetails() {
+  if (details) return;
+  try {
+    const res = await fetch('data/sinopses.json', { cache: 'no-cache' });
+    if (res.ok) { details = await res.json(); index = null; }
+  } catch { /* sem internet e sem cópia: busca só por título e gênero */ }
+}
+
+let typing = null;
+function describe() {
+  clearTimeout(typing);
+  limit = PAGE;
+  typing = setTimeout(async () => {
+    await loadDetails();
+    render();
+    const query = $('#query').value;
+    if (ai && query.trim()) {
+      try { meaning = { query, ranked: await ai(query) }; }
+      catch { $('#ai-status').textContent = 'A IA falhou neste aparelho. A busca segue sem ela.'; return; }
+      if ($('#query').value === query) render();
+    }
+  }, 300);
+}
+
+async function startAI() {
+  const status = $('#ai-status');
+  $('#ai-on').disabled = true;
+  // Não dá para apagar no meio do download.
+  $('#ai-off').disabled = true;
+  status.textContent = 'Preparando a IA…';
+  try {
+    ai = await loadAI((bytes) => { status.textContent = `Baixando a IA: ${Math.round(bytes / 1e6)} MB. Deixe o app aberto.`; });
+    save('ia', true);
+    $('#ai-on').hidden = true;
+    status.textContent = 'IA ligada.';
+    describe();
+  } catch (error) {
+    status.textContent = error instanceof AIError ? error.message : 'Não foi possível ligar a IA. Confira a internet e o espaço no aparelho.';
+  }
+  $('#ai-on').disabled = false;
+  $('#ai-off').disabled = false;
 }
 
 async function fetchRatings(show) {
@@ -302,7 +371,7 @@ function openEditor(show) {
   if (!dialog.open) dialog.showModal();
 }
 
-function changed() { fillFilters(); render(); }
+function changed() { index = null; fillFilters(); render(); }
 
 let installPrompt = null;
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -340,13 +409,33 @@ for (const button of document.querySelectorAll('nav button')) {
   };
 }
 for (const id of ['query', 'platform', 'genre', 'country', 'year', 'order']) {
-  $('#' + id).addEventListener('input', () => { limit = PAGE; render(); });
+  $('#' + id).addEventListener('input', () => {
+    if (id === 'query' && $('#by-description').checked) return describe();
+    limit = PAGE;
+    render();
+  });
 }
 $('#more').onclick = () => { limit += PAGE; render(); };
 $('#add').onclick = () => openEditor(null);
 
 $('#omdb-key').value = load('omdbKey', '');
 $('#omdb-key').onchange = (e) => save('omdbKey', e.target.value.trim());
+
+$('#by-description').onchange = () => {
+  describe();
+  if ($('#by-description').checked && !ai && load('ia', false)) startAI();
+};
+$('#ai-on').onclick = () => {
+  if (load('ia', false) || confirm('A IA baixa cerca de 140 MB uma única vez. Use de preferência no Wi-Fi. Continuar?')) startAI();
+};
+$('#ai-off').onclick = async () => {
+  await removeAI();
+  ai = null;
+  save('ia', false);
+  $('#ai-on').hidden = false;
+  $('#ai-status').textContent = '';
+  alert('IA apagada.');
+};
 
 $('#export').onclick = () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist })], { type: 'application/json' }));
@@ -454,6 +543,8 @@ async function loadCatalog() {
     const res = await fetch('data/catalog.json', { cache: 'no-cache' });
     if (res.ok) catalog = await res.json();
   } catch { /* sem internet e sem cópia salva */ }
+  if (catalog.updatedAt !== detailsFor) { details = null; detailsFor = catalog.updatedAt; }
+  if ($('#by-description').checked) await loadDetails();
   changed();
 }
 

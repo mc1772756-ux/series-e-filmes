@@ -56,15 +56,23 @@ jobs:
             exit 0
           fi
           node scripts/update-ratings.mjs
+      - name: Preparar a busca com IA
+        id: vetores
+        if: github.event.schedule != '30 10 * * *'
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock @huggingface/transformers@4.3.2
+          node scripts/update-vectors.mjs
       - name: Salvar catálogo
         id: salvar
         # Uma falha aqui não pode impedir a publicação do app.
         continue-on-error: true
         run: |
-          if ! git diff --quiet public/data/catalog.json; then
+          git add public/data
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Atualiza catálogo" public/data/catalog.json
+            git commit -m "Atualiza catálogo"
             git pull --rebase
             git push
           fi
@@ -75,7 +83,7 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v5
       - name: Avisar se o catálogo falhou
-        if: steps.catalogo.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure'
+        if: steps.catalogo.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure' || steps.vetores.outcome == 'failure'
         run: |
-          echo "::error::O app foi publicado, mas o catálogo ou as notas não foram atualizados."
+          echo "::error::O app foi publicado, mas o catálogo, as notas ou a busca com IA não foram atualizados."
           exit 1

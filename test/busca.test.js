@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildIndex, searchText, searchVectors, fuse, passageText, quantize, DIMS, MODEL } from '../public/busca.js';
+import { updateVectors } from '../scripts/vectors-lib.mjs';
+
+const shows = [
+  { id: 'a', title: 'Dr. Tempo', genres: ['Drama'], country: 'KR' },
+  { id: 'b', title: 'Cozinha do Amor', genres: ['Comédia'], country: 'KR' },
+  { id: 'c', title: 'Slip', genres: ['Drama'], country: 'JP' },
+];
+const details = {
+  a: { o: 'Uma doutora viaja no tempo e se envolve com seu maior adversário.' },
+  b: { o: 'Um chef abre um restaurante.' },
+  c: { o: 'A surgeon travels back in time.', k: ['time travel'] },
+};
+const ids = (query) => searchText(buildIndex(shows, details), query).map((r) => r.id);
+
+test('acha pelo tema, com outras palavras e sinopse em inglês', () => {
+  assert.deepEqual(ids('médica que volta no tempo e se apaixona pelo rival').slice(0, 2), ['a', 'c']);
+  assert.equal(ids('cozinheiro japonês').includes('b'), true);
+});
+
+test('país conta na descrição e frase vazia não devolve nada', () => {
+  assert.equal(ids('médico japonês')[0], 'c');
+  assert.deepEqual(ids('que de uma'), []);
+});
+
+test('funciona sem sinopses, pelo título e gênero', () => {
+  assert.equal(searchText(buildIndex(shows), 'comédia')[0].id, 'b');
+});
+
+test('ordena vetores e junta as duas buscas', () => {
+  const matrix = Int8Array.from([127, 0, 0, 127]);
+  assert.equal(searchVectors(['x', 'y'], matrix, [0, 1], 2)[0].id, 'y');
+  assert.equal(fuse([{ id: 'x' }], [{ id: 'y' }, { id: 'x' }])[0].id, 'x');
+});
+
+test('só recalcula vetor de série nova ou alterada', async () => {
+  let calls = 0;
+  const embed = async () => { calls++; return [new Array(DIMS).fill(0.5)]; };
+  const first = await updateVectors(shows, details, {}, embed);
+  assert.equal(first.done, 3);
+  assert.equal(first.matrix.length, 3 * DIMS);
+  assert.equal(new Int8Array(first.matrix.buffer)[0], quantize([0.5])[0]);
+  const previous = { index: first.index, matrix: first.matrix };
+  assert.equal((await updateVectors(shows, details, previous, embed)).done, 0);
+  assert.equal((await updateVectors(shows, { ...details, b: { o: 'Outra.' } }, previous, embed)).done, 1);
+  assert.ok((await updateVectors(shows.slice(1), details, previous, embed)).done);
+  assert.equal(calls, 4);
+  assert.equal(first.index.model, MODEL);
+  assert.ok(passageText(shows[0], details.a).startsWith('passage: Dr. Tempo'));
+});

@@ -27,6 +27,11 @@
   <main>
     <section id="list-view">
       <input id="query" type="search" placeholder="Pesquisar pelo nome" aria-label="Pesquisar pelo nome">
+      <label class="check"><input type="checkbox" id="by-description"> Buscar pela descrição da história</label>
+      <div id="ai-box" hidden>
+        <p id="ai-status" class="small" role="status"></p>
+        <button id="ai-on" type="button">Entender o sentido da frase (IA)</button>
+      </div>
       <div class="filters">
         <select id="platform" aria-label="Plataforma"></select>
         <select id="genre" aria-label="Gênero"></select>
@@ -62,6 +67,9 @@
       <h2>Notas do IMDb e Rotten Tomatoes</h2>
       <p>As notas do catálogo vêm do OMDb (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>). Para atualizar uma nota na hora, cole sua chave gratuita do <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">OMDb</a>. Ela fica só neste aparelho.</p>
       <input id="omdb-key" type="text" autocomplete="off" placeholder="Chave do OMDb" aria-label="Chave do OMDb">
+      <h2>Busca com IA</h2>
+      <p>Apaga o modelo baixado para liberar espaço no aparelho.</p>
+      <button id="ai-off" type="button">Apagar a IA</button>
       <h2>Backup</h2>
       <p>Suas notas ficam só neste aparelho. Exporte de vez em quando para não perdê-las.</p>
       <button id="export">Exportar backup</button>
