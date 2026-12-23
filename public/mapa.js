@@ -1,5 +1,6 @@
 // Mapa do universo dorama: um centro por vez, com as ligações em volta.
 import { ROLES, indexPeople, showNeighbors, personNeighbors, ringPositions } from './mapa-lib.js';
+import { loadCredits } from './details.js';
 
 const PAGE = 8;
 const SVG = 'http://www.w3.org/2000/svg';
@@ -39,7 +40,18 @@ export function createMap(state, openShow) {
   let trail = [];
   let page = 0;
 
-  const go = (center) => { trail.push(center); page = 0; draw(); };
+  // O elenco de quem não é dorama é baixado quando o título vai para o centro.
+  async function addCredits(show) {
+    if (!show || people?.shows?.[show.id]) return;
+    people = await loadCredits([show], people);
+    index = indexPeople(people, new Set(byId.keys()));
+  }
+  const go = async (center) => {
+    if (center.type === 'show') await addCredits(byId.get(center.id));
+    trail.push(center);
+    page = 0;
+    draw();
+  };
   const back = () => { trail.pop(); page = 0; draw(); };
   // O "voltar" do Android (ou Esc) desfaz um passo do caminho antes de fechar o mapa.
   dialog.addEventListener('cancel', (event) => {
@@ -55,7 +67,7 @@ export function createMap(state, openShow) {
       const roles = item.roles.map((r) => ROLES[r]).join(', ');
       return {
         pic: picture(person.photo, person.name), name: person.name, person: true,
-        note: item.count > 1 ? `${roles} · ${item.count} séries` : roles,
+        note: item.count > 1 ? `${roles} · ${item.count} títulos` : roles,
         open: () => go({ type: 'person', id: item.id }),
       };
     }
@@ -105,7 +117,7 @@ export function createMap(state, openShow) {
           mine: watched[show.id] ? 'seen' : wishlist[show.id] ? 'wish' : '',
           open: () => { dialog.close(); openShow(show); } }
       : { pic: picture(person.photo, person.name), name: person.name, person: true,
-          note: `${items.length} ${items.length === 1 ? 'série' : 'séries'} no catálogo` };
+          note: `${items.length} ${items.length === 1 ? 'título' : 'títulos'} no catálogo` };
 
     const graph = el('div', { className: 'graph' }, lines, button(middle, 'center'),
       ...visible.map((data, i) => {
@@ -121,9 +133,9 @@ export function createMap(state, openShow) {
         el('span'),
         el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() })),
       graph,
-      !items.length && el('p', { className: 'small', textContent: 'O elenco desta série ainda não foi baixado.' }),
+      !items.length && el('p', { className: 'small', textContent: 'O elenco deste título ainda não foi baixado.' }),
       pages > 1 && el('button', { type: 'button', className: 'map-more', textContent: `Ver mais (${page + 1}/${pages})`, onclick: () => { page = (page + 1) % pages; draw(); } }),
-      el('p', { className: 'small', textContent: '✓ assistida · ★ quero ver. Elenco e equipe: TMDB. Adaptações: Wikidata.' }),
+      el('p', { className: 'small', textContent: '✓ assistido · ★ quero ver. Elenco e equipe: TMDB. Adaptações: Wikidata.' }),
     ].filter(Boolean));
   }
 
@@ -133,7 +145,7 @@ export function createMap(state, openShow) {
     byId.set(start.id, byId.get(start.id) ?? start);
     index = indexPeople(people, new Set(byId.keys()));
     trail = [];
-    go({ type: 'show', id: start.id });
+    await go({ type: 'show', id: start.id });
     if (!dialog.open) dialog.showModal();
   };
 }

@@ -91,10 +91,12 @@ export function currentSeries(diary, watched, shows = []) {
     ? entries.reduce((best, next) => ((next[1][date] ?? '') >= (best[1][date] ?? '') ? next : best))
     : null);
   const watching = Object.entries(diary).filter(([id, d]) => !watched[id] && Object.keys(d.episodes ?? {}).length);
-  const found = newest(watching, 'updatedAt') ?? newest(Object.entries(watched), 'at');
-  if (!found) return null;
-  const [id, entry] = found;
-  return shows.find((s) => s.id === id) ?? entry.show ?? null;
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  const resolve = ([id, entry]) => byId.get(id) ?? entry.show ?? null;
+  // Só título num idioma que tem frases conta: os outros não mudam a frase.
+  const spoken = (entries) => entries.filter((e) => Object.hasOwn(LANGUAGES, resolve(e)?.country ?? ''));
+  const found = newest(spoken(watching), 'updatedAt') ?? newest(spoken(Object.entries(watched)), 'at');
+  return found ? resolve(found) : null;
 }
 
 // Muda à meia-noite do aparelho; as frases do gênero e as gerais se revezam sem repetir.

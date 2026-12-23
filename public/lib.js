@@ -1,6 +1,29 @@
 // Funções puras, usadas pelo app e pelos testes.
-export const PLATFORMS = { netflix: 'Netflix', prime: 'Prime Video', disney: 'Disney+', viki: 'Viki' };
+export const PLATFORMS = { netflix: 'Netflix', prime: 'Prime Video', disney: 'Disney+', viki: 'Viki', globoplay: 'Globoplay' };
 export const COUNTRIES = { KR: 'Coreia do Sul', JP: 'Japão', CN: 'China', TW: 'Taiwan', TH: 'Tailândia' };
+
+// Nome de qualquer país; os de dorama têm a grafia fixa acima.
+let regions = null;
+export function countryName(code) {
+  if (!code) return '';
+  if (Object.hasOwn(COUNTRIES, code)) return COUNTRIES[code];
+  try {
+    regions ??= new Intl.DisplayNames('pt-BR', { type: 'region' });
+    return regions.of(code) ?? code;
+  } catch { return code; }
+}
+
+export const isMovie = (show) => show?.type === 'movie';
+
+// Animação, documentário, infantil, notícias, reality e talk show não são dorama.
+const NOT_DRAMA = new Set(['Animação', 'Documentário', 'Kids', 'News', 'Reality', 'Talk']);
+// O catálogo pode trazer a resposta pronta; sem ela, dorama é série asiática de ficção.
+export function isDorama(show) {
+  if (typeof show.dorama === 'boolean') return show.dorama;
+  return !isMovie(show) && Object.hasOwn(COUNTRIES, show.country ?? '') && !show.genres?.some((g) => NOT_DRAMA.has(g));
+}
+
+export const byMode = (shows, doramaOnly) => (doramaOnly ? shows.filter(isDorama) : shows);
 
 // O TMDB não traduz estes gêneros para o português.
 const GENRES = {
@@ -50,6 +73,7 @@ export function parsePrefs(saved) {
     mode: p.mode === 'light' ? 'light' : 'dark',
     color: Object.prototype.hasOwnProperty.call(COLORS, p.color) ? p.color : 'Rosa',
     sound: p.sound !== false,
+    doramaOnly: p.doramaOnly === true,
     streamings: Array.isArray(p.streamings) ? p.streamings.filter((s) => Object.prototype.hasOwnProperty.call(PLATFORMS, s)) : [],
   };
 }
@@ -63,12 +87,14 @@ export function byStreaming(shows, mine = []) {
   });
 }
 
+// Filme não tem temporada nem episódio. Sem o campo, é série.
+
 // Busca no Spotify: abre o aplicativo ou o site, sem login neste app nem chave.
 export function spotifyLinks(show) {
   // O título em inglês é o mais usado nos álbuns de trilha.
   const name = show.englishTitle || show.title;
   const search = (query, kind) => `https://open.spotify.com/search/${encodeURIComponent(query)}/${kind}`;
-  return { soundtrack: search(`${name} OST`, 'albums'), playlists: search(name, 'playlists') };
+  return { soundtrack: search(`${name} ${isMovie(show) ? 'soundtrack' : 'OST'}`, 'albums'), playlists: search(name, 'playlists') };
 }
 
 export function normalize(text) {
@@ -81,15 +107,30 @@ export function mergeCatalog(shows, custom = {}) {
   for (const [id, change] of Object.entries(custom)) {
     // Correção de uma série que saiu do catálogo não recria a série.
     if (!byId.has(id) && !id.startsWith('manual-')) continue;
-    byId.set(id, { genres: [], platforms: [], unconfirmed: [], ...byId.get(id), ...change, id, edited: true });
+    const show = { genres: [], platforms: [], unconfirmed: [], ...byId.get(id), ...change, id, edited: true };
+    // Corrigir país, gênero ou tipo muda a resposta sobre ser dorama.
+    if (['country', 'genres', 'type'].some((key) => key in change)) delete show.dorama;
+    byId.set(id, show);
   }
   return [...byId.values()];
+}
+
+// Tirar acentos de milhares de nomes a cada letra trava o celular: faz uma vez por série.
+const searchable = new WeakMap();
+function titles(show) {
+  let text = searchable.get(show);
+  if (text === undefined) {
+    text = [show.title, show.originalTitle, show.englishTitle].map(normalize).join('\n');
+    searchable.set(show, text);
+  }
+  return text;
 }
 
 export function filterShows(shows, f = {}) {
   const query = normalize(f.query);
   return shows.filter((s) => {
-    if (query && ![s.title, s.originalTitle, s.englishTitle].some((t) => normalize(t).includes(query))) return false;
+    if (query && !titles(s).includes(query)) return false;
+    if (f.type && isMovie(s) !== (f.type === 'movie')) return false;
     if (f.platform && !s.platforms?.includes(f.platform) && !s.unconfirmed?.includes(f.platform)) return false;
     if (f.genre && !s.genres?.includes(f.genre)) return false;
     if (f.country && s.country !== f.country) return false;
@@ -98,9 +139,13 @@ export function filterShows(shows, f = {}) {
   });
 }
 
+// Um comparador só: criar um a cada comparação é muito mais lento em listas grandes.
+const collator = new Intl.Collator('pt-BR');
+
 export function sortShows(shows, order = 'recent') {
-  const byTitle = (a, b) => a.title.localeCompare(b.title, 'pt-BR');
-  return [...shows].sort(order === 'title' ? byTitle : (a, b) => (b.year || 0) - (a.year || 0) || byTitle(a, b));
+  const byTitle = (a, b) => collator.compare(a.title, b.title);
+  const by = (field) => (a, b) => (b[field] || 0) - (a[field] || 0) || byTitle(a, b);
+  return [...shows].sort(order === 'title' ? byTitle : by(order === 'popular' ? 'popularity' : 'year'));
 }
 
 export function isNew(show, now = new Date(), days = 30) {

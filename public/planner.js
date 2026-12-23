@@ -1,7 +1,8 @@
 // Planejador de maratona: funções puras, usadas pela tela e pelos testes.
-import { byStreaming } from './lib.js';
+import { byStreaming, isMovie } from './lib.js';
 
 export const DEFAULT_RUNTIME = 60; // minutos, quando a duração é desconhecida
+export const MOVIE_RUNTIME = 120;
 
 export function parseMarathon(saved) {
   const p = saved && typeof saved === 'object' ? saved : {};
@@ -58,6 +59,11 @@ export function buildQueue({ shows = [], wishlist = {}, watched = {}, diary = {}
     if (watched[id]) continue;
     const show = { ...(byId.get(id) ?? copy ?? {}), id };
     if (!byStreaming([show], streamings).length) continue;
+    if (isMovie(show)) {
+      const runtime = Math.round(show.runtime > 0 ? show.runtime : 0);
+      queue.push({ id, title: show.title ?? id, movie: true, watching, known: true, left: [{ date: null }], minutes: runtime || MOVIE_RUNTIME, estimated: !runtime });
+      continue;
+    }
     // Temporadas e duração vêm do catálogo; episodes.json só traz as datas.
     const info = { ...episodes[id], seasons: show.seasons ?? episodes[id]?.seasons };
     const left = remaining(info, diary[id]?.episodes ?? {});
@@ -69,7 +75,8 @@ export function buildQueue({ shows = [], wishlist = {}, watched = {}, diary = {}
   return queue;
 }
 
-// Monta os próximos 7 dias, só com episódios inteiros, terminando uma série antes da próxima.
+// Monta os próximos 7 dias, só com episódios e filmes inteiros, terminando uma série antes da próxima.
+// Filme que não cabe no dia espera um dia maior sem travar a fila.
 export function planWeek(queue, minutes, today = new Date()) {
   const longest = Math.max(0, ...minutes);
   const usable = queue.filter((s) => s.known && s.minutes <= longest);
@@ -85,14 +92,14 @@ export function planWeek(queue, minutes, today = new Date()) {
       while (index < show.left.length && show.minutes <= free) {
         const ep = show.left[index];
         if (ep.date && ep.date > date) break;
-        items.push({ id: show.id, title: show.title, season: ep.season, episode: ep.episode, minutes: show.minutes, estimated: show.estimated });
+        items.push({ id: show.id, title: show.title, ...(show.movie ? { movie: true } : { season: ep.season, episode: ep.episode }), minutes: show.minutes, estimated: show.estimated });
         free -= show.minutes;
         index++;
       }
       next.set(show.id, index);
       const pending = show.left[index];
       // Episódio que não coube hoje: não pula para outra série mais curta.
-      if (pending && !(pending.date && pending.date > date)) break;
+      if (pending && !show.movie && !(pending.date && pending.date > date)) break;
     }
     days.push({ date, weekday: day.getDay(), items });
   }

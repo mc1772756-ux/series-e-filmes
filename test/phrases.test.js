@@ -20,16 +20,20 @@ test('o gênero mais específico define o tema', () => {
 });
 
 test('usa a série em andamento e, sem ela, a última assistida', () => {
-  const show = (title) => ({ show: { title } });
+  const show = (title, country = 'KR') => ({ show: { title, country } });
   const seen = (title, updatedAt) => ({ ...show(title), updatedAt, episodes: { '1x1': {} } });
   assert.equal(currentSeries({}, {}), null);
   assert.equal(currentSeries({}, { a: show('A'), b: show('B') }).title, 'B');
   assert.equal(currentSeries({}, { a: { ...show('A'), at: '2026-12-01' }, b: show('B') }).title, 'A');
-  assert.equal(currentSeries({}, { a: show('A') }, [{ id: 'a', title: 'Corrigida' }]).title, 'Corrigida');
+  assert.equal(currentSeries({}, { a: show('A') }, [{ id: 'a', title: 'Corrigida', country: 'KR' }]).title, 'Corrigida');
   const diary = { c: seen('C', '2026-12-02'), d: seen('D', '2026-12-01') };
   assert.equal(currentSeries(diary, { a: show('A') }).title, 'C');
   // Série já marcada como assistida não está mais em andamento.
   assert.equal(currentSeries(diary, { c: show('C') }).title, 'D');
+  // Título em idioma sem frases não muda a frase.
+  const mixed = { a: { ...show('A'), at: '2026-12-01' }, e: { ...show('E', 'US'), at: '2026-12-05' } };
+  assert.equal(currentSeries({}, mixed).title, 'A');
+  assert.equal(currentSeries({}, { e: show('E', 'US') }), null);
 });
 
 test('uma frase por dia, no idioma da série, sem repetir no ciclo', () => {

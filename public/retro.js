@@ -1,11 +1,15 @@
 // Retrospectiva do ano: só contas, sem tela. Usada pelo app e pelos testes.
-import { COUNTRIES, genreLabel } from './lib.js';
+import { genreLabel, isMovie } from './lib.js';
+import { countryName } from './details.js';
 
 // Antes da retrospectiva o app não guardava a data: o que já estava em "Assistidas" conta em 2026.
 export const UNDATED_YEAR = 2026;
 // Usados quando o catálogo ainda não informa a duração da série.
 const EPISODES = 16;
 const MINUTES = 60;
+const MOVIE_MINUTES = 120;
+// Países cujas séries são chamadas de dorama.
+const DORAMA = ['KR', 'JP', 'CN', 'TW', 'TH'];
 
 // Só texto é data: números e outros valores de um arquivo alterado não contam como 1970.
 const yearOf = (iso) => {
@@ -27,6 +31,7 @@ export function retroYears(watched, diary = {}) {
 // Minutos de uma série no ano. null quando nada dela foi visto no ano.
 function minutesInYear(show, w, episodes, year) {
   const runtime = positive(show.runtime);
+  if (isMovie(show)) return w && watchedYear(w) === year ? runtime ?? MOVIE_MINUTES : null;
   const total = (list) => list.reduce((sum, e) => sum + (positive(e.min) ?? runtime ?? MINUTES), 0);
   const inYear = episodes.filter((e) => yearOf(e.at) === year);
   if (!w || watchedYear(w) !== year) return inYear.length ? total(inYear) : null;
@@ -64,9 +69,11 @@ export function retrospective({ watched, diary = {}, shows = [], people = null, 
   return {
     year,
     count: list.length,
+    movies: list.filter((s) => isMovie(s.show)).length,
+    onlyDoramas: list.every((s) => !isMovie(s.show) && DORAMA.includes(s.show.country)),
     hours: Math.round(list.reduce((sum, s) => sum + s.minutes, 0) / 60),
     genres: top(list.flatMap((s) => s.show.genres ?? []).map(genreLabel), 5),
-    countries: top(list.map((s) => COUNTRIES[s.show.country]), 5),
+    countries: top(list.map((s) => countryName(s.show.country)), 5),
     actors: top(actors, 5),
     favorites: list.filter((s) => typeof s.score === 'number')
       .sort((a, b) => b.score - a.score || a.show.title.localeCompare(b.show.title, 'pt-BR'))
@@ -74,18 +81,25 @@ export function retrospective({ watched, diary = {}, shows = [], people = null, 
   };
 }
 
-const series = (n) => `${n} ${n === 1 ? 'série' : 'séries'}`;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const series = (n) => plural(n, 'série', 'séries');
+const titles = (n) => plural(n, 'título', 'títulos');
+const summary = ({ count, movies }) => [
+  count > movies && series(count - movies),
+  movies && plural(movies, 'filme', 'filmes'),
+].filter(Boolean).join(' e ');
 
 // O que vai escrito em cada cartão. Cartão sem dados não aparece.
 export function retroCards(r) {
   if (!r.count) return [];
   const ranking = (slug, title, rows, detail) => rows.length
     && { slug, title, rows: rows.map((row) => ({ name: row.name, detail: detail(row) })) };
+  const noun = r.movies ? titles : series;
   return [
-    r.hours > 0 && { slug: 'horas', title: 'Meu ano em doramas', big: String(r.hours), caption: r.hours === 1 ? 'hora, mais ou menos' : 'horas, mais ou menos', footnote: series(r.count) },
-    ranking('generos', 'Meus gêneros', r.genres, (g) => series(g.count)),
-    ranking('paises', 'Meus países', r.countries, (c) => series(c.count)),
-    ranking('atores', 'Quem eu mais vi', r.actors, (a) => series(a.count)),
+    r.hours > 0 && { slug: 'horas', title: r.onlyDoramas ? 'Meu ano em doramas' : 'Meu ano na tela', big: String(r.hours), caption: r.hours === 1 ? 'hora, mais ou menos' : 'horas, mais ou menos', footnote: summary(r) },
+    ranking('generos', 'Meus gêneros', r.genres, (g) => noun(g.count)),
+    ranking('paises', 'Meus países', r.countries, (c) => noun(c.count)),
+    ranking('atores', 'Quem eu mais vi', r.actors, (a) => noun(a.count)),
     ranking('favoritas', 'Minhas favoritas', r.favorites, (f) => `nota ${String(f.score).replace('.', ',')}`),
   ].filter(Boolean);
 }
