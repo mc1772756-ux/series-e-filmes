@@ -203,6 +203,9 @@ function renderPhrase() {
   const box = $('#phrase');
   box.hidden = tab !== 'all';
   const show = currentSeries(diary.get(), watched, allShows());
+  // Quem só viu títulos em outros idiomas não recebe frase; sem nada visto, começa pelo coreano.
+  const started = Object.keys(watched).length || Object.values(diary.get()).some((d) => Object.keys(d.episodes ?? {}).length);
+  if (!show && started) { box.hidden = true; shownPhrase = ''; return; }
   const phrase = dailyPhrase(show);
   const key = [phrase.text, phrase.code, show?.title].join('|');
   // Filtrar a lista não deve apagar o aviso nem recriar o cartão.
@@ -218,7 +221,7 @@ function renderPhrase() {
     el('small', { textContent: phrase.reading }),
     el('p', { textContent: phrase.translation }),
     listen,
-    el('small', { textContent: show ? `Por causa de: ${show.title}` : 'Marque um episódio ou uma série assistida para a frase acompanhar o que você vê.' }),
+    el('small', { textContent: show ? `Por causa de: ${show.title}` : 'Marque um episódio, uma série ou um filme para a frase acompanhar o que você vê.' }),
     status,
   );
 }

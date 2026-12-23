@@ -1,5 +1,6 @@
 // Mapa do universo dorama: um centro por vez, com as ligações em volta.
 import { ROLES, indexPeople, showNeighbors, personNeighbors, ringPositions } from './mapa-lib.js';
+import { loadCredits } from './details.js';
 
 const PAGE = 8;
 const SVG = 'http://www.w3.org/2000/svg';
@@ -39,7 +40,18 @@ export function createMap(state, openShow) {
   let trail = [];
   let page = 0;
 
-  const go = (center) => { trail.push(center); page = 0; draw(); };
+  // O elenco de quem não é dorama é baixado quando o título vai para o centro.
+  async function addCredits(show) {
+    if (!show || people?.shows?.[show.id]) return;
+    people = await loadCredits([show], people);
+    index = indexPeople(people, new Set(byId.keys()));
+  }
+  const go = async (center) => {
+    if (center.type === 'show') await addCredits(byId.get(center.id));
+    trail.push(center);
+    page = 0;
+    draw();
+  };
   const back = () => { trail.pop(); page = 0; draw(); };
   // O "voltar" do Android (ou Esc) desfaz um passo do caminho antes de fechar o mapa.
   dialog.addEventListener('cancel', (event) => {
@@ -133,7 +145,7 @@ export function createMap(state, openShow) {
     byId.set(start.id, byId.get(start.id) ?? start);
     index = indexPeople(people, new Set(byId.keys()));
     trail = [];
-    go({ type: 'show', id: start.id });
+    await go({ type: 'show', id: start.id });
     if (!dialog.open) dialog.showModal();
   };
 }
