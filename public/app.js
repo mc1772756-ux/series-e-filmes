@@ -13,6 +13,7 @@ import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
+import { paintGuide, reaction, tabLine } from './webtoon.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -178,6 +179,13 @@ function paintBadge() {
   (news ? navigator.setAppBadge?.(news) : navigator.clearAppBadge?.())?.catch(() => {});
 }
 
+function paintTopGuide() {
+  if (prefs.style !== 'webtoon') return;
+  const mood = tab === 'watched' || tab === 'diary' ? 'love' : 'happy';
+  const counts = { news: diary.newCount(), watched: Object.keys(watched).length, wished: Object.keys(wishlist).length };
+  paintGuide($('#guide'), { mood, text: tabLine(tab, counts) });
+}
+
 let shownPhrase = '';
 // Os celulares carregam a lista de vozes aos poucos: pede logo para estar pronta no toque.
 window.speechSynthesis?.getVoices();
@@ -225,6 +233,7 @@ function renderPhrase() {
 
 function render() {
   paintBadge();
+  paintTopGuide();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -376,6 +385,11 @@ function openDetail(show) {
   const status = el('p', { className: 'status', role: 'status' });
   const score = el('input', { inputMode: 'decimal', value: w?.score ?? '', placeholder: '0 a 10' });
   const ratings = el('p', { textContent: ratingsText(show, w) });
+  // No webtoon, a Pipoca reage à nota enquanto ela é digitada.
+  const guide = el('div', { className: 'guide' });
+  const react = () => paintGuide(guide, reaction(parseScore(score.value)));
+  score.oninput = react;
+  react();
 
   const saveWatched = el('button', { type: 'button', textContent: w ? 'Salvar nota' : 'Marcar como assistida' });
   saveWatched.dataset.sound = 'none';
@@ -434,6 +448,7 @@ function openDetail(show) {
   const link = (href, textContent) => el('a', { href, textContent, target: '_blank', rel: 'noopener', className: 'button' });
 
   dialog.replaceChildren(
+    guide,
     el('h2', { textContent: show.title }),
     el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
     el('p', { textContent: (show.genres ?? []).map(genreLabel).join(', ') }),
@@ -653,6 +668,7 @@ function applyLook() {
   root.dataset.mode = prefs.mode;
   root.dataset.style = prefs.style;
   root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
+  paintTopGuide();
   $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
 }
 

@@ -41,7 +41,7 @@ export const BUBBLES = {
 };
 
 // Estilos visuais; o primeiro é o padrão.
-export const STYLES = ['cartoes', 'vitrine', 'romantico'];
+export const STYLES = ['cartoes', 'vitrine', 'romantico', 'webtoon'];
 
 export function parsePrefs(saved) {
   const p = saved && typeof saved === 'object' ? saved : {};
