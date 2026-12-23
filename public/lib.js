@@ -14,6 +14,41 @@ export function installSteps(userAgent, touchPoints = 0) {
     'Escolha "Instalar app" ou "Adicionar à tela inicial".', 'Confirme em "Instalar".'];
 }
 
+// Dez cores base: [tom para o modo escuro, tom para o modo claro].
+export const COLORS = {
+  'Rosa': ['#ff7aa8', '#b8275f'], 'Vermelho': ['#ff7b72', '#b3261e'], 'Laranja': ['#ffa257', '#9a4a00'],
+  'Amarelo': ['#f2cc4d', '#765a00'], 'Verde': ['#6fd68a', '#1b6e37'], 'Turquesa': ['#4fd6c8', '#006b62'],
+  'Azul': ['#6fb1ff', '#1a5fb4'], 'Anil': ['#9fa8ff', '#3f46b8'], 'Roxo': ['#c79bff', '#6f35b0'],
+  'Cinza': ['#c3c7cf', '#4a505c'],
+};
+
+export function parsePrefs(saved) {
+  const p = saved && typeof saved === 'object' ? saved : {};
+  return {
+    mode: p.mode === 'light' ? 'light' : 'dark',
+    color: Object.prototype.hasOwnProperty.call(COLORS, p.color) ? p.color : 'Rosa',
+    sound: p.sound !== false,
+    streamings: Array.isArray(p.streamings) ? p.streamings.filter((s) => Object.prototype.hasOwnProperty.call(PLATFORMS, s)) : [],
+  };
+}
+
+// Nenhum streaming marcado significa todos. Série sem plataforma informada continua visível.
+export function byStreaming(shows, mine = []) {
+  if (!mine.length) return shows;
+  return shows.filter((s) => {
+    const all = [...(s.platforms ?? []), ...(s.unconfirmed ?? [])];
+    return !all.length || all.some((p) => mine.includes(p));
+  });
+}
+
+// Busca no Spotify: abre o aplicativo ou o site, sem login neste app nem chave.
+export function spotifyLinks(show) {
+  // O título em inglês é o mais usado nos álbuns de trilha.
+  const name = show.englishTitle || show.title;
+  const search = (query, kind) => `https://open.spotify.com/search/${encodeURIComponent(query)}/${kind}`;
+  return { soundtrack: search(`${name} OST`, 'albums'), playlists: search(name, 'playlists') };
+}
+
 export function normalize(text) {
   return String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
@@ -81,8 +116,12 @@ export function parseBackup(text) {
   // Uma série incluída à mão precisa de nome; uma correção pode mudar só outros campos.
   const customOk = Object.entries(data.custom)
     .every(([id, c]) => isShow(c) && (!id.startsWith('manual-') || isText(c.title)));
-  if (!watchedOk || !customOk) throw invalid;
-  return { watched: data.watched, custom: data.custom };
+  // Backups antigos não têm a lista "Quero ver".
+  const wishlist = data.wishlist ?? {};
+  const wishlistOk = isObject(wishlist) && Object.values(wishlist)
+    .every((w) => isObject(w) && isShow(w.show) && isText(w.show.title));
+  if (!watchedOk || !customOk || !wishlistOk) throw invalid;
+  return { watched: data.watched, custom: data.custom, wishlist };
 }
 
 // Guarda só o que difere do catálogo, para o resto continuar sendo atualizado.

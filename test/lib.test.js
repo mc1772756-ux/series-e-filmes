@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, parsePrefs, byStreaming, spotifyLinks } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -46,7 +46,7 @@ test('backup inválido é recusado', () => {
   for (const bad of ['x', '{}', '{"watched":{"a":1},"custom":{}}', '{"watched":{"a":{}},"custom":{}}']) {
     assert.throws(() => parseBackup(bad), /backup válido/);
   }
-  assert.deepEqual(parseBackup('{"watched":{},"custom":{}}'), { watched: {}, custom: {} });
+  assert.deepEqual(parseBackup('{"watched":{},"custom":{}}'), { watched: {}, custom: {}, wishlist: {} });
 });
 
 test('backup com campos de tipo errado é recusado', () => {
@@ -66,4 +66,26 @@ test('passo a passo certo para iPhone, iPad e Android', () => {
   assert.match(installSteps('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)')[0], /Safari/);
   assert.match(installSteps('Mozilla/5.0 (Macintosh)', 5)[0], /Safari/);
   assert.match(installSteps('Mozilla/5.0 (Linux; Android 15)', 5)[0], /Chrome/);
+});
+
+test('preferências inválidas voltam ao padrão e há dez cores', () => {
+  assert.equal(Object.keys(COLORS).length, 10);
+  assert.deepEqual(parsePrefs({ color: 'toString', mode: 'x', streamings: ['netflix', 'hbo'] }),
+    { mode: 'dark', color: 'Rosa', sound: true, streamings: ['netflix'] });
+});
+
+test('filtra pelos streamings assinados', () => {
+  assert.deepEqual(ids(byStreaming(shows, [])), ['a', 'b']);
+  assert.deepEqual(ids(byStreaming(shows, ['netflix', 'prime'])), ['a']);
+  assert.deepEqual(ids(byStreaming([{ id: 'm', platforms: [], unconfirmed: [] }], ['prime'])), ['m']);
+});
+
+test('backup com lista quero ver inválida é recusado', () => {
+  assert.throws(() => parseBackup('{"watched":{},"custom":{},"wishlist":{"a":{}}}'), /backup válido/);
+});
+
+test('links do Spotify usam o título em inglês e escapam o texto', () => {
+  const links = spotifyLinks({ title: 'Pousando no Amor', englishTitle: 'Crash Landing on You' });
+  assert.equal(links.soundtrack, 'https://open.spotify.com/search/Crash%20Landing%20on%20You%20OST/albums');
+  assert.equal(spotifyLinks({ title: 'A/B?' }).playlists, 'https://open.spotify.com/search/A%2FB%3F/playlists');
 });

@@ -1,6 +1,7 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
   parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
+  COLORS, parsePrefs, byStreaming, spotifyLinks,
 } from './lib.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -25,6 +26,8 @@ const save = (key, value) => {
 let catalog = { updatedAt: null, shows: [] };
 let watched = load('watched', {});
 let custom = load('custom', {});
+let wishlist = load('wishlist', {});
+let prefs = parsePrefs(load('prefs', {}));
 let tab = 'all';
 let limit = PAGE;
 
@@ -39,10 +42,10 @@ const allShows = () => mergeCatalog(catalog.shows, custom);
 
 function currentShows() {
   const shows = allShows();
-  if (tab !== 'watched') return shows;
+  if (tab === 'all') return byStreaming(shows, prefs.streamings);
   const byId = new Map(shows.map((s) => [s.id, s]));
-  // Uma série assistida continua na lista mesmo se sair do catálogo.
-  return Object.entries(watched).map(([id, w]) => byId.get(id) ?? { ...w.show, id });
+  // Uma série salva continua na lista mesmo se sair do catálogo.
+  return Object.entries(tab === 'wishlist' ? wishlist : watched).map(([id, w]) => byId.get(id) ?? { ...w.show, id });
 }
 
 function fillSelect(select, label, entries) {
@@ -55,7 +58,9 @@ function fillFilters() {
   const shows = allShows();
   const genres = [...new Set(shows.flatMap((s) => s.genres ?? []))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const years = [...new Set(shows.map((s) => s.year).filter(Boolean))].sort((a, b) => b - a);
-  fillSelect($('#platform'), 'Todas as plataformas', Object.entries(PLATFORMS));
+  const mine = tab === 'all' && prefs.streamings.length;
+  fillSelect($('#platform'), mine ? 'Meus streamings' : 'Todas as plataformas',
+    Object.entries(PLATFORMS).filter(([id]) => !mine || prefs.streamings.includes(id)));
   fillSelect($('#genre'), 'Todos os gêneros', genres.map((g) => [g, g]));
   fillSelect($('#country'), 'Todos os países', Object.entries(COUNTRIES));
   fillSelect($('#year'), 'Todos os anos', years.map((y) => [y, String(y)]));
@@ -88,6 +93,7 @@ function card(show) {
       isNew(show) && el('em', { textContent: ' Novo' }),
       el('small', { textContent: [show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
       el('small', { textContent: platformText(show) }),
+      wishlist[show.id] && el('small', { className: 'mine', textContent: '★ Quero ver' }),
       w && el('small', { className: 'mine', textContent: [
         '✓ Assistida',
         w.score !== null && w.score !== undefined && `minha nota ${w.score}`,
@@ -117,6 +123,8 @@ function render() {
   $('#empty').hidden = found.length > 0;
   $('#empty').textContent = tab === 'watched' && !Object.keys(watched).length
     ? 'Você ainda não marcou nenhuma série como assistida.'
+    : tab === 'wishlist' && !Object.keys(wishlist).length
+    ? 'Sua lista está vazia. Abra uma série e toque em "Quero ver".'
     : catalog.shows.length ? 'Nenhuma série com esses filtros.'
     : 'O catálogo ainda não foi baixado. Conecte à internet e abra o app de novo, ou adicione uma série.';
 }
@@ -150,6 +158,9 @@ function openDetail(show) {
     if (value === undefined) { status.textContent = 'A nota deve ser um número de 0 a 10.'; return; }
     watched[show.id] = { ...watched[show.id], score: value, show };
     const saved = save('watched', watched);
+    // Depois de assistida, sai da lista "Quero ver".
+    if (saved && wishlist[show.id]) { delete wishlist[show.id]; save('wishlist', wishlist); }
+    wish.hidden = true;
     render();
     status.textContent = saved ? 'Salvo.' : 'Não foi salvo.';
     saveWatched.textContent = 'Salvar nota';
@@ -171,21 +182,35 @@ function openDetail(show) {
   };
   const refresh = el('button', { type: 'button', textContent: 'Buscar notas IMDb/Rotten', onclick: update });
 
+  const wishText = () => (wishlist[show.id] ? 'Tirar do "Quero ver"' : 'Quero ver');
+  const wish = el('button', { type: 'button', textContent: wishText(), hidden: Boolean(w) && !wishlist[show.id] });
+  wish.onclick = () => {
+    if (wishlist[show.id]) delete wishlist[show.id];
+    else wishlist[show.id] = { show, addedAt: new Date().toISOString() };
+    save('wishlist', wishlist);
+    wish.textContent = wishText();
+    render();
+  };
+
   const remove = el('button', { type: 'button', textContent: 'Tirar das assistidas', hidden: !w });
   remove.onclick = () => {
     if (!confirm('Tirar das assistidas e apagar sua nota?')) return;
     delete watched[show.id]; save('watched', watched); dialog.close(); render();
   };
 
+  const spotify = spotifyLinks(show);
+  const link = (href, textContent) => el('a', { href, textContent, target: '_blank', rel: 'noopener', className: 'button' });
+
   dialog.replaceChildren(
     el('h2', { textContent: show.title }),
     el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
     el('p', { textContent: (show.genres ?? []).join(', ') }),
     el('p', { textContent: platformText(show) }),
+    el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
     field('Minha nota', score),
     ratings,
     status,
-    saveWatched, refresh, remove,
+    saveWatched, wish, refresh, remove,
     el('button', { type: 'button', textContent: 'Corrigir dados', onclick: () => openEditor(show) }),
     el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
   );
@@ -221,6 +246,8 @@ function openEditor(show) {
         if (!confirm('Excluir esta série e a sua nota?')) return;
         delete custom[show.id];
         delete watched[show.id];
+        delete wishlist[show.id];
+        save('wishlist', wishlist);
         save('custom', custom);
         save('watched', watched);
         changed();
@@ -253,6 +280,7 @@ function openEditor(show) {
       save('custom', custom);
     }
     if (watched[id]) { watched[id].show = { ...watched[id].show, ...edited }; save('watched', watched); }
+    if (wishlist[id]) { wishlist[id].show = { ...wishlist[id].show, ...edited }; save('wishlist', wishlist); }
     changed();
     dialog.close();
   };
@@ -294,7 +322,7 @@ for (const button of document.querySelectorAll('nav button')) {
     tab = button.dataset.tab;
     limit = PAGE;
     for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b === button);
-    render();
+    changed();
   };
 }
 for (const id of ['query', 'platform', 'genre', 'country', 'year', 'order']) {
@@ -307,7 +335,7 @@ $('#omdb-key').value = load('omdbKey', '');
 $('#omdb-key').onchange = (e) => save('omdbKey', e.target.value.trim());
 
 $('#export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom })], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist })], { type: 'application/json' }));
   el('a', { href: url, download: 'doramas-backup.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
@@ -317,13 +345,16 @@ $('#import').onchange = async (e) => {
   try {
     const data = parseBackup(await file.text());
     const repeated = Object.keys(data.watched).some((id) => id in watched)
-      || Object.keys(data.custom).some((id) => id in custom);
+      || Object.keys(data.custom).some((id) => id in custom)
+      || Object.keys(data.wishlist).some((id) => id in wishlist);
     if (repeated && !confirm('O backup tem séries que já estão neste aparelho. Substituir pelos dados do backup?')) {
       e.target.value = '';
       return;
     }
     watched = { ...watched, ...data.watched };
     custom = { ...custom, ...data.custom };
+    wishlist = { ...wishlist, ...data.wishlist };
+    save('wishlist', wishlist);
     save('watched', watched);
     save('custom', custom);
     changed();
@@ -333,6 +364,61 @@ $('#import').onchange = async (e) => {
   }
   e.target.value = '';
 };
+
+function applyLook() {
+  const light = prefs.mode === 'light';
+  const root = document.documentElement;
+  root.dataset.mode = prefs.mode;
+  root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
+  $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
+}
+
+function savePrefs() { save('prefs', prefs); applyLook(); }
+
+let audio = null;
+// Clique curto gerado no próprio aparelho, sem arquivo de som.
+function beep() {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!prefs.sound || !Context) return;
+  audio ??= new Context();
+  audio.resume?.();
+  const tone = audio.createOscillator();
+  const volume = audio.createGain();
+  tone.frequency.value = 660;
+  volume.gain.setValueAtTime(0.08, audio.currentTime);
+  volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.07);
+  tone.connect(volume).connect(audio.destination);
+  tone.start();
+  tone.stop(audio.currentTime + 0.08);
+}
+document.addEventListener('click', (e) => { if (e.target.closest('button')) beep(); }, true);
+
+$('#sound').checked = prefs.sound;
+$('#sound').onchange = (e) => { prefs.sound = e.target.checked; savePrefs(); beep(); };
+for (const input of document.querySelectorAll('input[name=mode]')) {
+  input.checked = input.value === prefs.mode;
+  input.onchange = () => { prefs.mode = input.value; savePrefs(); paintColors(); };
+}
+function paintColors() {
+  $('#colors').replaceChildren(...Object.entries(COLORS).map(([name, shades]) => {
+    const button = el('button', { type: 'button', title: name, className: name === prefs.color ? 'on' : '' });
+    button.setAttribute('aria-label', name);
+    button.setAttribute('aria-pressed', String(name === prefs.color));
+    button.style.background = shades[prefs.mode === 'light' ? 1 : 0];
+    button.onclick = () => { prefs.color = name; savePrefs(); paintColors(); };
+    return button;
+  }));
+}
+$('#streamings').append(...Object.entries(PLATFORMS).map(([value, name]) => {
+  const box = el('input', { type: 'checkbox', value, checked: prefs.streamings.includes(value) });
+  box.onchange = () => {
+    prefs.streamings = [...document.querySelectorAll('#streamings input:checked')].map((i) => i.value);
+    savePrefs();
+  };
+  return el('label', { className: 'check' }, box, name);
+}));
+applyLook();
+paintColors();
 
 async function loadCatalog() {
   try {
