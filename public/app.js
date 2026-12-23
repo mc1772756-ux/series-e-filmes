@@ -1,7 +1,7 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
   BUBBLES, parseScore, ratingsFromOmdb, omdbError, parseBackup, correctionFor, installSteps,
-  COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey,
+  COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey, cleanDismissed,
 } from './lib.js';
 import { createMap } from './mapa.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
@@ -39,7 +39,7 @@ let creditsFor = null; // data do catálogo para o qual o elenco foi baixado
 let watched = load('watched', {});
 let custom = load('custom', {});
 let wishlist = load('wishlist', {});
-let dismissed = load('dismissed', {});
+let dismissed = cleanDismissed(load('dismissed', {}));
 let prefs = parsePrefs(load('prefs', {}));
 let tab = 'all';
 let limit = PAGE;
@@ -146,7 +146,7 @@ function card(show, reasons = []) {
 }
 
 function dismiss(show) {
-  dismissed = { ...dismissed, [show.id]: { title: show.title, at: new Date().toISOString() } };
+  dismissed = { ...dismissed, [show.id]: { title: show.title || show.id, at: new Date().toISOString() } };
   if (save('dismissed', dismissed)) play('remove');
   render();
 }
@@ -155,7 +155,7 @@ function dismiss(show) {
 function paintDismissed() {
   const titles = new Map(allShows().map((s) => [s.id, s.title]));
   const items = Object.entries(dismissed)
-    .map(([id, d]) => [id, titles.get(id) ?? d?.title ?? id])
+    .map(([id, d]) => [id, String(titles.get(id) ?? d.title)])
     .sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
   $('#dismissed-empty').hidden = items.length > 0;
   $('#dismissed').replaceChildren(...items.map(([id, title]) => {

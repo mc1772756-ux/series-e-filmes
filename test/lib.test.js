@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, omdbError, parseBackup, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, omdbError, parseBackup, cleanDismissed, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -125,7 +125,9 @@ test('backup guarda o "Não me interessa" e aceita backups sem ele', () => {
   assert.deepEqual(parseBackup(JSON.stringify(base)).dismissed, {});
   const dismissed = { 'tmdb-1': { title: 'A' } };
   assert.deepEqual(parseBackup(JSON.stringify({ ...base, dismissed })).dismissed, dismissed);
-  for (const bad of [[], { x: null }, { x: {} }]) {
-    assert.throws(() => parseBackup(JSON.stringify({ ...base, dismissed: bad })));
+  // Dado estragado é ignorado ou ganha o código como nome, sem recusar o resto do backup.
+  for (const bad of [null, [], 'texto', { x: null }]) {
+    assert.deepEqual(parseBackup(JSON.stringify({ ...base, dismissed: bad })).dismissed, {});
   }
+  assert.deepEqual(cleanDismissed({ x: {}, y: { title: 5 } }), { x: { title: 'x' }, y: { title: 'y' } });
 });

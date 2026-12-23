@@ -143,6 +143,13 @@ const isShow = (v) => isObject(v) && [v.genres, v.platforms, v.unconfirmed].ever
   && (v.title === undefined || isText(v.title));
 const isScore = (v) => v === null || v === undefined || (typeof v === 'number' && v >= 0 && v <= 10);
 
+// Séries marcadas com "Não me interessa". Entrada estragada é ignorada: não vale perder o backup por ela.
+export function cleanDismissed(saved) {
+  if (!isObject(saved)) return {};
+  return Object.fromEntries(Object.entries(saved).filter(([, d]) => isObject(d))
+    .map(([id, d]) => [id, { ...d, title: isText(d.title) ? d.title : id }]));
+}
+
 export function parseBackup(text) {
   const invalid = new Error('O arquivo não é um backup válido.');
   let data;
@@ -157,12 +164,8 @@ export function parseBackup(text) {
   const wishlist = data.wishlist ?? {};
   const wishlistOk = isObject(wishlist) && Object.values(wishlist)
     .every((w) => isObject(w) && isShow(w.show) && isText(w.show.title));
-  // Séries marcadas com "Não me interessa"; também não existiam nos backups antigos.
-  const dismissed = data.dismissed ?? {};
-  const dismissedOk = isObject(dismissed) && Object.values(dismissed)
-    .every((d) => isObject(d) && isText(d.title));
-  if (!watchedOk || !customOk || !wishlistOk || !dismissedOk) throw invalid;
-  return { watched: data.watched, custom: data.custom, wishlist, dismissed };
+  if (!watchedOk || !customOk || !wishlistOk) throw invalid;
+  return { watched: data.watched, custom: data.custom, wishlist, dismissed: cleanDismissed(data.dismissed) };
 }
 
 // Guarda só o que difere do catálogo, para o resto continuar sendo atualizado.
