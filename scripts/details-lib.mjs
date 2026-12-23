@@ -1,4 +1,4 @@
-// Detalhes de cada série no TMDB: temas, temporadas, duração e quem fez.
+// Detalhes de cada título no TMDB: código do IMDb, temas, temporadas, duração e quem fez.
 // É a única coleta desses dados; outras partes do app só leem.
 
 const byEpisodes = (a, b) => (b.total_episode_count ?? 0) - (a.total_episode_count ?? 0);
@@ -43,7 +43,40 @@ export function parseDetails(data) {
   };
 }
 
-// Completa as séries (altera os objetos) e devolve o novo conteúdo de people.json.
+export function parseMovie(data) {
+  const cast = (data.credits?.cast ?? []).slice(0, 12);
+  const crew = data.credits?.crew ?? [];
+  const directors = unique(crew.filter((p) => p.job === 'Director').map((p) => p.id)).slice(0, 6);
+  const writers = unique(crew.filter((p) => p.department === 'Writing').map((p) => p.id)).slice(0, 6);
+  const used = new Set([...cast.map((p) => p.id), ...directors, ...writers]);
+  const people = {};
+  for (const p of [...cast, ...crew]) {
+    if (used.has(p.id) && p.name) people[p.id] = { name: p.name, photo: p.profile_path ?? null };
+  }
+  return {
+    show: {
+      themes: (data.keywords?.keywords ?? []).map((k) => k.name).slice(0, 15),
+      runtime: data.runtime || null,
+    },
+    credits: { cast: cast.map((p) => p.id), directors, writers },
+    people,
+  };
+}
+
+async function details(get, show) {
+  const movie = show.type === 'movie';
+  const data = await get(`/${movie ? 'movie' : 'tv'}/${show.tmdbId}`, {
+    language: 'en-US', append_to_response: `${movie ? 'credits' : 'aggregate_credits'},keywords,external_ids`,
+  });
+  const found = movie ? parseMovie(data) : parseDetails(data);
+  // Fora dos doramas a lista é grande: menos temas por título para o celular.
+  if (!show.dorama) found.show.themes = found.show.themes.slice(0, 8);
+  found.show.imdbId = data.external_ids?.imdb_id || data.imdb_id || show.imdbId || null;
+  found.show.country = show.country ?? data.origin_country?.[0] ?? data.production_countries?.[0]?.iso_3166_1 ?? null;
+  return found;
+}
+
+// Completa os títulos (altera os objetos) e devolve o novo elenco: { people, shows }.
 export async function addDetails(get, shows, previous = { people: {}, shows: {} }, now = new Date()) {
   const recent = now.getUTCFullYear() - 1;
   const people = { ...previous.people };
@@ -51,15 +84,13 @@ export async function addDetails(get, shows, previous = { people: {}, shows: {} 
   for (const show of shows) {
     if (previous.shows?.[show.id]) credits[show.id] = previous.shows[show.id];
   }
-  // Série nova, ou recente que ainda pode ganhar episódios e elenco.
-  const pending = shows.filter((s) => !credits[s.id] || !s.seasons || s.year >= recent);
+  // Título novo, ou recente que ainda pode ganhar episódios e elenco.
+  const pending = shows.filter((s) => !credits[s.id] || (s.type !== 'movie' && !s.seasons) || s.year >= recent);
   let failed = 0;
-  for (let i = 0; i < pending.length; i += 10) {
-    await Promise.all(pending.slice(i, i + 10).map(async (show) => {
+  for (let i = 0; i < pending.length; i += 16) {
+    await Promise.all(pending.slice(i, i + 16).map(async (show) => {
       try {
-        const found = parseDetails(await get(`/tv/${show.tmdbId}`, {
-          language: 'en-US', append_to_response: 'aggregate_credits,keywords',
-        }));
+        const found = await details(get, show);
         Object.assign(show, found.show);
         credits[show.id] = found.credits;
         Object.assign(people, found.people);

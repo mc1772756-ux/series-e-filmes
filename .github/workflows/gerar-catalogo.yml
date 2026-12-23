@@ -1,0 +1,34 @@
+# Só para o branch da expansão: monta o catálogo ampliado sem publicar nada.
+# Apagar este arquivo quando o branch for para a main.
+name: Gerar catálogo de teste
+
+on:
+  push:
+    branches: [expansao-catalogo]
+    paths: [.github/gerar-catalogo]
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Gerar
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          node scripts/update-catalog.mjs
+          node scripts/update-episodes.mjs
+      - name: Salvar no branch
+        run: |
+          git add public/data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Gera o catálogo ampliado"
+          git pull --rebase
+          git push

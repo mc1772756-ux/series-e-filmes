@@ -36,7 +36,7 @@ e, só em séries, `seasons, episodes`.
 - `country`: código ISO de 2 letras **de qualquer país** (ou `null`). A tela não pode supor que é um dos 5 asiáticos.
 - `runtime`: minutos (do filme, ou de um episódio).
 - `popularity`: número inteiro do TMDB, maior = mais popular.
-- `themes`: até 8, em inglês.
+- `themes`: em inglês, até 15 nos doramas e 8 nos demais.
 - `imdbId`, `imdb`, `rt`, `ratingsAt`: como hoje. A atualização do catálogo preserva as notas.
 
 ## Detalhes (baixados só ao abrir um título)
@@ -47,6 +47,12 @@ e, só em séries, `seasons, episodes`.
 { "shows": { "tmdb-m550": { "o": "sinopse", "cast": [287], "directors": [7467], "writers": [7468] } },
   "people": { "287": { "name": "Brad Pitt", "photo": "/x.jpg" } } }
 ```
+
+Offline: o pedido é guardar o máximo no celular. O `sw.js` deve guardar os três arquivos de lista
+e, sem travar a instalação, os 128 de detalhes. Capas: só as das listas do usuário e as já vistas,
+com um botão em Ajustes para baixar todas.
+
+Plataformas: `netflix, prime, disney, viki, globoplay`.
 
 ## Outros arquivos
 
