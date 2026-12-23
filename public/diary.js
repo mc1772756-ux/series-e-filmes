@@ -8,7 +8,7 @@ const shortDate = (day) => new Date(day + 'T12:00:00').toLocaleDateString('pt-BR
 const longDate = (day) => new Date(day + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 const label = (season, episode) => `T${season} E${episode}`;
 
-export function createDiary({ el, load, save, play, poster, shows, open, changed }) {
+export function createDiary({ el, load, save, play, poster, shows, open, changed, note = () => '' }) {
   let diary = load('diary', {});
   let dates = {};
 
@@ -164,6 +164,7 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
           el('strong', { textContent: show.title }),
           news.has(id) && el('em', { textContent: ' Episódio novo' }),
           el('small', { className: 'mine', textContent: summary(id) }),
+          note(show) && el('small', { textContent: note(show) }),
           el('small', { textContent: pending.length
             ? `${pending.length} ${pending.length === 1 ? 'episódio' : 'episódios'} para ver · próximo ${label(...next)}`
             : lastAired(info, today) ? 'Em dia' : 'Sem datas de episódios' }),

@@ -109,6 +109,8 @@ async function cacheAlways(request) {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
+  // Downloads para uso sem internet guardam a própria cópia.
+  if (event.request.headers.has('x-direto') || (url.hostname === 'image.tmdb.org' && event.request.cache === 'no-store')) return;
   if (url.origin === self.location.origin) event.respondWith(networkFirst(event));
   else if (url.hostname === 'image.tmdb.org') event.respondWith(cacheFirst(event.request));
   else if (url.hostname === 'cdn.jsdelivr.net') event.respondWith(cacheAlways(event.request));

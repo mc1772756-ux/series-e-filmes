@@ -14,7 +14,7 @@ import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
-import { saveData, keepCovers, formatBytes, coverUrl, KEPT } from './offline.js';
+import { saveData, keepCovers, pruneCovers, formatBytes, coverUrl, DATA_FILES, KEPT, BROWSED } from './offline.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -64,6 +64,10 @@ function forget() { merged = null; listed = { key: null, list: [] }; filled = nu
 // O que o Catálogo e o Para você mostram: os streamings marcados e o modo escolhido em Ajustes.
 const visible = () => byMode(byStreaming(allShows(), prefs.streamings), prefs.doramaOnly);
 
+// Só dá para dizer que um título saiu quando as três listas chegaram.
+let known = null;
+const gone = (show) => Boolean(known) && !show.id.startsWith('manual-') && !known.has(show.id);
+
 function catalogList(order) {
   const key = [order, prefs.doramaOnly, ...prefs.streamings].join('|');
   if (key !== listed.key) listed = { key, list: sortShows(visible(), order) };
@@ -72,6 +76,7 @@ function catalogList(order) {
 
 const diary = createDiary({
   el, load, save, play, poster, shows: allShows,
+  note: (show) => (gone(show) ? platformText(show) : ''),
   open: (show) => openDetail(show),
   changed: () => render(),
 });
@@ -133,6 +138,7 @@ function poster(show) {
 }
 
 function platformText(show) {
+  if (gone(show)) return 'Não está mais nas plataformas';
   return [
     ...(show.platforms ?? []).map((p) => PLATFORMS[p] ?? p),
     ...(show.unconfirmed ?? []).map((p) => `${PLATFORMS[p] ?? p} (não confirmado no Brasil)`),
@@ -414,25 +420,54 @@ function field(label, input) {
 
 const openMap = createMap(() => ({ shows: allShows(), watched, wishlist }), (show) => openDetail(show));
 
-// Sinopse e elenco ficam em arquivos pequenos, baixados só quando o título é aberto.
-async function fillAbout(box, show) {
-  if (!show.tmdbId) return;
+// Sinopse e elenco ficam em arquivos pequenos. Os dos títulos salvos também são copiados
+// para o aparelho, para continuarem lá se o título sair do catálogo.
+const detailsFile = (show) => `data/detalhes/${show.tmdbId % 128}.json`;
+
+function aboutFrom(data, id) {
+  const found = data?.shows?.[id];
+  if (!found) return null;
+  const names = (ids, max) => (ids ?? []).slice(0, max).map((p) => data.people?.[p]?.name).filter(Boolean);
+  return { o: found.o ?? '', cast: names(found.cast, 8), directors: names(found.directors, 3) };
+}
+
+async function fetchDetails(file) {
   try {
-    const res = await fetch(`data/detalhes/${show.tmdbId % 128}.json`, { cache: 'no-cache' });
-    if (!res.ok) return;
-    const data = await res.json();
-    const found = data.shows?.[show.id];
-    if (!found) return;
-    const names = (label, ids, max) => {
-      const list = (ids ?? []).slice(0, max).map((id) => data.people?.[id]?.name).filter(Boolean);
-      return list.length ? el('p', { className: 'small', textContent: `${label}: ${list.join(', ')}` }) : null;
-    };
-    box.replaceChildren(...[
-      found.o && el('p', { textContent: found.o }),
-      names('Elenco', found.cast, 8),
-      names('Direção', found.directors, 3),
-    ].filter(Boolean));
-  } catch { /* sem internet e sem cópia: a janela fica sem a sinopse */ }
+    const res = await fetch(file, { cache: 'no-cache' });
+    return res.ok ? await res.json() : null;
+  } catch { return null; }
+}
+
+async function rememberAbout() {
+  const about = load('about', {});
+  const ids = new Set([watched, wishlist, diary.get()].flatMap(Object.keys));
+  const next = Object.fromEntries(Object.entries(about).filter(([id]) => ids.has(id)));
+  const files = new Map();
+  for (const show of allShows()) {
+    if (!ids.has(show.id) || next[show.id] || !show.tmdbId) continue;
+    const file = detailsFile(show);
+    if (!files.has(file)) files.set(file, []);
+    files.get(file).push(show.id);
+  }
+  for (const [file, wanted] of files) {
+    const data = await fetchDetails(file);
+    for (const id of wanted) {
+      const found = aboutFrom(data, id);
+      if (found) next[id] = found;
+    }
+  }
+  if (JSON.stringify(next) !== JSON.stringify(about)) save('about', next);
+}
+
+async function fillAbout(box, show) {
+  const found = (show.tmdbId && aboutFrom(await fetchDetails(detailsFile(show)), show.id)) || load('about', {})[show.id];
+  if (!found) return;
+  const names = (label, list) => (list?.length ? el('p', { className: 'small', textContent: `${label}: ${list.join(', ')}` }) : null);
+  box.replaceChildren(...[
+    found.o && el('p', { textContent: found.o }),
+    names('Elenco', found.cast),
+    names('Direção', found.directors),
+  ].filter(Boolean));
 }
 
 function openDetail(show) {
@@ -456,6 +491,8 @@ function openDetail(show) {
     wish.hidden = true;
     render();
     if (saved) play('save');
+    keep([show.poster]);
+    rememberAbout();
     status.textContent = saved ? 'Salvo.' : 'Não foi salvo.';
     saveWatched.textContent = 'Salvar nota';
     remove.hidden = false;
@@ -484,6 +521,7 @@ function openDetail(show) {
     if (save('wishlist', wishlist)) play(wishlist[show.id] ? 'save' : 'remove');
     wish.textContent = wishText();
     keep([show.poster]);
+    rememberAbout();
     render();
   };
 
@@ -497,8 +535,6 @@ function openDetail(show) {
   };
 
   const spotify = spotifyLinks(show);
-  // A capa de um título aberto fica guardada.
-  keep([show.poster]);
   const about = el('div', {});
   fillAbout(about, show);
   const link = (href, textContent) => el('a', { href, textContent, target: '_blank', rel: 'noopener', className: 'button' });
@@ -721,7 +757,7 @@ $('#import').onchange = async (e) => {
     let settingsSaved = true;
     if ((look || marathon) && confirm('Trazer também os ajustes do backup (streamings, visual, sons e tempo de maratona)?')) {
       // Backup antigo não diz o modo: fica o deste aparelho.
-      if (look) { prefs = parsePrefs({ doramaOnly: prefs.doramaOnly, ...look }); settingsSaved = savePrefs(); showPrefs(); changeLists(); }
+      if (look) { prefs = parsePrefs({ doramaOnly: prefs.doramaOnly, ...look }); settingsSaved = savePrefs(); showPrefs(); }
       if (marathon) settingsSaved = save('marathon', parseMarathon(marathon)) && settingsSaved;
     }
     changed();
@@ -783,7 +819,6 @@ for (const input of document.querySelectorAll('input[name=content]')) {
   input.onchange = () => {
     prefs.doramaOnly = input.value === 'dorama';
     savePrefs();
-    changeLists();
   };
 }
 for (const input of document.querySelectorAll('input[name=style]')) {
@@ -823,36 +858,33 @@ applyLook();
 applyName();
 showPrefs();
 
-// catalog.json tem os doramas; os outros dois só são usados fora do modo "só doramas".
+// catalog.json tem os doramas. As três são sempre carregadas, também em "só doramas":
+// as listas salvas e a limpeza do que saiu precisam do catálogo inteiro.
 const LISTS = ['catalog.json', 'series.json', 'filmes.json'];
 const lists = {};
-const wantedLists = () => (prefs.doramaOnly ? LISTS.slice(0, 1) : LISTS);
 
 async function loadList(file) {
   try {
     const res = await fetch('data/' + file, { cache: 'no-cache' });
     if (!res.ok) return;
     const next = await res.json();
+    // Arquivo fora do formato é ignorado.
+    if (!Array.isArray(next?.shows)) return;
     // A mesma lista de antes não troca de objeto (nem perde o elenco já juntado).
     if (next.updatedAt !== lists[file]?.updatedAt) lists[file] = next;
   } catch { /* sem internet e sem cópia salva */ }
 }
 
-// Junta as listas do modo atual. Diz se algo mudou.
+// Junta as listas que chegaram. Diz se algo mudou.
 function assemble() {
-  const used = wantedLists().map((file) => lists[file]).filter(Boolean);
+  const used = LISTS.map((file) => lists[file]).filter(Boolean);
   const version = used.map((l) => `${l.updatedAt}:${l.shows.length}`).join('|');
   if (version === catalog.version) return false;
   catalog = { updatedAt: used[0]?.updatedAt ?? null, version, shows: used.flatMap((l) => l.shows) };
   forget();
+  known = used.length === LISTS.length ? new Set(catalog.shows.map((s) => s.id)) : null;
   addCredits(catalog.shows, credits);
   return true;
-}
-
-async function changeLists() {
-  if (assemble()) changed();
-  await Promise.all(wantedLists().filter((file) => !lists[file]).map(loadList));
-  if (assemble()) changed();
 }
 
 // Capas das listas: guardadas sem limite, em segundo plano.
@@ -872,34 +904,35 @@ async function paintSpace() {
     : '';
 }
 
-// Uma vez por catálogo novo (ou por semana, por causa das notas), baixa todos os textos.
+// Baixa todos os textos; depois, só o que mudou.
 let savingData = false;
 async function saveOffline() {
   if (savingData || !window.caches || !catalog.version) return;
-  const done = load('offline', {});
-  const version = lists[LISTS[0]]?.updatedAt;
-  const status = $('#data-status');
-  if (done.version === version && Date.now() - done.at < 7 * 86400000) {
-    status.textContent = 'Dados guardados para uso sem internet.';
-    return;
-  }
   savingData = true;
+  const status = $('#data-status');
+  const saved = load('offline', {});
+  // Sem o índice publicado, vale a versão das listas, renovada por semana (as notas mudam sem ela).
+  const index = await fetchDetails('data/indice.json');
+  const week = Math.floor(Date.now() / (7 * 86400000));
+  const stamps = Object.fromEntries(DATA_FILES.map((f) => [f, index?.[f] ?? `${catalog.version}|${week}`]));
   try {
-    const failed = await saveData({ progress: (n, total) => { status.textContent = `Guardando os dados: ${n} de ${total}…`; } });
-    if (failed) status.textContent = 'Parte dos dados não foi guardada. O app tenta de novo na próxima vez.';
-    else {
-      save('offline', { version, at: Date.now() });
-      status.textContent = 'Dados guardados para uso sem internet.';
-    }
-  } catch {
-    status.textContent = 'Não há espaço no aparelho para guardar todos os dados.';
+    const failed = await saveData({ stamps, saved, progress: (n, total) => { status.textContent = `Guardando os dados: ${n} de ${total}…`; } });
+    status.textContent = failed
+      ? 'Parte dos dados não foi guardada. O app tenta de novo na próxima vez.'
+      : 'Dados guardados para uso sem internet.';
+  } catch (error) {
+    status.textContent = error.name === 'QuotaExceededError'
+      ? 'Não há espaço no aparelho para guardar todos os dados.'
+      : 'Não foi possível guardar os dados agora. O app tenta de novo na próxima vez.';
   }
+  save('offline', saved);
   savingData = false;
   paintSpace();
 }
 
 let coversStop = null;
 $('#covers').onclick = async () => {
+  if (!window.caches) { $('#covers-status').textContent = 'Este navegador não deixa guardar capas.'; return; }
   const posters = allShows().map((s) => s.poster).filter(Boolean);
   // Estimativa: uma capa pequena tem cerca de 15 KB.
   if (!posters.length || !confirm(`São até ${posters.length.toLocaleString('pt-BR')} capas, cerca de ${formatBytes(posters.length * 15000)}. Use o Wi-Fi e deixe o app aberto. Continuar?`)) return;
@@ -919,8 +952,8 @@ $('#covers').onclick = async () => {
     status.textContent = coversStop.signal.aborted ? 'Parado. O que já foi baixado fica guardado.'
       : failed ? `Terminou, mas ${failed} capas falharam. Toque de novo para tentar só essas.`
       : 'Todas as capas estão guardadas.';
-  } catch {
-    status.textContent = 'O aparelho ficou sem espaço. O que já foi baixado fica guardado.';
+  } catch (error) {
+    status.textContent = `${error.name === 'QuotaExceededError' ? 'O aparelho ficou sem espaço.' : 'O download parou.'} O que já foi baixado fica guardado.`;
   }
   $('#covers').disabled = $('#covers-clear').disabled = false;
   $('#covers-stop').hidden = true;
@@ -928,8 +961,8 @@ $('#covers').onclick = async () => {
 };
 $('#covers-stop').onclick = () => coversStop?.abort();
 $('#covers-clear').onclick = async () => {
-  if (!confirm('Apagar as capas baixadas? As das suas listas são baixadas de novo.')) return;
-  await Promise.all([KEPT, 'doramas-capas-v1'].map((name) => caches.delete(name)));
+  if (!window.caches || !confirm('Apagar as capas baixadas? As das suas listas são baixadas de novo.')) return;
+  await Promise.all([KEPT, BROWSED].map((name) => caches.delete(name)));
   $('#covers-status').textContent = 'Capas apagadas.';
   keep(listPosters());
   paintSpace();
@@ -944,7 +977,7 @@ async function loadCatalog() {
   assemble();
   if ($('#by-description').checked) await loadDetails();
   changed();
-  await Promise.all(wantedLists().slice(1).map(loadList));
+  await Promise.all(LISTS.slice(1).map(loadList));
   if (assemble()) changed();
   // Elenco e equipe chegam depois, para não atrasar a lista.
   // O arquivo é grande: só baixa de novo quando o catálogo muda.
@@ -960,7 +993,18 @@ async function loadCatalog() {
   if (Object.keys(custom).length) forget();
   if (tab === 'foryou') render();
   keep(listPosters());
+  await rememberAbout();
+  await clean();
   await saveOffline();
+}
+
+// Uma vez por catálogo novo: apaga as capas do que saiu das plataformas e não está nas suas listas.
+async function clean() {
+  if (!known || !window.caches || load('cleaned', '') === catalog.version) return;
+  try {
+    await pruneCovers([...catalog.shows.map((s) => s.poster), ...listPosters()]);
+    save('cleaned', catalog.version);
+  } catch { /* tenta de novo na próxima abertura */ }
 }
 
 changed();

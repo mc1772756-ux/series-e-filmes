@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { saveData, keepCovers, formatBytes, coverUrl, DATA_FILES, DATA } from '../public/offline.js';
+import { saveData, keepCovers, pruneCovers, formatBytes, coverUrl, DATA_FILES, DATA, KEPT, BROWSED } from '../public/offline.js';
 
 function fakeStore(limit = Infinity) {
   const boxes = new Map();
@@ -11,6 +11,7 @@ function fakeStore(limit = Infinity) {
       const box = boxes.get(name);
       return {
         match: async (url) => box.get(url),
+        delete: async (url) => box.delete(url),
         keys: async () => [...box.keys()].map((url) => ({ url })),
         put: async (url, res) => {
           if (box.size >= limit) throw Object.assign(new Error('cheio'), { name: 'QuotaExceededError' });
@@ -68,4 +69,28 @@ test('tamanhos em MB e GB', () => {
   assert.equal(formatBytes(312_000_000), '312 MB');
   assert.equal(formatBytes(1_500_000_000), '1,5 GB');
   assert.equal(formatBytes(undefined), '');
+});
+
+test('só o que mudou ou falhou é baixado de novo', async () => {
+  const store = fakeStore();
+  const saved = {};
+  const asked = [];
+  let broken = true;
+  const fetchImpl = async (url) => { asked.push(url); if (url === 'b' && broken) throw new Error('sem rede'); return ok; };
+  const run = (stamps) => saveData({ files: ['a', 'b'], stamps, saved, fetchImpl, store });
+  assert.equal(await run({ a: '1', b: '1' }), 1);
+  broken = false;
+  await run({ a: '1', b: '1' });
+  await run({ a: '2', b: '1' });
+  assert.deepEqual(asked, ['a', 'b', 'b', 'a']);
+});
+
+test('saem só as capas que não estão no catálogo nem nas listas', async () => {
+  const store = fakeStore();
+  const fetchImpl = async () => ok;
+  await keepCovers(['/fica.jpg', '/saiu.jpg'], { fetchImpl, store });
+  (await store.open(BROWSED)).put(coverUrl('/saiu2.jpg'), ok);
+  assert.equal(await pruneCovers(['/fica.jpg'], { store }), 2);
+  assert.deepEqual([...store.boxes.get(KEPT).keys()], [coverUrl('/fica.jpg')]);
+  assert.equal(store.boxes.get(BROWSED).size, 0);
 });
