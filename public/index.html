@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="temas.css">
+  <link rel="stylesheet" href="cinema.css">
 </head>
 <body>
   <header>
@@ -55,6 +56,7 @@
       </div>
       <div class="bar"><span id="count"></span><button id="add">+ Adicionar título</button></div>
       <button id="retro" type="button" hidden>✨ Minha retrospectiva</button>
+      <button id="cards-open" type="button" hidden>🃏 Ver em cartões</button>
       <p id="empty" hidden></p>
       <ul id="list"></ul>
       <button id="more" hidden>Mostrar mais</button>
@@ -94,6 +96,7 @@
       <label class="check"><input type="radio" name="effects" value="completo"> Com movimento</label>
       <label class="check"><input type="radio" name="effects" value="leve"> Parado</label>
       <label class="check"><input type="radio" name="effects" value="desligado"> Desligado</label>
+      <label class="check"><input type="checkbox" id="motion"> Capa que se move ao inclinar o celular</label>
       <h2>Sons</h2>
       <label class="check"><input type="checkbox" id="sound"> Som nos botões</label>
       <h2>Notas do IMDb e Rotten Tomatoes</h2>
@@ -117,6 +120,7 @@
   </main>
 
   <dialog id="detail"></dialog>
+  <dialog id="cards" aria-label="Cartões"></dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>
