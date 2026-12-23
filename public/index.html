@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Meus Doramas</title>
+  <title>Séries e Filmes</title>
   <meta name="theme-color" content="#1a1420">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Doramas">
+  <meta name="apple-mobile-web-app-title" content="Séries">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="styles.css">
@@ -14,14 +14,14 @@
 <body>
   <header>
     <div class="title">
-      <h1>Meus Doramas</h1>
+      <h1>Séries e Filmes</h1>
       <button id="install" type="button" hidden>Instalar app</button>
     </div>
     <nav>
       <button data-tab="all" class="on">Catálogo</button>
       <button data-tab="foryou">Para você</button>
       <button data-tab="wishlist">Quero ver</button>
-      <button data-tab="watched">Assistidas</button>
+      <button data-tab="watched">Assistidos</button>
       <button data-tab="diary">Diário</button>
       <button data-tab="settings">Ajustes</button>
     </nav>
@@ -37,16 +37,22 @@
         <button id="ai-on" type="button">Entender o sentido da frase (IA)</button>
       </div>
       <div class="filters">
+        <select id="type" aria-label="Filmes ou séries" hidden>
+          <option value="">Filmes e séries</option>
+          <option value="movie">Só filmes</option>
+          <option value="tv">Só séries</option>
+        </select>
         <select id="platform" aria-label="Plataforma"></select>
         <select id="genre" aria-label="Gênero"></select>
         <select id="country" aria-label="País"></select>
         <select id="year" aria-label="Ano de lançamento"></select>
         <select id="order" aria-label="Ordem">
           <option value="recent">Mais recentes</option>
+          <option value="popular">Mais populares</option>
           <option value="title">Nome A–Z</option>
         </select>
       </div>
-      <div class="bar"><span id="count"></span><button id="add">+ Adicionar série</button></div>
+      <div class="bar"><span id="count"></span><button id="add">+ Adicionar título</button></div>
       <button id="retro" type="button" hidden>✨ Minha retrospectiva</button>
       <p id="empty" hidden></p>
       <ul id="list"></ul>
@@ -56,9 +62,22 @@
     <section id="diary-view" hidden></section>
 
     <section id="settings-view" hidden>
+      <h2>O que mostrar</h2>
+      <p>Vale para o Catálogo e o Para você. Suas listas e notas continuam completas.</p>
+      <label class="check"><input type="radio" name="content" value="all"> Tudo: séries e filmes</label>
+      <label class="check"><input type="radio" name="content" value="dorama"> Só doramas</label>
       <h2>Meus streamings</h2>
-      <p>Marque os que você assina. O catálogo mostra só as séries deles. Sem nada marcado, mostra todos.</p>
+      <p>Marque os que você assina. O catálogo mostra só o que está neles. Sem nada marcado, mostra todos.</p>
       <div id="streamings"></div>
+      <h2>Sem internet</h2>
+      <p>O catálogo, as sinopses, o elenco e a busca ficam guardados no aparelho. Das capas, ficam as das suas listas e as que você já viu.</p>
+      <p id="data-status" class="small" role="status"></p>
+      <p id="space" class="small"></p>
+      <button id="covers" type="button">Baixar todas as capas</button>
+      <button id="covers-stop" type="button" hidden>Parar</button>
+      <button id="covers-clear" type="button">Apagar capas baixadas</button>
+      <p id="covers-status" class="small" role="status"></p>
+      <p class="small">No iPhone, adicione o app à Tela de Início: pelo Safari, os dados podem ser apagados depois de 7 dias sem uso.</p>
       <h2>Aparência</h2>
       <p>Estilo</p>
       <label class="check"><input type="radio" name="style" value="cartoes"> Cartões: lista com capas grandes</label>
@@ -78,8 +97,8 @@
       <p>Apaga o modelo baixado para liberar espaço no aparelho.</p>
       <button id="ai-off" type="button">Apagar a IA</button>
       <h2>Não me interessa</h2>
-      <p>Séries que você tirou das sugestões.</p>
-      <p id="dismissed-empty" class="small">Nenhuma até agora.</p>
+      <p>Títulos que você tirou das sugestões.</p>
+      <p id="dismissed-empty" class="small">Nenhum até agora.</p>
       <div id="dismissed"></div>
       <h2>Backup</h2>
       <p>Suas notas ficam só neste aparelho. Exporte de vez em quando para não perdê-las.</p>
