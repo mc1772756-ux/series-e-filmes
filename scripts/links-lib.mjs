@@ -25,5 +25,8 @@ export function buildLinks(rows, shows) {
     if (!show || !rel || !title || /^Q\d+$/.test(title) || other?.id === show.id) continue;
     add(show, { rel, title, id: other?.id ?? null });
   }
-  return { shows: out };
+  // Ordem fixa: o Wikidata não garante a dele, e o arquivo mudaria sem mudança de conteúdo.
+  const sorted = Object.keys(out).sort().map((id) => [id,
+    out[id].sort((a, b) => `${a.rel} ${a.title} ${a.id}`.localeCompare(`${b.rel} ${b.title} ${b.id}`))]);
+  return { shows: Object.fromEntries(sorted) };
 }
