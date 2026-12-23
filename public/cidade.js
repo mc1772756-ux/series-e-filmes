@@ -138,7 +138,7 @@ function drawDistrict(district, x, y, open) {
   const main = [];
   const mainWindows = [];
   if (count) main.push(...look.main(x, y, mainWindows));
-  else main.push(rect(x - 2, y - 14, 4, 26, '#8a6a4a'), rect(x - 35, y - 30, 70, 20, '#c9a36a', { rx: 3 }), text(x, y - 16, 'terreno livre', { 'font-size': 10, fill: '#2a1a10', 'font-weight': 700 }));
+  else main.push(rect(x - 2, y - 14, 4, 26, '#8a6a4a'), rect(x - 35, y - 30, 70, 20, '#c9a36a', { rx: 3 }), text(x, y - 16, 'terreno livre', { 'font-size': 12, fill: '#2a1a10', 'font-weight': 700 }));
   group.append(...back, ...main, ...front);
 
   // Uma janela por título assistido, começando pelo prédio principal.

@@ -118,8 +118,6 @@ export function byStreaming(shows, mine = []) {
   });
 }
 
-// Filme não tem temporada nem episódio. Sem o campo, é série.
-
 // Busca no Spotify: abre o aplicativo ou o site, sem login neste app nem chave.
 export function spotifyLinks(show) {
   // O título em inglês é o mais usado nos álbuns de trilha.

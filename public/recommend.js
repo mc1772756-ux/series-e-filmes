@@ -72,7 +72,9 @@ export function hasTaste(watched = {}, wishlist = {}, diary = {}) {
 }
 
 function reason({ kind, value, source }) {
-  const like = `“${source.show.title}”${source.note}`;
+  // Título que já vem com aspas não ganha outras.
+  const { title } = source.show;
+  const like = `${/[“”"]/.test(title) ? title : `“${title}”`}${source.note}`;
   if (kind === 'cast') return `Com ${value}, de ${like}`;
   if (kind === 'writer') return `Roteiro de ${value}, como ${like}`;
   if (kind === 'director') return `Direção de ${value}, como ${like}`;

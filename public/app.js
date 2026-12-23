@@ -259,6 +259,8 @@ function cardUndo(show) {
     else delete list[show.id];
     save(name, list);
   }
+  keep(listPosters());
+  rememberAbout();
   play('remove');
 }
 
@@ -954,6 +956,9 @@ $('#import').onchange = async (e) => {
     const listsSaved = [save('wishlist', wishlist), save('watched', watched), save('custom', custom), save('dismissed', dismissed)].every(Boolean);
     const diarySaved = diary.set(mergeDiary(diary.get(), imported));
     if (estante) shelf.restore(estante);
+    // O que veio do backup também fica guardado para usar sem internet.
+    keep(listPosters());
+    rememberAbout();
     let settingsSaved = true;
     if ((look || marathon) && confirm('Trazer também os ajustes do backup (streamings, visual, sons e tempo de maratona)?')) {
       // Backup antigo não diz o modo: fica o deste aparelho.

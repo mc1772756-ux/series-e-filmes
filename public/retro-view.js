@@ -61,7 +61,7 @@ function draw(card, year) {
     });
   }
   ctx.textAlign = 'center';
-  write('Meus Doramas', W / 2, H - 90, 44, color('--soft'), 700);
+  write(document.title, W / 2, H - 90, 44, color('--soft'), 700);
   return canvas;
 }
 
