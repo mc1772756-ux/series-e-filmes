@@ -1,5 +1,6 @@
 // Desenha os cartões verticais (formato Stories) e compartilha ou salva a imagem.
 import { retrospective, retroCards, retroYears } from './retro.js';
+import { loadCredits } from './details.js';
 
 const W = 1080;
 const H = 1920;
@@ -95,6 +96,12 @@ export async function openRetro({ dialog, el, watched, diary, shows }) {
     if (res.ok) people = await res.json();
   } catch { /* sem o elenco, o cartão de atores não aparece */ }
 
+  // Filmes e séries fora dos doramas têm o elenco em arquivos à parte.
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  const seen = [...new Set([...Object.keys(watched), ...Object.keys(diary)])]
+    .map((id) => byId.get(id) ?? watched[id]?.show ?? diary[id]?.show);
+  people = await loadCredits(seen, people);
+
   const years = retroYears(watched, diary);
   const current = new Date().getFullYear();
   if (!years.length) years.push(current);
@@ -111,7 +118,7 @@ export async function openRetro({ dialog, el, watched, diary, shows }) {
     // Trocar de ano depressa não pode misturar os cartões.
     if (mine !== turn) return;
     box.replaceChildren(...(figures.length ? figures
-      : [el('p', { textContent: 'Marque uma série como assistida para montar sua retrospectiva.' })]));
+      : [el('p', { textContent: 'Marque uma série ou um filme como assistido para montar sua retrospectiva.' })]));
   };
   select.onchange = show;
 

@@ -12,6 +12,7 @@ import { buildIndex, searchText, fuse } from './busca.js';
 import { loadAI, removeAI, AIError } from './ia.js';
 import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
+import { loadSynopses } from './details.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
 import { saveData, keepCovers, pruneCovers, formatBytes, coverUrl, DATA_FILES, KEPT, BROWSED } from './offline.js';
@@ -236,6 +237,9 @@ function renderPhrase() {
   const box = $('#phrase');
   box.hidden = tab !== 'all';
   const show = currentSeries(diary.get(), watched, allShows());
+  // Quem só viu títulos em outros idiomas não recebe frase; sem nada visto, começa pelo coreano.
+  const started = Object.keys(watched).length || Object.values(diary.get()).some((d) => Object.keys(d.episodes ?? {}).length);
+  if (!show && started) { box.hidden = true; shownPhrase = ''; return; }
   const phrase = dailyPhrase(show);
   const key = [phrase.text, phrase.code, show?.title].join('|');
   // Filtrar a lista não deve apagar o aviso nem recriar o cartão.
@@ -251,7 +255,7 @@ function renderPhrase() {
     el('small', { textContent: phrase.reading }),
     el('p', { textContent: phrase.translation }),
     listen,
-    el('small', { textContent: show ? `Por causa de: ${show.title}` : 'Marque um episódio ou uma série assistida para a frase acompanhar o que você vê.' }),
+    el('small', { textContent: show ? `Por causa de: ${show.title}` : 'Marque um episódio, uma série ou um filme para a frase acompanhar o que você vê.' }),
     status,
   );
 }
@@ -357,7 +361,7 @@ async function loadDetails() {
   if (details) return;
   try {
     const res = await fetch('data/sinopses.json', { cache: 'no-cache' });
-    if (res.ok) { details = await res.json(); index = null; }
+    if (res.ok) { details = await loadSynopses(allShows(), await res.json()); index = null; }
   } catch { /* sem internet e sem cópia: busca só por título e gênero */ }
 }
 

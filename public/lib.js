@@ -13,7 +13,7 @@ export function countryName(code) {
   } catch { return code; }
 }
 
-export const isMovie = (show) => show.type === 'movie';
+export const isMovie = (show) => show?.type === 'movie';
 
 // Animação, documentário, infantil, notícias, reality e talk show não são dorama.
 const NOT_DRAMA = new Set(['Animação', 'Documentário', 'Kids', 'News', 'Reality', 'Talk']);
@@ -87,12 +87,14 @@ export function byStreaming(shows, mine = []) {
   });
 }
 
+// Filme não tem temporada nem episódio. Sem o campo, é série.
+
 // Busca no Spotify: abre o aplicativo ou o site, sem login neste app nem chave.
 export function spotifyLinks(show) {
   // O título em inglês é o mais usado nos álbuns de trilha.
   const name = show.englishTitle || show.title;
   const search = (query, kind) => `https://open.spotify.com/search/${encodeURIComponent(query)}/${kind}`;
-  return { soundtrack: search(`${name} OST`, 'albums'), playlists: search(name, 'playlists') };
+  return { soundtrack: search(`${name} ${isMovie(show) ? 'soundtrack' : 'OST'}`, 'albums'), playlists: search(name, 'playlists') };
 }
 
 export function normalize(text) {

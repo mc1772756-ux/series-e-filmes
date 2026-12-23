@@ -1,5 +1,6 @@
 // Recomendador pessoal: aprende com as notas do aparelho. Nada sai do celular.
-import { COUNTRIES, byStreaming, genreLabel } from './lib.js';
+import { byStreaming, genreLabel } from './lib.js';
+import { countryName } from './details.js';
 
 // Quanto cada tipo de semelhança pesa.
 const WEIGHTS = { theme: 3, cast: 3, writer: 2, director: 2, genre: 2, country: 1, decade: 0.5 };
@@ -77,7 +78,7 @@ function reason({ kind, value, source }) {
   if (kind === 'director') return `Direção de ${value}, como ${like}`;
   if (kind === 'theme') return `Tema ${THEMES[value.toLowerCase()]}, como ${like}`;
   if (kind === 'genre') return `${genreLabel(value)}, como ${like}`;
-  if (kind === 'country') return `Também de ${COUNTRIES[value] ?? value}, como ${like}`;
+  if (kind === 'country') return `Também de ${countryName(value)}, como ${like}`;
   return `Também dos anos ${value}, como ${like}`;
 }
 

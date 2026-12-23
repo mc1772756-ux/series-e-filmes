@@ -3,6 +3,8 @@ import {
   epKey, localDay, position, pendingKeys, hasNewEpisode, lastAired, markUpTo, unmark,
   releases, googleCalendarLink, toIcs,
 } from './diary-lib.js';
+import { isMovie } from './lib.js';
+import { loadEpisodes } from './details.js';
 
 const shortDate = (day) => new Date(day + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 const longDate = (day) => new Date(day + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -33,6 +35,8 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
 
   // Bloco "Episódios" dentro da janela da série.
   function section(show) {
+    // Filme não tem episódios: basta marcar como assistido.
+    if (isMovie(show)) return '';
     const box = el('section', { className: 'diary' });
     const note = el('p', { className: 'status', role: 'status' });
     let season = position(diary[show.id])?.season ?? 1;
@@ -208,10 +212,9 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
       return store({ ...diary, [id]: { ...diary[id], show: { ...diary[id].show, ...changes } } });
     },
     async loadData() {
-      try {
-        const res = await fetch('data/episodes.json', { cache: 'no-cache' });
-        if (res.ok) dates = (await res.json()).shows ?? {};
-      } catch { /* sem internet e sem cópia salva */ }
+      const loaded = await loadEpisodes();
+      // Sem internet nem cópia, vale o que já estava na tela.
+      if (Object.keys(loaded).length) dates = loaded;
     },
   };
 }

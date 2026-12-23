@@ -82,3 +82,16 @@ test('série marcada como assistida não volta à agenda, mesmo começada no di�
   assert.equal(buildQueue({ shows: [show], diary }).length, 1);
   assert.equal(buildQueue({ shows: [show], diary, watched: { a: { show } } }).length, 0);
 });
+
+test('filme entra inteiro, sem episódio, e não trava a fila nos dias curtos', () => {
+  const queue = buildQueue({
+    shows: [{ id: 'f', title: 'F', type: 'movie', runtime: 130 }, { id: 'a', title: 'A', seasons: [2], runtime: 60 }],
+    wishlist: { f: want('f', '1'), a: want('a', '2') },
+  });
+  const plan = planWeek(queue, [180, 60, 180, 0, 0, 0, 0], monday);
+  assert.deepEqual(plan.days[0].items.map((e) => e.id), ['a']);
+  assert.deepEqual(plan.days[1].items.map((e) => [e.id, e.movie, e.minutes]), [['f', true, 130]]);
+  assert.deepEqual(plan.noData, []);
+  const unknown = buildQueue({ wishlist: { f: { show: { title: 'F', type: 'movie' } } } });
+  assert.deepEqual([unknown[0].minutes, unknown[0].estimated], [120, true]);
+});
