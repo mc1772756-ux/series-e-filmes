@@ -75,3 +75,9 @@ test('entradas estragadas no aparelho são ignoradas', () => {
   const found = recommend(shows, { amada: watched.amada, x: null }, { y: null }, [], { z: null });
   assert.ok(ids(found).includes('mesmo-elenco'));
 });
+
+test('"Não me interessa" só esconde, sem mudar as outras', () => {
+  const before = recommend(shows, watched);
+  const after = recommend(shows, watched, {}, [], {}, { 'mesmo-elenco': { title: 'mesmo-elenco' } });
+  assert.deepEqual(after, before.filter((x) => x.show.id !== 'mesmo-elenco'));
+});

@@ -39,6 +39,7 @@ let creditsFor = null; // data do catálogo para o qual o elenco foi baixado
 let watched = load('watched', {});
 let custom = load('custom', {});
 let wishlist = load('wishlist', {});
+let dismissed = load('dismissed', {});
 let prefs = parsePrefs(load('prefs', {}));
 let tab = 'all';
 let limit = PAGE;
@@ -70,8 +71,8 @@ function currentShows() {
 let suggested = { key: null, list: [] };
 function suggestions() {
   const mine = [watched, wishlist, diary.get(), prefs.streamings];
-  const key = JSON.stringify([catalog.updatedAt, creditsFor, custom, ...mine]);
-  if (key !== suggested.key) suggested = { key, list: recommend(allShows(), ...mine.slice(0, 2), mine[3], mine[2]) };
+  const key = JSON.stringify([catalog.updatedAt, creditsFor, custom, dismissed, ...mine]);
+  if (key !== suggested.key) suggested = { key, list: recommend(allShows(), ...mine.slice(0, 2), mine[3], mine[2], dismissed) };
   return suggested.list;
 }
 
@@ -136,7 +137,38 @@ function card(show, reasons = []) {
     ),
   );
   button.onclick = () => openDetail(show);
-  return el('li', {}, button);
+  if (tab !== 'foryou') return el('li', {}, button);
+  const skip = el('button', { type: 'button', className: 'dismiss', textContent: 'Não me interessa' });
+  skip.setAttribute('aria-label', `Não me interessa: ${show.title}`);
+  skip.dataset.sound = 'none';
+  skip.onclick = () => dismiss(show);
+  return el('li', { className: 'suggestion' }, button, skip);
+}
+
+function dismiss(show) {
+  dismissed = { ...dismissed, [show.id]: { title: show.title, at: new Date().toISOString() } };
+  if (save('dismissed', dismissed)) play('remove');
+  render();
+}
+
+// Lista em Ajustes para desfazer o "Não me interessa".
+function paintDismissed() {
+  const titles = new Map(allShows().map((s) => [s.id, s.title]));
+  const items = Object.entries(dismissed)
+    .map(([id, d]) => [id, titles.get(id) ?? d?.title ?? id])
+    .sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+  $('#dismissed-empty').hidden = items.length > 0;
+  $('#dismissed').replaceChildren(...items.map(([id, title]) => {
+    const back = el('button', { type: 'button', textContent: 'Voltar a sugerir' });
+    back.setAttribute('aria-label', `Voltar a sugerir ${title}`);
+    back.dataset.sound = 'none';
+    back.onclick = () => {
+      delete dismissed[id];
+      if (save('dismissed', dismissed)) play('save');
+      paintDismissed();
+    };
+    return el('div', { className: 'bar' }, el('span', { textContent: title }), back);
+  }));
 }
 
 function paintBadge() {
@@ -201,6 +233,7 @@ function render() {
     return;
   }
   if (tab === 'settings') {
+    paintDismissed();
     $('#updated').textContent = catalog.updatedAt
       ? `Catálogo atualizado em ${new Date(catalog.updatedAt).toLocaleDateString('pt-BR')}, com ${catalog.shows.length} séries.`
       : 'O catálogo ainda não foi gerado.';
@@ -453,7 +486,8 @@ function openEditor(show) {
         delete custom[show.id];
         delete watched[show.id];
         delete wishlist[show.id];
-        const saved = [save('wishlist', wishlist), save('custom', custom), save('watched', watched), diary.remove(show.id)];
+        delete dismissed[show.id];
+        const saved = [save('dismissed', dismissed), save('wishlist', wishlist), save('custom', custom), save('watched', watched), diary.remove(show.id)];
         if (saved.every(Boolean)) play('remove');
         changed();
         dialog.close();
@@ -571,7 +605,7 @@ $('#ai-off').onclick = async () => {
 };
 
 $('#export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist, diary: diary.get(), prefs, marathon: parseMarathon(load('marathon', {})) })], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ watched, custom, wishlist, dismissed, diary: diary.get(), prefs, marathon: parseMarathon(load('marathon', {})) })], { type: 'application/json' }));
   el('a', { href: url, download: 'doramas-backup.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
@@ -594,9 +628,10 @@ $('#import').onchange = async (e) => {
     watched = { ...watched, ...data.watched };
     custom = { ...custom, ...data.custom };
     wishlist = { ...wishlist, ...data.wishlist };
+    dismissed = { ...dismissed, ...data.dismissed };
     // Assistida não fica também em "Quero ver".
     for (const id of Object.keys(watched)) delete wishlist[id];
-    const listsSaved = [save('wishlist', wishlist), save('watched', watched), save('custom', custom)].every(Boolean);
+    const listsSaved = [save('wishlist', wishlist), save('watched', watched), save('custom', custom), save('dismissed', dismissed)].every(Boolean);
     const diarySaved = diary.set(mergeDiary(diary.get(), imported));
     let settingsSaved = true;
     if ((look || marathon) && confirm('Trazer também os ajustes do backup (streamings, visual, sons e tempo de maratona)?')) {

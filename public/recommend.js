@@ -82,7 +82,7 @@ function reason({ kind, value, source }) {
 }
 
 // Devolve [{ show, reasons }] da melhor para a pior. Só entra o que ainda não foi assistido nem começado.
-export function recommend(shows, watched = {}, wishlist = {}, streamings = [], diary = {}) {
+export function recommend(shows, watched = {}, wishlist = {}, streamings = [], diary = {}, dismissed = {}) {
   const liked = new Map();
   for (const signal of signals(shows, watched, wishlist, diary)) {
     for (const { key } of features(signal.show)) {
@@ -100,6 +100,8 @@ export function recommend(shows, watched = {}, wishlist = {}, streamings = [], d
   const found = [];
   for (const show of byStreaming(shows, streamings)) {
     if (watched[show.id] || diary[show.id]) continue;
+    // "Não me interessa" só esconde: não muda a nota das outras.
+    if (Object.hasOwn(dismissed, show.id)) continue;
     const parts = [];
     for (const feature of features(show)) {
       // A própria série (na lista "Quero ver") não conta a favor dela mesma.

@@ -149,3 +149,10 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 #map strong { font-size: .75rem; }
 #map .graph small { font-size: .72rem; color: var(--soft); }
 #map .map-more { display: block; margin: 0 auto; }
+
+/* "Não me interessa" embaixo de cada sugestão, em qualquer estilo */
+:root #list li.suggestion { display: flex; flex-direction: column; gap: 4px; }
+:root #list li.suggestion > button:first-child { flex: 1; height: auto; }
+:root #list li button.dismiss { display: block; width: auto; align-self: center; padding: 6px 12px; border-radius: 99px; box-shadow: none; background: none; color: var(--soft); font-size: .8rem; text-align: center; }
+#dismissed .bar span { min-width: 0; overflow-wrap: anywhere; margin-right: 8px; }
+#dismissed .bar button { flex: none; }

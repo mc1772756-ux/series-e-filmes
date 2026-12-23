@@ -157,8 +157,12 @@ export function parseBackup(text) {
   const wishlist = data.wishlist ?? {};
   const wishlistOk = isObject(wishlist) && Object.values(wishlist)
     .every((w) => isObject(w) && isShow(w.show) && isText(w.show.title));
-  if (!watchedOk || !customOk || !wishlistOk) throw invalid;
-  return { watched: data.watched, custom: data.custom, wishlist };
+  // Séries marcadas com "Não me interessa"; também não existiam nos backups antigos.
+  const dismissed = data.dismissed ?? {};
+  const dismissedOk = isObject(dismissed) && Object.values(dismissed)
+    .every((d) => isObject(d) && isText(d.title));
+  if (!watchedOk || !customOk || !wishlistOk || !dismissedOk) throw invalid;
+  return { watched: data.watched, custom: data.custom, wishlist, dismissed };
 }
 
 // Guarda só o que difere do catálogo, para o resto continuar sendo atualizado.

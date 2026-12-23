@@ -46,7 +46,7 @@ test('backup inválido é recusado', () => {
   for (const bad of ['x', '{}', '{"watched":{"a":1},"custom":{}}', '{"watched":{"a":{}},"custom":{}}']) {
     assert.throws(() => parseBackup(bad), /backup válido/);
   }
-  assert.deepEqual(parseBackup('{"watched":{},"custom":{}}'), { watched: {}, custom: {}, wishlist: {} });
+  assert.deepEqual(parseBackup('{"watched":{},"custom":{}}'), { watched: {}, custom: {}, wishlist: {}, dismissed: {} });
 });
 
 test('backup com campos de tipo errado é recusado', () => {
@@ -118,4 +118,14 @@ test('erros do OMDb aparecem em português', () => {
   assert.match(omdbError('Invalid API key!'), /recusou a chave/);
   assert.match(omdbError('Request limit reached!'), /limite diário/);
   assert.equal(omdbError(500), 'O OMDb não respondeu: 500');
+});
+
+test('backup guarda o "Não me interessa" e aceita backups sem ele', () => {
+  const base = { watched: {}, custom: {} };
+  assert.deepEqual(parseBackup(JSON.stringify(base)).dismissed, {});
+  const dismissed = { 'tmdb-1': { title: 'A' } };
+  assert.deepEqual(parseBackup(JSON.stringify({ ...base, dismissed })).dismissed, dismissed);
+  for (const bad of [[], { x: null }, { x: {} }]) {
+    assert.throws(() => parseBackup(JSON.stringify({ ...base, dismissed: bad })));
+  }
 });
