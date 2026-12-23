@@ -14,6 +14,10 @@ main { max-width: 720px; margin: 0 auto; padding: 0 12px 24px; }
 input, select, button, .file { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
 button { cursor: pointer; }
 #query { width: 100%; margin-bottom: 8px; }
+#marathon { width: 100%; margin-bottom: 8px; border-color: var(--accent); }
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.day { margin: 10px 0; }
+ul.agenda { display: block; list-style: disc; padding-left: 20px; }
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .filters select { min-width: 0; }
 .bar { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; color: var(--soft); }

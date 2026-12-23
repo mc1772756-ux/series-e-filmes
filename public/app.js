@@ -3,6 +3,7 @@ import {
   BUBBLES, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
 } from './lib.js';
+import { openMarathon } from './marathon.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -344,6 +345,9 @@ for (const id of ['query', 'platform', 'genre', 'country', 'year', 'order']) {
 }
 $('#more').onclick = () => { limit += PAGE; render(); };
 $('#add').onclick = () => openEditor(null);
+$('#marathon').onclick = () => openMarathon({
+  dialog: $('#detail'), el, load, save, shows: allShows(), streamings: prefs.streamings,
+});
 
 $('#omdb-key').value = load('omdbKey', '');
 $('#omdb-key').onchange = (e) => save('omdbKey', e.target.value.trim());
