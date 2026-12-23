@@ -1,6 +1,6 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
-  parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
+  BUBBLES, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
 } from './lib.js';
 
@@ -156,6 +156,7 @@ function openDetail(show) {
   const ratings = el('p', { textContent: ratingsText(show, w) });
 
   const saveWatched = el('button', { type: 'button', textContent: w ? 'Salvar nota' : 'Marcar como assistida' });
+  saveWatched.dataset.sound = 'none';
   saveWatched.onclick = async () => {
     const value = parseScore(score.value);
     if (value === undefined) { status.textContent = 'A nota deve ser um número de 0 a 10.'; return; }
@@ -165,6 +166,7 @@ function openDetail(show) {
     if (saved && wishlist[show.id]) { delete wishlist[show.id]; save('wishlist', wishlist); }
     wish.hidden = true;
     render();
+    if (saved) play('save');
     status.textContent = saved ? 'Salvo.' : 'Não foi salvo.';
     saveWatched.textContent = 'Salvar nota';
     remove.hidden = false;
@@ -186,18 +188,22 @@ function openDetail(show) {
 
   const wishText = () => (wishlist[show.id] ? 'Tirar do "Quero ver"' : 'Quero ver');
   const wish = el('button', { type: 'button', textContent: wishText(), hidden: Boolean(w) && !wishlist[show.id] });
+  wish.dataset.sound = 'none';
   wish.onclick = () => {
     if (wishlist[show.id]) delete wishlist[show.id];
     else wishlist[show.id] = { show, addedAt: new Date().toISOString() };
-    save('wishlist', wishlist);
+    if (save('wishlist', wishlist)) play(wishlist[show.id] ? 'save' : 'remove');
     wish.textContent = wishText();
     render();
   };
 
   const remove = el('button', { type: 'button', textContent: 'Tirar das assistidas', hidden: !w });
+  remove.dataset.sound = 'none';
   remove.onclick = () => {
     if (!confirm('Tirar das assistidas e apagar sua nota?')) return;
-    delete watched[show.id]; save('watched', watched); dialog.close(); render();
+    delete watched[show.id];
+    if (save('watched', watched)) play('remove');
+    dialog.close(); render();
   };
 
   const spotify = spotifyLinks(show);
@@ -231,19 +237,22 @@ function openEditor(show) {
       el('input', { type: 'checkbox', value, checked: show?.platforms?.includes(value) ?? false }), name));
   const imdbId = el('input', { value: show?.imdbId ?? '', placeholder: 'tt1234567' });
 
+  const submit = el('button', { type: 'submit', textContent: 'Salvar' });
+  submit.dataset.sound = 'none';
+
   const form = el('form', {},
     el('h2', { textContent: show ? 'Corrigir série' : 'Adicionar série' }),
     field('Nome', title), field('Ano', year), field('País', country),
     field('Gêneros (separados por vírgula)', genres),
     el('fieldset', {}, el('legend', { textContent: 'Plataformas' }), ...boxes),
     field('Código do IMDb (opcional)', imdbId),
-    el('button', { type: 'submit', textContent: 'Salvar' }),
+    submit,
     show && custom[show.id] && catalog.shows.some((s) => s.id === show.id) && el('button', {
       type: 'button', textContent: 'Desfazer minhas correções',
       onclick: () => { delete custom[show.id]; save('custom', custom); changed(); dialog.close(); },
     }),
     show?.id.startsWith('manual-') && el('button', {
-      type: 'button', textContent: 'Excluir série',
+      type: 'button', textContent: 'Excluir série', className: 'delete-show',
       onclick: () => {
         if (!confirm('Excluir esta série e a sua nota?')) return;
         delete custom[show.id];
@@ -252,6 +261,7 @@ function openEditor(show) {
         save('wishlist', wishlist);
         save('custom', custom);
         save('watched', watched);
+        play('remove');
         changed();
         dialog.close();
       },
@@ -283,9 +293,12 @@ function openEditor(show) {
     }
     if (watched[id]) { watched[id].show = { ...watched[id].show, ...edited }; save('watched', watched); }
     if (wishlist[id]) { wishlist[id].show = { ...wishlist[id].show, ...edited }; save('wishlist', wishlist); }
+    play('save');
     changed();
     dialog.close();
   };
+  const erase = form.querySelector('.delete-show');
+  if (erase) erase.dataset.sound = 'none';
   dialog.replaceChildren(form);
   if (!dialog.open) dialog.showModal();
 }
@@ -378,25 +391,35 @@ function applyLook() {
 function savePrefs() { save('prefs', prefs); applyLook(); }
 
 let audio = null;
-// Clique curto gerado no próprio aparelho, sem arquivo de som.
-function beep() {
+// Bolhas geradas no próprio aparelho, sem arquivo de som.
+function play(kind) {
   const Context = window.AudioContext || window.webkitAudioContext;
   if (!prefs.sound || !Context) return;
   audio ??= new Context();
   audio.resume?.();
-  const tone = audio.createOscillator();
-  const volume = audio.createGain();
-  tone.frequency.value = 660;
-  volume.gain.setValueAtTime(0.08, audio.currentTime);
-  volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.07);
-  tone.connect(volume).connect(audio.destination);
-  tone.start();
-  tone.stop(audio.currentTime + 0.08);
+  for (const { from, to, at, length } of BUBBLES[kind] ?? []) {
+    const start = audio.currentTime + at;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.frequency.setValueAtTime(from, start);
+    tone.frequency.exponentialRampToValueAtTime(to, start + length);
+    // Entrada suave para não estalar.
+    volume.gain.setValueAtTime(0.001, start);
+    volume.gain.exponentialRampToValueAtTime(0.12, start + 0.01);
+    volume.gain.exponentialRampToValueAtTime(0.001, start + length);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(start);
+    tone.stop(start + length);
+  }
 }
-document.addEventListener('click', (e) => { if (e.target.closest('button')) beep(); }, true);
+// data-sound="none": o botão toca o próprio som só depois que a ação dá certo.
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  if (button) play(button.dataset.sound ?? (button.closest('nav') ? 'nav' : 'tap'));
+}, true);
 
 $('#sound').checked = prefs.sound;
-$('#sound').onchange = (e) => { prefs.sound = e.target.checked; savePrefs(); beep(); };
+$('#sound').onchange = (e) => { prefs.sound = e.target.checked; savePrefs(); play('tap'); };
 for (const input of document.querySelectorAll('input[name=mode]')) {
   input.checked = input.value === prefs.mode;
   input.onchange = () => { prefs.mode = input.value; savePrefs(); paintColors(); };

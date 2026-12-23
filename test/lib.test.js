@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -95,4 +95,11 @@ test('vale a nota mais recente', () => {
   assert.deepEqual(bestRatings(show, { imdb: '7.0', rt: '90%', ratedAt: '2026-12-01' }), { imdb: '8.0', rt: '90%' });
   assert.equal(bestRatings(show, { imdb: '8.5', ratedAt: '2026-12-20' }).imdb, '8.5');
   assert.equal(bestRatings({}, { imdb: '7.0' }).imdb, '7.0');
+});
+
+test('sons: salvar sobe, remover desce e todos são curtos', () => {
+  assert.deepEqual(Object.keys(BUBBLES), ['tap', 'nav', 'save', 'remove']);
+  assert.ok(BUBBLES.save.every((b) => b.to > b.from));
+  assert.ok(BUBBLES.remove.every((b) => b.to < b.from));
+  assert.ok(Object.values(BUBBLES).flat().every((b) => b.from > 0 && b.to > 0 && b.at >= 0 && b.length > 0.01 && b.at + b.length < 0.3));
 });

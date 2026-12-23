@@ -22,6 +22,15 @@ export const COLORS = {
   'Cinza': ['#c3c7cf', '#4a505c'],
 };
 
+// Sons de bolha: cada uma é um tom curto que desliza de uma frequência (Hz) a outra.
+// at e length são em segundos.
+export const BUBBLES = {
+  tap: [{ from: 380, to: 760, at: 0, length: 0.07 }],
+  nav: [{ from: 520, to: 880, at: 0, length: 0.06 }],
+  save: [{ from: 420, to: 820, at: 0, length: 0.08 }, { from: 620, to: 1240, at: 0.07, length: 0.1 }],
+  remove: [{ from: 640, to: 320, at: 0, length: 0.09 }, { from: 420, to: 200, at: 0.08, length: 0.12 }],
+};
+
 export function parsePrefs(saved) {
   const p = saved && typeof saved === 'object' ? saved : {};
   return {
