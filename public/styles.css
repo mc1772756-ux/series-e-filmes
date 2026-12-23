@@ -26,6 +26,7 @@ ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 li button { display: flex; gap: 12px; width: 100%; text-align: left; padding: 8px; }
 li small { display: block; color: var(--soft); }
 li small.mine, em { color: var(--accent); }
+li small.why { margin-top: 4px; font-style: italic; }
 .poster { position: relative; flex: 0 0 62px; height: 93px; border-radius: 6px; background: var(--line); display: grid; place-items: center; overflow: hidden; color: var(--soft); }
 .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 #more { width: 100%; margin-top: 10px; }

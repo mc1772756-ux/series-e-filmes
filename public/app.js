@@ -9,6 +9,7 @@ import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
 import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
+import { recommend, hasTaste, addCredits } from './recommend.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -30,6 +31,8 @@ const save = (key, value) => {
 };
 
 let catalog = { updatedAt: null, shows: [] };
+let credits = null;
+let creditsFor = null; // data do catálogo para o qual o elenco foi baixado
 let watched = load('watched', {});
 let custom = load('custom', {});
 let wishlist = load('wishlist', {});
@@ -60,6 +63,15 @@ function currentShows() {
   return Object.entries(tab === 'wishlist' ? wishlist : watched).map(([id, w]) => byId.get(id) ?? { ...w.show, id });
 }
 
+// Refaz a conta só quando algo que muda o resultado mudou, não a cada letra digitada na busca.
+let suggested = { key: null, list: [] };
+function suggestions() {
+  const mine = [watched, wishlist, diary.get(), prefs.streamings];
+  const key = JSON.stringify([catalog.updatedAt, creditsFor, custom, ...mine]);
+  if (key !== suggested.key) suggested = { key, list: recommend(allShows(), ...mine.slice(0, 2), mine[3], mine[2]) };
+  return suggested.list;
+}
+
 function fillSelect(select, label, entries) {
   const value = select.value;
   select.replaceChildren(new Option(label, ''), ...entries.map(([v, t]) => new Option(t, v)));
@@ -70,7 +82,7 @@ function fillFilters() {
   const shows = allShows();
   const genres = [...new Set(shows.flatMap((s) => s.genres ?? []))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const years = [...new Set(shows.map((s) => s.year).filter(Boolean))].sort((a, b) => b - a);
-  const mine = tab === 'all' && prefs.streamings.length;
+  const mine = (tab === 'all' || tab === 'foryou') && prefs.streamings.length;
   fillSelect($('#platform'), mine ? 'Meus streamings' : 'Todas as plataformas',
     Object.entries(PLATFORMS).filter(([id]) => !mine || prefs.streamings.includes(id)));
   fillSelect($('#genre'), 'Todos os gêneros', genres.map((g) => [g, g]));
@@ -101,7 +113,7 @@ function ratingsText(show, w) {
   return [imdb && `IMDb ${imdb}`, rt && `Rotten Tomatoes ${rt}`].filter(Boolean).join(' · ');
 }
 
-function card(show) {
+function card(show, reasons = []) {
   const w = watched[show.id];
   const button = el('button', { type: 'button' },
     poster(show),
@@ -112,6 +124,7 @@ function card(show) {
       el('small', { className: 'platforms', textContent: platformText(show) }),
       ratingsText(show, w) && el('small', { textContent: ratingsText(show, w) }),
       diary.summary(show.id) && el('small', { className: 'mine', textContent: diary.summary(show.id) }),
+      ...reasons.map((textContent) => el('small', { className: 'why', textContent })),
       wishlist[show.id] && el('small', { className: 'mine', textContent: '★ Quero ver' }),
       w && el('small', { className: 'mine', textContent: [
         '✓ Assistida',
@@ -192,13 +205,33 @@ function render() {
   }
   renderPhrase();
   const filters = Object.fromEntries(['query', 'platform', 'genre', 'country', 'year'].map((k) => [k, $('#' + k).value]));
-  const found = sortShows(filterShows(currentShows(), filters), $('#order').value);
-  $('#list').replaceChildren(...found.slice(0, limit).map(card));
-  $('#count').textContent = `${found.length} ${found.length === 1 ? 'série' : 'séries'}`;
+  const forYou = tab === 'foryou';
+  $('#order').hidden = forYou;
+  $('#add').hidden = forYou;
+  const why = new Map(forYou
+    ? suggestions().map((r) => [r.show.id, r.reasons])
+    : []);
+  const found = forYou
+    ? filterShows(allShows().filter((s) => why.has(s.id)), filters)
+    : sortShows(filterShows(currentShows(), filters), $('#order').value);
+  // As sugestões saem na ordem do recomendador, não na do catálogo.
+  if (forYou) {
+    const rank = new Map([...why.keys()].map((id, i) => [id, i]));
+    found.sort((a, b) => rank.get(a.id) - rank.get(b.id));
+    // Quase tudo se parece um pouco; só as melhores são sugestão de verdade.
+    found.splice(30);
+  }
+  $('#list').replaceChildren(...found.slice(0, limit).map((s) => card(s, why.get(s.id))));
+  const noun = forYou ? ['sugestão', 'sugestões'] : ['série', 'séries'];
+  $('#count').textContent = `${found.length} ${noun[found.length === 1 ? 0 : 1]}`;
+  const rated = Object.values(watched).filter((w) => typeof w?.score === 'number').length;
+  if (forYou && found.length && rated < 5) $('#count').textContent += ' · dê mais notas para acertar mais';
   $('#more').hidden = found.length <= limit;
   $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
   $('#empty').hidden = found.length > 0;
-  $('#empty').textContent = tab === 'watched' && !Object.keys(watched).length
+  $('#empty').textContent = forYou && !hasTaste(watched, wishlist, diary.get())
+    ? 'Para receber sugestões, abra no Catálogo algumas séries que você já viu e dê nota (a partir de 7 conta como gostei), ou toque em "Quero ver" nas que chamaram sua atenção.'
+    : tab === 'watched' && !Object.keys(watched).length
     ? 'Você ainda não marcou nenhuma série como assistida.'
     : tab === 'wishlist' && !Object.keys(wishlist).length
     ? 'Sua lista está vazia. Abra uma série e toque em "Quero ver".'
@@ -546,6 +579,17 @@ async function loadCatalog() {
   } catch { /* sem internet e sem cópia salva */ }
   await episodes;
   changed();
+  // Elenco e equipe chegam depois, para não atrasar a lista.
+  // O arquivo é grande: só baixa de novo quando o catálogo muda.
+  if (!credits || creditsFor !== catalog.updatedAt) {
+    const wanted = catalog.updatedAt;
+    try {
+      const res = await fetch('data/people.json', { cache: 'no-cache' });
+      if (res.ok) { credits = await res.json(); creditsFor = wanted; }
+    } catch { /* sem eles as sugestões ainda funcionam */ }
+  }
+  addCredits(catalog.shows, credits);
+  if (tab === 'foryou') render();
 }
 
 changed();
