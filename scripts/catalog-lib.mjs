@@ -42,6 +42,8 @@ const MEDIA = {
 };
 // O TMDB não devolve mais que 500 páginas por busca.
 const MAX_PAGES = 500;
+// Quem some da fonte só sai do catálogo se continuar ausente na atualização seguinte.
+const GRACE_DAYS = 6;
 
 async function providerIds(get, media, region) {
   const { results } = await get(`/watch/providers/${media}`, { watch_region: region, language: 'en-US' });
@@ -62,6 +64,7 @@ export async function discover(get, media, params, from = '1870-01-01', to = day
       ...await discover(get, media, params, day(middle + 86400000), to),
     ];
   }
+  if (first.total_pages > MAX_PAGES) console.warn(`Aviso: ${media} em ${from} passa de ${MAX_PAGES} páginas; o excedente ficou de fora.`);
   const results = [...first.results];
   const pages = Math.min(first.total_pages, MAX_PAGES);
   for (let page = 2; page <= pages; page += 8) {
@@ -161,8 +164,10 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
     show.country ??= before?.country ?? null;
   }
 
+  // As conferências comparam com o que estava de fato na fonte da última vez.
+  const listed = previous.shows.filter((s) => !s.missingSince);
   for (const name of ['doramas', 'séries', 'filmes']) {
-    const beforeCount = previous.shows.filter((s) => category(s) === name).length;
+    const beforeCount = listed.filter((s) => category(s) === name).length;
     const count = result.filter((s) => category(s) === name).length;
     if (!result.length || count < beforeCount / 2) {
       throw new Error(`Catálogo suspeito: ${count} ${name}, antes eram ${beforeCount}. Nada foi alterado.`);
@@ -171,14 +176,20 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
   // Uma plataforma que encolhe pela metade indica falha na fonte.
   const count = (list, p) => list.filter((s) => s.platforms?.includes(p) || s.unconfirmed?.includes(p)).length;
   for (const platform of Object.keys(PROVIDERS)) {
-    const beforeCount = count(previous.shows, platform);
+    const beforeCount = count(listed, platform);
     if (count(result, platform) < beforeCount / 2) {
       throw new Error(`Catálogo suspeito: ${platform} caiu de ${beforeCount} para ${count(result, platform)}. Nada foi alterado.`);
     }
   }
+  // Um título ausente fica mais uma rodada: pode ser falha passageira da fonte.
+  for (const before of previous.shows) {
+    if (titles.has(before.id) || !before.type) continue;
+    const missingSince = before.missingSince ?? today;
+    if (Date.parse(today) - Date.parse(missingSince) < GRACE_DAYS * 86400000) result.push({ ...before, missingSince });
+  }
   result.sort((a, b) => a.tmdbId - b.tmdbId || a.type.localeCompare(b.type));
 
   // Para a busca por descrição e para a tela de cada título.
-  const texts = Object.fromEntries(result.map((s) => [s.id, { o: overviews.get(s.id) }]));
+  const texts = Object.fromEntries(result.map((s) => [s.id, { o: overviews.get(s.id) ?? '' }]));
   return { updatedAt: now.toISOString(), missingInBrazil: [...missing], shows: result, overviews: texts };
 }

@@ -79,6 +79,9 @@ jobs:
         run: |
           npm install --no-save --no-package-lock @huggingface/transformers@4.3.2
           node scripts/update-vectors.mjs
+      - name: Marcar o que mudou
+        id: manifesto
+        run: node scripts/update-manifest.mjs
       - name: Salvar catálogo
         id: salvar
         # Uma falha aqui não pode impedir a publicação do app.
