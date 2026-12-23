@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, omdbError, parseBackup, cleanDismissed, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey, cleanSaved } from '../public/lib.js';
 
 const shows = [
@@ -139,4 +140,9 @@ test('cleanSaved tira o que não dá para mostrar e completa o resto', () => {
   assert.deepEqual(cleanSaved('diary', { d: { show: { title: 'D' } } }), { d: { show: { title: 'D' }, episodes: {} } });
   const good = { e: { score: 8, show: { title: 'E', genres: ['Drama'] } } };
   assert.deepEqual(cleanSaved('watched', good), good);
+});
+
+// O service worker reconhece a página do app por este trecho (ver sw.js).
+test('index.html tem o trecho que o service worker procura', () => {
+  assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('src="app.js"'));
 });
