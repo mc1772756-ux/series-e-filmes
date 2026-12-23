@@ -226,6 +226,31 @@ export function cleanDismissed(saved) {
     .map(([id, d]) => [id, { ...d, title: isText(d.title) ? d.title : id }]));
 }
 
+// Listas guardadas no aparelho com algo estragado não podem derrubar o app:
+// o que não dá para mostrar sai, e o que falta é completado.
+export function cleanSaved(key, value) {
+  if (!['watched', 'wishlist', 'custom', 'diary'].includes(key)) return value;
+  if (!isObject(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([, entry]) => isObject(entry)).flatMap(([id, entry]) => {
+    if (key === 'custom') {
+      const change = cleanShow(entry);
+      if (id.startsWith('manual-') && !change.title) change.title = 'Sem nome';
+      return [[id, change]];
+    }
+    const show = cleanShow(entry.show);
+    if (!show.title) show.title = id;
+    if (key !== 'diary') return [[id, { ...entry, show }]];
+    return [[id, { ...entry, show, episodes: isObject(entry.episodes) ? entry.episodes : {} }]];
+  }));
+}
+
+function cleanShow(show) {
+  const out = { ...(isObject(show) ? show : {}) };
+  if ('title' in out && !isText(out.title)) delete out.title;
+  for (const field of ['genres', 'platforms', 'unconfirmed']) if (field in out && !isList(out[field])) delete out[field];
+  return out;
+}
+
 export function parseBackup(text) {
   const invalid = new Error('O arquivo não é um backup válido.');
   let data;
