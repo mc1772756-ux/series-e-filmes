@@ -12,7 +12,9 @@ const get = createClient(key);
 const { overviews, ...catalog } = await buildCatalog(get, previous);
 const before = await readDetails();
 const details = await addDetails(get, catalog.shows, before);
-await writeDetails(catalog.shows, details.people, overviews);
+// Sinopse que veio vazia desta vez não apaga a que já havia.
+const texts = Object.fromEntries(catalog.shows.map((s) => [s.id, overviews[s.id]?.o || before.overviews[s.id] || '']));
+await writeDetails(catalog.shows, details.people, texts);
 await writeLists(catalog);
 console.log(`detalhes: ${details.asked} consultados, ${details.failed} com falha, ${Object.keys(details.people.people).length} pessoas`);
 

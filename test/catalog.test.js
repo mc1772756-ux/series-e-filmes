@@ -107,3 +107,14 @@ test('guarda a sinopse, em inglês quando falta a portuguesa', async () => {
   const catalog = await buildCatalog(get, { shows: [] }, new Date('2026-12-01'));
   assert.deepEqual(catalog.overviews['tmdb-1'], { o: 'In English' });
 });
+
+test('título que sumiu fica uma rodada e sai na seguinte', async () => {
+  const other = { id: 7, provider: 8, country: 'US', name: 'Outra', english: 'Other' };
+  const first = await buildCatalog(fakeGet([netflix, other, american]), { shows: [] }, new Date('2026-12-01'));
+  const second = await buildCatalog(fakeGet([netflix, american]), first, new Date('2026-12-08'));
+  assert.equal(second.shows.find((s) => s.id === 'tmdb-7').missingSince, '2026-12-08');
+  const third = await buildCatalog(fakeGet([netflix, american]), second, new Date('2026-12-15'));
+  assert.deepEqual(third.shows.map((s) => s.id), ['tmdb-1', 'tmdb-3']);
+  const back = await buildCatalog(fakeGet([netflix, other, american]), second, new Date('2026-12-15'));
+  assert.equal(back.shows.find((s) => s.id === 'tmdb-7').missingSince, undefined);
+});

@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { addDetails, parseMovie } from '../scripts/details-lib.mjs';
 import { readDetails, readJson, readLists, writeDetails, writeLists } from '../scripts/store-lib.mjs';
+import { writeManifest } from '../scripts/manifest-lib.mjs';
+import { loadCredits, loadSynopses, readDataJson, syncData } from '../public/dados.js';
 
 const movie = {
   runtime: 120, origin_country: ['FR'], external_ids: { imdb_id: 'tt5' },
@@ -32,31 +34,75 @@ test('detalhes de filme trazem código do IMDb e país, e não são consultados 
   assert.deepEqual(paths, ['/movie/5']);
 });
 
-test('grava e relê listas e detalhes sem misturar doramas, séries e filmes', async (t) => {
+async function folder(t) {
   const path = await mkdtemp(join(tmpdir(), 'catalogo-'));
   t.after(() => rm(path, { recursive: true, force: true }));
-  const dir = pathToFileURL(path + '/');
-  const shows = [
-    { id: 'tmdb-1', tmdbId: 1, type: 'tv', dorama: true },
-    { id: 'tmdb-129', tmdbId: 129, type: 'tv', dorama: false },
-    { id: 'tmdb-m1', tmdbId: 1, type: 'movie', dorama: false },
-  ];
-  const credits = {
-    people: { 7: { name: 'A' }, 8: { name: 'B' } },
-    shows: { 'tmdb-1': { cast: [7], directors: [], writers: [] }, 'tmdb-m1': { cast: [8], directors: [], writers: [] } },
-  };
+  return pathToFileURL(path + '/');
+}
+
+const shows = [
+  { id: 'tmdb-1', tmdbId: 1, type: 'tv', dorama: true },
+  { id: 'tmdb-20000', tmdbId: 20000, type: 'tv', dorama: false },
+  { id: 'tmdb-m1', tmdbId: 1, type: 'movie', dorama: false },
+];
+const credits = {
+  people: { 7: { name: 'A' }, 72: { name: 'B' }, 9: { name: 'Sobrando' } },
+  shows: { 'tmdb-1': { cast: [7], directors: [], writers: [] }, 'tmdb-m1': { cast: [72, 7], directors: [], writers: [] } },
+};
+const texts = { 'tmdb-1': 'um', 'tmdb-20000': 'outra', 'tmdb-m1': 'filme' };
+
+test('grava e relê listas e detalhes sem misturar doramas, séries e filmes', async (t) => {
+  const dir = await folder(t);
+  await writeFile(new URL('people.json', dir), JSON.stringify({ people: {}, shows: {} }));
   await writeLists({ shows, updatedAt: 'x', missingInBrazil: [] }, dir);
-  await writeDetails(shows, credits, { 'tmdb-1': { o: 'um' }, 'tmdb-m1': { o: 'filme' } }, dir);
+  await writeDetails(shows, credits, texts, dir);
 
   assert.deepEqual((await readJson('catalog.json', undefined, dir)).shows.map((s) => s.id), ['tmdb-1']);
   assert.deepEqual((await readJson('filmes.json', undefined, dir)).shows.map((s) => s.id), ['tmdb-m1']);
   assert.equal((await readLists(dir)).shows.length, 3);
-  const shard = await readJson('detalhes/1.json', undefined, dir);
-  assert.deepEqual(Object.keys(shard.shows).sort(), ['tmdb-1', 'tmdb-129', 'tmdb-m1']);
-  assert.equal(shard.shows['tmdb-m1'].o, 'filme');
-  assert.deepEqual(Object.keys((await readJson('people.json', undefined, dir)).people), ['7']);
-  assert.deepEqual(Object.keys(await readJson('sinopses.json', undefined, dir)), ['tmdb-1']);
+  assert.deepEqual(await readJson('sinopses/2.json', undefined, dir), { 'tmdb-20000': 'outra' });
+  assert.deepEqual(Object.keys(await readJson('pessoas/8.json', undefined, dir)), ['72']);
+  assert.ok(!(await readdir(dir)).includes('people.json'));
   const again = await readDetails(dir);
-  assert.deepEqual(again.shows['tmdb-m1'].cast, [8]);
-  assert.equal(again.shows['tmdb-129'], undefined);
+  assert.deepEqual(again.shows['tmdb-m1'].cast, [72, 7]);
+  assert.deepEqual(Object.keys(again.people).sort(), ['7', '72']);
+  assert.equal(again.overviews['tmdb-m1'], 'filme');
+});
+
+test('o celular baixa só o que mudou, apaga o que saiu e lê sem internet', async (t) => {
+  const dir = await folder(t);
+  await writeDetails(shows, credits, texts, dir);
+  await writeManifest(dir);
+
+  const store = new Map();
+  const cache = {
+    match: async (key) => store.get(key)?.clone(),
+    put: async (key, res) => { store.set(key, res); },
+    delete: async (key) => store.delete(key),
+  };
+  let online = true;
+  const asked = [];
+  t.mock.method(globalThis, 'fetch', async (path) => {
+    if (!online) throw new Error('sem internet');
+    asked.push(path);
+    const body = await readFile(new URL(path.slice('data/'.length), dir)).catch(() => null);
+    return new Response(body, { status: body ? 200 : 404 });
+  });
+  globalThis.caches = { open: async () => cache };
+  t.after(() => { delete globalThis.caches; });
+
+  assert.equal((await syncData()).failed, 0);
+  asked.length = 0;
+  await writeDetails(shows.slice(0, 2), credits, { ...texts, 'tmdb-1': 'novo' }, dir);
+  await writeManifest(dir);
+  await syncData();
+  assert.ok(asked.includes('data/sinopses/0.json'));
+  assert.ok(!asked.includes('data/sinopses/2.json'));
+  assert.ok(!store.has('data/pessoas/8.json'));
+
+  online = false;
+  assert.equal(await syncData(), null);
+  assert.deepEqual(await loadSynopses(['tmdb-1', 'manual-5']), { 'tmdb-1': { o: 'novo' } });
+  assert.equal((await loadCredits(['tmdb-1'])).people[7].name, 'A');
+  assert.deepEqual(await readDataJson('nada.json', 'padrão'), 'padrão');
 });
