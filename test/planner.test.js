@@ -66,3 +66,12 @@ test('usa temporadas do catálogo e não agenda episódio ainda sem data', () =>
   });
   assert.deepEqual(codes(planWeek(queue, all(600), monday)).flat(), ['a1x1', 'a1x2']);
 });
+
+test('série que ainda não estreou só entra com data', () => {
+  const queue = buildQueue({
+    shows: [{ id: 'a', title: 'A', platforms: ['netflix'], seasons: [3], runtime: 60 }],
+    wishlist: { a: want('a', '1') },
+    episodes: { a: { last: null, upcoming: [{ season: 1, episode: 1, date: '2026-12-22' }] } },
+  });
+  assert.deepEqual(codes(planWeek(queue, all(600), monday)).slice(0, 3), [[], ['a1x1'], []]);
+});

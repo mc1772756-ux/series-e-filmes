@@ -29,7 +29,9 @@ function remaining(info, seen) {
       if (seen[`${season}x${episode}`]) continue;
       // Com data de estreia futura, só entra na agenda a partir desse dia.
       // Depois do último lançado e sem data marcada, ainda não entra.
-      const unaired = info.last && (season > info.last.season || (season === info.last.season && episode > info.last.episode));
+      // Sem registro do último lançado, vale a primeira estreia marcada.
+      const limit = info.last ?? info.upcoming?.[0];
+      const unaired = limit && (season > limit.season || (season === limit.season && episode > limit.episode));
       const date = info.upcoming?.find((u) => u.season === season && u.episode === episode)?.date
         ?? (unaired ? '9999-99-99' : null);
       list.push({ season, episode, date });
