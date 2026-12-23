@@ -1,5 +1,6 @@
 // Busca por descrição: funções puras, usadas pelo app, pelo robô e pelos testes.
 import { normalize, COUNTRIES, genreLabel } from './lib.js';
+import { countryName } from './details.js';
 
 // O robô e o celular precisam usar o mesmo modelo para os vetores combinarem.
 export const MODEL = 'Xenova/multilingual-e5-small';
@@ -85,7 +86,7 @@ export function buildIndex(shows, details = {}) {
     const extra = details[show.id] ?? {};
     const counts = new Map();
     const text = [
-      show.title, show.englishTitle, ...(show.genres ?? []).map(genreLabel), COUNTRY_WORDS[show.country],
+      show.title, show.englishTitle, ...(show.genres ?? []).map(genreLabel), COUNTRY_WORDS[show.country] ?? countryName(show.country),
       extra.o, (show.themes ?? []).join(', '),
     ].filter(Boolean).join('. ');
     const list = terms(text);
