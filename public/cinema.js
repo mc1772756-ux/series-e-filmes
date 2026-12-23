@@ -1,5 +1,6 @@
 // Título em tela cheia: capa em camadas, cores do pôster e a pergunta da nota.
 import { parseScore } from './lib.js';
+import { coverUrl } from './offline.js';
 import { mainColor, shades, tiltFrom } from './cinema-lib.js';
 
 const BIG = 'https://image.tmdb.org/t/p/w500';
@@ -20,7 +21,7 @@ function readColor(path) {
       };
       // Sem internet não guarda a falha: tenta de novo na próxima vez.
       img.onerror = () => { colors.delete(path); resolve(null); };
-      img.src = 'https://image.tmdb.org/t/p/w185' + path;
+      img.src = coverUrl(path);
     }));
   }
   return colors.get(path);
@@ -43,16 +44,24 @@ export async function paintFromPoster(element, path) {
 
 // Camadas da capa: fundo desfocado atrás, pôster inteiro na frente.
 export function hero(el, show, ...children) {
+  const initial = () => el('span', { className: 'initial', textContent: show.title.slice(0, 1) });
   const layer = (className) => {
     const img = el('img', { alt: '', className, crossOrigin: 'anonymous' });
-    img.onerror = () => img.remove();
+    // Sem internet a capa grande falta: vale a pequena, guardada no aparelho; sem ela, a inicial.
+    img.onerror = () => {
+      img.onerror = () => {
+        if (className === 'front') img.replaceWith(initial());
+        else img.remove();
+      };
+      img.src = coverUrl(show.poster);
+    };
     img.src = BIG + show.poster;
     return img;
   };
   return el('div', { className: 'hero' },
     el('div', { className: 'art' },
       show.poster ? layer('back') : null,
-      show.poster ? layer('front') : el('span', { className: 'initial', textContent: show.title.slice(0, 1) })),
+      show.poster ? layer('front') : initial()),
     el('div', { className: 'over' }, ...children));
 }
 

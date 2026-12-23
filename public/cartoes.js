@@ -4,7 +4,7 @@ import { hero, askScore, paintFromPoster } from './cinema.js';
 
 const LABELS = { right: 'Quero ver', left: 'Não me interessa', up: 'Já vi' };
 
-export function createCards({ dialog, el, list, act, undo, open, info, theme, changed }) {
+export function createCards({ dialog, el, list, pending, act, undo, open, info, theme, changed }) {
   let shows = [];
   let at = 0;
   let done = [];
@@ -34,7 +34,7 @@ export function createCards({ dialog, el, list, act, undo, open, info, theme, ch
 
   function choose(way) {
     const show = shows[at];
-    if (!show || asking()) return;
+    if (!show || asking() || dialog.classList.contains('busy')) return;
     const card = dialog.querySelector('.card');
     if (way === 'up') {
       move(card, 0, 0);
@@ -51,6 +51,7 @@ export function createCards({ dialog, el, list, act, undo, open, info, theme, ch
   }
 
   function back() {
+    if (dialog.classList.contains('busy')) return;
     const last = done.pop();
     if (!last) return;
     undo(last.show);
@@ -61,9 +62,13 @@ export function createCards({ dialog, el, list, act, undo, open, info, theme, ch
 
   function drag(card) {
     let start = null;
+    let dragged = false;
+    // Abre no clique, o último evento do toque: antes disso ele cairia num botão da tela nova.
+    card.onclick = () => { if (!dragged && !asking()) open(shows[at]); };
     card.onpointerdown = (e) => {
       if (start || asking() || (e.pointerType === 'touch' && nearEdge(e.clientX, innerWidth))) return;
       start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      dragged = false;
       card.setPointerCapture?.(e.pointerId);
     };
     card.onpointermove = (e) => {
@@ -73,11 +78,10 @@ export function createCards({ dialog, el, list, act, undo, open, info, theme, ch
       if (start?.id !== e.pointerId) return;
       const [x, y] = [e.clientX - start.x, e.clientY - start.y];
       start = null;
+      dragged = Math.hypot(x, y) >= 8;
       const way = swipeDirection(x, y);
       if (way) return choose(way);
       move(card, 0, 0);
-      // Um toque sem arrastar abre o título.
-      if (Math.hypot(x, y) < 8) open(shows[at]);
     };
     card.onpointercancel = () => { start = null; move(card, 0, 0); };
   }
@@ -116,6 +120,7 @@ export function createCards({ dialog, el, list, act, undo, open, info, theme, ch
       el('span', { className: 'stamp', hidden: true }));
     card.setAttribute('aria-label', `${show.title}. ${info(show)}. Setas: direita Quero ver, esquerda Não me interessa, para cima Já vi. Enter abre.`);
     card.onkeydown = (e) => {
+      if (e.repeat) return;
       const way = { ArrowRight: 'right', ArrowLeft: 'left', ArrowUp: 'up' }[e.key];
       if (way) { e.preventDefault(); choose(way); }
       else if (e.key === 'Enter') { e.preventDefault(); open(show); }
@@ -135,8 +140,7 @@ export function createCards({ dialog, el, list, act, undo, open, info, theme, ch
   // Ao voltar da tela do título, o que já foi marcado lá sai do monte.
   function refresh() {
     if (!dialog.open || asking()) return;
-    const pending = new Set(list().shows.map((s) => s.id));
-    shows = shows.filter((s, i) => i < at || pending.has(s.id));
+    shows = shows.filter((s, i) => i < at || pending(s));
     paint();
   }
 

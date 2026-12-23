@@ -236,10 +236,12 @@ function cardUndo(show) {
   play('remove');
 }
 
+// Ainda sem decisão: entra no monte.
+const pending = (s) => !watched[s.id] && !wishlist[s.id] && !Object.hasOwn(dismissed, s.id) && !diary.get()[s.id];
+
 // O monte dos cartões: as sugestões; sem gosto conhecido ainda, os populares.
 function cardList() {
   const filters = Object.fromEntries(['query', 'type', 'platform', 'genre', 'country', 'year'].map((k) => [k, $('#' + k).value]));
-  const pending = (s) => !watched[s.id] && !wishlist[s.id] && !Object.hasOwn(dismissed, s.id) && !diary.get()[s.id];
   const rank = new Map(suggestions().map((r, i) => [r.show.id, i]));
   let shows = filterShows(byMode(allShows(), prefs.doramaOnly).filter((s) => rank.has(s.id) && pending(s)), filters)
     .sort((a, b) => rank.get(a.id) - rank.get(b.id));
@@ -251,6 +253,7 @@ function cardList() {
 const cards = createCards({
   dialog: $('#cards'), el,
   list: cardList,
+  pending,
   act: cardAction,
   undo: cardUndo,
   open: (show) => openDetail(show),
@@ -638,10 +641,14 @@ function openDetail(show) {
       play('save');
       render();
       openDetail(show);
+      // A janela foi refeita: devolve o foco e confirma que salvou.
+      dialog.querySelector('.close').focus();
+      dialog.querySelector('p.status').textContent = 'Salvo.';
       return true;
     });
     quick.after(ask);
-    ask.querySelector('input').focus();
+    ask.querySelector('input').focus({ preventScroll: true });
+    ask.scrollIntoView({ block: 'center' });
   };
   skip.onclick = () => {
     if (Object.hasOwn(dismissed, show.id)) {
