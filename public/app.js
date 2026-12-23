@@ -243,10 +243,15 @@ function openEditor(show) {
       unconfirmed: (show?.unconfirmed ?? []).filter((p) => !platforms.includes(p)),
       imdbId: imdbId.value.trim() || null,
     };
-    const change = correctionFor(catalog.shows.find((s) => s.id === id), edited);
-    if (Object.keys(change).length) custom[id] = change;
-    else delete custom[id];
-    save('custom', custom);
+    const original = catalog.shows.find((s) => s.id === id);
+    // Série que saiu do catálogo: a correção fica só na cópia das assistidas,
+    // para não encobrir os dados novos se ela voltar.
+    if (original || id.startsWith('manual-')) {
+      const change = correctionFor(original, edited);
+      if (Object.keys(change).length) custom[id] = change;
+      else delete custom[id];
+      save('custom', custom);
+    }
     if (watched[id]) { watched[id].show = { ...watched[id].show, ...edited }; save('watched', watched); }
     changed();
     dialog.close();
