@@ -1,6 +1,6 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
-  BUBBLES, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
+  BUBBLES, parseScore, ratingsFromOmdb, omdbError, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey,
 } from './lib.js';
 import { createMap } from './mapa.js';
@@ -322,7 +322,7 @@ async function fetchRatings(show) {
   const res = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(key)}&i=${encodeURIComponent(show.imdbId)}`)
     .catch(() => { throw new Error('Sem internet para buscar as notas.'); });
   const data = await res.json().catch(() => ({}));
-  if (data.Response !== 'True') throw new Error('O OMDb não respondeu: ' + (data.Error ?? res.status));
+  if (data.Response !== 'True') throw new Error(omdbError(data.Error ?? res.status));
   return ratingsFromOmdb(data);
 }
 
@@ -411,6 +411,8 @@ function openDetail(show) {
     el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
   );
   if (!dialog.open) dialog.showModal();
+  // A janela é reaproveitada: cada série começa do alto.
+  dialog.scrollTop = 0;
 }
 
 function openEditor(show) {
@@ -452,7 +454,8 @@ function openEditor(show) {
         dialog.close();
       },
     }),
-    el('button', { type: 'button', textContent: 'Cancelar', onclick: () => dialog.close() }),
+    // Quem veio da janela da série volta para ela.
+    el('button', { type: 'button', textContent: 'Cancelar', onclick: () => (show ? openDetail(show) : dialog.close()) }),
   );
   form.onsubmit = (event) => {
     event.preventDefault();
@@ -526,6 +529,7 @@ for (const button of document.querySelectorAll('nav button')) {
     limit = PAGE;
     for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b === button);
     changed();
+    window.scrollTo(0, 0);
   };
 }
 for (const id of ['query', 'platform', 'genre', 'country', 'year', 'order']) {

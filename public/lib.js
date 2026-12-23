@@ -122,6 +122,14 @@ export function bestRatings(show, mine) {
   return { imdb: first?.imdb || second?.imdb || null, rt: first?.rt || second?.rt || null };
 }
 
+// O OMDb responde em inglês.
+export function omdbError(error) {
+  if (/api key/i.test(error)) return 'O OMDb recusou a chave. Confira em Ajustes e veja se ela foi ativada pelo email.';
+  if (/limit/i.test(error)) return 'O limite diário do OMDb acabou. Tente de novo amanhã.';
+  if (/not found|incorrect imdb/i.test(error)) return 'O OMDb não tem esta série.';
+  return 'O OMDb não respondeu: ' + error;
+}
+
 export function ratingsFromOmdb(data) {
   const imdb = data?.imdbRating && data.imdbRating !== 'N/A' ? data.imdbRating : null;
   const rt = data?.Ratings?.find((r) => r.Source === 'Rotten Tomatoes')?.Value ?? null;

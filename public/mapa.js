@@ -40,6 +40,13 @@ export function createMap(state, openShow) {
   let page = 0;
 
   const go = (center) => { trail.push(center); page = 0; draw(); };
+  const back = () => { trail.pop(); page = 0; draw(); };
+  // O "voltar" do Android (ou Esc) desfaz um passo do caminho antes de fechar o mapa.
+  dialog.addEventListener('cancel', (event) => {
+    if (trail.length < 2) return;
+    event.preventDefault();
+    back();
+  });
 
   function node(item) {
     const { watched, wishlist } = state();
@@ -110,7 +117,7 @@ export function createMap(state, openShow) {
 
     dialog.replaceChildren(...[
       el('div', { className: 'map-bar' },
-        el('button', { type: 'button', textContent: '‹ Voltar', hidden: trail.length < 2, onclick: () => { trail.pop(); page = 0; draw(); } }),
+        el('button', { type: 'button', textContent: '‹ Voltar', hidden: trail.length < 2, onclick: back }),
         el('span'),
         el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() })),
       graph,

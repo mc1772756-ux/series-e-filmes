@@ -62,7 +62,7 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
       }
       const stamp = { at: before.checked ? null : new Date().toISOString(), min: info?.runtime ?? null };
       const result = markUpTo(entry, info, toSeason, episode, stamp);
-      if (result.removed && !confirm(`Voltar para ${label(toSeason, episode)} desmarca o que vem depois (${result.removed}). Continuar?`)) return;
+      if (result.removed && !confirm(`Voltar para ${label(toSeason, episode)} desmarca o que vem depois (${result.removed} ${result.removed === 1 ? 'episódio' : 'episódios'}). Continuar?`)) return;
       if (apply(result.entry, result.added ? 'save' : 'remove')) note.textContent = `Parou em ${label(toSeason, episode)}.`;
     }
 

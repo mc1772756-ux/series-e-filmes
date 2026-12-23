@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey } from '../public/lib.js';
+import { mergeCatalog, filterShows, sortShows, isNew, parseScore, ratingsFromOmdb, omdbError, parseBackup, correctionFor, installSteps, COLORS, BUBBLES, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey } from '../public/lib.js';
 
 const shows = [
   { id: 'a', title: 'Pousando no Amor', englishTitle: 'Crash Landing on You', year: 2019, country: 'KR', genres: ['Drama'], platforms: ['netflix'], unconfirmed: [] },
@@ -112,4 +112,10 @@ test('gêneros sem tradução no TMDB aparecem em português e voltam ao salvar'
   assert.equal(genreLabel('Action & Adventure'), 'Ação e aventura');
   assert.equal(genreKey(genreLabel('Sci-Fi & Fantasy')), 'Sci-Fi & Fantasy');
   assert.equal(genreLabel('constructor'), 'constructor');
+});
+
+test('erros do OMDb aparecem em português', () => {
+  assert.match(omdbError('Invalid API key!'), /recusou a chave/);
+  assert.match(omdbError('Request limit reached!'), /limite diário/);
+  assert.equal(omdbError(500), 'O OMDb não respondeu: 500');
 });
