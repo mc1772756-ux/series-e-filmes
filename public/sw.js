@@ -1,4 +1,4 @@
-const APP = 'doramas-app-v11';
+const APP = 'doramas-app-v12';
 const POSTERS = 'doramas-capas-v1';
 // Biblioteca da IA opcional; o modelo em si fica no cache 'transformers-cache'.
 const AI = 'doramas-ia';

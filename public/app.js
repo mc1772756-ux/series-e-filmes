@@ -283,6 +283,11 @@ function describe() {
   clearTimeout(typing);
   limit = PAGE;
   typing = setTimeout(async () => {
+    // A primeira busca leva alguns segundos no celular: avisa antes de travar a tela montando o índice.
+    if (!index && $('#query').value.trim() && tab !== 'foryou') {
+      $('#count').textContent = 'Preparando a busca…';
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
     await loadDetails();
     render();
     const query = $('#query').value;
