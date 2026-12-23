@@ -14,6 +14,10 @@ main { max-width: 720px; margin: 0 auto; padding: 0 12px 24px; }
 input, select, button, .file { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
 button { cursor: pointer; }
 #query { width: 100%; margin-bottom: 8px; }
+#marathon { width: 100%; margin-bottom: 8px; border-color: var(--accent); }
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.day { margin: 10px 0; }
+ul.agenda { display: block; list-style: disc; padding-left: 20px; }
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .filters select { min-width: 0; }
 .bar { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; color: var(--soft); }
@@ -22,6 +26,7 @@ ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 li button { display: flex; gap: 12px; width: 100%; text-align: left; padding: 8px; }
 li small { display: block; color: var(--soft); }
 li small.mine, em { color: var(--accent); }
+li small.why { margin-top: 4px; font-style: italic; }
 .poster { position: relative; flex: 0 0 62px; height: 93px; border-radius: 6px; background: var(--line); display: grid; place-items: center; overflow: hidden; color: var(--soft); }
 .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 #more { width: 100%; margin-top: 10px; }
@@ -38,6 +43,7 @@ dialog button { margin: 4px 4px 0 0; }
 fieldset { border: 1px solid var(--line); border-radius: 10px; }
 .status { color: var(--accent); min-height: 1.4em; }
 .file { display: block; margin-top: 8px; }
+.file input { display: block; width: 100%; border: 0; padding: 4px 0 0; }
 [hidden] { display: none !important; }
 
 /* Diário de episódios */
@@ -53,6 +59,14 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 .retro-list { display: grid; gap: 16px; margin: 8px 0; }
 .retro-card { margin: 0; text-align: center; }
 .retro-card canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+
+/* Frase do dia */
+#phrase { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+#phrase small { display: block; color: var(--soft); }
+#phrase p { margin: 4px 0; }
+#phrase .phrase-text { font-size: 1.5rem; }
+#phrase button { margin: 4px 0 8px; border-color: var(--accent); }
+#phrase .status { min-height: 0; margin: 0; }
 
 /* Estilos escolhidos em Ajustes */
 #list small.platforms:empty { display: none; }

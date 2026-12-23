@@ -1,7 +1,7 @@
 import {
   PLATFORMS, COUNTRIES, mergeCatalog, filterShows, sortShows, isNew,
   BUBBLES, parseScore, ratingsFromOmdb, parseBackup, correctionFor, installSteps,
-  COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings,
+  COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey,
 } from './lib.js';
 import { createMap } from './mapa.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
@@ -9,6 +9,9 @@ import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
 import { buildIndex, searchText, fuse } from './busca.js';
 import { loadAI, removeAI, AIError } from './ia.js';
+import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
+import { openMarathon } from './marathon.js';
+import { recommend, hasTaste, addCredits } from './recommend.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -30,6 +33,8 @@ const save = (key, value) => {
 };
 
 let catalog = { updatedAt: null, shows: [] };
+let credits = null;
+let creditsFor = null; // data do catálogo para o qual o elenco foi baixado
 let watched = load('watched', {});
 let custom = load('custom', {});
 let wishlist = load('wishlist', {});
@@ -60,6 +65,15 @@ function currentShows() {
   return Object.entries(tab === 'wishlist' ? wishlist : watched).map(([id, w]) => byId.get(id) ?? { ...w.show, id });
 }
 
+// Refaz a conta só quando algo que muda o resultado mudou, não a cada letra digitada na busca.
+let suggested = { key: null, list: [] };
+function suggestions() {
+  const mine = [watched, wishlist, diary.get(), prefs.streamings];
+  const key = JSON.stringify([catalog.updatedAt, creditsFor, custom, ...mine]);
+  if (key !== suggested.key) suggested = { key, list: recommend(allShows(), ...mine.slice(0, 2), mine[3], mine[2]) };
+  return suggested.list;
+}
+
 function fillSelect(select, label, entries) {
   const value = select.value;
   select.replaceChildren(new Option(label, ''), ...entries.map(([v, t]) => new Option(t, v)));
@@ -68,12 +82,12 @@ function fillSelect(select, label, entries) {
 
 function fillFilters() {
   const shows = allShows();
-  const genres = [...new Set(shows.flatMap((s) => s.genres ?? []))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const genres = [...new Set(shows.flatMap((s) => s.genres ?? []))].sort((a, b) => genreLabel(a).localeCompare(genreLabel(b), 'pt-BR'));
   const years = [...new Set(shows.map((s) => s.year).filter(Boolean))].sort((a, b) => b - a);
-  const mine = tab === 'all' && prefs.streamings.length;
+  const mine = (tab === 'all' || tab === 'foryou') && prefs.streamings.length;
   fillSelect($('#platform'), mine ? 'Meus streamings' : 'Todas as plataformas',
     Object.entries(PLATFORMS).filter(([id]) => !mine || prefs.streamings.includes(id)));
-  fillSelect($('#genre'), 'Todos os gêneros', genres.map((g) => [g, g]));
+  fillSelect($('#genre'), 'Todos os gêneros', genres.map((g) => [g, genreLabel(g)]));
   fillSelect($('#country'), 'Todos os países', Object.entries(COUNTRIES));
   fillSelect($('#year'), 'Todos os anos', years.map((y) => [y, String(y)]));
 }
@@ -101,7 +115,7 @@ function ratingsText(show, w) {
   return [imdb && `IMDb ${imdb}`, rt && `Rotten Tomatoes ${rt}`].filter(Boolean).join(' · ');
 }
 
-function card(show) {
+function card(show, reasons = []) {
   const w = watched[show.id];
   const button = el('button', { type: 'button' },
     poster(show),
@@ -112,6 +126,7 @@ function card(show) {
       el('small', { className: 'platforms', textContent: platformText(show) }),
       ratingsText(show, w) && el('small', { textContent: ratingsText(show, w) }),
       diary.summary(show.id) && el('small', { className: 'mine', textContent: diary.summary(show.id) }),
+      ...reasons.map((textContent) => el('small', { className: 'why', textContent })),
       wishlist[show.id] && el('small', { className: 'mine', textContent: '★ Quero ver' }),
       w && el('small', { className: 'mine', textContent: [
         '✓ Assistida',
@@ -130,6 +145,51 @@ function paintBadge() {
   (news ? navigator.setAppBadge?.(news) : navigator.clearAppBadge?.())?.catch(() => {});
 }
 
+let shownPhrase = '';
+// Os celulares carregam a lista de vozes aos poucos: pede logo para estar pronta no toque.
+window.speechSynthesis?.getVoices();
+
+function speak(phrase, status) {
+  const synth = window.speechSynthesis;
+  const missing = `Este aparelho não conseguiu falar ${phrase.language}. Instale a voz desse idioma nos ajustes de voz do celular ou tente com internet.`;
+  if (!synth || !window.SpeechSynthesisUtterance) { status.textContent = missing; return; }
+  const voice = pickVoice(synth.getVoices(), phrase.code);
+  if (voice === null) { status.textContent = missing; return; }
+  const utterance = new SpeechSynthesisUtterance(phrase.text);
+  utterance.lang = phrase.code;
+  if (voice) utterance.voice = voice;
+  utterance.rate = 0.85;
+  utterance.onerror = (e) => { if (!['canceled', 'interrupted'].includes(e.error)) status.textContent = missing; };
+  // Sem a lista de vozes, não há como saber se a do idioma existe: tenta e avisa.
+  status.textContent = voice ? '' : `Se não ouvir ${phrase.language}, instale a voz desse idioma no celular.`;
+  synth.cancel();
+  synth.speak(utterance);
+}
+
+function renderPhrase() {
+  const box = $('#phrase');
+  box.hidden = tab !== 'all';
+  const show = currentSeries(diary.get(), watched, allShows());
+  const phrase = dailyPhrase(show);
+  const key = [phrase.text, phrase.code, show?.title].join('|');
+  // Filtrar a lista não deve apagar o aviso nem recriar o cartão.
+  if (key === shownPhrase) return;
+  shownPhrase = key;
+  const status = el('p', { className: 'status', role: 'status' });
+  const listen = el('button', { type: 'button', textContent: '🔊 Ouvir', onclick: () => speak(phrase, status) });
+  // O som de bolha não pode tocar por cima da pronúncia.
+  listen.dataset.sound = 'none';
+  box.replaceChildren(
+    el('small', { textContent: `Frase do dia em ${phrase.language}` }),
+    el('p', { className: 'phrase-text', textContent: phrase.text, lang: phrase.code }),
+    el('small', { textContent: phrase.reading }),
+    el('p', { textContent: phrase.translation }),
+    listen,
+    el('small', { textContent: show ? `Por causa de: ${show.title}` : 'Marque um episódio ou uma série assistida para a frase acompanhar o que você vê.' }),
+    status,
+  );
+}
+
 function render() {
   paintBadge();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
@@ -145,22 +205,45 @@ function render() {
       : 'O catálogo ainda não foi gerado.';
     return;
   }
+  renderPhrase();
   const filters = Object.fromEntries(['query', 'platform', 'genre', 'country', 'year'].map((k) => [k, $('#' + k).value]));
-  const describing = $('#by-description').checked;
+  const forYou = tab === 'foryou';
+  $('#order').hidden = forYou;
+  $('#add').hidden = forYou;
+  const why = new Map(forYou
+    ? suggestions().map((r) => [r.show.id, r.reasons])
+    : []);
+  // Busca por descrição não se mistura com as sugestões.
+  const describing = !forYou && $('#by-description').checked;
   $('#ai-box').hidden = !describing;
+  $('#by-description').parentElement.hidden = forYou;
   $('#query').placeholder = describing ? 'Ex.: médica que volta no tempo' : 'Pesquisar pelo nome';
   $('#query').setAttribute('aria-label', $('#query').placeholder);
   // Na busca por descrição a ordem é a de semelhança, não a escolhida.
   $('#order').disabled = describing && Boolean(filters.query.trim());
-  const found = describing && filters.query.trim()
+  const found = forYou
+    ? filterShows(allShows().filter((s) => why.has(s.id)), filters)
+    : describing && filters.query.trim()
     ? byDescription(filterShows(currentShows(), { ...filters, query: '' }), filters.query)
     : sortShows(filterShows(currentShows(), filters), $('#order').value);
-  $('#list').replaceChildren(...found.slice(0, limit).map(card));
-  $('#count').textContent = `${found.length} ${found.length === 1 ? 'série' : 'séries'}`;
+  // As sugestões saem na ordem do recomendador, não na do catálogo.
+  if (forYou) {
+    const rank = new Map([...why.keys()].map((id, i) => [id, i]));
+    found.sort((a, b) => rank.get(a.id) - rank.get(b.id));
+    // Quase tudo se parece um pouco; só as melhores são sugestão de verdade.
+    found.splice(30);
+  }
+  $('#list').replaceChildren(...found.slice(0, limit).map((s) => card(s, why.get(s.id))));
+  const noun = forYou ? ['sugestão', 'sugestões'] : ['série', 'séries'];
+  $('#count').textContent = `${found.length} ${noun[found.length === 1 ? 0 : 1]}`;
+  const rated = Object.values(watched).filter((w) => typeof w?.score === 'number').length;
+  if (forYou && found.length && rated < 5) $('#count').textContent += ' · dê mais notas para acertar mais';
   $('#more').hidden = found.length <= limit;
   $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
   $('#empty').hidden = found.length > 0;
-  $('#empty').textContent = tab === 'watched' && !Object.keys(watched).length
+  $('#empty').textContent = forYou && !hasTaste(watched, wishlist, diary.get())
+    ? 'Para receber sugestões, abra no Catálogo algumas séries que você já viu e dê nota (a partir de 7 conta como gostei), ou toque em "Quero ver" nas que chamaram sua atenção.'
+    : tab === 'watched' && !Object.keys(watched).length
     ? 'Você ainda não marcou nenhuma série como assistida.'
     : tab === 'wishlist' && !Object.keys(wishlist).length
     ? 'Sua lista está vazia. Abra uma série e toque em "Quero ver".'
@@ -310,7 +393,7 @@ function openDetail(show) {
   dialog.replaceChildren(
     el('h2', { textContent: show.title }),
     el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
-    el('p', { textContent: (show.genres ?? []).join(', ') }),
+    el('p', { textContent: (show.genres ?? []).map(genreLabel).join(', ') }),
     el('p', { textContent: platformText(show) }),
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
     el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
@@ -331,7 +414,7 @@ function openEditor(show) {
   const year = el('input', { type: 'number', min: 1950, max: 2100, value: show?.year ?? '' });
   const country = el('select', {}, ...Object.entries(COUNTRIES).map(([v, t]) => new Option(t, v)));
   country.value = show?.country ?? 'KR';
-  const genres = el('input', { value: (show?.genres ?? []).join(', '), placeholder: 'Drama, Comédia' });
+  const genres = el('input', { value: (show?.genres ?? []).map(genreLabel).join(', '), placeholder: 'Drama, Comédia' });
   const boxes = Object.entries(PLATFORMS).map(([value, name]) =>
     el('label', { className: 'check' },
       el('input', { type: 'checkbox', value, checked: show?.platforms?.includes(value) ?? false }), name));
@@ -375,7 +458,7 @@ function openEditor(show) {
       title: title.value.trim(),
       year: Number(year.value) || null,
       country: country.value,
-      genres: genres.value.split(',').map((g) => g.trim()).filter(Boolean),
+      genres: genres.value.split(',').map((g) => g.trim()).filter(Boolean).map(genreKey),
       platforms,
       unconfirmed: (show?.unconfirmed ?? []).filter((p) => !platforms.includes(p)),
       imdbId: imdbId.value.trim() || null,
@@ -450,6 +533,9 @@ for (const id of ['query', 'platform', 'genre', 'country', 'year', 'order']) {
 $('#more').onclick = () => { limit += PAGE; render(); };
 $('#add').onclick = () => openEditor(null);
 $('#retro').onclick = () => openRetro({ dialog: $('#detail'), el, watched, diary: load('diary', {}), shows: allShows() });
+$('#marathon').onclick = () => openMarathon({
+  dialog: $('#detail'), el, load, save, shows: allShows(), streamings: prefs.streamings,
+});
 
 $('#omdb-key').value = load('omdbKey', '');
 $('#omdb-key').onchange = (e) => save('omdbKey', e.target.value.trim());
@@ -494,12 +580,13 @@ $('#import').onchange = async (e) => {
     watched = { ...watched, ...data.watched };
     custom = { ...custom, ...data.custom };
     wishlist = { ...wishlist, ...data.wishlist };
-    save('wishlist', wishlist);
-    save('watched', watched);
-    save('custom', custom);
+    // Assistida não fica também em "Quero ver".
+    for (const id of Object.keys(watched)) delete wishlist[id];
+    const listsSaved = [save('wishlist', wishlist), save('watched', watched), save('custom', custom)].every(Boolean);
     const diarySaved = diary.set(mergeDiary(diary.get(), imported));
     changed();
-    alert(diarySaved ? 'Backup importado.' : 'O backup foi importado, menos o diário de episódios.');
+    alert(!listsSaved ? 'O backup não pôde ser salvo neste aparelho. Libere espaço e importe de novo.'
+      : diarySaved ? 'Backup importado.' : 'O backup foi importado, menos o diário de episódios.');
   } catch (error) {
     alert(error.message);
   }
@@ -586,14 +673,23 @@ async function loadCatalog() {
   if (catalog.updatedAt !== detailsFor) { details = null; detailsFor = catalog.updatedAt; }
   if ($('#by-description').checked) await loadDetails();
   changed();
+  // Elenco e equipe chegam depois, para não atrasar a lista.
+  // O arquivo é grande: só baixa de novo quando o catálogo muda.
+  if (!credits || creditsFor !== catalog.updatedAt) {
+    const wanted = catalog.updatedAt;
+    try {
+      const res = await fetch('data/people.json', { cache: 'no-cache' });
+      if (res.ok) { credits = await res.json(); creditsFor = wanted; }
+    } catch { /* sem eles as sugestões ainda funcionam */ }
+  }
+  addCredits(catalog.shows, credits);
+  if (tab === 'foryou') render();
 }
 
 changed();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(loadCatalog, loadCatalog);
-} else {
-  loadCatalog();
-}
+// O catálogo não espera a instalação do modo offline, que pode demorar ou falhar.
+navigator.serviceWorker?.register('sw.js').catch(() => {});
+loadCatalog();
 navigator.storage?.persist?.();
 // App reaberto depois de dias em segundo plano: busca as novidades.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadCatalog(); });

@@ -19,6 +19,7 @@
     </div>
     <nav>
       <button data-tab="all" class="on">Catálogo</button>
+      <button data-tab="foryou">Para você</button>
       <button data-tab="wishlist">Quero ver</button>
       <button data-tab="watched">Assistidas</button>
       <button data-tab="diary">Diário</button>
@@ -27,6 +28,8 @@
   </header>
   <main>
     <section id="list-view">
+      <button id="marathon" type="button">📅 Planejar maratona</button>
+      <section id="phrase" hidden></section>
       <input id="query" type="search" placeholder="Pesquisar pelo nome" aria-label="Pesquisar pelo nome">
       <label class="check"><input type="checkbox" id="by-description"> Buscar pela descrição da história</label>
       <div id="ai-box" hidden>

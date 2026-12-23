@@ -25,6 +25,10 @@ Abra o endereço publicado. No iPhone (Safari): Compartilhar → Adicionar à Te
 
 Crie uma chave em https://www.omdbapi.com/apikey.aspx e cole em **Ajustes** no app.
 
+## Frase do dia
+
+No topo do Catálogo, uma frase simples no idioma da última série assistida, com leitura, tradução e áudio. O áudio usa a voz do próprio celular: sem a voz do idioma instalada, o app avisa. As frases foram escritas para o app e ainda não passaram por revisão de falantes nativos.
+
 ## Limites
 
 - A busca por descrição usa as sinopses do TMDB. A IA opcional (multilingual-e5-small) baixa cerca de 140 MB uma vez e pode não caber em celulares com pouca memória.

@@ -58,3 +58,9 @@ test('falha mantém o que já havia, e série antiga completa não é consultada
   assert.equal(result.people.people[6], undefined);
   assert.equal(result.people.people[5].name, 'Antigo');
 });
+
+test('temporada sem episódios não muda o número das seguintes', () => {
+  const season = (n, count) => ({ season_number: n, episode_count: count });
+  assert.deepEqual(parseDetails({ seasons: [season(1, 10), season(3, 8)] }).show.seasons, [10, 0, 8]);
+  assert.deepEqual(parseDetails({ seasons: [season(2024, 4), season(2025, 6)] }).show.seasons, [4, 6]);
+});
