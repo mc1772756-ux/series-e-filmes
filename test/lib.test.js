@@ -71,7 +71,11 @@ test('passo a passo certo para iPhone, iPad e Android', () => {
 test('preferências inválidas voltam ao padrão e há dez cores', () => {
   assert.equal(Object.keys(COLORS).length, 10);
   assert.deepEqual(parsePrefs({ color: 'toString', mode: 'x', streamings: ['netflix', 'hbo'] }),
-    { mode: 'dark', color: 'Rosa', sound: true, streamings: ['netflix'] });
+    { style: 'cartoes', mode: 'dark', color: 'Rosa', sound: true, streamings: ['netflix'] });
+});
+
+test('estilo visual salvo é mantido', () => {
+  for (const style of ['cartoes', 'vitrine', 'romantico']) assert.equal(parsePrefs({ style }).style, style);
 });
 
 test('filtra pelos streamings assinados', () => {

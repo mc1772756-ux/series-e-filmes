@@ -97,7 +97,7 @@ function card(show) {
       el('strong', { textContent: show.title }),
       isNew(show) && el('em', { textContent: ' Novo' }),
       el('small', { textContent: [show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
-      el('small', { textContent: platformText(show) }),
+      el('small', { className: 'platforms', textContent: platformText(show) }),
       ratingsText(show, w) && el('small', { textContent: ratingsText(show, w) }),
       wishlist[show.id] && el('small', { className: 'mine', textContent: '★ Quero ver' }),
       w && el('small', { className: 'mine', textContent: [
@@ -383,6 +383,7 @@ function applyLook() {
   const light = prefs.mode === 'light';
   const root = document.documentElement;
   root.dataset.mode = prefs.mode;
+  root.dataset.style = prefs.style;
   root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
   $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
 }
@@ -419,6 +420,10 @@ document.addEventListener('click', (e) => {
 
 $('#sound').checked = prefs.sound;
 $('#sound').onchange = (e) => { prefs.sound = e.target.checked; savePrefs(); play('tap'); };
+for (const input of document.querySelectorAll('input[name=style]')) {
+  input.checked = input.value === prefs.style;
+  input.onchange = () => { prefs.style = input.value; savePrefs(); };
+}
 for (const input of document.querySelectorAll('input[name=mode]')) {
   input.checked = input.value === prefs.mode;
   input.onchange = () => { prefs.mode = input.value; savePrefs(); paintColors(); };

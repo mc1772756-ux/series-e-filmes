@@ -31,9 +31,13 @@ export const BUBBLES = {
   remove: [{ from: 640, to: 320, at: 0, length: 0.09 }, { from: 420, to: 200, at: 0.08, length: 0.12 }],
 };
 
+// Estilos visuais; o primeiro é o padrão.
+export const STYLES = ['cartoes', 'vitrine', 'romantico'];
+
 export function parsePrefs(saved) {
   const p = saved && typeof saved === 'object' ? saved : {};
   return {
+    style: STYLES.includes(p.style) ? p.style : STYLES[0],
     mode: p.mode === 'light' ? 'light' : 'dark',
     color: Object.prototype.hasOwnProperty.call(COLORS, p.color) ? p.color : 'Rosa',
     sound: p.sound !== false,
