@@ -106,3 +106,10 @@ test('o celular baixa só o que mudou, apaga o que saiu e lê sem internet', asy
   assert.equal((await loadCredits(['tmdb-1'])).people[7].name, 'A');
   assert.deepEqual(await readDataJson('nada.json', 'padrão'), 'padrão');
 });
+
+test('o corte de temas guarda os que viram categoria', async () => {
+  const names = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'zombie', 'romance'];
+  const list = [{ id: 'tmdb-m5', tmdbId: 5, type: 'movie' }];
+  await addDetails(async () => ({ ...movie, keywords: { keywords: names.map((name) => ({ name })) } }), list);
+  assert.deepEqual(list[0].themes, ['zombie', 'romance', 'a', 'b', 'c', 'd', 'e', 'f']);
+});
