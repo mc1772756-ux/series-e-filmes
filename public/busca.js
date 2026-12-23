@@ -21,7 +21,8 @@ export function stem(word) {
   return w;
 }
 
-const words = (text) => normalize(text).split(/[^a-z0-9]+/).filter((w) => w && !STOP.has(w)).map(stem);
+const words = (text) => normalize(text).split(/[^a-z0-9]+/)
+  .filter((w) => w && !STOP.has(w) && !STOP.has(w.replace(/s$/, ''))).map(stem);
 
 // Cada linha é um tema: expressões em português e em inglês que querem dizer quase o mesmo.
 const CONCEPTS = [

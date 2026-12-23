@@ -283,10 +283,12 @@ function describe() {
     await loadDetails();
     render();
     const query = $('#query').value;
-    if (ai && query.trim()) {
-      try { meaning = { query, ranked: await ai(query) }; }
+    if (ai && query.trim() && tab !== 'foryou' && $('#by-description').checked) {
+      let ranked;
+      try { ranked = await ai(query); }
       catch { $('#ai-status').textContent = 'A IA falhou neste aparelho. A busca segue sem ela.'; return; }
-      if ($('#query').value === query) render();
+      // Uma resposta atrasada não pode apagar a da frase atual.
+      if ($('#query').value === query) { meaning = { query, ranked }; render(); }
     }
   }, 300);
 }
