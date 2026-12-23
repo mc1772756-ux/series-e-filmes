@@ -1,0 +1,87 @@
+// Retrospectiva do ano: só contas, sem tela. Usada pelo app e pelos testes.
+import { COUNTRIES } from './lib.js';
+
+// Antes da retrospectiva o app não guardava a data: o que já estava em "Assistidas" conta em 2026.
+export const UNDATED_YEAR = 2026;
+// Usados quando o catálogo ainda não informa a duração da série.
+const EPISODES = 16;
+const MINUTES = 60;
+
+const yearOf = (iso) => {
+  const year = new Date(iso ?? '').getFullYear();
+  return Number.isNaN(year) ? null : year;
+};
+const positive = (n) => (Number.isFinite(n) && n > 0 ? n : null);
+const watchedYear = (w) => yearOf(w.at) ?? UNDATED_YEAR;
+const episodesOf = (diary, id) => Object.values(diary?.[id]?.episodes ?? {}).filter(Boolean);
+
+export function retroYears(watched, diary = {}) {
+  const years = new Set(Object.values(watched).map(watchedYear));
+  for (const id of Object.keys(diary)) {
+    for (const e of episodesOf(diary, id)) if (yearOf(e.at)) years.add(yearOf(e.at));
+  }
+  return [...years].sort((a, b) => b - a);
+}
+
+// Minutos de uma série no ano. null quando nada dela foi visto no ano.
+function minutesInYear(show, w, episodes, year) {
+  const runtime = positive(show.runtime);
+  const total = (list) => list.reduce((sum, e) => sum + (positive(e.min) ?? runtime ?? MINUTES), 0);
+  const inYear = episodes.filter((e) => yearOf(e.at) === year);
+  if (!w || watchedYear(w) !== year) return inYear.length ? total(inYear) : null;
+  // Série terminada no ano: conta inteira, menos o que o diário data em outros anos.
+  const seasons = Array.isArray(show.seasons) ? show.seasons.reduce((a, b) => a + b, 0) : 0;
+  const count = positive(show.episodes) ?? positive(seasons) ?? EPISODES;
+  const others = episodes.filter((e) => yearOf(e.at) && yearOf(e.at) !== year);
+  return Math.max(total(inYear), count * (runtime ?? MINUTES) - total(others));
+}
+
+// Os mais frequentes primeiro; empate em ordem alfabética.
+function top(names, limit) {
+  const counts = new Map();
+  for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
+    .slice(0, limit).map(([name, count]) => ({ name, count }));
+}
+
+export function retrospective({ watched, diary = {}, shows = [], people = null, year }) {
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  const list = [];
+  for (const id of new Set([...Object.keys(watched), ...Object.keys(diary)])) {
+    const w = watched[id];
+    const show = byId.get(id) ?? w?.show ?? diary[id]?.show;
+    if (!show) continue;
+    const minutes = minutesInYear(show, w, episodesOf(diary, id), year);
+    if (minutes !== null) list.push({ id, show, minutes, score: w?.score ?? null });
+  }
+  // Só o elenco principal (os primeiros da lista), para figurantes não contarem.
+  const actors = list.flatMap(({ id }) => [...new Set(people?.shows?.[id]?.cast?.slice(0, 5) ?? [])])
+    .map((person) => people.people?.[person]?.name).filter(Boolean);
+  return {
+    year,
+    count: list.length,
+    hours: Math.round(list.reduce((sum, s) => sum + s.minutes, 0) / 60),
+    genres: top(list.flatMap((s) => s.show.genres ?? []), 5),
+    countries: top(list.map((s) => COUNTRIES[s.show.country]).filter(Boolean), 5),
+    actors: top(actors, 5),
+    favorites: list.filter((s) => typeof s.score === 'number')
+      .sort((a, b) => b.score - a.score || a.show.title.localeCompare(b.show.title, 'pt-BR'))
+      .slice(0, 5).map((s) => ({ name: s.show.title, score: s.score })),
+  };
+}
+
+const series = (n) => `${n} ${n === 1 ? 'série' : 'séries'}`;
+
+// O que vai escrito em cada cartão. Cartão sem dados não aparece.
+export function retroCards(r) {
+  if (!r.count) return [];
+  const ranking = (slug, title, rows, detail) => rows.length
+    && { slug, title, rows: rows.map((row) => ({ name: row.name, detail: detail(row) })) };
+  return [
+    { slug: 'horas', title: 'Meu ano em doramas', big: String(r.hours), caption: r.hours === 1 ? 'hora, mais ou menos' : 'horas, mais ou menos', footnote: series(r.count) },
+    ranking('generos', 'Meus gêneros', r.genres, (g) => series(g.count)),
+    ranking('paises', 'Meus países', r.countries, (c) => series(c.count)),
+    ranking('atores', 'Quem eu mais vi', r.actors, (a) => series(a.count)),
+    ranking('favoritas', 'Minhas favoritas', r.favorites, (f) => `nota ${String(f.score).replace('.', ',')}`),
+  ].filter(Boolean);
+}

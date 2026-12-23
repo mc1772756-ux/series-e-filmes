@@ -48,6 +48,12 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 .release { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .release a.button { flex: none; margin: 0; font-size: .85rem; }
 
+/* Retrospectiva do ano */
+#retro { width: 100%; margin-bottom: 10px; border-color: var(--accent); }
+.retro-list { display: grid; gap: 16px; margin: 8px 0; }
+.retro-card { margin: 0; text-align: center; }
+.retro-card canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+
 /* Estilos escolhidos em Ajustes */
 #list small.platforms:empty { display: none; }
 #list .poster span { font-size: 2rem; }

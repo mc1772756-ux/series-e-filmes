@@ -5,6 +5,7 @@ import {
 } from './lib.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
+import { openRetro } from './retro-view.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -146,6 +147,7 @@ function render() {
   $('#list').replaceChildren(...found.slice(0, limit).map(card));
   $('#count').textContent = `${found.length} ${found.length === 1 ? 'série' : 'séries'}`;
   $('#more').hidden = found.length <= limit;
+  $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
   $('#empty').hidden = found.length > 0;
   $('#empty').textContent = tab === 'watched' && !Object.keys(watched).length
     ? 'Você ainda não marcou nenhuma série como assistida.'
@@ -182,7 +184,9 @@ function openDetail(show) {
   saveWatched.onclick = async () => {
     const value = parseScore(score.value);
     if (value === undefined) { status.textContent = 'A nota deve ser um número de 0 a 10.'; return; }
-    watched[show.id] = { ...watched[show.id], score: value, show };
+    // A data é a da primeira marcação; mudar a nota depois não muda o ano.
+    const at = watched[show.id] ? {} : { at: new Date().toISOString() };
+    watched[show.id] = { ...watched[show.id], ...at, score: value, show };
     const saved = save('watched', watched);
     // Depois de assistida, sai da lista "Quero ver".
     if (saved && wishlist[show.id]) { delete wishlist[show.id]; save('wishlist', wishlist); }
@@ -368,6 +372,7 @@ for (const id of ['query', 'platform', 'genre', 'country', 'year', 'order']) {
 }
 $('#more').onclick = () => { limit += PAGE; render(); };
 $('#add').onclick = () => openEditor(null);
+$('#retro').onclick = () => openRetro({ dialog: $('#detail'), el, watched, diary: load('diary', {}), shows: allShows() });
 
 $('#omdb-key').value = load('omdbKey', '');
 $('#omdb-key').onchange = (e) => save('omdbKey', e.target.value.trim());
