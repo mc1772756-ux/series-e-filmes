@@ -1,5 +1,6 @@
 // Retrospectiva do ano: só contas, sem tela. Usada pelo app e pelos testes.
-import { COUNTRIES, genreLabel, isMovie } from './lib.js';
+import { genreLabel, isMovie } from './lib.js';
+import { countryName } from './details.js';
 
 // Antes da retrospectiva o app não guardava a data: o que já estava em "Assistidas" conta em 2026.
 export const UNDATED_YEAR = 2026;
@@ -72,7 +73,7 @@ export function retrospective({ watched, diary = {}, shows = [], people = null, 
     onlyDoramas: list.every((s) => !isMovie(s.show) && DORAMA.includes(s.show.country)),
     hours: Math.round(list.reduce((sum, s) => sum + s.minutes, 0) / 60),
     genres: top(list.flatMap((s) => s.show.genres ?? []).map(genreLabel), 5),
-    countries: top(list.map((s) => COUNTRIES[s.show.country]), 5),
+    countries: top(list.map((s) => countryName(s.show.country)), 5),
     actors: top(actors, 5),
     favorites: list.filter((s) => typeof s.score === 'number')
       .sort((a, b) => b.score - a.score || a.show.title.localeCompare(b.show.title, 'pt-BR'))

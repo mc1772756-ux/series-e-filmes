@@ -1,16 +1,9 @@
 // Tela do planejador de maratona.
 import { buildQueue, parseMarathon, planWeek } from './planner.js';
+import { loadEpisodes } from './details.js';
 
 const WEEKDAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 const duration = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`);
-
-async function loadEpisodes() {
-  try {
-    const res = await fetch('data/episodes.json', { cache: 'no-cache' });
-    if (res.ok) return (await res.json()).shows ?? {};
-  } catch { /* sem internet e sem cópia salva */ }
-  return {};
-}
 
 export async function openMarathon({ dialog, el, load, save, shows, streamings }) {
   const episodes = await loadEpisodes();
