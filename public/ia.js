@@ -8,6 +8,29 @@ let loading = null;
 export class AIError extends Error {}
 const notReady = () => new AIError('A IA ainda está sendo preparada. Tente amanhã.');
 
+// Servidor que recusa por excesso de pedidos costuma aceitar logo depois: esperas crescentes, em ms.
+export const WAITS = [2000, 5000, 12000];
+
+export async function retry(task, onRetry = () => {}, waits = WAITS, wait = (ms) => new Promise((r) => setTimeout(r, ms))) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await task();
+    } catch (error) {
+      // Erro nosso ou aparelho sem internet: insistir não adianta.
+      if (error instanceof AIError || globalThis.navigator?.onLine === false || attempt >= waits.length) throw error;
+      onRetry();
+      await wait(waits[attempt]);
+    }
+  }
+}
+
+// Um import recusado pode ficar marcado como falho no navegador; por isso o arquivo é pedido antes.
+async function loadLibrary() {
+  const response = await fetch(LIBRARY);
+  if (!response.ok) throw new Error(`Biblioteca recusada: ${response.status}`);
+  return import(LIBRARY);
+}
+
 // Junta os vetores de todas as faixas.
 async function loadVectors() {
   await syncData({ vectors: true });
@@ -30,19 +53,20 @@ async function loadVectors() {
   return { ids, matrix };
 }
 
-export function loadAI(onProgress = () => {}) {
+export function loadAI(onProgress = () => {}, onRetry = () => {}) {
   loading ??= (async () => {
-    const [{ pipeline, env }, { ids, matrix }] = await Promise.all([import(LIBRARY), loadVectors()]);
+    const [{ pipeline, env }, { ids, matrix }] = await Promise.all([retry(loadLibrary, onRetry), loadVectors()]);
     env.allowLocalModels = false;
     const files = new Map();
-    const extract = await pipeline('feature-extraction', MODEL, {
+    // Arquivos já baixados ficam guardados: a nova tentativa só busca o que faltou.
+    const extract = await retry(() => pipeline('feature-extraction', MODEL, {
       dtype: DTYPE,
       progress_callback: (p) => {
         if (p.status !== 'progress') return;
         files.set(p.file, p.loaded);
         onProgress([...files.values()].reduce((a, b) => a + b, 0));
       },
-    });
+    }), onRetry);
     const vectors = new Int8Array(matrix.buffer);
     return async (query) => {
       const output = await extract(`query: ${query}`, { pooling: 'mean', normalize: true });

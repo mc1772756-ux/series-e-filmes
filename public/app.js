@@ -394,7 +394,10 @@ async function startAI() {
   $('#ai-off').disabled = true;
   status.textContent = 'Preparando a IA…';
   try {
-    ai = await loadAI((bytes) => { status.textContent = `Baixando a IA: ${Math.round(bytes / 1e6)} MB. Deixe o app aberto.`; });
+    ai = await loadAI(
+      (bytes) => { status.textContent = `Baixando a IA: ${Math.round(bytes / 1e6)} MB. Deixe o app aberto.`; },
+      () => { status.textContent = 'O download falhou. Tentando de novo…'; },
+    );
     save('ia', true);
     $('#ai-on').hidden = true;
     status.textContent = 'IA ligada.';
