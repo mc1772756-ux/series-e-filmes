@@ -111,7 +111,7 @@ export async function openRetro({ dialog, el, watched, diary, shows }) {
     // Trocar de ano depressa não pode misturar os cartões.
     if (mine !== turn) return;
     box.replaceChildren(...(figures.length ? figures
-      : [el('p', { textContent: 'Marque uma série como assistida para montar sua retrospectiva.' })]));
+      : [el('p', { textContent: 'Marque uma série ou um filme como assistido para montar sua retrospectiva.' })]));
   };
   select.onchange = show;
 

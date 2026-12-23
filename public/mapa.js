@@ -55,7 +55,7 @@ export function createMap(state, openShow) {
       const roles = item.roles.map((r) => ROLES[r]).join(', ');
       return {
         pic: picture(person.photo, person.name), name: person.name, person: true,
-        note: item.count > 1 ? `${roles} · ${item.count} séries` : roles,
+        note: item.count > 1 ? `${roles} · ${item.count} títulos` : roles,
         open: () => go({ type: 'person', id: item.id }),
       };
     }
@@ -105,7 +105,7 @@ export function createMap(state, openShow) {
           mine: watched[show.id] ? 'seen' : wishlist[show.id] ? 'wish' : '',
           open: () => { dialog.close(); openShow(show); } }
       : { pic: picture(person.photo, person.name), name: person.name, person: true,
-          note: `${items.length} ${items.length === 1 ? 'série' : 'séries'} no catálogo` };
+          note: `${items.length} ${items.length === 1 ? 'título' : 'títulos'} no catálogo` };
 
     const graph = el('div', { className: 'graph' }, lines, button(middle, 'center'),
       ...visible.map((data, i) => {
@@ -121,9 +121,9 @@ export function createMap(state, openShow) {
         el('span'),
         el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() })),
       graph,
-      !items.length && el('p', { className: 'small', textContent: 'O elenco desta série ainda não foi baixado.' }),
+      !items.length && el('p', { className: 'small', textContent: 'O elenco deste título ainda não foi baixado.' }),
       pages > 1 && el('button', { type: 'button', className: 'map-more', textContent: `Ver mais (${page + 1}/${pages})`, onclick: () => { page = (page + 1) % pages; draw(); } }),
-      el('p', { className: 'small', textContent: '✓ assistida · ★ quero ver. Elenco e equipe: TMDB. Adaptações: Wikidata.' }),
+      el('p', { className: 'small', textContent: '✓ assistido · ★ quero ver. Elenco e equipe: TMDB. Adaptações: Wikidata.' }),
     ].filter(Boolean));
   }
 

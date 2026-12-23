@@ -9,7 +9,7 @@ export const LIBRARY = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4
 
 const STOP = new Set(('a o as os um uma uns umas de do da dos das e ou em no na nos nas num numa que se com sem por '
   + 'pelo pela para pra ao aos ele ela eles elas seu sua seus suas quem onde como quando mas mais muito muita '
-  + 'serie dorama drama historia sobre quero algo tem ter ser esta este essa esse isso vai '
+  + 'serie dorama drama filme movie film historia sobre quero algo tem ter ser esta este essa esse isso vai '
   + 'the an and of to in on with his her their who is are was be for from by at as it its he she they').split(' '));
 
 // Radical simples: tira plural e a vogal final, o bastante para "médicas" achar "médico".
