@@ -27,6 +27,15 @@ export async function loadEpisodes(get = json) {
   return Object.assign({}, ...files.map((f) => f?.shows));
 }
 
+// Sinopses para a busca por descrição: as dos doramas (base) e as dos demais títulos.
+export async function loadSynopses(titles, base = {}, get = json) {
+  const missing = titles.filter((t) => t?.tmdbId && !base[t.id]);
+  const shards = [...new Set(missing.map((t) => t.tmdbId % 128))];
+  const files = await Promise.all(shards.map((k) => get(`data/detalhes/${k}.json`)));
+  const found = Object.assign({}, ...files.map((f) => f?.shows));
+  return { ...base, ...Object.fromEntries(missing.filter((t) => found[t.id]).map((t) => [t.id, { o: found[t.id].o }])) };
+}
+
 // Elenco: os doramas estão em people.json (base); os demais, divididos em 128 arquivos.
 // Devolve uma cópia de base acrescida dos títulos pedidos, sem alterar a original.
 export async function loadCredits(titles, base = null, get = json) {
