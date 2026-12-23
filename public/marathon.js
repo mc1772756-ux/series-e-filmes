@@ -48,7 +48,10 @@ export async function openMarathon({ dialog, el, load, save, shows, streamings }
 
   const times = [1, 2, 3, 4, 5, 6, 0].map((day) => {
     const select = el('select', {}, ...Array.from({ length: 33 }, (_, i) => new Option(i ? duration(i * 15) : 'Nada', String(i * 15))));
-    select.value = String(settings.minutes[day]);
+    // Um tempo fora da lista (vindo de um backup) ainda aparece escolhido.
+    const saved = settings.minutes[day];
+    if (saved % 15 || saved > 480) select.append(new Option(duration(saved), String(saved)));
+    select.value = String(saved);
     select.onchange = () => { settings.minutes[day] = Number(select.value); save('marathon', settings); draw(); };
     return el('label', {}, WEEKDAYS[day], select);
   });

@@ -93,6 +93,7 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
           const seen = Boolean(entry?.episodes[key]);
           const button = quiet(el('button', { type: 'button', textContent: String(i + 1), className: seen ? 'seen' : aired.has(key) ? '' : 'future' }));
           button.setAttribute('aria-pressed', String(seen));
+          button.setAttribute('aria-label', `Temporada ${season}, episódio ${i + 1}${seen || aired.has(key) ? '' : ', ainda não lançado'}`);
           button.onclick = () => mark(season, i + 1);
           return button;
         })));

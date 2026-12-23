@@ -50,3 +50,8 @@ test('só recalcula vetor de série nova ou alterada', async () => {
   assert.equal(first.index.model, MODEL);
   assert.ok(passageText(shows[0], details.a).startsWith('passage: Dr. Tempo'));
 });
+
+test('a busca acha o gênero pelo nome em português que aparece na tela', () => {
+  const shows = [{ id: 'x', title: 'X', genres: ['War & Politics'] }, { id: 'y', title: 'Y', genres: ['Soap'] }];
+  assert.equal(searchText(buildIndex(shows), 'novela')[0]?.id, 'y');
+});

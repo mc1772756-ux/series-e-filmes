@@ -22,7 +22,18 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('doramas-') && k !== APP && k !== POSTERS && k !== AI).map((k) => caches.delete(k))))
+    .then(async (keys) => {
+      const old = keys.filter((k) => k.startsWith('doramas-') && k !== APP && k !== POSTERS && k !== AI);
+      // Os arquivos da IA só são baixados quando usados: passam para a versão nova, para seguirem offline.
+      const cache = await caches.open(APP);
+      for (const name of old) {
+        const before = await caches.open(name);
+        for (const request of await before.keys()) {
+          if (request.url.includes('/data/vetores.') && !(await cache.match(request))) await cache.put(request, await before.match(request));
+        }
+      }
+      await Promise.all(old.map((k) => caches.delete(k)));
+    })
     .then(() => self.clients.claim()));
 });
 
@@ -47,7 +58,8 @@ async function networkFirst(event) {
 
   const saved = await cache.match(request, { ignoreSearch: true });
   // Os dois arquivos da IA precisam ser da mesma versão: esperam a internet.
-  if (!saved || request.url.includes('/data/vetores.')) return network.catch((error) => { if (saved) return saved; throw error; });
+  if (!saved) return network;
+  if (request.url.includes('/data/vetores.')) return network.then((r) => (r.ok ? r : saved), () => saved);
 
   const page = request.mode === 'navigate';
   const data = request.url.includes('/data/');
@@ -57,7 +69,8 @@ async function networkFirst(event) {
   const slow = new Promise((resolve) => { timer = setTimeout(() => resolve(null), page || data ? SLOW : SLOW * 3); });
   const response = await Promise.race([network.catch(() => null), slow]);
   clearTimeout(timer);
-  return response && response.status < 500 ? response : useSaved();
+  // Erro do servidor (inclusive um 404 no meio de uma publicação) não vale mais que a cópia.
+  return response?.ok ? response : useSaved();
 }
 
 // Capas não mudam: cópia salva primeiro, com limite de quantidade.

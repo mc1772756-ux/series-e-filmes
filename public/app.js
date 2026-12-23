@@ -131,7 +131,7 @@ function card(show, reasons = []) {
       wishlist[show.id] && el('small', { className: 'mine', textContent: '★ Quero ver' }),
       w && el('small', { className: 'mine', textContent: [
         '✓ Assistida',
-        w.score !== null && w.score !== undefined && `minha nota ${w.score}`,
+        w.score !== null && w.score !== undefined && `minha nota ${String(w.score).replace('.', ',')}`,
       ].filter(Boolean).join(' · ') }),
     ),
   );
@@ -237,6 +237,8 @@ function render() {
   $('#list').replaceChildren(...found.slice(0, limit).map((s) => card(s, why.get(s.id))));
   const noun = forYou ? ['sugestão', 'sugestões'] : ['série', 'séries'];
   $('#count').textContent = `${found.length} ${noun[found.length === 1 ? 0 : 1]}`;
+  // A busca por descrição mostra só as mais parecidas; sem avisar, pareceria que não há outras.
+  if (describing && filters.query.trim() && found.length === RESULTS) $('#count').textContent = `As ${RESULTS} séries mais parecidas`;
   const rated = Object.values(watched).filter((w) => typeof w?.score === 'number').length;
   if (forYou && found.length && rated < 5) $('#count').textContent += ' · dê mais notas para acertar mais';
   $('#more').hidden = found.length <= limit;
