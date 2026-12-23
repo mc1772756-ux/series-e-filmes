@@ -181,8 +181,8 @@ function paintBadge() {
 
 function paintTopGuide() {
   if (prefs.style !== 'webtoon') return;
-  const mood = tab === 'watched' || tab === 'diary' ? 'love' : 'happy';
   const counts = { news: diary.newCount(), watched: Object.keys(watched).length, wished: Object.keys(wishlist).length };
+  const mood = (tab === 'watched' && counts.watched) || (tab === 'diary' && counts.news) ? 'love' : 'happy';
   paintGuide($('#guide'), { mood, text: tabLine(tab, counts) });
 }
 
@@ -448,7 +448,6 @@ function openDetail(show) {
   const link = (href, textContent) => el('a', { href, textContent, target: '_blank', rel: 'noopener', className: 'button' });
 
   dialog.replaceChildren(
-    guide,
     el('h2', { textContent: show.title }),
     el('p', { className: 'small', textContent: [show.originalTitle !== show.title && show.originalTitle, show.year, COUNTRIES[show.country]].filter(Boolean).join(' · ') }),
     el('p', { textContent: (show.genres ?? []).map(genreLabel).join(', ') }),
@@ -456,6 +455,7 @@ function openDetail(show) {
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
     el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
     diary.section(show),
+    guide,
     field('Minha nota', score),
     ratings,
     status,

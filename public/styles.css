@@ -173,6 +173,8 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root[data-style=webtoon] h1 { font-size: 2rem; text-shadow: 2px 2px 0 var(--text); transform: rotate(-2deg); }
 :root[data-style=webtoon] :is(input, select, button, .file, a.button) { border: 2.5px solid var(--text); border-radius: 6px; }
 :root[data-style=webtoon] button { font-weight: 700; }
+:root[data-style=webtoon] .episodes button.future { border-style: dashed; }
+:root[data-style=webtoon] .file input { border: 0; }
 :root[data-style=webtoon] nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 :root[data-style=webtoon] nav button { font-size: 1rem; padding: 6px 2px; box-shadow: 3px 3px 0 var(--text); }
 :root[data-style=webtoon] :is(#marathon, #retro) { box-shadow: 4px 4px 0 var(--text); }
