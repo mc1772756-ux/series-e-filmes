@@ -11,7 +11,7 @@ import { buildIndex, searchText, fuse } from './busca.js';
 import { loadAI, removeAI, AIError } from './ia.js';
 import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
-import { loadSynopses } from './details.js';
+import { loadSynopses, loadCredits } from './dados.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
 
@@ -35,7 +35,6 @@ const save = (key, value) => {
 };
 
 let catalog = { updatedAt: null, shows: [] };
-let credits = null;
 let creditsFor = null; // data do catálogo para o qual o elenco foi baixado
 let watched = load('watched', {});
 let custom = load('custom', {});
@@ -309,10 +308,9 @@ function byDescription(shows, query) {
 
 async function loadDetails() {
   if (details) return;
-  try {
-    const res = await fetch('data/sinopses.json', { cache: 'no-cache' });
-    if (res.ok) { details = await loadSynopses(allShows(), await res.json()); index = null; }
-  } catch { /* sem internet e sem cópia: busca só por título e gênero */ }
+  // Sem internet nem cópia, vem vazio: a busca segue por título e gênero, e tenta de novo depois.
+  const found = await loadSynopses(allShows().map((s) => s.id));
+  if (Object.keys(found).length) { details = found; index = null; }
 }
 
 let typing = null;
@@ -572,6 +570,7 @@ for (const button of document.querySelectorAll('nav button')) {
     limit = PAGE;
     for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b === button);
     changed();
+    if (tab === 'foryou') loadCast();
     window.scrollTo(0, 0);
   };
 }
@@ -736,16 +735,17 @@ async function loadCatalog() {
   if (catalog.updatedAt !== detailsFor) { details = null; detailsFor = catalog.updatedAt; }
   if ($('#by-description').checked) await loadDetails();
   changed();
-  // Elenco e equipe chegam depois, para não atrasar a lista.
-  // O arquivo é grande: só baixa de novo quando o catálogo muda.
-  if (!credits || creditsFor !== catalog.updatedAt) {
-    const wanted = catalog.updatedAt;
-    try {
-      const res = await fetch('data/people.json', { cache: 'no-cache' });
-      if (res.ok) { credits = await res.json(); creditsFor = wanted; }
-    } catch { /* sem eles as sugestões ainda funcionam */ }
-  }
-  addCredits(catalog.shows, credits);
+  if (tab === 'foryou') await loadCast();
+}
+
+// Elenco e equipe são muitos arquivos: só são lidos quando as sugestões são abertas.
+async function loadCast() {
+  if (creditsFor === catalog.updatedAt) return;
+  const wanted = catalog.updatedAt;
+  const found = await loadCredits(allShows().map((s) => s.id));
+  if (!Object.keys(found.shows).length) return; // sem eles as sugestões ainda funcionam
+  addCredits(catalog.shows, found);
+  creditsFor = wanted;
   if (tab === 'foryou') render();
 }
 
