@@ -9,14 +9,14 @@ async function loadEpisodes() {
     const res = await fetch('data/episodes.json', { cache: 'no-cache' });
     if (res.ok) return (await res.json()).shows ?? {};
   } catch { /* sem internet e sem cópia salva */ }
-  return null;
+  return {};
 }
 
 export async function openMarathon({ dialog, el, load, save, shows, streamings }) {
   const episodes = await loadEpisodes();
   const settings = parseMarathon(load('marathon', {}));
   const data = {
-    shows, streamings, episodes: episodes ?? {},
+    shows, streamings, episodes,
     wishlist: load('wishlist', {}), watched: load('watched', {}), diary: load('diary', {}),
   };
   const queue = buildQueue(data);
@@ -30,7 +30,7 @@ export async function openMarathon({ dialog, el, load, save, shows, streamings }
     if (!queue.length) message = 'Não há séries para planejar. Toque em "Quero ver" em alguma série dos seus streamings.';
     else if (!chosen.length) message = 'Marque pelo menos uma série.';
     else if (!settings.minutes.some(Boolean)) message = 'Informe seu tempo livre em pelo menos um dia.';
-    else if (episodes === null) message = 'Os dados de episódios ainda não estão disponíveis. Conecte à internet e tente de novo.';
+    else if (noData.length === chosen.length) message = 'Ainda não há dados de episódios dessas séries. Eles chegam com a atualização do catálogo.';
 
     agenda.replaceChildren(...(message ? [notice(message)] : [
       el('h3', { textContent: 'Sua semana' }),

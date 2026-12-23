@@ -57,3 +57,12 @@ test('datas locais e ajustes inválidos', () => {
   assert.equal(localDate(monday), '2026-12-21');
   assert.deepEqual(parseMarathon({ minutes: [-1, 'x', 30], off: [1, 'a'] }), { minutes: [0, 0, 30, 0, 0, 0, 0], off: ['a'] });
 });
+
+test('usa temporadas do catálogo e não agenda episódio ainda sem data', () => {
+  const queue = buildQueue({
+    shows: [{ id: 'a', title: 'A', platforms: ['netflix'], seasons: [3], runtime: 60 }],
+    wishlist: { a: want('a', '1') },
+    episodes: { a: { last: { season: 1, episode: 1, date: '2026-12-14' }, upcoming: [{ season: 1, episode: 2, date: '2026-12-22' }] } },
+  });
+  assert.deepEqual(codes(planWeek(queue, all(600), monday)).flat(), ['a1x1', 'a1x2']);
+});

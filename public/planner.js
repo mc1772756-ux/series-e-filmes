@@ -28,7 +28,10 @@ function remaining(info, seen) {
       const season = index + 1;
       if (seen[`${season}x${episode}`]) continue;
       // Com data de estreia futura, só entra na agenda a partir desse dia.
-      const date = info.upcoming?.find((u) => u.season === season && u.episode === episode)?.date ?? null;
+      // Depois do último lançado e sem data marcada, ainda não entra.
+      const unaired = info.last && (season > info.last.season || (season === info.last.season && episode > info.last.episode));
+      const date = info.upcoming?.find((u) => u.season === season && u.episode === episode)?.date
+        ?? (unaired ? '9999-99-99' : null);
       list.push({ season, episode, date });
     }
   });
@@ -53,11 +56,12 @@ export function buildQueue({ shows = [], wishlist = {}, watched = {}, diary = {}
     if (!watching && watched[id]) continue;
     const show = { ...(byId.get(id) ?? copy ?? {}), id };
     if (!byStreaming([show], streamings).length) continue;
-    const info = episodes[id];
+    // Temporadas e duração vêm do catálogo; episodes.json só traz as datas.
+    const info = { ...episodes[id], seasons: show.seasons ?? episodes[id]?.seasons };
     const left = remaining(info, diary[id]?.episodes ?? {});
-    const known = Boolean(info?.seasons?.some((n) => n > 0));
+    const known = Boolean(info.seasons?.some((n) => n > 0));
     if (known && !left.length) continue; // já viu tudo
-    const runtime = info?.runtime || show.runtime || null;
+    const runtime = Math.round([show.runtime, info.runtime].find((n) => n > 0) ?? 0);
     queue.push({ id, title: show.title ?? id, watching, known, left, minutes: runtime || DEFAULT_RUNTIME, estimated: !runtime });
   }
   return queue;
