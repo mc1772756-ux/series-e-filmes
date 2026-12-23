@@ -81,6 +81,7 @@ jobs:
           node scripts/update-vectors.mjs
       - name: Marcar o que mudou
         id: manifesto
+        continue-on-error: true
         run: node scripts/update-manifest.mjs
       - name: Salvar catálogo
         id: salvar
@@ -102,7 +103,7 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v5
       - name: Avisar se o catálogo falhou
-        if: steps.catalogo.outcome == 'failure' || steps.episodios.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure' || steps.ligacoes.outcome == 'failure' || steps.vetores.outcome == 'failure'
+        if: steps.catalogo.outcome == 'failure' || steps.episodios.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure' || steps.ligacoes.outcome == 'failure' || steps.vetores.outcome == 'failure' || steps.manifesto.outcome == 'failure'
         run: |
           echo "::error::O app foi publicado, mas o catálogo, as notas ou a busca com IA não foram atualizados."
           exit 1
