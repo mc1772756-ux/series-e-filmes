@@ -15,8 +15,14 @@ function fit(ctx, text, width) {
 }
 
 function draw(card, year) {
-  const style = getComputedStyle(document.documentElement);
-  const color = (name) => style.getPropertyValue(name).trim();
+  // As imagens saem na cor escolhida pela pessoa, sem o tema do gênero filtrado.
+  const root = document.documentElement;
+  const theme = root.dataset.tema;
+  delete root.dataset.tema;
+  const style = getComputedStyle(root);
+  const colors = Object.fromEntries(['--bg', '--accent', '--text', '--soft'].map((n) => [n, style.getPropertyValue(n).trim()]));
+  if (theme) root.dataset.tema = theme;
+  const color = (name) => colors[name];
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const ctx = canvas.getContext('2d');
   const write = (text, x, y, size, fill, weight = 400, width = W - 180) => {

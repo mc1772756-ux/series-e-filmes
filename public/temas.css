@@ -16,30 +16,74 @@
 [data-tema=historico] { --bg: #17132a; --card: #262040dd; --line: #453a68; --accent: #ffc27a !important; --text: #f8efe6; --soft: #c5b6c6; }
 :root[data-mode=light] [data-tema=historico], :root[data-mode=light][data-tema=historico] { --bg: #faf4ea; --card: #ffffffdd; --line: #e6d6bd; --accent: #8a4b00 !important; --text: #2d2013; --soft: #6e5a42; }
 
+/* Silhuetas: pouco mais claras que o fundo no escuro e pouco mais escuras no claro. */
+[data-tema=terror] { --sil: #5a1d29; --sil2: #47161f; }
+:root[data-mode=light] [data-tema=terror], :root[data-mode=light][data-tema=terror] { --sil: #e3bcbe; --sil2: #ecd2d3; }
+[data-tema=comedia] { --sil: #2f4a3a; --sil2: #3a5a46; }
+:root[data-mode=light] [data-tema=comedia], :root[data-mode=light][data-tema=comedia] { --sil: #c3e5b8; --sil2: #d8efd0; }
+[data-tema=romance] { --sil: #5c2b47; --sil2: #4a223a; }
+:root[data-mode=light] [data-tema=romance], :root[data-mode=light][data-tema=romance] { --sil: #efc7d5; --sil2: #f6dbe4; }
+[data-tema=fantasia] { --sil: #3a2d78; --sil2: #2d2360; }
+:root[data-mode=light] [data-tema=fantasia], :root[data-mode=light][data-tema=fantasia] { --sil: #d3caf5; --sil2: #e2dcf9; }
+[data-tema=ficcao] { --sil: #25386a; --sil2: #1c2c55; }
+:root[data-mode=light] [data-tema=ficcao], :root[data-mode=light][data-tema=ficcao] { --sil: #bfdde8; --sil2: #d3e8ef; }
+[data-tema=misterio] { --sil: #2d3a4a; --sil2: #232e3c; }
+:root[data-mode=light] [data-tema=misterio], :root[data-mode=light][data-tema=misterio] { --sil: #cdd4dc; --sil2: #dde2e8; }
+[data-tema=acao] { --sil: #5a2a14; --sil2: #47210f; }
+:root[data-mode=light] [data-tema=acao], :root[data-mode=light][data-tema=acao] { --sil: #efcbb2; --sil2: #f5dccb; }
+[data-tema=historico] { --sil: #4b3c70; --sil2: #3a2f58; }
+:root[data-mode=light] [data-tema=historico], :root[data-mode=light][data-tema=historico] { --sil: #e0ccac; --sil2: #eadcc4; }
+[data-tema=primavera] { --sil: #2f4a38; --sil2: #3a5a44; }
+:root[data-mode=light] [data-tema=primavera], :root[data-mode=light][data-tema=primavera] { --sil: #c6e3bd; --sil2: #d9edd3; }
+[data-tema=verao] { --sil: #2c3d55; --sil2: #233246; }
+:root[data-mode=light] [data-tema=verao], :root[data-mode=light][data-tema=verao] { --sil: #cbd9e8; --sil2: #dce6f0; }
+[data-tema=outono] { --sil: #553020; --sil2: #452618; }
+:root[data-mode=light] [data-tema=outono], :root[data-mode=light][data-tema=outono] { --sil: #ecccb4; --sil2: #f3ddcd; }
+[data-tema=inverno] { --sil: #34506e; --sil2: #3d5570; }
+:root[data-mode=light] [data-tema=inverno], :root[data-mode=light][data-tema=inverno] { --sil: #c6d8ee; --sil2: #dbe7f5; }
+
 /* As estações mudam só o fundo: a cor base escolhida continua. */
 
 [data-tema]:not(:root) { color: var(--text); }
 [data-tema]:not(:root):not(dialog) { position: relative; isolation: isolate; background: var(--bg); }
 [data-tema] header { background: color-mix(in srgb, var(--bg) 64%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
-.cenario { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .6; }
-[data-tema]:not(:root) > .cenario { position: absolute; }
-:root[data-mode=light] .cenario { opacity: .4; }
+[data-tema]:not(:root):not(dialog) > .cenario { position: absolute; }
+.cenario { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .cenario svg { position: absolute; }
-.cenario .topo { top: 0; left: 0; width: 100%; height: 30px; }
-.cenario .ceu { top: 0; right: 0; width: min(64vw, 300px); height: min(64vw, 300px); }
-.cenario .chao { bottom: 0; left: 0; width: 100%; height: min(30vh, 260px); }
+.cenario .sil { fill: var(--sil); }
+.cenario .sil2 { fill: var(--sil2); }
+.cenario .topo, .cenario .ceu { top: 0; opacity: .6; }
+.cenario .topo { left: 0; width: 100%; height: 30px; }
+.cenario .ceu { right: 0; width: min(64vw, 300px); height: min(64vw, 300px); }
+/* Na página, o céu começa abaixo do cabeçalho, para não ficar escondido. */
+body > .cenario .topo, body > .cenario .ceu { top: var(--topo, 0px); }
+.cenario .chao { position: absolute; bottom: 0; left: 0; width: 100%; height: min(30vh, 260px); display: flex; justify-content: center; align-items: flex-end; }
+.cenario .chao svg { position: static; flex: none; height: 100%; aspect-ratio: 3 / 1; }
+:root[data-mode=light] .cenario .topo, :root[data-mode=light] .cenario .ceu { opacity: .4; }
 /* Noite das estações: céu mais escuro no modo escuro, entardecer leve no claro. */
-.cenario.noite { opacity: .8; background: linear-gradient(#02041266, #02041200 70%); }
-.cenario.noite svg { filter: brightness(.7); }
-:root[data-mode=light] .cenario.noite { opacity: .45; background: linear-gradient(#6a5aa055, #6a5aa000 70%); }
+.cenario.noite { background: linear-gradient(#02041266, #02041200 70%); }
+.cenario.noite svg { filter: brightness(.85); }
+:root[data-mode=light] .cenario.noite { background: linear-gradient(#6a5aa040, #6a5aa000 70%); }
 :root[data-mode=light] .cenario.noite svg { filter: none; }
 
-.cenario i { position: absolute; width: 8px; height: 5px; border-radius: 50%; background: var(--cor); opacity: .7; }
+/* Na tela do título o fundo fica parado no lugar enquanto o texto rola. */
+dialog[data-tema] > .cenario { position: sticky; top: -1em; inset-inline: 0; bottom: auto; height: 0; margin: -1em -1em 0; overflow: visible; }
+dialog[data-tema] > .cenario .chao { bottom: auto; top: calc(var(--alto, 60vh) - min(20vh, 160px)); height: min(20vh, 160px); overflow: hidden; }
+
+dialog[data-tema] > .cenario .ceu { opacity: .3; }
+
+/* Textos soltos sobre o desenho ganham fundo. */
+[data-tema] .bar > span, dialog[data-tema] label.check { background: var(--card); border-radius: 10px; padding: 4px 10px; }
+:root[data-tema][data-style=vitrine] #list button > div:last-child { background: var(--card); border-radius: 8px; padding: 4px 6px; }
+/* Na Vitrine o menu é fixo dentro do cabeçalho: desfoque ali o prenderia no alto da tela. */
+:root[data-tema][data-style=vitrine] header { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+.cenario i { position: absolute; width: 8px; height: 5px; border-radius: 50%; background: var(--cor); opacity: .5; }
 .cenario.pisca i { width: 3px; height: 3px; box-shadow: 0 0 6px 1px var(--cor); }
 .cenario.sobe i { width: 3px; height: 3px; }
 .cenario.neve i { width: 5px; height: 5px; }
-.cenario.chuva i { width: 1px; height: 18px; border-radius: 0; rotate: 16deg; opacity: .5; }
+.cenario.chuva i { width: 1px; height: 18px; border-radius: 0; rotate: 16deg; opacity: .4; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-efeitos=leve]) .cenario.cai i { animation: cair 14s linear infinite; }

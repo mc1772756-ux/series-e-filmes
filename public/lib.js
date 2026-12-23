@@ -59,7 +59,7 @@ export function categoriesOf(show) {
 }
 
 // Aparência escolhida em Ajustes; a primeira, o app como sempre foi, é o padrão.
-export const LOOKS = ['normal', 'genero', 'estacoes', 'ambos'];
+export const LOOKS = ['normal', 'genero', 'estacoes', 'ambos', 'webtoon'];
 export const EFFECTS = ['auto', 'completo', 'leve'];
 
 // Passo a passo para quando o navegador não abre a instalação sozinho.

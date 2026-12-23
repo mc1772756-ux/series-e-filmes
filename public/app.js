@@ -18,6 +18,7 @@ import { loadSynopses } from './details.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
 import { saveData, keepCovers, pruneCovers, formatBytes, coverUrl, DATA_FILES, KEPT, BROWSED } from './offline.js';
+import { paintGuide, reaction, tabLine } from './webtoon.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -214,6 +215,13 @@ function paintBadge() {
   (news ? navigator.setAppBadge?.(news) : navigator.clearAppBadge?.())?.catch(() => {});
 }
 
+function paintTopGuide() {
+  if (prefs.look !== 'webtoon') return;
+  const counts = { news: diary.newCount(), watched: Object.keys(watched).length, wished: Object.keys(wishlist).length };
+  const mood = (tab === 'watched' && counts.watched) || (tab === 'diary' && counts.news) ? 'love' : 'happy';
+  paintGuide($('#guide'), { mood, text: tabLine(tab, counts) });
+}
+
 let shownPhrase = '';
 // Os celulares carregam a lista de vozes aos poucos: pede logo para estar pronta no toque.
 window.speechSynthesis?.getVoices();
@@ -293,6 +301,7 @@ function paintThemeColor() {
 function render() {
   paintBadge();
   paintTheme();
+  paintTopGuide();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -497,6 +506,11 @@ function openDetail(show) {
   const status = el('p', { className: 'status', role: 'status' });
   const score = el('input', { inputMode: 'decimal', value: w?.score ?? '', placeholder: '0 a 10' });
   const ratings = el('p', { textContent: ratingsText(show, w) });
+  // No webtoon, a Pipoca reage à nota enquanto ela é digitada.
+  const guide = el('div', { className: 'guide' });
+  const react = () => paintGuide(guide, reaction(parseScore(score.value)));
+  score.oninput = react;
+  react();
 
   const saveWatched = el('button', { type: 'button', textContent: w ? 'Salvar nota' : 'Marcar como assistido' });
   saveWatched.dataset.sound = 'none';
@@ -569,6 +583,7 @@ function openDetail(show) {
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
     el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
     diary.section(show),
+    guide,
     field('Minha nota', score),
     ratings,
     status,
@@ -798,13 +813,16 @@ function applyLook() {
   const light = prefs.mode === 'light';
   const root = document.documentElement;
   root.dataset.mode = prefs.mode;
-  root.dataset.style = prefs.style;
+  // O webtoon é uma aparência: enquanto ligado, vale no lugar do estilo escolhido.
+  root.dataset.style = prefs.look === 'webtoon' ? 'webtoon' : prefs.style;
   root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
   root.dataset.aparencia = prefs.look;
   // Aparelho fraco começa com o fundo parado.
   const weak = (navigator.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2;
   root.dataset.efeitos = prefs.effects === 'auto' ? (weak ? 'leve' : 'completo') : prefs.effects;
   paintThemeColor();
+  paintTopGuide();
+  $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
 }
 
 function applyName() {

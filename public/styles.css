@@ -158,3 +158,36 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root #list li button.dismiss { display: block; width: auto; align-self: center; padding: 6px 12px; border-radius: 99px; box-shadow: none; background: none; color: var(--soft); font-size: .8rem; text-align: center; }
 #dismissed .bar span { min-width: 0; overflow-wrap: anywhere; margin-right: 8px; }
 #dismissed .bar button { flex: none; }
+
+/* Webtoon: quadrinhos. Só usa as variáveis de cor, para combinar com qualquer tema. */
+@font-face { font-family: Bangers; src: url(fonts/bangers-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Comic Neue'; src: url(fonts/comic-neue-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Comic Neue'; font-weight: 700; src: url(fonts/comic-neue-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+.guide { display: none; }
+:root[data-style=webtoon] .guide { display: flex; align-items: flex-end; gap: 14px; margin: 2px 0 10px; }
+.guide svg { flex: none; width: 70px; height: 78px; }
+.balloon { position: relative; flex: 1; min-width: 0; margin: 0 0 16px; padding: 10px 16px; background: var(--card); border: 3px solid var(--text); border-radius: 26px; font-weight: 700; text-align: center; }
+.balloon::before { content: ''; position: absolute; left: -11px; bottom: 9px; width: 16px; height: 12px; background: var(--card); border-left: 3px solid var(--text); border-bottom: 3px solid var(--text); transform: skewX(-35deg); }
+
+:root[data-style=webtoon] body { font-family: 'Comic Neue', system-ui, sans-serif; background: radial-gradient(color-mix(in srgb, var(--accent) 28%, transparent) 1.4px, transparent 1.6px) 0 0 / 11px 11px, var(--bg); }
+:root[data-style=webtoon] header { position: static; background: none; }
+:root[data-style=webtoon] :is(h1, h2, nav button) { font-family: Bangers, system-ui, sans-serif; font-weight: 400; letter-spacing: .05em; }
+:root[data-style=webtoon] h1 { font-size: 2rem; text-shadow: 2px 2px 0 var(--text); transform: rotate(-2deg); }
+:root[data-style=webtoon] :is(input, select, button, .file, a.button) { border: 2.5px solid var(--text); border-radius: 6px; }
+:root[data-style=webtoon] button { font-weight: 700; }
+:root[data-style=webtoon] .episodes button.future { border-style: dashed; }
+:root[data-style=webtoon] .file input { border: 0; }
+:root[data-style=webtoon] nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+:root[data-style=webtoon] nav button { font-size: 1rem; padding: 6px 2px; box-shadow: 3px 3px 0 var(--text); }
+:root[data-style=webtoon] :is(#marathon, #retro) { box-shadow: 4px 4px 0 var(--text); }
+:root[data-style=webtoon] #phrase { border: 3px solid var(--text); border-radius: 26px; box-shadow: 4px 4px 0 var(--text); padding: 14px 18px; }
+:root[data-style=webtoon] .bar { background: var(--card); border: 2.5px solid var(--text); padding: 5px 6px 5px 10px; }
+:root[data-style=webtoon] #list { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 14px 12px; padding: 0 5px 5px 0; }
+:root[data-style=webtoon] #list li:nth-child(odd) { transform: rotate(-.8deg); }
+:root[data-style=webtoon] #list li:nth-child(even) { transform: rotate(.8deg); }
+:root[data-style=webtoon] #list button:not(.dismiss) { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; width: 100%; height: 100%; padding: 0; overflow: hidden; overflow-wrap: anywhere; border: 3px solid var(--text); border-radius: 4px; box-shadow: 5px 5px 0 var(--text); }
+:root[data-style=webtoon] #list button > div:last-child { width: 100%; min-width: 0; padding: 6px 8px; border-top: 3px solid var(--text); }
+:root[data-style=webtoon] #list .poster { flex: none; width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 0; }
+:root[data-style=webtoon] #list li:is(:nth-child(4n+2), :nth-child(4n+3)) .poster { aspect-ratio: 4 / 5; }
+:root[data-style=webtoon] #list em { display: inline-block; padding: 0 6px; font-family: Bangers, system-ui, sans-serif; font-style: normal; background: var(--accent); color: var(--bg); }
+:root[data-style=webtoon] dialog { border: 4px solid var(--text); border-radius: 6px; }
