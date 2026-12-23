@@ -56,8 +56,9 @@ jobs:
           node scripts/update-episodes.mjs
       - name: Buscar notas
         id: notas
-        # Em envios de código não consulta, para não gastar o limite do dia.
-        if: github.event_name != 'push'
+        # Só a execução diária (ou manual) consulta: envio de código e a atualização semanal
+        # do catálogo gastariam a folga do limite do dia.
+        if: github.event_name != 'push' && github.event.schedule != '0 9 * * 1'
         continue-on-error: true
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
