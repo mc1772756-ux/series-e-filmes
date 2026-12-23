@@ -60,7 +60,6 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root:is([data-style=vitrine], [data-style=romantico]) #list button { display: flex; flex-direction: column; justify-content: flex-start; height: 100%; overflow-wrap: anywhere; }
 :root:is([data-style=vitrine], [data-style=romantico]) #list button > div:last-child { width: 100%; min-width: 0; }
 :root:is([data-style=vitrine], [data-style=romantico]) #list .poster { flex: none; width: 100%; height: auto; }
-:root:is([data-style=vitrine], [data-style=romantico]) #list small.platforms { display: none; }
 :root:is([data-style=vitrine], [data-style=romantico]) #list em { display: block; font-size: .75rem; }
 
 /* Vitrine */
@@ -80,7 +79,7 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 
 /* Romântico */
 :root[data-style=romantico] body { background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--accent) 26%, var(--bg)), var(--bg) 70%) fixed, var(--bg); }
-:root[data-style=romantico] header { position: static; background: none; }
+:root[data-style=romantico] header { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 :root[data-style=romantico] .title { justify-content: center; flex-wrap: wrap; gap: 6px 12px; }
 :root[data-style=romantico] :is(h1, h2, #list strong, nav button) { font-family: Georgia, 'Times New Roman', serif; }
 :root[data-style=romantico] h1 { font-style: italic; font-weight: 400; font-size: 1.9rem; }
@@ -89,6 +88,6 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root[data-style=romantico] nav button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
 :root[data-style=romantico] nav button.on { color: var(--accent); border-bottom-color: var(--accent); }
 :root[data-style=romantico] :is(#query, .filters select) { border-radius: 99px; }
-:root[data-style=romantico] #list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+:root[data-style=romantico] #list { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
 :root[data-style=romantico] #list button { align-items: center; text-align: center; gap: 8px; padding: 8px 8px 12px; border-radius: 90px 90px 18px 18px; }
 :root[data-style=romantico] #list .poster { aspect-ratio: 3 / 4; border-radius: 90px 90px 10px 10px; }
