@@ -11,6 +11,7 @@ import { buildIndex, searchText, fuse } from './busca.js';
 import { loadAI, removeAI, AIError } from './ia.js';
 import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
+import { loadSynopses } from './details.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
 
@@ -310,7 +311,7 @@ async function loadDetails() {
   if (details) return;
   try {
     const res = await fetch('data/sinopses.json', { cache: 'no-cache' });
-    if (res.ok) { details = await res.json(); index = null; }
+    if (res.ok) { details = await loadSynopses(allShows(), await res.json()); index = null; }
   } catch { /* sem internet e sem cópia: busca só por título e gênero */ }
 }
 

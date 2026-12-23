@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countryName, loadCredits, loadEpisodes } from '../public/details.js';
+import { countryName, loadCredits, loadEpisodes, loadSynopses } from '../public/details.js';
 
 test('nome de qualquer país', () => {
   assert.equal(countryName('KR'), 'Coreia do Sul');
@@ -26,4 +26,10 @@ test('elenco: só baixa o que falta e não altera a base', async () => {
   assert.deepEqual(Object.keys(result.shows), ['tmdb-1', 'tmdb-m129']);
   assert.equal(result.people[2].name, 'Bia');
   assert.equal(Object.keys(base.shows).length, 1);
+});
+
+test('sinopses dos demais títulos se juntam às dos doramas', async () => {
+  const get = async () => ({ shows: { 'tmdb-m2': { o: 'um assalto', cast: [1] } } });
+  const result = await loadSynopses([{ id: 'tmdb-1', tmdbId: 1 }, { id: 'tmdb-m2', tmdbId: 2 }], { 'tmdb-1': { o: 'médica' } }, get);
+  assert.deepEqual(result, { 'tmdb-1': { o: 'médica' }, 'tmdb-m2': { o: 'um assalto' } });
 });
