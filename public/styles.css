@@ -191,3 +191,21 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root[data-style=webtoon] #list li:is(:nth-child(4n+2), :nth-child(4n+3)) .poster { aspect-ratio: 4 / 5; }
 :root[data-style=webtoon] #list em { display: inline-block; padding: 0 6px; font-family: Bangers, system-ui, sans-serif; font-style: normal; background: var(--accent); color: var(--bg); }
 :root[data-style=webtoon] dialog { border: 4px solid var(--text); border-radius: 6px; }
+/* Cidade das Histórias */
+#city-open { width: 100%; margin-bottom: 10px; border-color: var(--accent); }
+#city { width: min(96vw, 520px); max-height: 94dvh; padding: 10px; }
+.city-bar { display: flex; justify-content: space-between; align-items: center; color: var(--accent); position: sticky; top: -10px; z-index: 1; background: var(--bg); margin: -10px -10px 0; padding: 10px; }
+.city-map { display: block; width: 100%; height: auto; border-radius: 14px; }
+.city-map .district, .city-map .sign { cursor: pointer; }
+.city-map .district:focus-visible { outline: none; }
+.city-map .district:focus-visible > polygon:first-child { stroke: #fff; stroke-width: 6; }
+.city-panel { scroll-margin-top: 60px; }
+.city-panel h3:focus { outline: none; }
+.city-panel ul { max-height: 40dvh; overflow-y: auto; gap: 6px; }
+.city-panel li, .city-panel li button { margin: 0; }
+.city-panel li button { min-height: 44px; align-items: center; }
+.city-panel li button span { min-width: 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .city-map .blink { animation: city-blink 1.6s steps(2, start) infinite; }
+  @keyframes city-blink { to { opacity: .15; } }
+}

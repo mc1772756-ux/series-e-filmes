@@ -7,6 +7,7 @@ import {
 } from './lib.js';
 import { createMap } from './mapa.js';
 import { aplicarTema, temaDe, temaDoGenero, estacaoDe, porGenero, porEstacao, noite } from './temas.js';
+import { createCity } from './cidade.js';
 import { isDiary, mergeDiary } from './diary-lib.js';
 import { createDiary } from './diary.js';
 import { openRetro } from './retro-view.js';
@@ -357,6 +358,7 @@ function render() {
   const rated = Object.values(watched).filter((w) => typeof w?.score === 'number').length;
   if (forYou && found.length && rated < 5) $('#count').textContent += ' · dê mais notas para acertar mais';
   $('#more').hidden = found.length <= limit;
+  $('#city-open').hidden = tab !== 'watched';
   $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
   $('#empty').hidden = found.length > 0;
   $('#empty').textContent = forYou && !hasTaste(watched, wishlist, diary.get())
@@ -486,6 +488,7 @@ async function fillAbout(box, show) {
     names('Direção', found.directors),
   ].filter(Boolean));
 }
+const openCity = createCity(() => ({ shows: allShows(), watched, diary: diary.get() }), (show) => openDetail(show));
 
 function openDetail(show) {
   const dialog = $('#detail');
@@ -742,6 +745,7 @@ for (const id of ['query', 'type', 'platform', 'genre', 'country', 'year', 'orde
 }
 $('#more').onclick = () => { limit += PAGE; render(); };
 $('#add').onclick = () => openEditor(null);
+$('#city-open').onclick = openCity;
 $('#retro').onclick = () => openRetro({ dialog: $('#detail'), el, watched, diary: load('diary', {}), shows: allShows() });
 $('#marathon').onclick = () => openMarathon({
   dialog: $('#detail'), el, load, save, shows: allShows(), streamings: prefs.streamings,
