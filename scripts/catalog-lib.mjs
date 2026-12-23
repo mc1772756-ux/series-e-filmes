@@ -52,8 +52,7 @@ async function discover(get, params) {
 
 const isLatin = (text) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(text);
 
-// previousDetails guarda sinopses e palavras-chave já buscadas, para a busca por descrição.
-export async function buildCatalog(get, previous = { shows: [] }, now = new Date(), previousDetails = {}) {
+export async function buildCatalog(get, previous = { shows: [] }, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
   const genreList = await get('/genre/tv/list', { language: 'pt-BR' });
   const genreNames = new Map(genreList.genres.map((g) => [g.id, g.name]));
@@ -121,8 +120,8 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
     // Na primeira carga nada é "novo".
     show.firstSeen = before ? before.firstSeen ?? null : firstRun ? null : today;
     show.imdbId = before?.imdbId ?? null;
-    // As notas vêm de outra rotina; a atualização do catálogo não as apaga.
-    for (const field of ['imdb', 'rt', 'ratingsAt']) if (before?.[field] !== undefined) show[field] = before[field];
+    // Notas e detalhes vêm de outras rotinas; a atualização do catálogo não os apaga.
+    for (const field of ['imdb', 'rt', 'ratingsAt', 'themes', 'seasons', 'episodes', 'runtime']) if (before?.[field] !== undefined) show[field] = before[field];
   }
 
   const pending = result.filter((s) => !s.imdbId);
@@ -146,19 +145,7 @@ export async function buildCatalog(get, previous = { shows: [] }, now = new Date
   }
   result.sort((a, b) => a.tmdbId - b.tmdbId);
 
-  const details = {};
-  for (const show of result) {
-    details[show.id] = { o: overviews.get(show.id) };
-    const known = previousDetails[show.id]?.k;
-    if (known) details[show.id].k = known;
-  }
-  const untagged = result.filter((s) => !details[s.id].k);
-  for (let i = 0; i < untagged.length; i += 10) {
-    await Promise.all(untagged.slice(i, i + 10).map(async (show) => {
-      // Falha aqui não derruba o catálogo; tenta de novo na próxima semana.
-      const keywords = await get(`/tv/${show.tmdbId}/keywords`).then((r) => r.results?.map((k) => k.name), () => null);
-      if (keywords) details[show.id].k = keywords;
-    }));
-  }
-  return { updatedAt: now.toISOString(), missingInBrazil: missing, shows: result, details };
+  // Para a busca por descrição.
+  const texts = Object.fromEntries(result.map((s) => [s.id, { o: overviews.get(s.id) }]));
+  return { updatedAt: now.toISOString(), missingInBrazil: missing, shows: result, overviews: texts };
 }

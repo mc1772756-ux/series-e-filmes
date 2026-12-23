@@ -78,14 +78,14 @@ function terms(text) {
   return list;
 }
 
-// details[id] = { o: sinopse, k: [palavras-chave] }
+// details[id] = { o: sinopse }; os temas já vêm em cada série do catálogo.
 export function buildIndex(shows, details = {}) {
   const docs = shows.map((show) => {
     const extra = details[show.id] ?? {};
     const counts = new Map();
     const text = [
       show.title, show.englishTitle, ...(show.genres ?? []), COUNTRY_WORDS[show.country],
-      extra.o, (extra.k ?? []).join(', '),
+      extra.o, (show.themes ?? []).join(', '),
     ].filter(Boolean).join('. ');
     const list = terms(text);
     for (const t of list) counts.set(t, (counts.get(t) ?? 0) + 1);
@@ -121,7 +121,7 @@ export function searchText(index, query) {
 // Texto que o modelo de IA lê para cada série.
 export function passageText(show, extra = {}) {
   const genres = (show.genres ?? []).join(', ');
-  return `passage: ${show.title}. ${genres}. ${COUNTRIES[show.country] ?? ''}. ${extra.o ?? ''} ${(extra.k ?? []).join(', ')}`.trim();
+  return `passage: ${show.title}. ${genres}. ${COUNTRIES[show.country] ?? ''}. ${extra.o ?? ''} ${(show.themes ?? []).join(', ')}`.trim();
 }
 
 // Vetores guardados como inteiros de 8 bits: ocupam um quarto do espaço.

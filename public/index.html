@@ -21,6 +21,7 @@
       <button data-tab="all" class="on">Catálogo</button>
       <button data-tab="wishlist">Quero ver</button>
       <button data-tab="watched">Assistidas</button>
+      <button data-tab="diary">Diário</button>
       <button data-tab="settings">Ajustes</button>
     </nav>
   </header>
@@ -43,10 +44,13 @@
         </select>
       </div>
       <div class="bar"><span id="count"></span><button id="add">+ Adicionar série</button></div>
+      <button id="retro" type="button" hidden>✨ Minha retrospectiva</button>
       <p id="empty" hidden></p>
       <ul id="list"></ul>
       <button id="more" hidden>Mostrar mais</button>
     </section>
+
+    <section id="diary-view" hidden></section>
 
     <section id="settings-view" hidden>
       <h2>Meus streamings</h2>

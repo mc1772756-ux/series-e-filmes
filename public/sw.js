@@ -2,7 +2,7 @@ const APP = 'doramas-app-v1';
 const POSTERS = 'doramas-capas-v1';
 // Biblioteca da IA opcional; o modelo em si fica no cache 'transformers-cache'.
 const AI = 'doramas-ia';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'busca.js', 'ia.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lib.js', 'busca.js', 'ia.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -12,6 +12,9 @@ self.addEventListener('install', (event) => {
       // Uma falha no catálogo não pode impedir a instalação.
       await c.add('data/catalog.json').catch(() => {});
       await c.add('data/sinopses.json').catch(() => {});
+      await c.add('data/episodes.json').catch(() => {});
+      // Elenco e adaptações (mapa e retrospectiva).
+      await Promise.all(['data/people.json', 'data/links.json'].map((f) => c.add(f).catch(() => {})));
     })
     .then(() => self.skipWaiting()));
 });

@@ -58,17 +58,13 @@ test('atualizar o catálogo não apaga as notas', async () => {
   assert.deepEqual([second.shows[0].imdb, second.shows[0].rt, second.shows[0].ratingsAt], ['8.0', null, '2026-12-01']);
 });
 
-test('guarda sinopse e palavras-chave, sem buscar de novo', async () => {
+test('guarda a sinopse, em inglês quando falta a portuguesa', async () => {
   const base = fakeGet([netflix]);
-  let asked = 0;
   const get = async (path, params) => {
-    if (path.endsWith('/keywords')) { asked++; return { results: [{ name: 'time travel' }] }; }
     const data = await base(path, params);
     if (path === '/discover/tv') for (const r of data.results) r.overview = params.language === 'pt-BR' ? '' : 'In English';
     return data;
   };
-  const first = await buildCatalog(get, { shows: [] }, new Date('2026-12-01'));
-  assert.deepEqual(first.details['tmdb-1'], { o: 'In English', k: ['time travel'] });
-  await buildCatalog(get, first, new Date('2026-12-08'), first.details);
-  assert.equal(asked, 1);
+  const catalog = await buildCatalog(get, { shows: [] }, new Date('2026-12-01'));
+  assert.deepEqual(catalog.overviews['tmdb-1'], { o: 'In English' });
 });

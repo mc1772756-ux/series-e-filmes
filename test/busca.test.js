@@ -6,12 +6,12 @@ import { updateVectors } from '../scripts/vectors-lib.mjs';
 const shows = [
   { id: 'a', title: 'Dr. Tempo', genres: ['Drama'], country: 'KR' },
   { id: 'b', title: 'Cozinha do Amor', genres: ['Comédia'], country: 'KR' },
-  { id: 'c', title: 'Slip', genres: ['Drama'], country: 'JP' },
+  { id: 'c', title: 'Slip', genres: ['Drama'], country: 'JP', themes: ['time travel'] },
 ];
 const details = {
   a: { o: 'Uma doutora viaja no tempo e se envolve com seu maior adversário.' },
   b: { o: 'Um chef abre um restaurante.' },
-  c: { o: 'A surgeon travels back in time.', k: ['time travel'] },
+  c: { o: 'A surgeon travels back in time.' },
 };
 const ids = (query) => searchText(buildIndex(shows, details), query).map((r) => r.id);
 
