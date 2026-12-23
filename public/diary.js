@@ -199,6 +199,7 @@ export function createDiary({ el, load, save, play, poster, shows, open, changed
     section, view, summary,
     newCount: () => fresh().length,
     get: () => diary,
+    reload: () => { diary = load('diary', {}); },
     set: (next) => store(next),
     remove(id) {
       if (!diary[id]) return true;

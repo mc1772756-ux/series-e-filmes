@@ -644,6 +644,20 @@ function openEditor(show) {
 
 function changed() { fillFilters(); render(); }
 
+// Com o app aberto em duas abas, uma não pode salvar por cima do que a outra salvou.
+window.addEventListener('storage', (event) => {
+  if (!event.key?.startsWith('doramas.')) return;
+  watched = load('watched', {});
+  custom = load('custom', {});
+  wishlist = load('wishlist', {});
+  dismissed = cleanDismissed(load('dismissed', {}));
+  prefs = parsePrefs(load('prefs', {}));
+  diary.reload();
+  if (event.key === 'doramas.prefs') { applyLook(); applyName(); showPrefs(); }
+  forget();
+  changed();
+});
+
 let installPrompt = null;
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 $('#install').hidden = installed();
@@ -870,7 +884,8 @@ function assemble() {
   if (version === catalog.version) return false;
   catalog = { updatedAt: used[0]?.updatedAt ?? null, version, shows: used.flatMap((l) => l.shows) };
   forget();
-  known = used.length === LISTS.length ? new Set(catalog.shows.map((s) => s.id)) : null;
+  // Lista vazia é sinal de falha, não de que tudo saiu.
+  known = used.length === LISTS.length && used.every((l) => l.shows.length) ? new Set(catalog.shows.map((s) => s.id)) : null;
   addCredits(catalog.shows, credits);
   return true;
 }
@@ -958,7 +973,7 @@ async function update() {
   const result = await syncData({
     onProgress: (n, total) => { status.textContent = `Guardando os dados: ${n} de ${total}…`; },
   }).catch(() => null);
-  if (!result) status.textContent = 'Sem conexão para atualizar. O que já foi guardado continua funcionando.';
+  if (!result) status.textContent = 'Não foi possível procurar atualizações agora. O que já foi guardado continua funcionando.';
   else if (result.failed) status.textContent = 'Parte dos dados não foi guardada. Confira o espaço e a internet; o app tenta de novo.';
   else status.textContent = 'Dados guardados para uso sem internet.';
   if (result?.updated) {

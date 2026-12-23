@@ -82,8 +82,10 @@ test('o celular baixa só o que mudou, apaga o que saiu e lê sem internet', asy
   };
   let online = true;
   const asked = [];
-  t.mock.method(globalThis, 'fetch', async (path) => {
+  t.mock.method(globalThis, 'fetch', async (address) => {
     if (!online) throw new Error('sem internet');
+    // A marca do arquivo vai depois do "?".
+    const [path] = address.split('?');
     asked.push(path);
     const body = await readFile(new URL(path.slice('data/'.length), dir)).catch(() => null);
     return new Response(body, { status: body ? 200 : 404 });
@@ -102,6 +104,11 @@ test('o celular baixa só o que mudou, apaga o que saiu e lê sem internet', asy
 
   online = false;
   assert.equal(await syncData(), null);
+  // Catálogo ainda no formato antigo: sinopse e elenco vêm dos arquivos únicos.
+  store.set('data/sinopses.json', new Response(JSON.stringify({ 'tmdb-30000': { o: 'antiga' } })));
+  store.set('data/people.json', new Response(JSON.stringify({ people: { 5: { name: 'Z' } }, shows: { 'tmdb-30000': { cast: [5] } } })));
+  assert.equal((await loadSynopses(['tmdb-30000']))['tmdb-30000'].o, 'antiga');
+  assert.equal((await loadCredits(['tmdb-30000'])).people[5].name, 'Z');
   assert.deepEqual(await loadSynopses(['tmdb-1', 'manual-5']), { 'tmdb-1': { o: 'novo' } });
   assert.equal((await loadCredits(['tmdb-1'])).people[7].name, 'A');
   assert.deepEqual(await readDataJson('nada.json', 'padrão'), 'padrão');
