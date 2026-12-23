@@ -1,11 +1,12 @@
-const APP = 'doramas-app-v16';
+const APP = 'doramas-app-v18';
 const POSTERS = 'doramas-capas-v1';
 // Dados e capas guardadas não mudam de nome a cada versão (os mesmos nomes de offline.js).
 const DATA = 'doramas-dados';
 const KEPT = 'doramas-capas-fixas';
 // Biblioteca da IA opcional; o modelo em si fica no cache 'transformers-cache'.
 const AI = 'doramas-ia';
-const FILES = ['./', 'index.html', 'styles.css', 'temas.css', 'temas.js', 'cinema.css', 'cinema.js', 'cinema-lib.js', 'cartoes.js', 'app.js', 'lib.js', 'offline.js', 'busca.js', 'details.js', 'ia.js', 'recommend.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'phrases.js', 'planner.js', 'marathon.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'styles.css', 'temas.css', 'temas.js', 'cinema.css', 'cinema.js', 'cinema-lib.js', 'cartoes.js', 'app.js', 'lib.js', 'offline.js', 'dados.js', 'busca.js', 'details.js', 'ia.js', 'recommend.js', 'diary.js', 'diary-lib.js', 'retro.js', 'retro-view.js', 'mapa.js', 'mapa-lib.js', 'phrases.js', 'planner.js', 'marathon.js', 'webtoon.js', 'manifest.webmanifest',
+  'fonts/bangers-latin-400-normal.woff2', 'fonts/comic-neue-latin-400-normal.woff2', 'fonts/comic-neue-latin-700-normal.woff2',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -13,10 +14,6 @@ self.addEventListener('install', (event) => {
     .then(async (c) => {
       // O GitHub Pages guarda arquivos por 10 minutos: sem isto, a instalação mistura versões.
       await c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })));
-      // Uma falha no catálogo não pode impedir a instalação. O resto dos dados a tela baixa depois,
-      // sem prender a instalação.
-      const data = await caches.open(DATA);
-      await data.add(new Request('data/catalog.json', { cache: 'reload' })).catch(() => {});
     })
     .then(() => self.skipWaiting()));
 });
@@ -41,14 +38,14 @@ self.addEventListener('activate', (event) => {
     .then(() => self.clients.claim()));
 });
 
-// App e catálogo: internet primeiro. Sem internet, ou se ela demorar, vale a cópia salva.
+// Arquivos do app: internet primeiro. Sem internet, ou se ela demorar, vale a cópia salva.
 const SLOW = 3000;
 // Telas abertas pela cópia salva: o resto vem dela também, na hora e sem misturar versões.
 const fromCopy = new Set();
 
 async function networkFirst(event) {
   const { request } = event;
-  const cache = await caches.open(request.url.includes('/data/') ? DATA : APP);
+  const cache = await caches.open(APP);
   let stored;
   // A resposta só vale depois de baixada inteira: internet fraca costuma travar no meio.
   const network = fetch(request, { cache: 'no-cache' }).then(async (response) => {
@@ -63,16 +60,13 @@ async function networkFirst(event) {
   event.waitUntil(network.then(() => stored).catch(() => {}));
 
   const saved = await cache.match(request, { ignoreSearch: true });
-  // Os dois arquivos da IA precisam ser da mesma versão: esperam a internet.
   if (!saved) return network;
-  if (request.url.includes('/data/vetores.')) return network.then((r) => (r.ok ? r : saved), () => saved);
 
   const page = request.mode === 'navigate';
-  const data = request.url.includes('/data/');
   if (!page && fromCopy.has(event.clientId)) return saved;
   const useSaved = () => { if (page) fromCopy.add(event.resultingClientId); return saved; };
   let timer;
-  const slow = new Promise((resolve) => { timer = setTimeout(() => resolve(null), page || data ? SLOW : SLOW * 3); });
+  const slow = new Promise((resolve) => { timer = setTimeout(() => resolve(null), page ? SLOW : SLOW * 3); });
   const response = await Promise.race([network.catch(() => null), slow]);
   clearTimeout(timer);
   // Erro do servidor (inclusive um 404 no meio de uma publicação) não vale mais que a cópia.
@@ -109,8 +103,9 @@ async function cacheAlways(request) {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
-  // Downloads para uso sem internet guardam a própria cópia.
-  if (event.request.headers.has('x-direto') || (url.hostname === 'image.tmdb.org' && event.request.cache === 'no-store')) return;
+  // Os dados são guardados pela tela (dados.js); os downloads de capas, por offline.js.
+  if (url.origin === self.location.origin && url.pathname.includes('/data/')) return;
+  if (url.hostname === 'image.tmdb.org' && event.request.cache === 'no-store') return;
   if (url.origin === self.location.origin) event.respondWith(networkFirst(event));
   else if (url.hostname === 'image.tmdb.org') event.respondWith(cacheFirst(event.request));
   else if (url.hostname === 'cdn.jsdelivr.net') event.respondWith(cacheAlways(event.request));

@@ -3,7 +3,7 @@ import {
   BUBBLES, parseScore, ratingsFromOmdb, omdbError, parseBackup, correctionFor, installSteps,
   COLORS, parsePrefs, byStreaming, spotifyLinks, bestRatings, genreLabel, genreKey, cleanDismissed,
   categoriesOf,
-  countryName, isMovie, byMode,
+  countryName, isMovie, byMode, isDorama,
 } from './lib.js';
 import { createMap } from './mapa.js';
 import { hero, askScore, paintFromPoster, startMotion, setMotion } from './cinema.js';
@@ -16,10 +16,11 @@ import { buildIndex, searchText, fuse } from './busca.js';
 import { loadAI, removeAI, AIError } from './ia.js';
 import { dailyPhrase, currentSeries, pickVoice } from './phrases.js';
 import { openMarathon } from './marathon.js';
-import { loadSynopses } from './details.js';
+import { readDataJson, syncData, loadSynopses, loadCredits } from './dados.js';
 import { parseMarathon } from './planner.js';
 import { recommend, hasTaste, addCredits } from './recommend.js';
-import { saveData, keepCovers, pruneCovers, formatBytes, coverUrl, DATA_FILES, KEPT, BROWSED } from './offline.js';
+import { keepCovers, pruneCovers, formatBytes, coverUrl, KEPT, BROWSED } from './offline.js';
+import { paintGuide, reaction, tabLine } from './webtoon.js';
 
 const $ = (sel) => document.querySelector(sel);
 const PAGE = 60;
@@ -289,6 +290,13 @@ function paintBadge() {
   (news ? navigator.setAppBadge?.(news) : navigator.clearAppBadge?.())?.catch(() => {});
 }
 
+function paintTopGuide() {
+  if (prefs.look !== 'webtoon') return;
+  const counts = { news: diary.newCount(), watched: Object.keys(watched).length, wished: Object.keys(wishlist).length };
+  const mood = (tab === 'watched' && counts.watched) || (tab === 'diary' && counts.news) ? 'love' : 'happy';
+  paintGuide($('#guide'), { mood, text: tabLine(tab, counts) });
+}
+
 let shownPhrase = '';
 // Os celulares carregam a lista de vozes aos poucos: pede logo para estar pronta no toque.
 window.speechSynthesis?.getVoices();
@@ -368,6 +376,7 @@ function paintThemeColor() {
 function render() {
   paintBadge();
   paintTheme();
+  paintTopGuide();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -452,10 +461,9 @@ function byDescription(shows, query) {
 
 async function loadDetails() {
   if (details) return;
-  try {
-    const res = await fetch('data/sinopses.json', { cache: 'no-cache' });
-    if (res.ok) { details = await loadSynopses(allShows(), await res.json()); index = null; }
-  } catch { /* sem internet e sem cópia: busca só por título e gênero */ }
+  const found = await loadSynopses(allShows().map((s) => s.id));
+  // Sem internet e sem cópia: busca só por título e gênero, e tenta de novo depois.
+  if (Object.keys(found).length) { details = found; index = null; }
 }
 
 let typing = null;
@@ -517,47 +525,30 @@ function field(label, input) {
 
 const openMap = createMap(() => ({ shows: allShows(), watched, wishlist }), (show) => openDetail(show));
 
-// Sinopse e elenco ficam em arquivos pequenos. Os dos títulos salvos também são copiados
+// Sinopse, elenco e direção dos títulos pedidos. Os dos títulos salvos também são copiados
 // para o aparelho, para continuarem lá se o título sair do catálogo.
-const detailsFile = (show) => `data/detalhes/${show.tmdbId % 128}.json`;
-
-function aboutFrom(data, id) {
-  const found = data?.shows?.[id];
-  if (!found) return null;
-  const names = (ids, max) => (ids ?? []).slice(0, max).map((p) => data.people?.[p]?.name).filter(Boolean);
-  return { o: found.o ?? '', cast: names(found.cast, 8), directors: names(found.directors, 3) };
-}
-
-async function fetchDetails(file) {
-  try {
-    const res = await fetch(file, { cache: 'no-cache' });
-    return res.ok ? await res.json() : null;
-  } catch { return null; }
+async function aboutOf(shows) {
+  const ids = shows.map((s) => s.id);
+  const [synopses, credits] = await Promise.all([loadSynopses(ids), loadCredits(ids)]);
+  const names = (ids, max) => (ids ?? []).slice(0, max).map((p) => credits.people[p]?.name).filter(Boolean);
+  return Object.fromEntries(shows.filter((s) => synopses[s.id] || credits.shows[s.id]).map((s) => [s.id, {
+    o: synopses[s.id]?.o ?? '',
+    cast: names(credits.shows[s.id]?.cast, 8),
+    directors: names(credits.shows[s.id]?.directors, 3),
+  }]));
 }
 
 async function rememberAbout() {
   const about = load('about', {});
   const ids = new Set([watched, wishlist, diary.get()].flatMap(Object.keys));
-  const next = Object.fromEntries(Object.entries(about).filter(([id]) => ids.has(id)));
-  const files = new Map();
-  for (const show of allShows()) {
-    if (!ids.has(show.id) || next[show.id] || !show.tmdbId) continue;
-    const file = detailsFile(show);
-    if (!files.has(file)) files.set(file, []);
-    files.get(file).push(show.id);
-  }
-  for (const [file, wanted] of files) {
-    const data = await fetchDetails(file);
-    for (const id of wanted) {
-      const found = aboutFrom(data, id);
-      if (found) next[id] = found;
-    }
-  }
+  const kept = Object.fromEntries(Object.entries(about).filter(([id]) => ids.has(id)));
+  const missing = allShows().filter((s) => ids.has(s.id) && !kept[s.id]);
+  const next = { ...kept, ...(missing.length ? await aboutOf(missing) : {}) };
   if (JSON.stringify(next) !== JSON.stringify(about)) save('about', next);
 }
 
 async function fillAbout(box, show) {
-  const found = (show.tmdbId && aboutFrom(await fetchDetails(detailsFile(show)), show.id)) || load('about', {})[show.id];
+  const found = (await aboutOf([show]))[show.id] ?? load('about', {})[show.id];
   if (!found) return;
   const names = (label, list) => (list?.length ? el('p', { className: 'small', textContent: `${label}: ${list.join(', ')}` }) : null);
   box.replaceChildren(...[
@@ -573,6 +564,11 @@ function openDetail(show) {
   const status = el('p', { className: 'status', role: 'status' });
   const score = el('input', { inputMode: 'decimal', value: w?.score ?? '', placeholder: '0 a 10' });
   const ratings = el('p', { textContent: ratingsText(show, w) });
+  // No webtoon, a Pipoca reage à nota enquanto ela é digitada.
+  const guide = el('div', { className: 'guide' });
+  const react = () => paintGuide(guide, reaction(parseScore(score.value)));
+  score.oninput = react;
+  react();
 
   const saveWatched = el('button', { type: 'button', textContent: w ? 'Salvar nota' : 'Marcar como assistido' });
   saveWatched.dataset.sound = 'none';
@@ -672,6 +668,7 @@ function openDetail(show) {
     el('p', {}, link(spotify.soundtrack, '♫ Trilha no Spotify'), link(spotify.playlists, '♫ Playlists no Spotify')),
     el('button', { type: 'button', textContent: '🕸 Ver no mapa', onclick: () => { dialog.close(); openMap(show); } }),
     diary.section(show),
+    guide,
     field('Minha nota', score),
     ratings,
     status,
@@ -832,6 +829,7 @@ for (const button of document.querySelectorAll('nav button')) {
     limit = PAGE;
     for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b === button);
     changed();
+    addCast();
     window.scrollTo(0, 0);
   };
 }
@@ -918,13 +916,16 @@ function applyLook() {
   const light = prefs.mode === 'light';
   const root = document.documentElement;
   root.dataset.mode = prefs.mode;
-  root.dataset.style = prefs.style;
+  // O webtoon é uma aparência: enquanto ligado, vale no lugar do estilo escolhido.
+  root.dataset.style = prefs.look === 'webtoon' ? 'webtoon' : prefs.style;
   root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
   root.dataset.aparencia = prefs.look;
   // Aparelho fraco começa com o fundo parado.
   const weak = (navigator.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2;
   root.dataset.efeitos = prefs.effects === 'auto' ? (weak ? 'leve' : 'completo') : prefs.effects;
   paintThemeColor();
+  paintTopGuide();
+  $('meta[name=theme-color]').content = light ? '#faf8fc' : '#1a1420';
 }
 
 function applyName() {
@@ -1029,21 +1030,19 @@ const LISTS = ['catalog.json', 'series.json', 'filmes.json'];
 const lists = {};
 
 async function loadList(file) {
-  try {
-    const res = await fetch('data/' + file, { cache: 'no-cache' });
-    if (!res.ok) return;
-    const next = await res.json();
-    // Arquivo fora do formato é ignorado.
-    if (!Array.isArray(next?.shows)) return;
-    // A mesma lista de antes não troca de objeto (nem perde o elenco já juntado).
-    if (next.updatedAt !== lists[file]?.updatedAt) lists[file] = next;
-  } catch { /* sem internet e sem cópia salva */ }
+  // Cópia do aparelho primeiro; o que mudou chega depois, com syncData.
+  const next = await readDataJson(file);
+  // Arquivo fora do formato é ignorado.
+  if (Array.isArray(next?.shows)) lists[file] = next;
 }
+
+// Sobe quando uma atualização troca os arquivos, para as listas serem relidas.
+let revision = 0;
 
 // Junta as listas que chegaram. Diz se algo mudou.
 function assemble() {
   const used = LISTS.map((file) => lists[file]).filter(Boolean);
-  const version = used.map((l) => `${l.updatedAt}:${l.shows.length}`).join('|');
+  const version = [revision, ...used.map((l) => `${l.updatedAt}:${l.shows.length}`)].join('|');
   if (version === catalog.version) return false;
   catalog = { updatedAt: used[0]?.updatedAt ?? null, version, shows: used.flatMap((l) => l.shows) };
   forget();
@@ -1067,32 +1066,6 @@ async function paintSpace() {
   $('#space').textContent = estimate
     ? `Espaço usado pelo app: ${formatBytes(estimate.usage)}. O navegador permite até cerca de ${formatBytes(estimate.quota)}.`
     : '';
-}
-
-// Baixa todos os textos; depois, só o que mudou.
-let savingData = false;
-async function saveOffline() {
-  if (savingData || !window.caches || !catalog.version) return;
-  savingData = true;
-  const status = $('#data-status');
-  const saved = load('offline', {});
-  // Sem o índice publicado, vale a versão das listas, renovada por semana (as notas mudam sem ela).
-  const index = await fetchDetails('data/indice.json');
-  const week = Math.floor(Date.now() / (7 * 86400000));
-  const stamps = Object.fromEntries(DATA_FILES.map((f) => [f, index?.[f] ?? `${catalog.version}|${week}`]));
-  try {
-    const failed = await saveData({ stamps, saved, progress: (n, total) => { status.textContent = `Guardando os dados: ${n} de ${total}…`; } });
-    status.textContent = failed
-      ? 'Parte dos dados não foi guardada. O app tenta de novo na próxima vez.'
-      : 'Dados guardados para uso sem internet.';
-  } catch (error) {
-    status.textContent = error.name === 'QuotaExceededError'
-      ? 'Não há espaço no aparelho para guardar todos os dados.'
-      : 'Não foi possível guardar os dados agora. O app tenta de novo na próxima vez.';
-  }
-  save('offline', saved);
-  savingData = false;
-  paintSpace();
 }
 
 let coversStop = null;
@@ -1133,34 +1106,64 @@ $('#covers-clear').onclick = async () => {
   paintSpace();
 };
 
-async function loadCatalog() {
-  const episodes = diary.loadData();
-  // Os doramas chegam primeiro e já aparecem; as listas grandes vêm depois.
-  await loadList(LISTS[0]);
-  await episodes;
-  if (catalog.updatedAt !== detailsFor) { details = null; detailsFor = catalog.updatedAt; }
-  assemble();
+// O elenco dos doramas e dos títulos salvos alimenta o Para você: só é lido quando a aba é aberta.
+async function addCast() {
+  if (tab !== 'foryou') return;
+  if (creditsFor !== catalog.version) {
+    creditsFor = catalog.version;
+    const saved = new Set([watched, wishlist, diary.get()].flatMap(Object.keys));
+    credits = await loadCredits(catalog.shows.filter((s) => isDorama(s) || saved.has(s.id)).map((s) => s.id));
+    addCredits(catalog.shows, credits);
+    // As cópias com correções precisam receber o elenco também.
+    if (Object.keys(custom).length) forget();
+  }
+  render();
+}
+
+async function showLists(files) {
+  await Promise.all(files.filter((file) => !lists[file]).map(loadList));
+  if (!assemble()) return;
+  if (catalog.version !== detailsFor) { details = null; detailsFor = catalog.version; }
   if ($('#by-description').checked) await loadDetails();
   changed();
-  await Promise.all(LISTS.slice(1).map(loadList));
-  if (assemble()) changed();
-  // Elenco e equipe chegam depois, para não atrasar a lista.
-  // O arquivo é grande: só baixa de novo quando o catálogo muda.
-  const wanted = lists[LISTS[0]]?.updatedAt;
-  if (!credits || creditsFor !== wanted) {
-    try {
-      const res = await fetch('data/people.json', { cache: 'no-cache' });
-      if (res.ok) { credits = await res.json(); creditsFor = wanted; }
-    } catch { /* sem eles as sugestões ainda funcionam */ }
+}
+
+// Baixa só o que mudou (na primeira vez, tudo) e apaga o que saiu.
+async function update() {
+  const status = $('#data-status');
+  const result = await syncData({
+    onProgress: (n, total) => { status.textContent = `Guardando os dados: ${n} de ${total}…`; },
+  }).catch(() => null);
+  if (!result) status.textContent = 'Sem conexão para atualizar. O que já foi guardado continua funcionando.';
+  else if (result.failed) status.textContent = 'Parte dos dados não foi guardada. Confira o espaço e a internet; o app tenta de novo.';
+  else status.textContent = 'Dados guardados para uso sem internet.';
+  if (result?.updated) {
+    revision++;
+    await Promise.all(LISTS.map(loadList));
+    await diary.loadData();
+    await showLists(LISTS);
+    await addCast();
   }
-  addCredits(catalog.shows, credits);
-  // As cópias com correções precisam receber o elenco também.
-  if (Object.keys(custom).length) forget();
-  if (tab === 'foryou') render();
+  paintSpace();
+}
+
+async function refresh() {
+  const episodes = diary.loadData();
+  // Os doramas chegam primeiro e já aparecem; as listas grandes vêm depois.
+  await showLists(LISTS.slice(0, 1));
+  await episodes;
+  changed();
+  await showLists(LISTS);
+  await addCast();
   keep(listPosters());
   await rememberAbout();
+  await update();
   await clean();
-  await saveOffline();
+}
+
+let loading = null;
+function loadCatalog() {
+  loading ??= refresh().finally(() => { loading = null; });
 }
 
 // Uma vez por catálogo novo: apaga as capas do que saiu das plataformas e não está nas suas listas.

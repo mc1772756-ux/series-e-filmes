@@ -1,6 +1,6 @@
 // Mapa do universo dorama: um centro por vez, com as ligações em volta.
 import { ROLES, indexPeople, showNeighbors, personNeighbors, ringPositions } from './mapa-lib.js';
-import { loadCredits } from './details.js';
+import { loadCredits, readDataJson } from './dados.js';
 
 const PAGE = 8;
 const SVG = 'http://www.w3.org/2000/svg';
@@ -9,15 +9,6 @@ function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
   return node;
-}
-
-async function json(path) {
-  try {
-    const res = await fetch(path, { cache: 'no-cache' });
-    return res.ok ? await res.json() : null;
-  } catch {
-    return null;
-  }
 }
 
 function picture(path, name) {
@@ -40,18 +31,7 @@ export function createMap(state, openShow) {
   let trail = [];
   let page = 0;
 
-  // O elenco de quem não é dorama é baixado quando o título vai para o centro.
-  async function addCredits(show) {
-    if (!show || people?.shows?.[show.id]) return;
-    people = await loadCredits([show], people);
-    index = indexPeople(people, new Set(byId.keys()));
-  }
-  const go = async (center) => {
-    if (center.type === 'show') await addCredits(byId.get(center.id));
-    trail.push(center);
-    page = 0;
-    draw();
-  };
+  const go = (center) => { trail.push(center); page = 0; draw(); };
   const back = () => { trail.pop(); page = 0; draw(); };
   // O "voltar" do Android (ou Esc) desfaz um passo do caminho antes de fechar o mapa.
   dialog.addEventListener('cancel', (event) => {
@@ -140,12 +120,13 @@ export function createMap(state, openShow) {
   }
 
   return async function open(start) {
-    [people, links] = await Promise.all([people ?? json('data/people.json'), links ?? json('data/links.json')]);
     byId = new Map(state().shows.map((s) => [s.id, s]));
     byId.set(start.id, byId.get(start.id) ?? start);
+    // O mapa liga qualquer título a qualquer outro: precisa do elenco de todos.
+    [people, links] = await Promise.all([loadCredits([...byId.keys()]), links ?? readDataJson('links.json')]);
     index = indexPeople(people, new Set(byId.keys()));
     trail = [];
-    await go({ type: 'show', id: start.id });
+    go({ type: 'show', id: start.id });
     if (!dialog.open) dialog.showModal();
   };
 }

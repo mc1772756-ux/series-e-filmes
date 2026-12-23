@@ -1,5 +1,5 @@
 // Onde cada título fica em public/data. Formato em docs/formato-catalogo.md.
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 
 export const DATA = new URL('../public/data/', import.meta.url);
 export const LISTS = ['catalog', 'series', 'filmes'];
@@ -46,11 +46,15 @@ async function readFolder(folder, dir) {
   return Object.assign({}, ...parts);
 }
 
-// Grava uma pasta inteira: a faixa que ficou vazia desaparece.
+// Grava uma pasta inteira: a faixa que ficou vazia desaparece. A pasta antiga só é
+// trocada depois da nova pronta, para uma falha no meio não apagar nada.
 async function writeFolder(folder, files, dir) {
+  const temp = folder.replace(/\/$/, '.novo/');
+  await rm(new URL(temp, dir), { recursive: true, force: true });
+  await mkdir(new URL(temp, dir), { recursive: true });
+  for (const [name, value] of files) await write(`${temp}${name}.json`, value, dir);
   await rm(new URL(folder, dir), { recursive: true, force: true });
-  await mkdir(new URL(folder, dir), { recursive: true });
-  for (const [name, value] of files) await write(`${folder}${name}.json`, value, dir);
+  await rename(new URL(temp, dir), new URL(folder, dir));
 }
 
 function group(entries, keyOf) {

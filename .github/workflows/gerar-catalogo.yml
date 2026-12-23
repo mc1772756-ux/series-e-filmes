@@ -25,8 +25,7 @@ jobs:
           node scripts/update-catalog.mjs
           node scripts/update-episodes.mjs
           node scripts/update-links.mjs || echo "::warning::Sem adaptações desta vez."
-          npm install --no-save --no-package-lock @huggingface/transformers@4.3.2
-          node scripts/update-vectors.mjs
+          { npm install --no-save --no-package-lock @huggingface/transformers@4.3.2 && node scripts/update-vectors.mjs; } || echo "::warning::Sem vetores desta vez."
           node scripts/update-manifest.mjs
       - name: Salvar no branch
         run: |
