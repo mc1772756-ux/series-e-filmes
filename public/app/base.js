@@ -7,10 +7,12 @@ export const load = (key, fallback) => {
   let raw = null;
   try {
     raw = localStorage.getItem('doramas.' + key);
-    let value = moveRepeated(key, JSON.parse(raw) ?? fallback);
+    const parsed = JSON.parse(raw) ?? fallback;
+    let value = moveRepeated(key, parsed);
     if (key === 'wishlist') value = dropSeen(value, load('watched', {}));
     const clean = cleanSaved(key, value);
-    if (JSON.stringify(clean) !== JSON.stringify(value)) keepDamaged(key, raw);
+    // A cópia vale também para o que mudou ao juntar títulos repetidos.
+    if (JSON.stringify(clean) !== JSON.stringify(parsed)) keepDamaged(key, raw);
     return clean;
   } catch {
     keepDamaged(key, raw);
