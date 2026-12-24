@@ -176,6 +176,43 @@ test('o celular baixa só o que mudou, apaga o que saiu e lê sem internet', asy
   assert.deepEqual(await readDataJson('nada.json', 'padrão'), 'padrão');
 });
 
+test('o que a tela já baixou não é baixado de novo', async (t) => {
+  const dir = await folder(t);
+  await writeDetails(shows, credits, texts, dir);
+  await writeManifest(dir);
+
+  const store = new Map();
+  const cache = {
+    match: async (key) => store.get(key)?.clone(),
+    put: async (key, res) => {
+      store.set(key, res);
+    },
+    delete: async (key) => store.delete(key),
+  };
+  const asked = [];
+  t.mock.method(globalThis, 'fetch', async (address) => {
+    const [path] = address.split('?');
+    asked.push(path);
+    return new Response(await readFile(new URL(path.slice(5), dir)));
+  });
+  globalThis.caches = { open: async () => cache };
+  t.after(() => {
+    delete globalThis.caches;
+  });
+
+  // Um igual ao do servidor e um velho.
+  await readDataJson('sinopses/0.json');
+  store.set('data/sinopses/2.json', new Response('{"tmdb-20000":"velha"}'));
+  asked.length = 0;
+  assert.equal((await syncData()).failed, 0);
+  assert.ok(!asked.includes('data/sinopses/0.json'));
+  assert.ok(asked.includes('data/sinopses/2.json'));
+  // Ficou registrado: na próxima abertura nada é pedido.
+  asked.length = 0;
+  await syncData();
+  assert.deepEqual(asked, ['data/manifest.json']);
+});
+
 test('o corte de temas guarda os que viram categoria', async () => {
   const names = [
     'a',
