@@ -3,7 +3,9 @@ import { byStreaming, genreLabel } from './lib.js';
 import { countryName } from './details.js';
 
 // Quanto cada tipo de semelhança pesa.
-const WEIGHTS = { theme: 3, cast: 3, writer: 2, director: 2, genre: 2, country: 1, decade: 0.5 };
+const WEIGHTS = { theme: 3, cast: 3, writer: 2, director: 2, genre: 3, country: 1, decade: 0.5 };
+// Quantas semelhanças de cada tipo contam, para uma ficha cheia não vencer só pelo tamanho.
+const LIMIT = { theme: 5, cast: 3, writer: 3, director: 3, genre: 3, country: 3, decade: 3 };
 
 // O TMDB só tem os temas em inglês. Tema sem tradução conta na conta, mas não aparece no motivo.
 const THEMES = {
@@ -26,6 +28,45 @@ const THEMES = {
   'healing': 'histórias que confortam', 'slice of life': 'cotidiano', 'boys\' love (bl)': 'BL', 'lgbt': 'LGBT',
 };
 
+// Filmes e séries usam nomes de gênero diferentes no TMDB; aqui viram um só.
+const SAME_GENRE = {
+  'Action & Adventure': ['Ação', 'Aventura'],
+  'Sci-Fi & Fantasy': ['Ficção científica', 'Fantasia'],
+  'War & Politics': ['Guerra'],
+  'Kids': ['Família'],
+};
+const genresOf = (show) => [...new Set(list(show.genres).flatMap((g) => SAME_GENRE[g] ?? [g]))];
+
+// Quanto o ajuste geral conta. Cada um é 0 (não conta) a 1.
+const TUNING = {
+  type: 0.7, country: 0.5, animation: 0.6, popular: 0.5, coverage: 2, repeat: 0.85, close: 1,
+};
+
+// Liga aos títulos só as pessoas do que está salvo: leve mesmo com o catálogo inteiro.
+export function addLikedCredits(shows, cast, people, savedIds) {
+  const names = new Map();
+  for (const id of savedIds) {
+    const found = cast?.[id];
+    if (!found) continue;
+    const { cast: actors = [], writers = [], directors = [] } = found;
+    for (const person of [...actors.slice(0, 8), ...writers.slice(0, 3), ...directors.slice(0, 3)]) {
+      if (people?.[person]?.name) names.set(person, people[person].name);
+    }
+  }
+  const pick = (ids, max) => {
+    const out = [];
+    for (let i = 0; i < Math.min(ids?.length ?? 0, max); i++) if (names.has(ids[i])) out.push(names.get(ids[i]));
+    return out;
+  };
+  for (const show of shows) {
+    const found = cast?.[show.id];
+    if (!found) continue;
+    const { cast: actors, writers, directors } = found;
+    Object.assign(show, { cast: pick(actors, 8), writers: pick(writers, 3), directors: pick(directors, 3) });
+  }
+  return shows;
+}
+
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 
 function features(show) {
@@ -35,7 +76,7 @@ function features(show) {
     ...list(show.cast).map((v) => ['cast', v]),
     ...list(show.writers).map((v) => ['writer', v]),
     ...list(show.directors).map((v) => ['director', v]),
-    ...list(show.genres).map((v) => ['genre', v]),
+    ...genresOf(show).map((v) => ['genre', v]),
     ...(show.country ? [['country', show.country]] : []),
     ...(decade ? [['decade', decade]] : []),
   ].map(([kind, value]) => ({ kind, value, key: `${kind}:${value}` }));
@@ -100,6 +141,7 @@ export function recommend(shows, watched = {}, wishlist = {}, streamings = [], d
   // O raro diz mais sobre o gosto: quase tudo é "Drama", poucas têm o mesmo ator.
   const rarity = (key) => Math.log((shows.length + 1) / ((frequency.get(key) ?? 0) + 1)) / Math.log(shows.length + 1);
 
+  const fit = tasteFit(signals(shows, watched, wishlist, diary));
   const found = [];
   for (const show of byStreaming(shows, streamings)) {
     if (watched[show.id] || diary[show.id]) continue;
@@ -111,24 +153,75 @@ export function recommend(shows, watched = {}, wishlist = {}, streamings = [], d
       const from = (liked.get(feature.key) ?? []).filter((s) => s.id !== show.id);
       if (!from.length) continue;
       const affinity = from.reduce((sum, s) => sum + s.weight, 0) / (from.length + 1);
-      const source = from.reduce((best, s) => (s.weight > best.weight ? s : best));
-      parts.push({ ...feature, source, points: WEIGHTS[feature.kind] * rarity(feature.key) * affinity });
+      // Muitos gostos em comum valem mais que um só.
+      const coverage = 1 + TUNING.coverage * (from.filter((s) => s.weight > 0).length / fit.count);
+      parts.push({ ...feature, from, points: WEIGHTS[feature.kind] * rarity(feature.key) * affinity * coverage });
     }
     parts.sort((a, b) => b.points - a.points);
-    // No máximo três semelhanças de cada tipo, para uma ficha muito cheia não vencer só pelo tamanho.
-    const used = {};
+        const used = {};
     const points = parts.filter((p) => {
       const slot = p.kind + (p.points > 0);
       used[slot] = (used[slot] ?? 0) + 1;
-      return used[slot] <= 3;
+      return used[slot] <= LIMIT[p.kind];
     }).reduce((sum, p) => sum + p.points, 0);
     if (points <= 0) continue;
+    // O motivo cita o título salvo mais parecido com este, não sempre o de maior nota.
+    const shared = new Map();
+    for (const p of parts) for (const s of p.from) shared.set(s, (shared.get(s) ?? 0) + Math.abs(p.points));
+    const closeness = (s) => s.weight * (1 + TUNING.close * shared.get(s));
+    for (const p of parts) p.source = p.from.reduce((best, s) => (closeness(s) > closeness(best) ? s : best));
     const reasons = parts
       .filter((p) => p.points > 0 && (p.kind !== 'theme' || Object.hasOwn(THEMES, p.value.toLowerCase())))
       .slice(0, 2).map(reason);
-    found.push({ show, points, reasons });
+    found.push({ show, points: points * fit.of(show), reasons, source: parts.find((p) => p.points > 0)?.source.id });
   }
   const imdb = (s) => Number(s.imdb) || 0;
   found.sort((a, b) => b.points - a.points || imdb(b.show) - imdb(a.show) || (b.show.year || 0) - (a.show.year || 0));
-  return found.map(({ show, reasons }) => ({ show, reasons }));
+  return spread(found).map(({ show, reasons }) => ({ show, reasons }));
+}
+
+// O jeito do que a pessoa gosta: filme ou série, de onde, desenho ou não.
+function tasteFit(all) {
+  const liked = all.filter((s) => s.weight > 0);
+  const total = liked.reduce((sum, s) => sum + s.weight, 0) || 1;
+  const share = (test) => liked.reduce((sum, s) => sum + (test(s.show) ? s.weight : 0), 0) / total;
+  const kind = (show) => (show.type === 'movie' ? 'movie' : 'tv');
+  const animated = (show) => list(show.genres).includes('Animação');
+  const movies = share((s) => kind(s) === 'movie');
+  const cartoons = share(animated);
+  const countries = new Map();
+  for (const s of liked) countries.set(s.show.country, (countries.get(s.show.country) ?? 0) + s.weight / total);
+  const soften = (strength, value) => 1 - strength + strength * value;
+  return {
+    count: liked.length || 1,
+    of(show) {
+      const type = kind(show) === 'movie' ? movies : 1 - movies;
+      const country = countries.get(show.country) ?? 0;
+      const style = animated(show) ? cartoons : 1 - cartoons;
+      const known = Math.min(1, Math.log1p(Number(show.popularity) || 0) / Math.log(21));
+      return soften(TUNING.type, Math.sqrt(type))
+        * soften(TUNING.country, Math.sqrt(country))
+        * soften(TUNING.animation, Math.sqrt(style))
+        * soften(TUNING.popular, known);
+    },
+  };
+}
+
+// Entre as primeiras, evita que um mesmo título salvo explique quase todas.
+function spread(found, head = 60) {
+  const pool = found.slice(0, head * 3);
+  const used = new Map();
+  const out = [];
+  while (out.length < head && pool.length) {
+    let best = 0;
+    let bestPoints = -1;
+    for (let i = 0; i < pool.length; i++) {
+      const points = pool[i].points * TUNING.repeat ** (used.get(pool[i].source) ?? 0);
+      if (points > bestPoints) { best = i; bestPoints = points; }
+    }
+    const [next] = pool.splice(best, 1);
+    used.set(next.source, (used.get(next.source) ?? 0) + 1);
+    out.push(next);
+  }
+  return [...out, ...pool, ...found.slice(head * 3)];
 }
