@@ -99,6 +99,7 @@ export function ligarAjustes() {
       savePrefs();
       paintColors();
       setMotion(prefs.motion && !prefs.calm);
+      startMotion(); // o iPhone só libera o sensor a partir de um toque
     };
   }
   for (const input of document.querySelectorAll('input[name=textSize]')) {
