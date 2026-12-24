@@ -12,10 +12,10 @@
 156484 93405 | Também usa dinheiro para atrair endividados a um jogo de apostas mortais
 135340 96648 | Vizinhos de um prédio lutam juntos enquanto humanos viram monstros
 332507 206696 | Uma jovem foge dos infectados e se abriga com estranhos num shopping
-217837 206696 | Outro refúgio contra os infectados, com gente de todas as idades num shopping
+217837 206696 | Um refúgio contra os infectados, com gente de todas as idades num shopping
 133274 60957 | Um extraterrestre preso na Terra há 400 anos se apaixona por uma atriz
 289517 243569 | Um jogo de celular macabro suga estudantes para um prédio assombrado
-229915 285838 | Outra maldição mortal que jovens precisam quebrar, agora vinda de um aplicativo
+229915 285838 | Uma maldição mortal que jovens precisam quebrar, agora vinda de um aplicativo
 4734 116605 | Romance e ambição no mesmo reino de Goguryeo, a partir de um conto folclórico
 70455 66433 | Amor entre príncipes em conflito em Goryeo, com uma jovem da era moderna
 61148 134679 | Poder e romance na China, com uma pirata que pede a mão do príncipe herdeiro
@@ -25,14 +25,14 @@
 44821 90711 | Medicina e romance entre dois mundos, com um herdeiro curandeiro e uma médica
 68892 137043 | -
 312663 278338 | -
-301418 281965 | Outra família afunda em mentiras quando um plano desesperado vira crime
+301418 281965 | Uma família afunda em mentiras quando um plano desesperado vira crime
 322420 226529 | Um clima enigmático em torno de uma loja noturna e seus estranhos clientes
 273977 290193 | Um escritor recluso tem a identidade roubada e tenta retomar a própria vida
-92983 127358 | Outro suspense de espionagem, com um agente que some por um ano e volta sem memória
+92983 127358 | Um suspense de espionagem, com um agente que some por um ano e volta sem memória
 136283 208336 | Uma jovem busca respostas na escola onde o irmão gêmeo morreu
 153378 237338 | Rivalidade escolar tailandesa entre dois campi, com romance no meio
 208336 226527 | Um aluno novo desafia a pequena elite que domina um colégio
-226527 208336 | Outra aluna transferida mexe com a violência escondida num colégio
+226527 208336 | Uma aluna transferida mexe com a violência escondida num colégio
 338103 226527 | Um novato desafia a elite implacável que manda no colégio
 95651 203792 | Um jovem intimidado na escola durante anos parte para um plano de vingança
 216570 129716 | Minissérie romântica japonesa sobre colegas de trabalho
@@ -76,7 +76,7 @@
 31923 71673 | -
 217746 209055 | -
 279041 65890 | Dois colegas que viram meio-irmãos criam um laço intenso, agora entre rapazes
-130147 254476 | Outro romance imortal de muitas provações, com um mestre selado há séculos
+130147 254476 | Um romance imortal de muitas provações, com um mestre selado há séculos
 130147 80884 | Uma fada que não sente emoções no meio de duas divindades em guerra
 90761 210596 | Fantasia de imortais com uma jovem amaldiçoada e o mestre que a acolhe
 134870 84772 | Comédia com um astro Hallyu que vai parar por engano na casa de uma funcionária
@@ -97,7 +97,7 @@
 256383 201886 | -
 157046 300710 | -
 251722 15780 | -
-247195 201672 | Outro romance proibido entre quem ensina e um aluno, agora com uma professora
+247195 201672 | Um romance proibido entre quem ensina e um aluno, agora com uma professora
 71882 317787 | -
 97948 204617 | Especial derivado da série, com Nanase e as colegas no bar que costumam frequentar
 314926 226725 | Uma mulher entra na disputa de poder entre os filhos de um príncipe
@@ -122,33 +122,33 @@
 276472 281005 | Separados ainda jovens, eles se reveem dez anos depois
 62838 230923 | Um astro esgotado pela fama e a fã que encontra conforto na música dele
 63692 215001 | -
-66271 46538 | Outra mulher que faz de tudo pela família, aqui para casar bem as filhas
+66271 46538 | Uma mulher que faz de tudo pela família, aqui para casar bem as filhas
 120664 210758 | Uma volta aos tempos de escola para mudar a história com o primeiro amor
 89317 86546 | -
 116184 238557 | Perto da despedida, um pai doente ganha em volta uma família improvisada
 107329 237565 | A versão coreana da mesma história, com três jovens criados como irmãos
 249054 253029 | Uma vendedora que esconde o que sente e alguém que capta emoções, entre cervejas
 274008 306129 | -
-234489 99479 | Outro suspense contra o relógio, com um detetive que pode repetir o último ano
+234489 99479 | Um suspense contra o relógio, com um detetive que pode repetir o último ano
 16420 153378 | A versão tailandesa da mesma história, com uma bolsista e quatro garotos ricos
 67018 84842 | -
 61890 246808 | Agora é ela quem vive duas identidades, cada uma com um amor diferente
 203792 95651 | -
 203792 99451 | -
-133772 282810 | Outro drama jurídico de poder, com um juiz que condena um grande empresário
+133772 282810 | Um drama jurídico de poder, com um juiz que condena um grande empresário
 108291 42039 | Amor puro entre universitários dos anos 70 que ecoa nos descendentes
 90736 68786 | O original japonês da mesma história, com uma casada arrastada para a traição
 68786 90736 | A versão coreana da mesma história, com uma esposa infeliz na cidade pequena
 69857 204321 | -
-2268 210444 | Outro drama japonês em que a música e um amor difícil marcam dois jovens
+2268 210444 | Um drama japonês em que a música e um amor difícil marcam dois jovens
 212204 71871 | Também traz amigos de infância e a luta de um deles para virar cantor
 204694 307674 | Numa escola de artistas, uma estudante persegue seu sonho e guarda um segredo
-230923 210758 | Outra mulher volta no tempo até a escola, onde sofreu com o primeiro amor
-233912 303289 | Outra investigação de crime, com lutas, num cenário antigo
+230923 210758 | Uma mulher volta no tempo até a escola, onde sofreu com o primeiro amor
+233912 303289 | Uma investigação de crime, com lutas, num cenário antigo
 251600 302330 | -
 251600 243081 | -
 203230 137800 | -
-137800 203230 | Outro casal improvável de época: um general e uma noiva raposa
+137800 203230 | Um casal improvável de época: um general e uma noiva raposa
 95015 204590 | Um caderno mágico faz qualquer um se apaixonar e vira uma grande confusão
 136063 80037 | Também mexe com o tempo: uma máquina pode levar um homem de volta a 2012
 231488 103635 | Uma roteirista vira personagem do próprio texto, num reino de mulheres
@@ -162,69 +162,69 @@
 218038 157926 | -
 218038 292044 | Também mistura ação e mistério, agora com um taxista e uma restauradora
 216223 76557 | -
-102347 69993 | Outra solteira, agora aos 30 anos, às voltas com a pressão de casar
+102347 69993 | Uma solteira, agora aos 30 anos, às voltas com a pressão de casar
 102347 286988 | -
 228920 230214 | Uma solteira de quase 30 anos corre atrás do romance, com muito riso
 228920 2146 | -
-119369 224614 | Outros dois opostos que vivem em atrito, agora num clube de apoio da escola
+119369 224614 | Dois opostos que vivem em atrito, agora num clube de apoio da escola
 211748 271885 | Também une duas mulheres em torno de um casamento violento e de um crime
-256226 136283 | Outra mulher fria e calculista, num plano de vingança contra quem a agrediu
-135654 282810 | Outro drama de justiça, com um juiz que condena um grande empresário
+256226 136283 | Uma mulher fria e calculista, num plano de vingança contra quem a agrediu
+135654 282810 | Um drama de justiça, com um juiz que condena um grande empresário
 94642 236838 | A versão tailandesa da mesma história, na equipe VIP de uma loja de luxo
-107722 222225 | Outro suspense chinês em que um casamento vira fonte de desconfiança
+107722 222225 | Um suspense chinês em que um casamento vira fonte de desconfiança
 286018 292513 | Também traz sentimentos que podem abalar uma relação muito próxima
-216445 65143 | Outro romance entre uma médica e um homem acostumado ao perigo
-126471 132688 | Outro embate afiado entre uma mulher decidida e um chefe difícil
+216445 65143 | Um romance entre uma médica e um homem acostumado ao perigo
+126471 132688 | Um embate afiado entre uma mulher decidida e um chefe difícil
 298706 234423 | -
 158896 233954 | -
-21297 2268 | Outro romance japonês dos anos 2000, com uma jovem que perdeu a audição
+21297 2268 | Um romance japonês dos anos 2000, com uma jovem que perdeu a audição
 106424 99632 | Uma filha de general se veste de homem e vira policial na China antiga
 33072 31360 | Um estudante de Direito rico e arrogante que o amor vai mudar, também em Taiwan
 80965 131026 | -
-127651 226529 | Outro comércio misterioso, que recebe todo tipo de cliente noite adentro
+127651 226529 | Um comércio misterioso, que recebe todo tipo de cliente noite adentro
 78742 71871 | Romance entre amigos de infância, com um jovem que sonha em viver de música
 71871 79574 | -
-129129 78742 | Outra fantasia romântica, com uma atriz que enxerga o tempo de vida das pessoas
-114615 210758 | Outra volta no tempo para mudar o rumo das coisas, agora na época da escola
+129129 78742 | Uma fantasia romântica, com uma atriz que enxerga o tempo de vida das pessoas
+114615 210758 | Uma volta no tempo para mudar o rumo das coisas, agora na época da escola
 119464 223896 | Também fala de ganhar confiança e achar um caminho próprio pela arte
 104431 7173 | A versão taiwanesa original da mesma história, com gravidez inesperada e humor
 86546 89317 | -
-86862 271290 | Outro ex-casal chinês que se reencontra anos depois e ainda sente algo
+86862 271290 | Um ex-casal chinês que se reencontra anos depois e ainda sente algo
 92911 313738 | -
 72548 112837 | -
 311025 245292 | Suspense chinês em que a realidade fica estranha e é preciso sobreviver
 280100 197235 | -
-158761 57255 | Outro chefe com mania de organização que esbarra numa funcionária bem diferente
+158761 57255 | Um chefe com mania de organização que esbarra numa funcionária bem diferente
 116132 156103 | Romance com enigma em que uma noiva abandonada volta aos tempos de escola
 114703 72532 | -
-243403 283220 | Outra competição em mundo alternativo, desta vez com vida ou morte em jogo
+243403 283220 | Uma competição em mundo alternativo, desta vez com vida ou morte em jogo
 95293 326975 | -
-216576 279412 | Outro funcionário de escritório frustrado que se aproxima de um homem
+216576 279412 | Um funcionário de escritório frustrado que se aproxima de um homem
 233452 209881 | Dois colegas de personalidades opostas, numa história triste com algo sobrenatural
 220041 233452 | O medo de perder o melhor amigo ao se declarar, agora no Japão e em clima fofo
-240150 271290 | Outro ex-casal da época de estudante que se reencontra e ainda guarda sentimentos
+240150 271290 | Um ex-casal da época de estudante que se reencontra e ainda guarda sentimentos
 218177 135840 | Também reúne histórias de várias pessoas, com amores e altos e baixos da vida
-295893 123491 | Outra publicitária que muda de casa e abre o coração, em versão mais leve
+295893 123491 | Uma publicitária que muda de casa e abre o coração, em versão mais leve
 157430 138385 | Um rapaz solitário encantado por um colega inalcançável, agora no Japão
 208591 245159 | -
-245159 251309 | Outra história que desafia tabus na Tailândia daquela época, com humor
+245159 251309 | Uma história que desafia tabus na Tailândia daquela época, com humor
 245159 218623 | -
-211309 295430 | Outro recomeço em torno da comida, no restaurante de dumplings da mãe
+211309 295430 | Um recomeço em torno da comida, no restaurante de dumplings da mãe
 201256 74829 | -
 130107 80119 | -
 255483 213660 | -
 139353 288091 | Também começa com um casamento por necessidade, num romance chinês de fantasia
-253357 263300 | Outro romance taiwanês entre homens com perigo e identidade falsa
+253357 263300 | Um romance taiwanês entre homens com perigo e identidade falsa
 279136 334321 | Um noivado abalado quando surge um homem misterioso e estranhamente familiar
-279136 263292 | Outro sumiço repentino na vida do casal, com cartas que atravessam o tempo
+279136 263292 | Um sumiço repentino na vida do casal, com cartas que atravessam o tempo
 76012 81332 | Também aproxima uma mulher de um astro famoso, com humor e toques sobrenaturais
-84464 226527 | Outro aluno que chega ao colégio e desafia quem manda ali
+84464 226527 | Um aluno que chega ao colégio e desafia quem manda ali
 237326 216445 | -
 73182 209238 | -
-87663 197235 | Outro suspense de Taiwan em que a mente prega peças e o passado volta
+87663 197235 | Um suspense de Taiwan em que a mente prega peças e o passado volta
 87663 136369 | Casos insólitos de novo, agora com uma equipe de anjos da morte em missões
 197235 210085 | -
-222371 218099 | Outro amor vivido por um vampiro, agora meio humano e em tom mais encantado
+222371 218099 | Um amor vivido por um vampiro, agora meio humano e em tom mais encantado
 71495 89959 | Para quem quer mais clima sufocante, com vizinhos estranhos e inquietantes
 289356 4734 | Para quem quer outro épico histórico, agora sobre a fundação de um reino
 237918 37636 | Um ricaço arrogante e uma dublê batalhadora num romance cheio de magia
@@ -234,19 +234,31 @@
 94453 89542 | -
 104798 249971 | -
 245652 282620 | -
-237337 291496 | Outro homem das lutas: um treinador de boxe e a promotora que perdeu a memória
+237337 291496 | Um homem das lutas: um treinador de boxe e a promotora que perdeu a memória
 139776 254486 | Zhan Zhao está de volta, agora perseguido por guardar provas contra um corrupto
-247264 293391 | Outro par marcado por uma identidade escondida, em trama atual e bem mais sombria
-217838 153169 | Outro romance entre homens em época antiga, com um príncipe em exílio
+247264 293391 | Um par marcado por uma identidade escondida, em trama atual e bem mais sombria
+217838 153169 | Um romance entre homens em época antiga, com um príncipe em exílio
 96562 95834 | Aventura e romance com uma jovem lutadora que sonha em sair da fortaleza da família
-35359 71347 | Outra princesa em comédia romântica, agora atrevida e em época antiga
-231462 280946 | Outra história coreana de época sobre dinheiro, com um herdeiro contra a crise
-129716 230621 | Outro par de colegas que se aproxima no trabalho, num romance leve e jovem
+35359 71347 | Uma princesa em comédia romântica, agora atrevida e em época antiga
+231462 280946 | Uma história coreana de época sobre dinheiro, com um herdeiro contra a crise
+129716 230621 | Um par de colegas que se aproxima no trabalho, num romance leve e jovem
 273125 232828 | -
 311844 36408 | -
-311844 221821 | Outra vítima de bullying e um famoso acusado num drama de segredos sombrios
+311844 221821 | Uma vítima de bullying e um famoso acusado num drama de segredos sombrios
 155741 253029 | Sensibilidade fora do comum e romance ligado ao trabalho, em clima leve
-279415 119480 | Outra noite inesperada que aproxima colegas de empresa e vira romance
+279415 119480 | Uma noite inesperada que aproxima colegas de empresa e vira romance
 224614 75387 | De novo um coração caloroso diante de um colega frio, num romance escolar
 153752 109850 | Lesões abalam uma carreira no taekwondo e abrem espaço para um romance doce
 86546 129129 | -
+139776 223276 | Um ladrão no meio da guarda, agora passando por agente da lei em plena intriga na corte
+96149 86066 | Uma mulher frustrada que precisa recomeçar, entre trabalho e amor
+230822 103635 | Comédia de fantasia em que ela fica presa num mundo de regras estranhas
+278338 233954 | Também mistura política com a dificuldade de acertar a vida em família
+154230 158347 | Aqui também o carinho por um bicho de estimação faz parte da história de amor
+213703 41891 | Uma aventura épica de magia e demônios, com rivais que se unem
+205821 222059 | A música também aproxima os dois, num drama mais doloroso
+344217 82032 | Um time de especialistas, cada um com um talento, e um gênio em enganar
+157208 213304 | Universitários descobrindo o amor, agora durante a pandemia
+32220 78797 | Um restaurante chinês em Seul onde romance e humor fervem no fogão
+87398 104982 | Um amor guardado desde a infância, até alguém ganhar coragem
+233860 71920 | Um artista marcial e um amor complicado, com triângulo e lutas

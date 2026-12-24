@@ -7,6 +7,7 @@ import { announce } from './avisos.js';
 import { $, load, el, save } from './base.js';
 import { allShows } from './catalogo.js';
 import { dismissed, prefs } from './estado.js';
+import { loadTags } from './etiquetas.js';
 import { play } from './sons.js';
 
 // Lista em Ajustes para desfazer o "Não me interessa".
@@ -124,6 +125,7 @@ export function ligarAjustes() {
     input.onchange = () => {
       prefs.doramaOnly = input.value === 'dorama';
       savePrefs();
+      loadTags();
     };
   }
   for (const input of document.querySelectorAll('input[name=style]')) {

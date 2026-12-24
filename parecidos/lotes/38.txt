@@ -1,16 +1,16 @@
 =7030
-125450 | Outra garota atlética no meio do esporte escolar, com rivalidade e romance
+125450 | Uma garota atlética no meio do esporte escolar, com rivalidade e romance
 31417 | Mais um disfarce entre rapazes rendendo risos e romance, agora numa boyband
 106424 | Disfarçada de homem para estudar, desta vez numa academia da China antiga
 
 =57238
-64412 | Outra jovem vestida de rapaz para integrar um grupo masculino, com hip hop
+64412 | Uma jovem vestida de rapaz para integrar um grupo masculino, com hip hop
 7030 | Disfarce de garoto entre colegas homens, trocando o palco pelo esporte
 
 =3215
 131026 | Romance entre classes no ramo de restaurantes, com um herdeiro dos negócios
 281006 | Um herdeiro arrogante e uma chef teimosa se aproximam pela cozinha
-31417 | Outra garota que se faz passar por rapaz, agora dentro de uma boyband
+31417 | Uma garota que se faz passar por rapaz, agora dentro de uma boyband
 64308 | Uma mulher criada como menino e a atração que o segredo complica
 
 =64308
@@ -19,7 +19,7 @@
 57238 | Também há uma identidade trocada em Taiwan, dentro de um grupo musical
 
 =106424
-126892 | Outra única aluna numa academia imperial, movida por uma aposta
+126892 | Uma única aluna numa academia imperial, movida por uma aposta
 92648 | Ela também assume o lugar do irmão para estudar, numa escola militar
 223612 | Disfarce masculino para entrar numa academia, com artes marciais e humor
 99632 | Intriga de época na China com uma filha de general que perde a memória
@@ -36,7 +36,7 @@
 =33072
 7173 | Comédia romântica taiwanesa em que uma gravidez obriga o rico a ter família
 89796 | Um acordo aproxima herdeiro rico e jovem substituta, em tom de comédia
-31360 | Outro estudante de Direito arrogante e rico que o amor vai mudar, em Taiwan
+31360 | Um estudante de Direito arrogante e rico que o amor vai mudar, em Taiwan
 
 =80965
 127651 | Mais magia servida à mesa, desta vez com tom de mistério
@@ -46,7 +46,7 @@
 
 =127651
 99491 | Um carrinho noturno serve comida e conforto a clientes em apuros
-95015 | Outra loja comandada por uma bruxa, visível só para quem a deseja
+95015 | Uma loja comandada por uma bruxa, visível só para quem a deseja
 80965 | Bruxas que tocam um restaurante, num tom mais leve e romântico
 226529 | Um comércio misterioso aberto à noite, com clientes e fantasmas
 
@@ -61,7 +61,7 @@
 79574 | Romance e comida numa volta ao passado, em tom de comédia chinesa
 
 =88974
-89066 | Outro anjo em missão na Terra, agora entre repórteres e policiais
+89066 | Um anjo em missão na Terra, agora entre repórteres e policiais
 78742 | Romance fantástico com uma artista de palco e o tempo de vida contado
 119464 | O balé volta ao centro, numa história comovente sobre sonhar tarde
 
@@ -78,7 +78,7 @@
 =69067
 128586 | Viagens entre passado e presente para reencontrar um primeiro amor perdido
 196474 | Luto e amor levam uma mulher de volta a 1998
-68250 | Outro romance coreano de viagem no tempo marcado pelo destino
+68250 | Um romance coreano de viagem no tempo marcado pelo destino
 316197 | Voltar no tempo para salvar alguém querido, agora um amigo e com humor
 
 =83303
@@ -98,7 +98,7 @@
 97219 | Também envolve um marido diante de outra chance, após a volta da esposa
 
 =128586
-196474 | Outra volta ao passado movida pela saudade de um grande amor
+196474 | Uma volta ao passado movida pela saudade de um grande amor
 69067 | Um músico salta no tempo várias vezes para proteger a namorada
 91640 | Mensagens vindas do futuro trazem mistério e mudam duas vidas
 
@@ -125,7 +125,7 @@
 =67842
 214994 | Segredos sombrios dentro de uma escola, em clima de tensão constante
 85529 | Um professor e sua turma no centro de um mistério angustiante
-286360 | Outra relação entre professor e aluno que sai do controle
+286360 | Uma relação entre professor e aluno que sai do controle
 
 =96049
 212394 | Vida de famosos e amor por um ídolo, numa comédia romântica tailandesa
@@ -138,7 +138,7 @@
 256920 | Casamento entre mundos sociais diferentes e as tensões que surgem
 
 =31360
-7173 | Outro romance taiwanês com um rico que precisa aprender a amar
+7173 | Um romance taiwanês com um rico que precisa aprender a amar
 44969 | Um jovem estudante se sacrifica por amor num melodrama intenso
 48235 | Namoro universitário marcado por oposição e reencontros, em Taiwan
 
@@ -163,7 +163,7 @@
 126782 | Criadora de conteúdo e CEO tímido num triângulo do mundo da mídia
 
 =81332
-76114 | Outro astro e uma escritora aprendendo a lidar um com o outro
+76114 | Um astro e uma escritora aprendendo a lidar um com o outro
 298610 | Fantasmas, investigação e um par que precisa um do outro
 57646 | Uma mulher que vê espíritos e um homem frio, entre sustos e risos
 
@@ -212,7 +212,7 @@
 74074 | Dividir a casa sem querer compromisso, até os sentimentos mudarem
 
 =64320
-63767 | Outra mulher às voltas com a aparência num romance divertido
+63767 | Uma mulher às voltas com a aparência num romance divertido
 112888 | A autoestima e a imagem no centro, agora entre colegas de escola
 219651 | Recomeço de uma mulher após um baque, com romance leve e risos
 

@@ -24,7 +24,7 @@
 68892 | Um homem de força rara enfrenta a opressão das classes em Joseon
 
 =61148
-226103 | Outra mulher ambiciosa que sabe jogar pelo poder, agora em Joseon
+226103 | Uma mulher ambiciosa que sabe jogar pelo poder, agora em Joseon
 134679 | Poder e romance na China, com uma heroína que volta após anos presa
 44821 | Também em Goryeo, uma mulher forte levada contra a vontade a outro mundo
 
@@ -41,7 +41,7 @@
 =71748
 77428 | Amor dividido pela luta por um trono, com um triângulo tenso
 40239 | Uma paixão sincera ameaçada pela guerra política entre famílias
-45579 | Outra noiva real afastada do seu lugar, num romance com magia
+45579 | Uma noiva real afastada do seu lugar, num romance com magia
 
 =77428
 61830 | Pai e filho dividem o coração pela mesma mulher em meio a intrigas
@@ -51,7 +51,7 @@
 =47322
 44573 | Uma artista talentosa de Joseon abre caminho com seu dom
 61830 | Amor por um rei disputado em meio a intrigas e rivalidade na corte
-226103 | Outra mulher inteligente que sobe até o centro do poder
+226103 | Uma mulher inteligente que sobe até o centro do poder
 
 =86094
 85405 | Mais disputa feroz pelo trono, com um palhaço no lugar do rei
@@ -60,7 +60,7 @@
 
 =61488
 15135 | A história segue com o filho do príncipe Sado, num tom inspirador
-61830 | Outro príncipe herdeiro em atrito doloroso com o pai rei
+61830 | Um príncipe herdeiro em atrito doloroso com o pai rei
 86094 | Um príncipe busca o trono e a reforma do reino com novos aliados
 
 =156406
@@ -69,7 +69,7 @@
 108261 | O humor na corte dispara com um chef preso no corpo de uma rainha
 
 =226103
-95109 | Outra mulher determinada que mira o trono de rainha para cumprir um plano
+95109 | Uma mulher determinada que mira o trono de rainha para cumprir um plano
 86094 | A luta de um príncipe pela coroa, com alianças e reforma do reino
 333 | Trajetória de uma mulher que sobe no palácio pelo próprio talento
 
@@ -94,19 +94,19 @@
 95109 | Lado mais combativo de uma mulher que sonha chegar a rainha
 
 =90721
-113623 | Outra mulher presa a regras antigas num romance de época em Joseon
+113623 | Uma mulher presa a regras antigas num romance de época em Joseon
 156406 | Uma rainha sem papas na língua quebra a imagem esperada no palácio
 132925 | Romance delicado entre um rei e uma mulher da corte
 
 =129478
-66256 | Outro disfarce masculino no palácio, num romance mais leve
+66256 | Um disfarce masculino no palácio, num romance mais leve
 93541 | A troca de identidade de gênero vira comédia romântica de época
 224819 | Romance de época cercado de dúvidas sobre quem alguém é de verdade
 
 =333
 226103 | Mais uma mulher inteligente que abre caminho no palácio de Joseon
 280945 | A cozinha real volta à cena, com uma chef vinda do futuro
-90721 | Outra mulher enfrenta o preconceito para exercer sua profissão na corte
+90721 | Uma mulher enfrenta o preconceito para exercer sua profissão na corte
 
 =38852
 15135 | A corte vista por quem cresce para reinar, com romance e inspiração
@@ -114,27 +114,27 @@
 92732 | A distância entre povo e coroa rende um romance cheio de humor
 
 =15135
-38852 | Outra ascensão inspiradora, de simples empregada a mãe de rei
+38852 | Uma ascensão inspiradora, de simples empregada a mãe de rei
 61488 | A relação entre Yeongjo e o príncipe Sado, que antecede essa história
 61830 | Um herdeiro cercado de inimigos na corte e em conflito com o pai
 
 =41652
-95109 | Outra investigação em Joseon, puxada por uma irmã em busca de justiça
+95109 | Uma investigação em Joseon, puxada por uma irmã em busca de justiça
 63927 | Ambição e política na geração que ergueu a dinastia Joseon
 333 | Uma trajetória brilhante no palácio, da cozinha à medicina
 
 =132925
 90721 | Romance na corte com uma historiadora que desafia o seu papel
-282101 | Outro casal histórico, mostrado no primeiro amor antes do palácio
+282101 | Um casal histórico, mostrado no primeiro amor antes do palácio
 233205 | Um rei se envolve com uma mulher misteriosa em meio às intrigas
 
 =45579
-71748 | Outra rainha em potencial afastada do posto, com amor e política
+71748 | Uma rainha em potencial afastada do posto, com amor e política
 259486 | Espíritos e romance num palácio de Joseon tomado por rancores
 154889 | Romance de época com mistério e um toque sobrenatural
 
 =66256
-93541 | Outro disfarce de gênero rende romance e muitas risadas
+93541 | Um disfarce de gênero rende romance e muitas risadas
 129478 | Uma princesa disfarçada precisa esconder quem é e a quem ama
 65355 | Romance leve com um jovem rei e uma estudante vinda de outro tempo
 
@@ -144,29 +144,29 @@
 66306 | Mistério de palácio envolvendo maldição, magia e romance
 
 =92732
-81821 | Outro príncipe às voltas com casamentos, em comédia romântica
+81821 | Um príncipe às voltas com casamentos, em comédia romântica
 206715 | Um advogado defende o povo das injustiças, com romance em Joseon
 88398 | A desigualdade de origem em foco, num drama de família de época
 
 =66433
-65355 | Outra viagem ao passado que leva uma jovem até um rei, em tom leve
+65355 | Uma viagem ao passado que leva uma jovem até um rei, em tom leve
 44821 | Uma médica de hoje vai parar em Goryeo e hesita em voltar
 70455 | Amor trágico e amizade abalada na corte de Goryeo
 
 =44821
 66433 | Mais uma mulher moderna em Goryeo, dividida entre príncipes e amor
-61148 | Outra mulher de Goryeo que ganha força longe de casa
+61148 | Uma mulher de Goryeo que ganha força longe de casa
 90711 | Medicina e romance na corte, com um estudante de dom raro
 
 =68892
 40239 | Romance em meio à luta pelo poder, com famílias em lados opostos
-93490 | Outro jovem que não se cala diante da injustiça, numa era de guerra
+93490 | Um jovem que não se cala diante da injustiça, numa era de guerra
 137043 | Poderes estranhos num suspense moderno, bem mais sombrio
 
 =116605
 4734 | A origem de Goguryeo num épico de vida, amor e política
 226107 | Romance na realeza com desejo de vingança e um toque de fantasia
-334379 | Outra mulher decidida a tomar o poder que considera seu, na Tailândia
+334379 | Uma mulher decidida a tomar o poder que considera seu, na Tailândia
 
 =65860
 44729 | Vingança obstinada de um pai detetive, agora nos dias de hoje
@@ -174,18 +174,18 @@
 334379 | Ódio guardado e desejo de vingança contra quem ocupa o trono
 
 =66306
-154889 | Outro romance de época envolto em mistério e magia
+154889 | Um romance de época envolto em mistério e magia
 259486 | Feitiços e espíritos vingativos rondam a família real
 63106 | O palácio sob domínio sobrenatural, com vampiro e príncipe herdeiro
 
 =65355
-66433 | Outra jovem transportada ao passado e envolvida com príncipes
+66433 | Uma jovem transportada ao passado e envolvida com príncipes
 280945 | Uma chef viaja no tempo e encara um rei difícil, com humor
 43152 | A viagem faz o caminho contrário, com um príncipe perdido em Seul
 
 =280945
 285872 | Comida e tempo se misturam ao redor de um gourmet de Joseon
-108261 | Outro chef jogado na corte de Joseon, agora no corpo de uma rainha
+108261 | Um chef jogado na corte de Joseon, agora no corpo de uma rainha
 197107 | Talento na cozinha conquista um príncipe num palácio chinês
 
 =108261
@@ -199,26 +199,26 @@
 106424 | Na China antiga, outro disfarce leva a romance e amizade na escola
 
 =71347
-35359 | Outra relação briguenta com uma princesa, agora nos dias atuais
+35359 | Uma relação briguenta com uma princesa, agora nos dias atuais
 126021 | Um príncipe e uma jovem de fibra começam presos a um contrato
 34510 | Comédia romântica de época com uma protagonista nada convencional
 
 =81821
-260539 | Outro casamento arranjado na realeza tratado com humor, na China
+260539 | Um casamento arranjado na realeza tratado com humor, na China
 92732 | Um rei à força e arranjos de casamento em clima de comédia
 206715 | Romance de Joseon que também mistura segredos e justiça
 
 =113623
-90721 | Outra mulher de época que enfrenta o que esperam dela
+90721 | Uma mulher de época que enfrenta o que esperam dela
 95109 | Uma heroína que toma as rédeas do destino numa corte rígida
 251444 | Identidades e origens diversas convivem numa pousada de Joseon
 
 =44573
 47322 | O talento artístico abre caminho até o rei, aqui pela moda
-117896 | Outra pintora genial de Joseon, num romance com magia
+117896 | Uma pintora genial de Joseon, num romance com magia
 34510 | Também acompanha uma jovem vestida de homem, com mais romance e riso
 
 =61184
-21013 | Outro filho movido pela perda da família, que age de máscara à noite
+21013 | Um filho movido pela perda da família, que age de máscara à noite
 40016 | Artes marciais e conspiração em Joseon com muita ação
 235351 | Lutas, vingança e laços de amizade num épico chinês

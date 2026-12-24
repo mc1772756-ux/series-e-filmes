@@ -88,6 +88,8 @@ export function filterShows(shows, f = {}) {
     if (f.genre && !categoriesOf(s).has(f.genre)) return false;
     if (f.country && s.country !== f.country) return false;
     if (f.year && String(s.year) !== String(f.year)) return false;
+    // Teste das etiquetas escolhidas (hasTags).
+    if (f.tagged && !f.tagged(s)) return false;
     return true;
   });
 }

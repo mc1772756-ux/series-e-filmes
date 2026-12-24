@@ -5,11 +5,11 @@
 
 =70813
 260555 | Treino e recomeço depois de um fim de namoro, num romance leve
-68349 | Outra história de atleta que mistura amizade, amor e muito humor
+68349 | Uma história de atleta que mistura amizade, amor e muito humor
 224900 | Um lutador quase desistindo se reergue ao lado de uma velha amiga
 
 =79076
-210586 | Outra dupla que se estranha enquanto discute como o amor funciona
+210586 | Uma dupla que se estranha enquanto discute como o amor funciona
 76754 | Guru do amor sem prática e muita implicância numa comédia chinesa
 48462 | Um herdeiro e uma garota batalhadora, com rivais pelo caminho
 
@@ -29,7 +29,7 @@
 97766 | Poderes usados para enfrentar uma quadrilha, com muita adrenalina
 
 =232616
-236356 | Outro lar unido por habilidades especiais, agora fingido e sob ameaça
+236356 | Um lar unido por habilidades especiais, agora fingido e sob ameaça
 126485 | Pais e filhos com poderes encaram perigos e dores do passado
 259837 | Superpoderes caem em gente atrapalhada numa comédia de ação
 
@@ -40,7 +40,7 @@
 
 =87302
 210781 | Um dom de desvendar mentiras une romance e caso de assassinato
-99478 | Outro jovem que lê memórias pelo toque e passa a resolver crimes
+99478 | Um jovem que lê memórias pelo toque e passa a resolver crimes
 95485 | Ver o que ninguém vê leva a um suspense romântico de investigação
 
 =87336
@@ -64,7 +64,7 @@
 102347 | Mulher bem-sucedida e solteira convicta às voltas com o amor
 
 =305815
-256381 | Outro trato entre um casal improvável, no clima de escritório
+256381 | Um trato entre um casal improvável, no clima de escritório
 230214 | Comédia japonesa em que planos de casamento passam pelo trabalho
 111257 | Comida e sentimentos se misturam na rotina de uma profissional
 
@@ -80,7 +80,7 @@
 
 =201146
 228201 | Romance por contrato em comédia, depois de um término repentino
-234423 | Outro casamento tratado como emprego, agora numa casa japonesa
+234423 | Um casamento tratado como emprego, agora numa casa japonesa
 240622 | Triângulo amoroso bem-humorado em busca do par ideal
 
 =70452
@@ -89,12 +89,12 @@
 67018 | Uma criatura mítica na Seul moderna, entre magia e humor
 
 =232828
-127814 | Outra advogada chinesa lida com carreira e um casamento inventado
+127814 | Uma advogada chinesa lida com carreira e um casamento inventado
 278577 | Jovem chinesa enfrenta o trabalho e um coração dividido
 194771 | Assistente jurídica sofre no escritório até o romance surgir
 
 =240622
-287344 | Outra mulher de carreira firme dividida entre dois homens bem diferentes
+287344 | Uma mulher de carreira firme dividida entre dois homens bem diferentes
 204590 | Triângulo divertido movido por um atalho para conquistar o amor
 66431 | Romance coreano cheio de riso, com disputa entre pretendentes
 
@@ -122,7 +122,7 @@
 61890 | Um diretor herdeiro e uma artista num triângulo nada comum
 
 =45225
-119480 | Outro triângulo amoroso entre pessoas adultas, em tom japonês
+119480 | Um triângulo amoroso entre pessoas adultas, em tom japonês
 61890 | Romance com um superior no trabalho, humor e coração dividido
 326975 | Uma parceria profissional com um chefe vira romance bem-humorado
 
@@ -167,13 +167,13 @@
 
 =246808
 249167 | Mistério sobre identidade e coração dividido numa série japonesa
-226107 | Outra pessoa de duas identidades num romance com fantasia
+226107 | Uma pessoa de duas identidades num romance com fantasia
 99477 | Um âncora de TV e uma história de traumas e memória
 
 =275624
 158571 | Um drama japonês sobre achar a felicidade no afeto e na amizade
 323264 | Um arranjo entre amigas de longa data muda os limites da relação
-257788 | Outro romance entre mulheres que traz conforto em fase difícil
+257788 | Um romance entre mulheres que traz conforto em fase difícil
 
 =91140
 62925 | Melhores amigos com um pacto de casamento e sentimentos à espreita
@@ -190,13 +190,13 @@
 67014 | Várias mulheres dividem casa, segredos e amadurecimento com humor
 
 =99477
-246808 | Outro âncora de TV às voltas com feridas e um romance difícil
+246808 | Um âncora de TV às voltas com feridas e um romance difícil
 84842 | Um contrato entre os dois reabre um sentimento, com a fama ao fundo
 
 =73575
 78797 | Um restaurante, um triângulo e diferença de idade, com mais humor
 233571 | Um casal com diferença de idade amadurece junto no trabalho
-285872 | Outro apaixonado por cozinha, agora deslocado no tempo
+285872 | Um apaixonado por cozinha, agora deslocado no tempo
 
 =99493
 130513 | Restaurante e romance entre homens, começando com desconfiança
@@ -206,7 +206,7 @@
 =335951
 265169 | Reencontro e primeiro amor numa websérie curta sobre juventude
 116996 | Juventude insegura vivendo os primeiros amores e um triângulo
-87687 | Outra história adolescente de primeiro amor e coração dividido
+87687 | Uma história adolescente de primeiro amor e coração dividido
 
 =82462
 87687 | Primeiro amor e triângulo na fase de descobrir a vida

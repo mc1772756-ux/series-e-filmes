@@ -15,8 +15,10 @@ Todo o app fica em `public/`, sem etapa de montagem.
 | `tela.js` | desenha a aba atual |
 | `cartao.js` | cada título na lista |
 | `filtros.js` | caixas de filtro |
+| `etiquetas.js` | etiquetas de clima e tema: dados, filtro e botões da ficha |
 | `acoes.js` | assistido, quero ver, dispensar, cartões |
 | `ficha.js` | janela de um título |
+| `parecidos.js` | "Se você gostou, veja também" na ficha |
 | `editor.js` | corrigir ou adicionar título |
 | `sobre.js` | sinopse, elenco e direção guardados |
 | `busca-descricao.js` | busca pela descrição e IA |
@@ -33,7 +35,7 @@ Todo o app fica em `public/`, sem etapa de montagem.
 ## Regras sem tela
 
 - `lib.js` reúne os nomes; o código está em `lib/` (`titulos`, `busca`,
-  `notas`, `salvos`, `ajustes`).
+  `notas`, `salvos`, `ajustes`); as de etiquetas ficam em `lib/etiquetas.js`.
 - `recommend.js` (Para você), `busca.js` (índice da busca por descrição),
   `diary-lib.js`, `planner.js`, `retro.js`, `mapa-lib.js`, `cidade-lib.js`,
   `cinema-lib.js`, `estante-lib.js`.

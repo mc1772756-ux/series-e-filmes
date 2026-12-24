@@ -1,10 +1,10 @@
 =127529
 200709 | Também enfrenta valentões com os próprios punhos, agora dentro do colégio
 92930 | A força dos punhos contra quem intimida, com uma lenda das ruas de Busan
-220074 | Outra dupla contra criminosos violentos, com um detetive rico e mais humor
+220074 | Uma dupla contra criminosos violentos, com um detetive rico e mais humor
 
 =113268
-214557 | Outra turma que caça espíritos malignos, agora formada por estudantes
+214557 | Uma turma que caça espíritos malignos, agora formada por estudantes
 112152 | Também leva vida dupla: padeiro de dia, guerreiro contra demônios à noite
 86640 | Poderes espirituais a serviço da polícia, com humor e um toque de romance
 
@@ -26,7 +26,7 @@
 233347 | Ação escolar com humor, num colégio problemático e sem fantasmas
 
 =211747
-213703 | Outra batalha contra demônios para salvar a humanidade de uma invasão
+213703 | Uma batalha contra demônios para salvar a humanidade de uma invasão
 135238 | A luta contra monstros volta em clima sombrio, na primavera de 1945
 108284 | Criaturas lendárias nos tempos modernos, com investigação e romance
 87313 | Ação sobrenatural contra monstros, centrada numa protetora com espada
@@ -37,7 +37,7 @@
 248395 | Yokai volta à cena num romance cômico entre um universitário e um demônio
 
 =121695
-230929 | Outra jovem que vê e conversa com fantasmas desde criança
+230929 | Uma jovem que vê e conversa com fantasmas desde criança
 233221 | Resolver pendências de fantasmas vira trabalho, desta vez para um advogado
 298610 | Ver fantasmas une herdeira e promotor em casos de homicídio, com romance
 
@@ -45,7 +45,7 @@
 137520 | Criaturas lendárias e contas de séculos atrás, num tom mais vingativo
 47179 | A criatura mística agora é herói de uma fantasia de época com romance
 33544 | A lenda da raposa de nove caudas vira comédia romântica
-270420 | Outra raposa de nove caudas, cínica, numa comédia romântica atual
+270420 | Uma raposa de nove caudas, cínica, numa comédia romântica atual
 
 =33544
 270420 | Mais uma raposa de nove caudas que bagunça a vida de um rapaz
@@ -54,7 +54,7 @@
 47179 | Criatura mística e romance divertido, desta vez em tempos antigos
 
 =218230
-136369 | Outro jovem entre a vida e a morte, em missões ao lado de anjos da morte
+136369 | Um jovem entre a vida e a morte, em missões ao lado de anjos da morte
 106651 | Também encara a condenação ao inferno, num clima sombrio e reflexivo
 88328 | Voltar à vida em outro corpo, agora com mistério, romance e humor
 
@@ -64,12 +64,12 @@
 113268 | Trabalho sobrenatural em equipe, caçando espíritos que atacam humanos
 
 =65412
-88328 | Outra volta à vida em corpos alheios, com mistério e romance
+88328 | Uma volta à vida em corpos alheios, com mistério e romance
 97219 | Um retorno do além por tempo limitado, mais voltado à família e ao choro
 223890 | O contato com os mortos segue num romance de fantasia sobre valorizar a vida
 
 =230929
-258025 | Outra garota que convive com fantasmas e é vista como diferente
+258025 | Uma garota que convive com fantasmas e é vista como diferente
 209275 | Os desejos dos mortos viram serviço num relato leve e aconchegante
 121695 | Ver espíritos vira negócio, com uma exorcista esquentada e um vigarista
 233221 | O dom de ver fantasmas surge num advogado que precisa aceitar seus casos
@@ -81,7 +81,7 @@
 214557 | Fantasmas na escola de novo, com jovens que os enfrentam em equipe
 
 =194820
-298610 | Outra dupla romântica com dom sobrenatural que investiga crimes, com humor
+298610 | Uma dupla romântica com dom sobrenatural que investiga crimes, com humor
 75123 | Fantasia cômica em que ver seres do além rende um romance complicado
 57646 | Uma mulher que vê fantasmas e um CEO frio, com muito humor e romance
 
@@ -102,7 +102,7 @@
 135895 | Romance de escritório com um dom mágico: prever o futuro num beijo
 
 =99491
-127651 | Outra comida mágica para clientes desesperados, com um preço mais alto
+127651 | Uma comida mágica para clientes desesperados, com um preço mais alto
 209275 | Desejos e despedidas dos mortos atendidos num relato leve e acolhedor
 226529 | Um estabelecimento noturno de clientes incomuns, com mais mistério
 136369 | Encontros com quem partiu, agora em missões de anjos da morte
@@ -123,13 +123,13 @@
 222320 | Romance universitário divertido que troca o ritual por experimentos
 
 =57646
-90447 | Outro casal cercado de almas: uma dona de hotel e seu gerente certinho
+90447 | Um casal cercado de almas: uma dona de hotel e seu gerente certinho
 75123 | Uma mulher que enxerga o além e um ser mítico às voltas com ela
 79434 | O chefe arrogante e a funcionária indispensável, sem o lado sobrenatural
 80919 | Romance cômico sobre traumas, com dois adultos sob o mesmo teto
 
 =210998
-136369 | Outro enviado da morte entre os vivos, cumprindo missões especiais
+136369 | Um enviado da morte entre os vivos, cumprindo missões especiais
 106935 | Um ser sobrenatural aprende a sentir como humano, numa comédia romântica
 116386 | Romance entre uma humana doente e um ser sobrenatural, com emoção
 
@@ -147,7 +147,7 @@
 116386 | Também une uma humana a um ser sobrenatural, num romance mais choroso
 87971 | Amor através de séculos entre um guardião celestial e sua amada
 218539 | Um demônio sem poderes e uma herdeira, sob o mesmo teto e com humor
-70452 | Outra criatura divina numa comédia romântica, com um triângulo amoroso
+70452 | Uma criatura divina numa comédia romântica, com um triângulo amoroso
 
 =44952
 279323 | Segredos de época desvendados por quem consegue ver e ouvir os mortos
@@ -155,12 +155,12 @@
 259486 | Fantasmas cheios de ressentimento num palácio de Joseon, com romance
 
 =45923
-99478 | Outro investigador com dom especial, que lê memórias pelo toque
+99478 | Um investigador com dom especial, que lê memórias pelo toque
 261792 | Uma agência de elite encarregada de casos que parecem impossíveis
 210107 | Poderes e investigação com humor, unindo uma veterinária e um detetive
 
 =86640
-210107 | Outra vidente que se alia a um detetive, com humor e um serial killer
+210107 | Uma vidente que se alia a um detetive, com humor e um serial killer
 210781 | Ela detecta mentiras, ele é suspeito: mistério com romance e riso
 106761 | Investigar com a ajuda do além, numa aldeia de espíritos desaparecidos
 
@@ -180,11 +180,11 @@
 279323 | Ouvir os mortos para decifrar segredos, agora num palácio antigo
 
 =98492
-105555 | Outro mistério paranormal de Taiwan que desenterra segredos sombrios
+105555 | Um mistério paranormal de Taiwan que desenterra segredos sombrios
 259486 | Mistério com espíritos numa época passada, agora num palácio de Joseon
 
 =112152
-213703 | Outro guerreiro ligado ao divino contra demônios, em ação épica
+213703 | Um guerreiro ligado ao divino contra demônios, em ação épica
 312580 | Romance sobrenatural com um amor parecido e alguém ligado à morte
 130368 | Amor entre seres mágicos com destinos ligados, numa fantasia grandiosa
 222099 | Também de Taiwan, um romance fantástico às voltas com o mundo espiritual
@@ -192,17 +192,17 @@
 =119917
 214557 | Estudantes que encaram fantasmas perigosos, com mais ação
 258025 | Romance escolar com espíritos e uma garota que promete proteger o rapaz
-210202 | Outra produção tailandesa em que fantasmas rendem riso e companhia
+210202 | Uma produção tailandesa em que fantasmas rendem riso e companhia
 281010 | Um tímido que passa a ver fantasmas e precisa resolver os casos deles
 
 =210202
 119917 | Também da Tailândia, com humor, romance e um jovem que lida com fantasmas
 222099 | Romance entre rapazes sob o mesmo teto, com vozes do além e riso
 312585 | Casais e casos sobrenaturais numa missão atrás da outra, com romance
-312580 | Outro romance tailandês entre homens marcado pela morte e pela saudade
+312580 | Um romance tailandês entre homens marcado pela morte e pela saudade
 
 =298610
-121695 | Outra dupla explosiva contra fantasmas, entre uma exorcista e um vigarista
+121695 | Uma dupla explosiva contra fantasmas, entre uma exorcista e um vigarista
 281010 | Também junta ver fantasmas e o meio jurídico para revelar verdades
 194820 | Romance cômico entre um mágico que emprega fantasmas e uma policial
 234630 | Duas pessoas opostas do direito entre disputa e romance, sem fantasmas
@@ -221,14 +221,14 @@
 
 =210781
 87302 | Poder de ler segredos e romance num caso de mistério
-210107 | Outra mulher com dom especial ajuda num caso de assassinato, com humor
+210107 | Uma mulher com dom especial ajuda num caso de assassinato, com humor
 285278 | Uma advogada defende um ídolo suspeito de homicídio, com romance e riso
 86640 | Uma clarividente e um detetive carrancudo, entre casos e romance
 
 =99478
 87302 | Também revela segredos com um toque, num mistério com romance
 210781 | Ouvir mentiras é o dom da vez, num caso de assassinato com romance
-89973 | Outros estudantes que ganham poderes e precisam solucionar um crime
+89973 | Estudantes que ganham poderes e precisam solucionar um crime
 210107 | Uma veterinária vidente e um detetive investigam um serial killer
 
 =208834
@@ -237,7 +237,7 @@
 279868 | Herdeiros e disputas em família desvendados num caso de investigação
 
 =233221
-281010 | Outro advogado que passa a ver fantasmas e assume os casos deles
+281010 | Um advogado que passa a ver fantasmas e assume os casos deles
 298610 | O sobrenatural encontra o tribunal numa dupla que soluciona homicídios
 230929 | Também traz uma pessoa que vê e entende o que prende os fantasmas
 289517 | Trabalhar no sobrenatural por sobrevivência, num tom bem mais sombrio

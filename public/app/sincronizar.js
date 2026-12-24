@@ -22,7 +22,15 @@ import {
   known,
   revision,
 } from './catalogo.js';
-import { watched, wishlist, starting, trocarStarting } from './estado.js';
+import {
+  watched,
+  wishlist,
+  tab,
+  custom,
+  starting,
+  trocarStarting,
+} from './estado.js';
+import { loadTags, spareFile } from './etiquetas.js';
 import { diary } from './partes.js';
 import { rememberAbout } from './sobre.js';
 import { render, changed } from './tela.js';
@@ -53,6 +61,7 @@ async function showLists(files) {
 async function update() {
   const status = $('#data-status');
   const result = await syncData({
+    spare: spareFile,
     onProgress: (n, total) => {
       status.textContent = `Guardando os dados: ${n} de ${total}…`;
     },
@@ -69,6 +78,7 @@ async function update() {
     await Promise.all(LISTS.map(loadList));
     await diary.loadData();
     await showLists(LISTS);
+    await loadTags(true);
     await addCast();
     announce();
   }
@@ -86,6 +96,7 @@ async function refresh() {
     trocarStarting(false);
     changed();
   }
+  await loadTags();
   await addCast();
   keep(listPosters());
   await rememberAbout();

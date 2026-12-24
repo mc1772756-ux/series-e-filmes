@@ -20,6 +20,7 @@ import {
   catalogList,
 } from './catalogo.js';
 import { prefs, watched, wishlist, tab, limit, starting } from './estado.js';
+import { paintChosen, tagFilter } from './etiquetas.js';
 import { fillFilters } from './filtros.js';
 import { renderPhrase } from './frase.js';
 import { diary, shelf } from './partes.js';
@@ -91,6 +92,8 @@ export function render() {
       $('#' + k).value,
     ]),
   );
+  filters.tagged = tagFilter();
+  paintChosen();
   const forYou = tab === 'foryou';
   $('#marathon').hidden = Boolean(filters.query.trim());
   $('#order').hidden = forYou;

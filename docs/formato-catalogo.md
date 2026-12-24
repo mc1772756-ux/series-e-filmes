@@ -51,6 +51,9 @@ e, só em séries, `seasons, episodes`.
 | `data/vetores/<k>.json` e `.bin` | busca por IA: `{ model, ids, hashes }` e os vetores na mesma ordem |
 | `data/episodes.json`, `data/episodes-series.json` | episódios dos doramas e das outras séries |
 | `data/links.json` | adaptações (só doramas) |
+| `data/etiquetas/nomes.json` | `[[letra, código, nome, tipo, quantos], …]`: o que cada letra quer dizer |
+| `data/etiquetas/<catalog\|series\|filmes>.json` | `{ "<tmdbId>": "letras" }`, uma letra por etiqueta |
+| `data/parecidos/<tmdbId % 16>.json` | só doramas: `{ "<tmdbId>": [[outro, "motivo"], …] }` |
 | `data/manifest.json` | `{ files: { "<caminho>": [marca, bytes] } }` |
 
 `data/sinopses.json`, `data/people.json` e `data/vetores.*` **deixam de existir**.
@@ -61,6 +64,8 @@ e, só em séries, `seasons, episodes`.
 - `loadSynopses(ids)` devolve `{ id: { o } }`, o formato do antigo `sinopses.json`.
 - `loadCredits(ids)` devolve `{ people, shows }`, o formato do antigo `people.json`.
 - `syncData()`: chamar ao abrir, depois da tela pronta. Baixa só o que mudou e apaga o que saiu.
+  Com `spare(nome)`, deixa de baixar o que não serve ao aparelho: em "Só doramas", as etiquetas
+  de `series` e `filmes` (`spareFile`, em `app/etiquetas.js`).
   Devolve `{ updated, failed }` ou `null` sem internet; se `updated > 0`, releia as listas.
 - A cópia fica no cache `doramas-dados`: o `sw.js` não deve apagá-lo, nem guardar ou interceptar `data/`,
   e precisa incluir `dados.js` nos arquivos do app.

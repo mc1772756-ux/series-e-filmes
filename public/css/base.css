@@ -302,6 +302,26 @@ dialog[data-tema] {
   padding: 2px 9px;
   font-size: 0.75rem;
 }
+/* Etiquetas de clima e tema: tocáveis, por isso maiores que os gêneros. */
+.chips button {
+  margin: 0;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+  font-size: 0.8rem;
+}
+.chips:has(button) {
+  gap: 6px;
+}
+#tags {
+  margin: 8px 0 0;
+}
+#tags button {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 dialog label {
   display: grid;
   gap: 4px;
