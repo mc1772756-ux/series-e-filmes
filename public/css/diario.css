@@ -132,15 +132,6 @@
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-/* Celular deitado: cada cartão cabe inteiro abaixo do título. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .retro-card canvas {
-    width: auto;
-    max-width: 100%;
-    max-height: calc(92dvh - 90px);
-    margin: 0 auto;
-  }
-}
 
 /* Frase do dia */
 #phrase {

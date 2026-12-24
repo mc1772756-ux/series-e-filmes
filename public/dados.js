@@ -212,15 +212,6 @@ export async function loadCast(ids) {
   return { shows: found, missing };
 }
 
-// { people: {id: {name, photo}} } só das pessoas pedidas (e vizinhas de arquivo).
-export async function loadNames(ids) {
-  const { found, missing } = await readGroups(
-    'pessoas',
-    groups(ids, (id) => id % 64),
-  );
-  return { people: found, missing };
-}
-
 // { people: {id: {name, photo}}, shows: {id: {cast, directors, writers}} } dos títulos pedidos.
 export async function loadCredits(ids) {
   const wanted = ids.filter((id) => id.startsWith('tmdb-'));

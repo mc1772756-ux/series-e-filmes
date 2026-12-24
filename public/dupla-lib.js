@@ -1,7 +1,5 @@
 // Sessão a dois: a lista vai dentro do link e é cruzada no aparelho de quem abre.
 // O link leva só ids, notas e "Quero ver". Nada de texto, diário ou ajustes.
-import { keptId } from './lib/salvos.js';
-
 export const PREFIX = 'dupla=';
 // Cabe numa mensagem: no pior caso o link fica perto de 8 mil letras.
 export const MAX_SENT = 1500;
@@ -137,11 +135,8 @@ export function decode(code) {
   try {
     if (byte() !== VERSION) return null;
     for (const kind of [0, 1])
-      // Um link antigo pode trazer o id de um título repetido.
-      group(kind, true, (id, score) =>
-        watched.set(keptId(id), score ?? watched.get(keptId(id)) ?? null),
-      );
-    for (const kind of [0, 1]) group(kind, false, (id) => wish.add(keptId(id)));
+      group(kind, true, (id, score) => watched.set(id, score));
+    for (const kind of [0, 1]) group(kind, false, (id) => wish.add(id));
     if (at !== bytes.length) return null;
   } catch {
     return null;

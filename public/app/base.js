@@ -1,5 +1,5 @@
 // Utilidades: seletor, dados salvos no aparelho e criação de elementos.
-import { cleanSaved, dropSeen, moveRepeated } from '../lib.js';
+import { cleanSaved } from '../lib.js';
 
 export const $ = (sel) => document.querySelector(sel);
 export const PAGE = 60;
@@ -7,13 +7,9 @@ export const load = (key, fallback) => {
   let raw = null;
   try {
     raw = localStorage.getItem('doramas.' + key);
-    const parsed = JSON.parse(raw) ?? fallback;
-    let value = moveRepeated(key, parsed);
-    if (key === 'wishlist') value = dropSeen(value, load('watched', {}));
+    const value = JSON.parse(raw) ?? fallback;
     const clean = cleanSaved(key, value);
     if (JSON.stringify(clean) !== JSON.stringify(value)) keepDamaged(key, raw);
-    if (JSON.stringify(value) !== JSON.stringify(parsed))
-      keepOriginal(key, raw);
     return clean;
   } catch {
     keepDamaged(key, raw);
@@ -24,15 +20,6 @@ export const load = (key, fallback) => {
 function keepDamaged(key, raw) {
   try {
     if (raw) localStorage.setItem('doramas.' + key + '.danificado', raw);
-  } catch {
-    /* sem espaço */
-  }
-}
-// Antes de juntar títulos repetidos: guarda o original uma vez só.
-function keepOriginal(key, raw) {
-  const name = 'doramas.' + key + '.antes-repetidos';
-  try {
-    if (raw && !localStorage.getItem(name)) localStorage.setItem(name, raw);
   } catch {
     /* sem espaço */
   }

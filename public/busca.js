@@ -74,114 +74,12 @@ function terms(text) {
   return list;
 }
 
-// O índice é invertido: cada termo guarda em que títulos aparece e quantas vezes,
-// em pares [posição do título, vezes].
-export const emptyIndex = () => ({
-  docs: [],
-  terms: new Map(),
-  // Palavras já vistas, achadas pela soma das letras (ver `split`).
-  slots: new Int32Array(1 << 17),
-  words: [],
-  length: 0,
-  average: 0,
-});
-
-function entryOf(terms, term) {
-  let entry = terms.get(term);
-  if (!entry) {
-    entry = { postings: [], doc: -1, count: 0 };
-    terms.set(term, entry);
-  }
-  return entry;
-}
-
-// O que cada caractere vira depois de `normalize`: a letra ou o número sem
-// acento, o fim da palavra, ou nada (acento solto).
-const SEPARATOR = 1;
-const MARK = 2;
-const FOLD = new Uint8Array(1 << 16);
-function fold(code) {
-  const found = normalize(`a${String.fromCharCode(code)}a`).slice(1, -1);
-  if (!found) return (FOLD[code] = MARK);
-  return (FOLD[code] = /^[a-z0-9]$/.test(found)
-    ? found.charCodeAt(0)
-    : SEPARATOR);
-}
-
-let letters = new Uint8Array(64);
-
-function same(text, length) {
-  if (text.length !== length) return false;
-  for (let i = 0; i < length; i++)
-    if (text.charCodeAt(i) !== letters[i]) return false;
-  return true;
-}
-
-function place(slots, hash) {
-  let slot = (hash ^ (hash >>> 15)) & (slots.length - 1);
-  while (slots[slot]) slot = (slot + 1) & (slots.length - 1);
-  return slot;
-}
-
-// A palavra em `letters`. Cada uma é reduzida e vira texto só na primeira vez.
-function wordOf(index, length, hash) {
-  const { slots, words } = index;
-  const mask = slots.length - 1;
-  let slot = (hash ^ (hash >>> 15)) & mask;
-  for (; slots[slot]; slot = (slot + 1) & mask) {
-    const word = words[slots[slot] - 1];
-    if (word.hash === hash && same(word.text, length)) return word.found;
-  }
-  // Uma a uma: espalhar uma "palavra" enorme estouraria a pilha.
-  let text = '';
-  for (let i = 0; i < length; i++) text += String.fromCharCode(letters[i]);
-  const term = reduce(text);
-  const found = term && {
-    term,
-    entry: entryOf(index.terms, term),
-    phrases: PHRASES.get(term),
-  };
-  slots[slot] = words.push({ text, hash, found });
-  if (words.length * 2 > slots.length) {
-    index.slots = new Int32Array(slots.length * 2);
-    words.forEach((w, i) => (index.slots[place(index.slots, w.hash)] = i + 1));
-  }
-  return found;
-}
-
-// O mesmo que `words`, numa passada só e sem criar um texto por palavra: era a
-// parte mais demorada da primeira busca no celular.
-function split(index, text, list) {
-  let length = 0;
-  let hash = 0;
-  for (let i = 0; i <= text.length; i++) {
-    const code = i < text.length ? text.charCodeAt(i) : 32;
-    const letter = FOLD[code] || fold(code);
-    if (letter > MARK) {
-      if (length === letters.length) {
-        const bigger = new Uint8Array(length * 2);
-        bigger.set(letters);
-        letters = bigger;
-      }
-      letters[length++] = letter;
-      hash = Math.imul(hash ^ letter, 16777619);
-    } else if (letter === SEPARATOR && length) {
-      const found = wordOf(index, length, hash);
-      if (found) list.push(found);
-      length = hash = 0;
-    }
-  }
-}
-
 // details[id] = { o: sinopse }; os temas já vêm em cada série do catálogo.
 // `tagsOf(show)` devolve os nomes das etiquetas de clima e tema do título.
-// Pode ser chamada várias vezes, com um pedaço do catálogo de cada vez.
-export function addToIndex(index, shows, details = {}, tagsOf = () => []) {
-  const list = [];
-  const present = [];
-  const concepts = new Set();
-  for (const show of shows) {
+export function buildIndex(shows, details = {}, tagsOf = () => []) {
+  const docs = shows.map((show) => {
     const extra = details[show.id] ?? {};
+    const counts = new Map();
     const text = [
       show.title,
       show.englishTitle,
@@ -193,37 +91,18 @@ export function addToIndex(index, shows, details = {}, tagsOf = () => []) {
     ]
       .filter(Boolean)
       .join('. ');
-    list.length = present.length = 0;
-    concepts.clear();
-    split(index, text, list);
-    const doc = index.docs.length;
-    const count = (entry) => {
-      if (entry.doc !== doc) {
-        entry.doc = doc;
-        entry.count = 0;
-        present.push(entry);
-      }
-      entry.count++;
-    };
-    for (let i = 0; i < list.length; i++) {
-      count(list[i].entry);
-      for (const { concept, rest } of list[i].phrases ?? []) {
-        if (rest.every((w, k) => list[i + 1 + k]?.term === w))
-          concepts.add(concept);
-      }
-    }
-    for (const concept of concepts) count(entryOf(index.terms, `#${concept}`));
-    for (const entry of present) entry.postings.push(doc, entry.count);
-    const length = list.length + concepts.size;
-    index.docs.push({ id: show.id, show, length });
-    index.length += length;
-  }
-  index.average = index.length / (index.docs.length || 1);
-  return index;
+    const list = terms(text);
+    for (const t of list) counts.set(t, (counts.get(t) ?? 0) + 1);
+    return { id: show.id, show, counts, length: list.length };
+  });
+  const frequency = new Map();
+  for (const doc of docs)
+    for (const t of doc.counts.keys())
+      frequency.set(t, (frequency.get(t) ?? 0) + 1);
+  const average =
+    docs.reduce((sum, d) => sum + d.length, 0) / (docs.length || 1);
+  return { docs, frequency, average };
 }
-
-export const buildIndex = (shows, details, tagsOf) =>
-  addToIndex(emptyIndex(), shows, details, tagsOf);
 
 // Ajustes medidos com as frases de ferramentas/busca.
 const K1 = 0.9;
@@ -249,7 +128,7 @@ for (const line of SIMILAR) {
 function prefixes(index) {
   if (!index.prefixes) {
     index.prefixes = new Map();
-    for (const term of index.terms.keys()) {
+    for (const term of index.frequency.keys()) {
       if (term.length < PREFIX) continue;
       const key = term.slice(0, PREFIX);
       if (!index.prefixes.has(key)) index.prefixes.set(key, []);
@@ -262,12 +141,12 @@ function prefixes(index) {
 // Cada palavra da frase, com as parecidas que também contam e o peso de cada.
 function expand(index, term) {
   const rarity = (t) => {
-    const df = (index.terms.get(t)?.postings.length ?? 0) / 2;
+    const df = index.frequency.get(t) ?? 0;
     return Math.log(1 + (index.docs.length - df + 0.5) / (df + 0.5));
   };
   const found = new Map();
   const add = (t, weight) => {
-    if (!index.terms.has(t) || found.get(t)?.weight >= weight) return;
+    if (!index.frequency.has(t) || found.get(t)?.weight >= weight) return;
     // Uma parecida rara não pode valer mais que a palavra digitada.
     const value = weight * Math.min(rarity(t), rarity(term));
     found.set(t, { term: t, weight, value });
@@ -299,45 +178,32 @@ export function searchText(index, query) {
     0,
   );
   const hints = hintsOf(query);
-  const size = index.docs.length;
-  const scores = new Float64Array(size);
-  const covered = new Float64Array(size);
-  // Melhor palavra de cada título para a parte da frase em andamento.
-  const best = new Float64Array(size);
-  const weight = new Float64Array(size);
-  const matched = [];
-  for (const { alternatives, cover, boost } of wanted) {
-    matched.length = 0;
-    for (const option of alternatives) {
-      const { postings } = index.terms.get(option.term);
-      for (let i = 0; i < postings.length; i += 2) {
-        const doc = postings[i];
-        const n = postings[i + 1];
-        const norm =
-          K1 * (1 - B + (B * index.docs[doc].length) / index.average);
-        const value = (option.value * (n * (K1 + 1))) / (n + norm);
-        if (value > best[doc]) {
-          if (!best[doc]) matched.push(doc);
-          best[doc] = value;
-          weight[doc] = option.weight;
+  const found = [];
+  for (const doc of index.docs) {
+    const size = K1 * (1 - B + (B * doc.length) / index.average);
+    let score = 0;
+    let covered = 0;
+    for (const { alternatives, cover, boost } of wanted) {
+      let best = 0;
+      let weight = 0;
+      for (const option of alternatives) {
+        const n = doc.counts.get(option.term);
+        if (!n) continue;
+        const value = (option.value * (n * (K1 + 1))) / (n + size);
+        if (value > best) {
+          best = value;
+          weight = option.weight;
         }
       }
+      if (!best) continue;
+      score += best * boost;
+      covered += weight === 1 ? cover : cover * Math.min(1, weight * 2);
     }
-    for (const doc of matched) {
-      scores[doc] += best[doc] * boost;
-      covered[doc] +=
-        weight[doc] === 1 ? cover : cover * Math.min(1, weight[doc] * 2);
-      best[doc] = 0;
-    }
-  }
-  const found = [];
-  for (let i = 0; i < size; i++) {
-    if (!covered[i]) continue;
-    const { id, show } = index.docs[i];
-    let score = scores[i] * (0.05 + (covered[i] / total) ** 1.6);
-    for (const fits of hints) if (!fits(show)) score *= MISSED_HINT;
-    score *= 1 + (POPULARITY * Math.log1p(show.popularity || 0)) / 8;
-    found.push({ id, score });
+    if (!covered) continue;
+    score *= 0.05 + (covered / total) ** 1.6;
+    for (const fits of hints) if (!fits(doc.show)) score *= MISSED_HINT;
+    score *= 1 + (POPULARITY * Math.log1p(doc.show.popularity || 0)) / 8;
+    found.push({ id: doc.id, score });
   }
   return found.sort((a, b) => b.score - a.score);
 }

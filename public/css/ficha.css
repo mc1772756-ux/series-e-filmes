@@ -143,8 +143,7 @@ dialog p:empty {
   height: 100%;
 }
 #map line {
-  /* --line some no fundo claro. */
-  stroke: color-mix(in srgb, var(--soft) 55%, transparent);
+  stroke: var(--line);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -235,37 +234,6 @@ dialog p:empty {
 #map .map-more {
   display: block;
   margin: 0 auto;
-}
-/* Celular deitado: o desenho inteiro cabe na altura, com bolhas menores. */
-@media (orientation: landscape) and (max-height: 500px) {
-  #map {
-    max-width: 720px;
-  }
-  #map .graph {
-    height: calc(92dvh - 92px);
-    min-height: 250px;
-  }
-  #map .pic {
-    width: 30px;
-    height: 40px;
-  }
-  #map .person .pic {
-    width: 36px;
-    height: 36px;
-  }
-  #map .center .pic {
-    width: 44px;
-    height: 60px;
-  }
-  #map .center.person .pic {
-    width: 52px;
-    height: 52px;
-  }
-  #map .graph strong,
-  #map .graph .person strong,
-  #map .graph small {
-    -webkit-line-clamp: 1;
-  }
 }
 
 /* "Não me interessa" embaixo de cada sugestão, em qualquer estilo */

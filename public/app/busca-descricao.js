@@ -1,11 +1,5 @@
 // Busca pela descrição da história, com ou sem a IA.
-import {
-  addToIndex,
-  buildIndex,
-  emptyIndex,
-  searchText,
-  fuse,
-} from '../busca.js';
+import { buildIndex, searchText, fuse } from '../busca.js';
 import { loadSynopses } from '../dados.js';
 import { loadAI, AIError, removeAI } from '../ia.js';
 import { $, PAGE, save, load } from './base.js';
@@ -28,12 +22,8 @@ const SLICE = 250;
 let ai = null;
 let meaning = { query: null, ranked: [] };
 export const RESULTS = 30;
-// Devolve null enquanto o índice não está pronto; desenha de novo quando estiver.
 export function byDescription(shows, query) {
-  if (!index) {
-    renderWhenReady();
-    return null;
-  }
+  index ??= buildIndex(allShows(), details ?? {}, tagNamesOf);
   const text = searchText(index, query);
   const byId = new Map(shows.map((s) => [s.id, s]));
   // Filtra antes de juntar: senão o corte das duas listas esconde quem passa no filtro.
@@ -73,13 +63,25 @@ export function loadDetails() {
 async function buildInSlices() {
   const mine = stale;
   const shows = allShows();
-  const next = emptyIndex();
+  const docs = [];
+  const frequency = new Map();
+  let length = 0;
   for (let i = 0; i < shows.length; i += SLICE) {
-    addToIndex(next, shows.slice(i, i + SLICE), details ?? {}, tagNamesOf);
+    const part = buildIndex(
+      shows.slice(i, i + SLICE),
+      details ?? {},
+      tagNamesOf,
+    );
+    for (const doc of part.docs) {
+      docs.push(doc);
+      length += doc.length;
+    }
+    for (const [term, n] of part.frequency)
+      frequency.set(term, (frequency.get(term) ?? 0) + n);
     await new Promise((resolve) => setTimeout(resolve, 0));
     if (mine !== stale) return;
   }
-  index = next;
+  index = { docs, frequency, average: length / (docs.length || 1) };
 }
 async function prepareIndex() {
   // Se o catálogo mudar no meio, começa de novo.
@@ -89,20 +91,6 @@ async function prepareIndex() {
     });
     await preparing;
   }
-}
-// Montar o índice de uma vez, ao escolher um filtro, travaria a tela por segundos.
-let waiting = null;
-function renderWhenReady() {
-  waiting ??= loadDetails()
-    .catch(() => {})
-    .then(prepareIndex)
-    .then(() => {
-      waiting = null;
-      render();
-    })
-    .catch(() => {
-      waiting = null;
-    });
 }
 // Quem já usou a busca por descrição a encontra pronta: monta com o app parado.
 async function warmUp() {
