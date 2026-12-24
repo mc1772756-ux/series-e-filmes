@@ -109,6 +109,14 @@ export function createMap(state, openShow) {
   }
 
   function draw() {
+    // Quem navega por teclado continua dentro do mapa, no novo centro.
+    const hadFocus = dialog.contains(document.activeElement);
+    paint();
+    if (hadFocus)
+      dialog.querySelector('button.center')?.focus({ preventScroll: true });
+  }
+
+  function paint() {
     const center = trail.at(-1);
     const { watched, wishlist } = state();
     const show = center.type === 'show' ? byId.get(center.id) : null;

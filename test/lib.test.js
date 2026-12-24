@@ -175,6 +175,10 @@ test('preferências inválidas voltam ao padrão e há dez cores', () => {
       doramaOnly: false,
       look: 'normal',
       effects: 'auto',
+      textSize: 'normal',
+      contrast: false,
+      calm: false,
+      buttons: false,
       streamings: ['netflix'],
     },
   );

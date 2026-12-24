@@ -1,4 +1,5 @@
 // Telas do diário de episódios: marcação na série, aba Diário e calendário.
+import { manterFoco } from './acessibilidade.js';
 import {
   epKey,
   localDay,
@@ -118,6 +119,10 @@ export function createDiary({
     }
 
     function paint() {
+      manterFoco(box, fill);
+    }
+
+    function fill() {
       const info = infoFor(show.id, show);
       const entry = diary[show.id];
       const today = localDay();

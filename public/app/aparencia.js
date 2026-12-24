@@ -1,4 +1,5 @@
 // Tema, cores e nome do app.
+import { reforcar } from '../acessibilidade.js';
 import { COLORS } from '../lib.js';
 import {
   porGenero,
@@ -36,14 +37,26 @@ export function applyLook() {
   root.dataset.mode = prefs.mode;
   // O webtoon é uma aparência: enquanto ligado, vale no lugar do estilo escolhido.
   root.dataset.style = prefs.look === 'webtoon' ? 'webtoon' : prefs.style;
-  root.style.setProperty('--accent', COLORS[prefs.color][light ? 1 : 0]);
+  const color = COLORS[prefs.color][light ? 1 : 0];
+  root.style.setProperty(
+    '--accent',
+    prefs.contrast ? reforcar(color, light) : color,
+  );
+  // Acessibilidade: sem a opção ligada, o atributo nem existe.
+  const set = (name, value) =>
+    value ? (root.dataset[name] = value) : delete root.dataset[name];
+  set('letras', prefs.textSize !== 'normal' && prefs.textSize);
+  set('contraste', prefs.contrast && 'sim');
+  set('calmo', prefs.calm && 'sim');
+  set('botoes', prefs.buttons && 'sim');
   root.dataset.aparencia = prefs.look;
   // Aparelho fraco começa com o fundo parado.
   const weak =
     (navigator.deviceMemory ?? 8) <= 2 ||
     (navigator.hardwareConcurrency ?? 8) <= 2;
-  root.dataset.efeitos =
+  const effects =
     prefs.effects === 'auto' ? (weak ? 'leve' : 'completo') : prefs.effects;
+  root.dataset.efeitos = prefs.calm ? 'leve' : effects;
   paintThemeColor();
   paintTopGuide();
 }

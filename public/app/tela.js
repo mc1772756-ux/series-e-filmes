@@ -1,4 +1,5 @@
 // Desenha a aba atual.
+import { manterFoco } from '../acessibilidade.js';
 import { isMovie, filterShows, byMode, sortShows } from '../lib.js';
 import { hasTaste } from '../recommend.js';
 import { paintGuide, tabLine } from '../webtoon.js';
@@ -65,7 +66,9 @@ export function render() {
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
   if (tab === 'diary') {
-    $('#diary-view').replaceChildren(...diary.view());
+    manterFoco($('#diary-view'), () =>
+      $('#diary-view').replaceChildren(...diary.view()),
+    );
     return;
   }
   if (tab === 'settings') {
@@ -127,8 +130,10 @@ export function render() {
     // Quase tudo se parece um pouco; só as melhores são sugestão de verdade.
     found.splice(30);
   }
-  $('#list').replaceChildren(
-    ...found.slice(0, limit).map((s) => card(s, why.get(s.id))),
+  manterFoco($('#list'), () =>
+    $('#list').replaceChildren(
+      ...found.slice(0, limit).map((s) => card(s, why.get(s.id))),
+    ),
   );
   const noun = forYou ? ['sugestão', 'sugestões'] : nouns(filters.type);
   $('#count').textContent =
