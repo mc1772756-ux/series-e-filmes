@@ -36,6 +36,8 @@ showPrefs();
 ligarCapas();
 changed();
 pair.fromAddress();
+// Chegou até aqui: os módulos são da mesma versão (ver partida.js).
+document.documentElement.dataset.ready = '1';
 // O catálogo não espera a instalação do modo offline, que pode demorar ou falhar.
 navigator.serviceWorker?.register('sw.js').catch(() => {});
 loadCatalog();
