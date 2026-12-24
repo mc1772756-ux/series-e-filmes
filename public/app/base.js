@@ -1,5 +1,5 @@
 // Utilidades: seletor, dados salvos no aparelho e criação de elementos.
-import { cleanSaved } from '../lib.js';
+import { cleanSaved, dropSeen, moveRepeated } from '../lib.js';
 
 export const $ = (sel) => document.querySelector(sel);
 export const PAGE = 60;
@@ -7,7 +7,8 @@ export const load = (key, fallback) => {
   let raw = null;
   try {
     raw = localStorage.getItem('doramas.' + key);
-    const value = JSON.parse(raw) ?? fallback;
+    let value = moveRepeated(key, JSON.parse(raw) ?? fallback);
+    if (key === 'wishlist') value = dropSeen(value, load('watched', {}));
     const clean = cleanSaved(key, value);
     if (JSON.stringify(clean) !== JSON.stringify(value)) keepDamaged(key, raw);
     return clean;

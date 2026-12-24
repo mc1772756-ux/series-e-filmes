@@ -1,6 +1,6 @@
 // Exportar e importar o backup.
 import { isDiary, mergeDiary } from '../diary-lib.js';
-import { cleanSaved, parseBackup, parsePrefs } from '../lib.js';
+import { cleanSaved, moveRepeated, parseBackup, parsePrefs } from '../lib.js';
 import { mergeLists } from '../listas-lib.js';
 import { parseMarathon } from '../planner.js';
 import { showPrefs } from './ajustes.js';
@@ -91,9 +91,12 @@ export function ligarBackup() {
         save('lists', mergeLists(load('lists', {}), data.lists)),
       ].every(Boolean);
       const diarySaved = diary.set(
-        mergeDiary(diary.get(), cleanSaved('diary', imported)),
+        mergeDiary(
+          diary.get(),
+          cleanSaved('diary', moveRepeated('diary', imported)),
+        ),
       );
-      if (estante) shelf.restore(estante);
+      if (estante) shelf.restore(moveRepeated('estante', estante));
       // O que veio do backup também fica guardado para usar sem internet.
       keep(listPosters());
       rememberAbout();
@@ -112,7 +115,10 @@ export function ligarBackup() {
         }
         if (marathon)
           settingsSaved =
-            save('marathon', parseMarathon(marathon)) && settingsSaved;
+            save(
+              'marathon',
+              parseMarathon(moveRepeated('marathon', marathon)),
+            ) && settingsSaved;
       }
       themeLists.reload();
       changed();

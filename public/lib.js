@@ -31,6 +31,10 @@ export {
   THEME_COLORS,
   parseBackup,
   correctionFor,
+  REPEATED,
+  keptId,
+  moveRepeated,
+  dropSeen,
 } from './lib/salvos.js';
 export {
   PLATFORMS,

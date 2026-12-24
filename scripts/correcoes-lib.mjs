@@ -1,7 +1,12 @@
 // Correções que a atualização do catálogo não pode desfazer:
-// sinopses traduzidas e espaços sobrando nos títulos.
+// sinopses traduzidas, espaços sobrando nos títulos e títulos repetidos.
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
+
+import { REPEATED } from '../public/lib/salvos.js';
+
+export const dropRepeated = (shows) =>
+  shows.filter((s) => !Object.hasOwn(REPEATED, s.id));
 
 const FOLDER = new URL('./traducoes/', import.meta.url);
 

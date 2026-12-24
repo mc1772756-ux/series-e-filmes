@@ -198,12 +198,14 @@ export function parseBackup(text) {
         ),
     );
   if (!watchedOk || !customOk || !wishlistOk || !listsOk) throw invalid;
+  const read = (key, value) => cleanSaved(key, moveRepeated(key, value));
+  const watched = read('watched', data.watched);
   return {
-    watched: cleanSaved('watched', data.watched),
-    custom: cleanSaved('custom', data.custom),
-    wishlist: cleanSaved('wishlist', wishlist),
-    dismissed: cleanDismissed(data.dismissed),
-    lists: cleanLists(lists),
+    watched,
+    custom: read('custom', data.custom),
+    wishlist: dropSeen(read('wishlist', wishlist), watched),
+    dismissed: cleanDismissed(moveRepeated('dismissed', data.dismissed)),
+    lists: read('lists', lists),
   };
 }
 
@@ -220,4 +222,88 @@ export function correctionFor(original, edited) {
   );
   if (change.platforms) change.unconfirmed = edited.unconfirmed;
   return change;
+}
+
+// Títulos cadastrados duas vezes no TMDB: o que saiu → o que fica.
+// Só entra aqui par conferido como o mesmo título, não obra de nome igual.
+export const REPEATED = {
+  'tmdb-339206': 'tmdb-2437', // Pocoyo
+  'tmdb-117840': 'tmdb-65517', // Cooked
+  'tmdb-278755': 'tmdb-77031', // Vida
+};
+export const keptId = (id) => (Object.hasOwn(REPEATED, id) ? REPEATED[id] : id);
+
+const filled = (entry) =>
+  Object.fromEntries(
+    Object.entries(entry).filter(
+      ([, v]) => v !== null && v !== undefined && v !== '',
+    ),
+  );
+
+// Salvo nos dois: vale o do título que fica; o que só o outro tinha é somado.
+function join(kept, old) {
+  if (!isObject(kept) || !isObject(old)) return kept ?? old;
+  const out = { ...old, ...filled(kept) };
+  if (old.episodes || kept.episodes)
+    out.episodes = { ...old.episodes, ...kept.episodes };
+  return out;
+}
+
+function moveKeys(saved) {
+  if (!isObject(saved) || !Object.keys(saved).some((id) => keptId(id) !== id))
+    return saved;
+  const out = { ...saved };
+  for (const [old, id] of Object.entries(REPEATED)) {
+    if (!Object.hasOwn(out, old)) continue;
+    let entry = out[old];
+    if (entry?.show?.id === old)
+      entry = { ...entry, show: { ...entry.show, id } };
+    out[id] = Object.hasOwn(out, id) ? join(out[id], entry) : entry;
+    delete out[old];
+  }
+  return out;
+}
+
+const moveIds = (ids) =>
+  Array.isArray(ids) ? [...new Set(ids.map(keptId))] : ids;
+
+// Passa o que foi salvo no aparelho para o título que ficou.
+export function moveRepeated(key, value) {
+  if (!isObject(value)) return value;
+  const byId = ['watched', 'wishlist', 'custom', 'diary', 'dismissed'];
+  if (byId.includes(key) || key === 'avisados') return moveKeys(value);
+  if (key === 'lists')
+    return Object.fromEntries(
+      Object.entries(value).map(([name, list]) => [
+        name,
+        isObject(list)
+          ? {
+              ...list,
+              items: moveKeys(list.items),
+              cover: keptId(list.cover),
+            }
+          : list,
+      ]),
+    );
+  if (key === 'marathon' && value.off)
+    return { ...value, off: moveIds(value.off) };
+  if (key === 'estante' && isObject(value.mine))
+    return {
+      ...value,
+      mine: Object.fromEntries(
+        Object.entries(value.mine).map(([name, ids]) => [name, moveIds(ids)]),
+      ),
+    };
+  return value;
+}
+
+// Assistido não fica também em "Quero ver": pode acontecer ao juntar os dois.
+export function dropSeen(wishlist, watched) {
+  const seen = Object.values(REPEATED).filter(
+    (id) => Object.hasOwn(watched, id) && Object.hasOwn(wishlist, id),
+  );
+  if (!seen.length) return wishlist;
+  const out = { ...wishlist };
+  for (const id of seen) delete out[id];
+  return out;
 }

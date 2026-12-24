@@ -1,5 +1,7 @@
 // Monta o catálogo de séries e filmes a partir do TMDB (disponibilidade fornecida pela JustWatch).
 // Formato dos arquivos em docs/formato-catalogo.md.
+import { dropRepeated } from './correcoes-lib.mjs';
+
 export const COUNTRIES = ['KR', 'JP', 'CN', 'TW', 'TH'];
 // Animação, documentário, infantil, notícias, reality e talk show não são dorama.
 const NOT_DORAMA = [16, 99, 10762, 10763, 10764, 10767];
@@ -291,16 +293,18 @@ export async function buildCatalog(
     if (Date.parse(today) - Date.parse(missingSince) < GRACE_DAYS * 86400000)
       result.push({ ...before, missingSince });
   }
-  result.sort((a, b) => a.tmdbId - b.tmdbId || a.type.localeCompare(b.type));
+  // Repetidos saem depois das conferências, que comparam com a fonte.
+  const shows = dropRepeated(result);
+  shows.sort((a, b) => a.tmdbId - b.tmdbId || a.type.localeCompare(b.type));
 
   // Para a busca por descrição e para a tela de cada título.
   const texts = Object.fromEntries(
-    result.map((s) => [s.id, { o: overviews.get(s.id) ?? '' }]),
+    shows.map((s) => [s.id, { o: overviews.get(s.id) ?? '' }]),
   );
   return {
     updatedAt: now.toISOString(),
     missingInBrazil: [...missing],
-    shows: result,
+    shows,
     overviews: texts,
   };
 }
