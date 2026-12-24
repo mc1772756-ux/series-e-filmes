@@ -81,7 +81,7 @@ function drawDistrict(district, x, y, open) {
   else
     main.push(
       rect(x - 2, y - 14, 4, 26, '#8a6a4a'),
-      rect(x - 35, y - 30, 70, 20, '#c9a36a', { rx: 3 }),
+      rect(x - 46, y - 30, 92, 20, '#c9a36a', { rx: 3 }),
       text(x, y - 16, 'terreno livre', {
         'font-size': 12,
         fill: '#2a1a10',
@@ -203,4 +203,3 @@ export function drawCity(city, open) {
   city.districts.forEach((d, i) => map.append(sign(d, ...spots[i], open)));
   return map;
 }
-

@@ -52,6 +52,11 @@ dialog.cinema > :not(.hero, .cenario) {
   filter: drop-shadow(0 12px 24px #0009);
   border-radius: 12px;
 }
+dialog.cinema .hero .art .front {
+  width: min(88%, calc((62dvh - 24px) * 2 / 3));
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
 .hero .initial {
   position: absolute;
   inset: 0;

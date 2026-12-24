@@ -89,7 +89,10 @@ export function filterShows(shows, f = {}) {
 }
 
 // Um comparador só: criar um a cada comparação é muito mais lento em listas grandes.
-const collator = new Intl.Collator('pt-BR');
+const collator = new Intl.Collator('pt-BR', {
+  ignorePunctuation: true,
+  numeric: true,
+});
 
 export function sortShows(shows, order = 'recent') {
   const byTitle = (a, b) => collator.compare(a.title, b.title);

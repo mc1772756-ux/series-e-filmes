@@ -208,6 +208,9 @@ dialog p:empty {
 #map strong {
   font-size: 0.75rem;
 }
+#map .graph .person strong {
+  -webkit-line-clamp: 3;
+}
 #map .graph small {
   font-size: 0.72rem;
   color: var(--soft);

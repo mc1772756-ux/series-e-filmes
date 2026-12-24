@@ -2,7 +2,7 @@
 import { pickVoice, currentSeries, dailyPhrase } from '../phrases.js';
 import { $, el } from './base.js';
 import { allShows } from './catalogo.js';
-import { tab, watched } from './estado.js';
+import { prefs, tab, watched } from './estado.js';
 import { diary } from './partes.js';
 
 let shownPhrase = '';
@@ -35,7 +35,11 @@ function speak(phrase, status) {
 }
 export function renderPhrase() {
   const box = $('#phrase');
-  box.hidden = tab !== 'all';
+  // A frase do dia é só do modo "Só doramas".
+  // Durante a busca, sai da frente dos resultados.
+  box.hidden =
+    tab !== 'all' || !prefs.doramaOnly || Boolean($('#query').value.trim());
+  if (box.hidden) return;
   const show = currentSeries(diary.get(), watched, allShows());
   // Quem só viu títulos em outros idiomas não recebe frase; sem nada visto, começa pelo coreano.
   const started =

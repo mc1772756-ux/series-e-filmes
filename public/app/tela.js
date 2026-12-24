@@ -86,6 +86,7 @@ export function render() {
     ]),
   );
   const forYou = tab === 'foryou';
+  $('#marathon').hidden = Boolean(filters.query.trim());
   $('#order').hidden = forYou;
   $('#add').hidden = forYou;
   const why = new Map(

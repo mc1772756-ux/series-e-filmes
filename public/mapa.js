@@ -69,7 +69,7 @@ export function createMap(state, openShow) {
         pic: picture(person.photo, person.name),
         name: person.name,
         person: true,
-        note: item.count > 1 ? `${roles} · ${item.count} títulos` : roles,
+        note: item.count > 1 ? `${roles} · ${item.count}` : roles,
         open: () => go({ type: 'person', id: item.id }),
       };
     }
@@ -202,7 +202,7 @@ export function createMap(state, openShow) {
         el('p', {
           className: 'small',
           textContent:
-            '✓ assistido · ★ quero ver. Elenco e equipe: TMDB. Adaptações: Wikidata.',
+            '✓ assistido · ★ quero ver. O número ao lado da função é o total de títulos da pessoa no catálogo. Elenco e equipe: TMDB. Adaptações: Wikidata.',
         }),
       ].filter(Boolean),
     );
