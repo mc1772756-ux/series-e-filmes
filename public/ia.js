@@ -1,6 +1,6 @@
 // Parte opcional: entende o sentido da frase com um modelo que roda no próprio aparelho.
 import { LIBRARY, MODEL, DTYPE, DIMS, searchVectors } from './busca.js';
-import { readData, readDataJson, syncData } from './dados.js';
+import { forgetVectors, readData, readDataJson, syncData } from './dados.js';
 
 let loading = null;
 
@@ -116,4 +116,5 @@ export async function removeAI() {
   await Promise.all(
     ['transformers-cache', 'doramas-ia'].map((name) => caches.delete(name)),
   );
+  await forgetVectors();
 }

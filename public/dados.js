@@ -55,6 +55,32 @@ export function syncData(options) {
 
 let running = Promise.resolve();
 
+// Apaga os dados da busca por IA e para de atualizá-los.
+export function forgetVectors() {
+  // Espera a atualização em andamento: ela gravaria os arquivos de novo.
+  const next = running.then(dropVectors);
+  running = next.catch(() => {});
+  return next;
+}
+
+async function dropVectors() {
+  const cache = await open();
+  if (!cache) return;
+  const saved = await cache.match(url('manifest.json'));
+  const files = (await saved?.json().catch(() => null))?.files ?? {};
+  const rest = {};
+  for (const [name, mark] of Object.entries(files)) {
+    if (!name.startsWith('vetores/')) rest[name] = mark;
+  }
+  // Pelos arquivos guardados, não pela lista: um download interrompido fica fora dela.
+  for (const request of await cache.keys())
+    if (request.url.includes('/data/vetores/')) await cache.delete(request);
+  await cache.put(
+    url('manifest.json'),
+    new Response(JSON.stringify({ files: rest })),
+  );
+}
+
 async function sync({ vectors = false, onProgress = () => {} } = {}) {
   const cache = await open();
   if (!cache) return null;
