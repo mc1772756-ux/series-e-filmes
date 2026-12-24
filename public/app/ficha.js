@@ -17,6 +17,8 @@ import { $, load, el, field, save } from './base.js';
 import { ratingsText, platformText } from './cartao.js';
 import { openEditor } from './editor.js';
 import { watched, wishlist, dismissed } from './estado.js';
+import { fillTags } from './etiquetas.js';
+import { fillSimilar } from './parecidos.js';
 import { diary, openMap, cards } from './partes.js';
 import { aboutOf } from './sobre.js';
 import { play } from './sons.js';
@@ -154,6 +156,14 @@ export function openDetail(show) {
   const spotify = spotifyLinks(show);
   const about = el('div', {});
   fillAbout(about, show);
+  const tags = el('p', { className: 'chips' });
+  fillTags(tags, show);
+  const similar = el('div', { className: 'similar' });
+  fillSimilar(similar, show, (other) => {
+    openDetail(other);
+    // A janela foi refeita: o foco volta para dentro dela.
+    dialog.querySelector('.close').focus({ preventScroll: true });
+  });
   const link = (href, textContent) =>
     el('a', {
       href,
@@ -232,6 +242,7 @@ export function openDetail(show) {
         .filter(Boolean)
         .map((textContent) => el('span', { textContent })),
     ),
+    tags,
     about,
     el(
       'p',
@@ -247,6 +258,7 @@ export function openDetail(show) {
         },
       }),
     ),
+    similar,
     diary.section(show),
     guide,
     field('Minha nota', score),
