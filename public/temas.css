@@ -353,6 +353,7 @@ dialog[data-tema] > .cenario .ceu {
 
 /* Textos soltos sobre o desenho ganham fundo. */
 [data-tema] .bar > span,
+[data-tema] .release > span,
 dialog[data-tema] label.check {
   background: var(--card);
   border-radius: 10px;

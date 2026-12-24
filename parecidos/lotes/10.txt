@@ -1,5 +1,5 @@
 =46052
-293610 | Outra cirurgiã brilhante e enigmática que peita um hospital corrupto
+293610 | Uma cirurgiã brilhante e enigmática que peita um hospital corrupto
 79289 | Um bisturi genial de temperamento difícil contra colegas incompetentes
 19416 | Talento cirúrgico enfrentando a corrupção de um hospital universitário
 =36409
@@ -13,13 +13,13 @@
 =19416
 79991 | Ideais de médico contra os interesses de quem manda no hospital
 46052 | Uma cirurgiã freelance que desafia o ambiente hostil dos hospitais
-79289 | Outro gênio do centro cirúrgico, difícil de lidar e cercado de tensão
+79289 | Um gênio do centro cirúrgico, difícil de lidar e cercado de tensão
 =293432
 46385 | A confiança dos pacientes se ganha aos poucos, agora numa ilha remota
 64649 | Um olhar delicado sobre pacientes, com um obstetra que também toca piano
 312661 | Dilemas éticos e amadurecimento de quem está aprendendo a cuidar
 =298008
-79289 | Outro cirurgião brilhante às voltas com rivalidades e novidades médicas
+79289 | Um cirurgião brilhante às voltas com rivalidades e novidades médicas
 46052 | Uma médica de visual chamativo que destoa de colegas e hospitais
 =79991
 87187 | O jogo de poder de um hospital universitário, contado como vingança
@@ -32,10 +32,10 @@
 =293610
 87187 | Um grande médico expulso do hospital trama a revanche dentro de uma prisão
 79289 | Cirurgião brilhante e difícil diante de colegas incompetentes
-245079 | Outra cirurgiã genial, movida pelo ódio a um antigo professor
+245079 | Uma cirurgiã genial, movida pelo ódio a um antigo professor
 =68398
 36409 | Um cirurgião competente que volta à emergência depois de ter parado
-217553 | Outro veterano de jeito direto que transforma novatos em equipe de trauma
+217553 | Um veterano de jeito direto que transforma novatos em equipe de trauma
 57647 | A formação de um jovem cirurgião talentoso que precisa conquistar colegas
 =217553
 68398 | Um mestre da cirurgia de temperamento forte que lapida médicos jovens
@@ -51,11 +51,11 @@
 217553 | Um médico experiente ensina a equipe a salvar vidas sem rodeios
 =63910
 68398 | Cirurgiões à prova num hospital do interior, com romance
-212267 | Outro terremoto devastador que une resgate, perigo e romance
+212267 | Um terremoto devastador que une resgate, perigo e romance
 217553 | A urgência de salvar vidas numa equipe de trauma, com mais humor
 =60956
 57647 | Um cirurgião de talento raro que precisa vencer a exclusão dos colegas
-87187 | Outro médico brilhante posto de lado que arma a própria volta por cima
+87187 | Um médico brilhante posto de lado que arma a própria volta por cima
 65143 | Medicina e romance atravessados pela tensão militar, com mais aventura
 =63311
 87187 | Também há um médico em apuros que joga com os poderosos para se vingar
@@ -71,7 +71,7 @@
 68398 | Um jovem médico cresce sob a guia de um veterano, com romance junto
 =90706
 225929 | Neurocirurgião se dedica a entender uma doença rara, em tom de drama
-66387 | Outro médico genial às voltas com mistérios envolvendo pacientes
+66387 | Um médico genial às voltas com mistérios envolvendo pacientes
 66329 | Médicos brilhantes e um romance que nasce da admiração no hospital
 =214997
 47273 | Uma obstetra lida com carreira exigente e vida amorosa complicada
@@ -92,7 +92,7 @@
 293432 | Ouvir o paciente como caminho de aprendizado numa especialidade nova
 66329 | Um mestre inspira uma jovem rebelde a virar neurocirurgiã
 =257513
-46385 | Outro médico que atende uma comunidade pequena e conquista os moradores
+46385 | Um médico que atende uma comunidade pequena e conquista os moradores
 293432 | Cuidado de porta de entrada, ouvindo as histórias de cada paciente
 =88264
 66387 | Mortes estranhas de pacientes cercam um neurocirurgião nada simpático
@@ -112,7 +112,7 @@
 =46198
 91035 | Voltar ao passado sabendo o futuro, agora em nome do amor
 79289 | O talento cirúrgico japonês no presente, em clima de disputa
-222365 | Outra jornada japonesa de época movida pela paixão por um saber
+222365 | Uma jornada japonesa de época movida pela paixão por um saber
 =205319
 96102 | Pequenas histórias de pacientes e amizade que aquecem no hospital
 96462 | Romance e saúde mental em torno de um cuidador de pacientes
@@ -154,7 +154,7 @@
 96462 | Um casal que enfrenta junto as próprias feridas emocionais
 80919 | Dividir a casa vira romance e superação de um trauma antigo
 =95721
-216405 | Outro começo atravessado entre médica e chefe, numa clínica de vilarejo
+216405 | Um começo atravessado entre médica e chefe, numa clínica de vilarejo
 47273 | Plantões exigentes e vida amorosa complicada de uma obstetra
 36409 | Decisões rápidas e um cirurgião de ar frio num pronto-socorro
 =131614
@@ -171,5 +171,5 @@
 211332 | Uma jovem alegre convivendo com uma doença incurável
 =62305
 225929 | Um médico dedica tudo à mulher amada diante de uma doença rara
-211332 | Outro romance de lágrimas em que o tempo parece curto
+211332 | Um romance de lágrimas em que o tempo parece curto
 215250 | Uma médica decepcionada no amor, num romance de hospital mais sereno

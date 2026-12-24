@@ -1,9 +1,12 @@
 // Desenha a aba atual.
+import { manterFoco } from '../acessibilidade.js';
 import { isMovie, filterShows, byMode, sortShows } from '../lib.js';
 import { hasTaste } from '../recommend.js';
+import { addCast } from './elenco.js';
 import { paintGuide, tabLine } from '../webtoon.js';
 import { paintDismissed } from './ajustes.js';
 import { paintTheme } from './aparencia.js';
+import { paintNotices } from './avisos.js';
 import { $ } from './base.js';
 import { byDescription, RESULTS } from './busca-descricao.js';
 import { paintSpace } from './capas.js';
@@ -17,6 +20,7 @@ import {
   catalogList,
 } from './catalogo.js';
 import { prefs, watched, wishlist, tab, limit, starting } from './estado.js';
+import { paintChosen, tagFilter } from './etiquetas.js';
 import { fillFilters } from './filtros.js';
 import { renderPhrase } from './frase.js';
 import { diary, shelf, pair } from './partes.js';
@@ -61,12 +65,15 @@ export function render() {
   paintBadge();
   paintTheme();
   paintTopGuide();
+  paintNotices();
   pair.refresh();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
   if (tab === 'diary') {
-    $('#diary-view').replaceChildren(...diary.view());
+    manterFoco($('#diary-view'), () =>
+      $('#diary-view').replaceChildren(...diary.view()),
+    );
     return;
   }
   if (tab === 'settings') {
@@ -86,9 +93,12 @@ export function render() {
       $('#' + k).value,
     ]),
   );
+  filters.tagged = tagFilter();
+  paintChosen();
   const forYou = tab === 'foryou';
   $('#marathon').hidden = Boolean(filters.query.trim());
   $('#order').hidden = forYou;
+  if (forYou) addCast();
   $('#add').hidden = forYou;
   // O motivo só é calculado para os cartões que aparecem.
   const why = new Map(forYou ? suggestions().map((r) => [r.show.id, r]) : []);
@@ -127,8 +137,10 @@ export function render() {
     // Quase tudo se parece um pouco; só as melhores são sugestão de verdade.
     found.splice(30);
   }
-  $('#list').replaceChildren(
-    ...found.slice(0, limit).map((s) => card(s, why.get(s.id)?.reasons)),
+  manterFoco($('#list'), () =>
+    $('#list').replaceChildren(
+      ...found.slice(0, limit).map((s) => card(s, why.get(s.id)?.reasons)),
+    ),
   );
   const noun = forYou ? ['sugestão', 'sugestões'] : nouns(filters.type);
   $('#count').textContent =

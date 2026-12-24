@@ -5,11 +5,11 @@
 
 =249054
 288764 | Doces e timidez num romance delicado entre colegas de trabalho
-281006 | Outra comédia romântica coreana que se derrete pela boa comida
+281006 | Uma comédia romântica coreana que se derrete pela boa comida
 253029 | Uma vendedora e uma cervejeira sensível num romance leve de ofício
 
 =301885
-305551 | Outro encontro entre Coreia e Japão, adoçado por comida e humor
+305551 | Um encontro entre Coreia e Japão, adoçado por comida e humor
 244588 | A doçura de comer acompanha uma jovem aprendendo a se abrir ao amor
 271337 | Jovens em busca de um lugar onde se sentir em casa, num tom sereno
 
@@ -21,12 +21,12 @@
 =288764
 61054 | Também une gula por coisas gostosas e um homem sério que se derrete
 133773 | Romance doce em que sorvete ajuda dois corações tímidos a se entender
-195344 | Outra comédia japonesa fofa nascida no ambiente de trabalho
+195344 | Uma comédia japonesa fofa nascida no ambiente de trabalho
 
 =61054
 288764 | Comida e fofura no escritório, com um colega de fama gelada
 157673 | Um chefe da TV e a diretora de relações públicas em comédia saborosa
-95486 | Outro romance leve e fofo com alguém no comando da equipe
+95486 | Um romance leve e fofo com alguém no comando da equipe
 
 =230250
 284828 | A música aproxima dois estudantes num primeiro amor delicado
@@ -34,12 +34,12 @@
 247453 | Uma antiga paixão platônica ganha chance, com identidades a descobrir
 
 =65379
-111257 | Outra trintona japonesa às voltas com amor, trabalho e comida
+111257 | Uma trintona japonesa às voltas com amor, trabalho e comida
 203990 | A vida adulta estagnada ganha sabor com doces e afeto
 295430 | Desempregada, ela recomeça perto de um restaurante e revê alguém
 
 =244588
-301885 | Outra jovem que encontra conforto na comida e descobre o amor
+301885 | Uma jovem que encontra conforto na comida e descobre o amor
 65379 | Sem emprego e sem rumo, uma mulher recomeça com boa comida e humor
 222042 | Depois de uma virada dura, o recomeço profissional vem com romance
 
@@ -60,16 +60,16 @@
 
 =111257
 72270 | Sentimentos não correspondidos que se traduzem em receitas
-65379 | Outra mulher de trinta anos em apuros românticos, com muita comida
+65379 | Uma mulher de trinta anos em apuros românticos, com muita comida
 305815 | Comédia de escritório e almoços que aproximam um par improvável
 
 =234489
-275998 | Outro crime na véspera de Natal que puxa uma busca pela verdade
+275998 | Um crime na véspera de Natal que puxa uma busca pela verdade
 206494 | Suspense policial tenso, envolto em fama e mortes anunciadas
 99479 | Um detetive numa trama de tensão contínua, com toque de tempo
 
 =63246
-61054 | Outro romance fofo em que a comida faz o coração amolecer
+61054 | Um romance fofo em que a comida faz o coração amolecer
 104686 | Um restaurante novo e um vizinho curioso rendem faíscas divertidas
 49934 | Implicância na cozinha que vira doce disputa numa padaria
 
@@ -86,7 +86,7 @@
 =4755
 68791 | Restaurante de família, casamento e choque de costumes no Japão
 31118 | A paixão por cozinhar entre laços de família e disputa amigável
-296719 | Outra comédia japonesa em que cozinhar mexe com a relação do casal
+296719 | Uma comédia japonesa em que cozinhar mexe com a relação do casal
 
 =281006
 205592 | Um herdeiro sem dinheiro e um bar rendem romance bem-humorado
@@ -133,7 +133,7 @@
 
 =32220
 95718 | Uma chef determinada mira o topo da alta gastronomia
-78797 | Outro restaurante coreano onde romance e humor fervem no fogão
+78797 | Um restaurante coreano onde romance e humor fervem no fogão
 49934 | Atrito entre patroa e confeiteiro espinhoso, com doce competição
 
 =244813
@@ -154,7 +154,7 @@
 =95718
 233750 | Jovens talentos apostam juntos num negócio de comida
 32220 | Uma cozinheira luta por espaço num restaurante de primeira classe
-91472 | Outro recomeço profissional em que uma equipe precisa ser reerguida
+91472 | Um recomeço profissional em que uma equipe precisa ser reerguida
 
 =47008
 110397 | Pequenos prazeres à mesa em episódios calmos e saborosos
@@ -200,7 +200,7 @@
 
 =62645
 281006 | Um herdeiro arrogante e a comida que o aproxima de uma chef
-205592 | Outro rapaz rico em baixa que abre um negócio e encontra o amor
+205592 | Um rapaz rico em baixa que abre um negócio e encontra o amor
 135840 | Histórias da ilha de Jeju, com mais emoção e reflexão
 
 =249104
@@ -210,10 +210,10 @@
 
 =130513
 249104 | Cozinha e conquista entre um aprendiz e um chef severo
-199923 | Outro romance coreano entre rapazes com comida no centro
+199923 | Um romance coreano entre rapazes com comida no centro
 220521 | Um mal-entendido entre dois estudantes vira atração
 
 =237530
-249104 | Outro chef tailandês e um novato que mexe com a cozinha
+249104 | Um chef tailandês e um novato que mexe com a cozinha
 199923 | Um negócio de comida aproxima dois rapazes num clima leve
 236791 | Doces e afeto entre dois jovens, com fofura tailandesa

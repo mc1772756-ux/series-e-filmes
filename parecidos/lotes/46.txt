@@ -1,11 +1,11 @@
 =33828
 64487 | Filho que luta para limpar o nome do pai, agora nos tribunais
-61184 | Outra vingança em época de grandes mudanças na Coreia, com muita luta
+61184 | Uma vingança em época de grandes mudanças na Coreia, com muita luta
 209751 | Disputa por dinheiro e poder movida por contas do passado
 310033 | Para quem quer mais revanche dentro de um grande grupo empresarial
 
 =91931
-288605 | Outra mulher que sobrevive à tragédia e volta atrás de justiça
+288605 | Uma mulher que sobrevive à tragédia e volta atrás de justiça
 270722 | Retorno com nova identidade para retomar uma empresa tomada
 61150 | Romance, revanche e negócios entre um ex-casal, com mais humor
 69418 | Quem sonha com o mundo da moda encontra uma versão mais leve aqui
@@ -17,14 +17,14 @@
 229217 | Para quem curte os bastidores da fama com uma farsa bem-humorada
 
 =229217
-84842 | Outra atriz e outro relacionamento de fachada no meio do entretenimento
+84842 | Uma atriz e outro relacionamento de fachada no meio do entretenimento
 39261 | Uma mentira que foge do controle e vira romance divertido
 133060 | Identidade, contrato e convivência numa comédia romântica leve
 281011 | Fingir ser o par de alguém rende confusão e risos na mesma casa
 
 =278969
 247453 | Romance de escritório em que identidades escondidas confundem tudo
-232828 | Outro contrato afetivo entre pessoas ocupadas com a carreira, bem leve
+232828 | Um contrato afetivo entre pessoas ocupadas com a carreira, bem leve
 84842 | Relação de mentira entre um presidente e uma mulher ligada ao passado
 133060 | Convivência por contrato e identidade escondida, com bom humor
 
@@ -38,7 +38,7 @@
 228344 | Romance entre assistente e um chefe exigente que mistura as fronteiras
 259698 | Sentimentos entre colegas que crescem no meio da carreira
 250372 | Para quem quer um par à altura, entre um CEO e uma herdeira talentosa
-95831 | Outro triângulo no trabalho, com um gerente que só pensa no serviço
+95831 | Um triângulo no trabalho, com um gerente que só pensa no serviço
 
 =153920
 255298 | Os bastidores de grandes negócios e aquisições no mundo corporativo
@@ -49,7 +49,7 @@
 =319022
 227201 | Amor e vingança entre inimigos, num clima igualmente sombrio
 301696 | Para quem encara um romance tenso alimentado por uma rixa de sangue
-293391 | Outro romance sombrio entre rapazes que começa em confronto
+293391 | Um romance sombrio entre rapazes que começa em confronto
 270719 | Relação obsessiva movida a vingança, com um militar no comando
 
 =306629
@@ -60,7 +60,7 @@
 
 =152674
 204147 | Duas pessoas brilhantes curam juntas as feridas do passado
-103741 | Outra parceria de trabalho que começa em atrito e vira romance
+103741 | Uma parceria de trabalho que começa em atrito e vira romance
 286988 | Desentendimento que dá lugar a respeito e amor no ambiente profissional
 210732 | Para quem curte brigas que viram amor, agora com magia e riso
 
@@ -77,13 +77,13 @@
 245042 | Comédia de implicância que vira amor, agora com um astro famoso
 
 =200794
-155224 | Outro romance marcado por um dom estranho e pela má sorte
+155224 | Um romance marcado por um dom estranho e pela má sorte
 66330 | Amor e mistério tenso que desafiam o que parece possível
 326063 | Uma paixão de muitos anos presa a segredos e a um incidente sombrio
 126485 | Para quem quer mais suspense com o sobrenatural, agora cheio de ação
 
 =75096
-137094 | Outra guerra dos sexos divertida que se transforma em amor
+137094 | Uma guerra dos sexos divertida que se transforma em amor
 198004 | Implicância entre um herdeiro e uma funcionária sorridente
 214317 | Humor e atrito entre gente que o acaso junta sob o mesmo teto
 83000 | Comédia taiwanesa com inimizade, romance e boa comida
@@ -95,13 +95,13 @@
 104798 | Parar nas páginas de um romance rende confusão mágica e risos
 
 =238582
-285143 | Outro sonho esportivo que renasce com o apoio de alguém dedicado
+285143 | Um sonho esportivo que renasce com o apoio de alguém dedicado
 122012 | Um atleta aprende a vencer os bloqueios da mente, com a família ao lado
 69155 | Um piloto e uma mulher meticulosa em um romance nas pistas
 90504 | Competição e sonho de vencer, agora no mundo dos e-sports
 
 =270420
-33544 | Outra raposa de nove caudas vira a vida de um rapaz em comédia romântica
+33544 | Uma raposa de nove caudas vira a vida de um rapaz em comédia romântica
 218539 | Um ser sobrenatural sem poderes e uma herdeira, com muito humor
 228689 | Desejos, magia e um romance divertido com um ser milenar
 108284 | Para quem quer a lenda da raposa num tom de mistério e investigação
@@ -113,25 +113,25 @@
 114670 | Laços da época de escola que amadurecem em romance leve
 
 =292513
-101712 | Outro olhar tailandês sobre amizade, família e amor que se confunde
+101712 | Um olhar tailandês sobre amizade, família e amor que se confunde
 101724 | Amigos de infância que se descobrem apaixonados, em tom fofo
 231306 | Crescer lado a lado transforma o companheirismo em algo mais
 217048 | Parceria de escola em que o sentimento floresce com delicadeza
 
 =302330
 135355 | Música e sentimentos em disputa na vida de colegiais
-280016 | Outra segunda chance na música, com amizade e humor na faculdade
+280016 | Uma segunda chance na música, com amizade e humor na faculdade
 61580 | Romance entre músicos estudantes com bastante comédia
 130822 | Implicância de colegas de carteira que vai virando primeiro amor
 
 =217770
-77444 | Outra dupla de amigos de infância entre carreira, distância e amor
+77444 | Uma dupla de amigos de infância entre carreira, distância e amor
 261902 | Amigos desde crianças que encaram o que ficou do primeiro amor
 256381 | Para quem gosta de arranjos que aproximam, um romance leve no trabalho
 114395 | A vizinhança da infância que aos poucos se transforma em romance
 
 =114395
-261902 | Outra amizade de infância que esconde um primeiro amor
+261902 | Uma amizade de infância que esconde um primeiro amor
 114670 | Último ano de escola entre amizade e um romance levinho
 302330 | Melhor amigo que apoia e ama em segredo, ao som de violoncelo
 241454 | Alguém do passado volta e a velha convivência vira romance
@@ -156,19 +156,19 @@
 
 =157673
 213663 | Comida, trabalho e faíscas entre uma editora e um chefe difícil
-61054 | Outro romance saboroso com um presidente de empresa, em tom fofo
+61054 | Um romance saboroso com um presidente de empresa, em tom fofo
 113756 | Aprender a cozinhar de verdade abre espaço para romance e riso
 112280 | Uma farsa por conveniência profissional que acaba virando sentimento
 
 =213663
 32220 | Cozinha como campo de batalha entre duas personalidades fortes
-83000 | Outra apaixonada por comida num romance que começa em implicância
+83000 | Uma apaixonada por comida num romance que começa em implicância
 157673 | Gastronomia e trabalho aproximam um chefe de TV e quem o ensina
 26059 | Para quem curte rivais de escritório que viram parceiros
 
 =276418
 90407 | Um solitário chega à escola nova e aprende a se abrir
-293431 | Outra jovem deslocada que quer se encaixar entre os colegas
+293431 | Uma jovem deslocada que quer se encaixar entre os colegas
 201661 | A chance de um novo colégio para finalmente se soltar
 97765 | Estudantes entre ambições, amizade e primeiros amores
 
@@ -179,7 +179,7 @@
 228414 | Três garotas e as mudanças que acompanham o amadurecimento
 
 =89649
-95721 | Outro romance entre médicos, com a pressão do pronto-socorro
+95721 | Um romance entre médicos, com a pressão do pronto-socorro
 63814 | Namorados da escola se reencontram e o passado pesa nas escolhas
 56948 | Amor abalado por segredos e conflitos dentro da família
 334323 | Um primeiro amor reaparece cercado de algo que não se explica
@@ -197,7 +197,7 @@
 271337 | Pessoas diferentes encontram juntas um lugar para pertencer
 
 =288006
-281231 | Outra mulher que recomeça do zero após o fim do casamento
+281231 | Uma mulher que recomeça do zero após o fim do casamento
 229202 | Uma jovem protegida amadurece e constrói o próprio caminho
 315704 | Para quem busca acolhimento, professores que cuidam de cada aluno
 204027 | Uma mulher determinada tenta reerguer a própria empresa
@@ -211,11 +211,11 @@
 =94453
 101723 | Romance universitário leve e animado, com triângulo
 63814 | Vida amorosa em xeque num reencontro cheio de humor
-117058 | Outra chance de viver o amor como se fosse outra pessoa
+117058 | Uma chance de viver o amor como se fosse outra pessoa
 89542 | Recomeços e afetos de uma jovem novata no trabalho
 
 =68045
-87370 | Outra história com o mundo do design e um romance com um herdeiro
+87370 | Uma história com o mundo do design e um romance com um herdeiro
 91931 | Moda, perdas e um amor que volta a mexer com a protagonista
 69155 | Uma estilista perfeccionista encontra quem bagunça seus planos
 72487 | Para quem gosta de um coração dividido, agora na China antiga
@@ -242,10 +242,10 @@
 72707 | Classe social e família pesam sobre os sonhos de cada um
 67477 | Pressão para casar bem rende um romance com humor
 220337 | Uma mãe que interfere muito na vida e no amor da filha
-131485 | Outra jovem chinesa enfrentando os altos e baixos do casamento
+131485 | Uma jovem chinesa enfrentando os altos e baixos do casamento
 
 =245652
-131485 | Outra história chinesa de mulher e família entre risos e tristezas
+131485 | Uma história chinesa de mulher e família entre risos e tristezas
 107329 | Laços familiares escolhidos que emocionam e aconchegam
 81502 | Para quem gosta de dramas de clã, uma filha desprezada pela própria casa
 282620 | Uma família posta à prova pela doença de um filho
@@ -257,7 +257,7 @@
 306629 | Dois rivais no esporte que acabam se aproximando
 
 =258063
-107692 | Outro romance entre rapazes ligado ao esporte e ao apoio mútuo
+107692 | Um romance entre rapazes ligado ao esporte e ao apoio mútuo
 237337 | Um lutador e um médico entre o combinado e o sentimento
 306630 | Para quem quer ver uma ligação entre rapazes ficar mais séria
 

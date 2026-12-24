@@ -6,7 +6,7 @@
 
 =82237
 117058 | Viver outra vida por uns dias vira romance e autodescoberta
-134870 | Outro astro com uma transformação secreta, perseguido por uma repórter
+134870 | Um astro com uma transformação secreta, perseguido por uma repórter
 102953 | Atriz famosa cercada de boatos, num romance sob o mesmo teto
 135157 | Uma identidade presa em corpo diferente, agora num mundo de magia
 
@@ -20,7 +20,7 @@
 229217 | Segredos na vida de uma estrela, com gêmeas que se confundem
 82237 | Uma atriz com um fenômeno estranho no corpo e um romance com executivo
 84772 | Comédia com um astro Hallyu que acaba metido na vida de uma fã de fora
-74682 | Outro segredo de identidade num romance cômico, com uma falsa robô
+74682 | Um segredo de identidade num romance cômico, com uma falsa robô
 
 =112888
 80737 | A aparência e um novo começo, agora na universidade e após cirurgia
@@ -29,7 +29,7 @@
 64320 | Também mexe com mudar o corpo e a vida, agora com uma advogada adulta
 
 =61606
-82237 | Outra mulher às voltas com a própria aparência, num romance de fama
+82237 | Uma mulher às voltas com a própria aparência, num romance de fama
 63767 | A beleza perdida e o primeiro amor, numa comédia romântica de escritório
 132145 | Aparências trocadas com o tempo num reencontro amoroso
 293608 | Uma mulher assume outra identidade numa empresa e reencontra o passado
@@ -58,7 +58,7 @@
 158017 | Várias mulheres às voltas com afeto, solidão e sexualidade
 
 =299348
-293142 | Outra produção de Taiwan sobre amores adultos e bagagem emocional
+293142 | Uma produção de Taiwan sobre amores adultos e bagagem emocional
 40484 | Casamento abalado num drama de Taiwan sobre família e emoções
 312523 | Um terapeuta que trata os problemas alheios e esconde os próprios
 
@@ -73,14 +73,14 @@
 299348 | Romances atravessados por questões da mente e dúvidas sobre o amor
 
 =211683
-256383 | Outra mulher em busca de si, saindo de um padrão que a diminui
+256383 | Uma mulher em busca de si, saindo de um padrão que a diminui
 116045 | Uma versão jovem dela exige mudanças, com humor e inspiração
 158017 | Mulheres que lutam para achar seu caminho e se aceitar
 
 =115050
 99493 | Romance com comida e TV, a partir de um restaurante noturno
 104686 | Comédia romântica em torno de um restaurante e um vizinho curioso
-64320 | Outra mulher ajudada a mudar de vida, com humor sob o mesmo teto
+64320 | Uma mulher ajudada a mudar de vida, com humor sob o mesmo teto
 
 =158017
 263219 | Crises adultas no casamento e no trabalho, em tom mais contido
@@ -89,14 +89,14 @@
 286732 | Histórias interligadas sobre feridas e a busca por cura
 
 =117058
-82237 | Outra mulher que passa a ter aparência diferente por alguns dias
+82237 | Uma mulher que passa a ter aparência diferente por alguns dias
 261980 | Duas gêmeas trocam de lugar e redescobrem o amor e a vida
 63767 | Um romance cômico em que a aparência e a identidade se confundem
 
 =135687
 97765 | Alunos de ensino médio entre ambições, amizade e amor
 205454 | Histórias de amor e amizade entre colegas do ensino médio
-106424 | Outra identidade assumida na escola, agora num cenário de época
+106424 | Uma identidade assumida na escola, agora num cenário de época
 251444 | Jovens de origens diferentes criam amizade, numa pousada de Joseon
 
 =158715
@@ -105,7 +105,7 @@
 135155 | Amigos correndo atrás de sonhos entre trabalho e dilemas amorosos
 
 =135896
-248244 | Outro agente treinado disfarçado de estudante, com humor e romance
+248244 | Um agente treinado disfarçado de estudante, com humor e romance
 62511 | Identidade e segredos numa escola, envolvendo uma gêmea
 127358 | O mundo da espionagem em clima tenso, com um agente que reaparece
 
@@ -137,7 +137,7 @@
 216450 | Uma garota comum cresce entre amizades e amor nos anos 90
 
 =72374
-97765 | Outra turma que procura o próprio caminho dentro e fora da escola
+97765 | Uma turma que procura o próprio caminho dentro e fora da escola
 226527 | A pressão do ranking vira disputa num colégio de elite, com vingança
 116996 | Sonhos e primeiros amores aos dezoito anos
 
@@ -163,17 +163,17 @@
 71061 | Vida escolar, sonhos e amigos que mudam com o passar dos anos
 
 =91412
-228414 | Outra amizade de meninas que amadurece entre amores
+228414 | Uma amizade de meninas que amadurece entre amores
 78985 | Triângulo e amizade nos anos de colégio, também na China
 64038 | Um reencontro da escola que mexe com amizades e paixões antigas
 
 =225930
-216450 | Outra história de crescer entre amigos, no passado recente da China
+216450 | Uma história de crescer entre amigos, no passado recente da China
 291392 | Dois jovens dos anos 90 que passam de atrito a afeto
 91412 | Laços de anos postos à prova pelo primeiro amor
 
 =227119
-270655 | Outra jovem que ganha confiança a partir de um encontro, com romance
+270655 | Uma jovem que ganha confiança a partir de um encontro, com romance
 228414 | Três garotas mudam com cada experiência e aprendem a se valorizar
 74021 | Mudar para o campo faz alguém redescobrir o sentido da vida
 
@@ -183,7 +183,7 @@
 114195 | Música, amizade e afeto entre rapazes, num tom leve
 
 =237335
-237333 | Outra história tailandesa de amizade, romance e juventude entre rapazes
+237333 | Uma história tailandesa de amizade, romance e juventude entre rapazes
 128002 | Um solitário busca amigos no conselho estudantil e acha romance
 323563 | Um verão que muda a vida, com descobertas e um triângulo
 
@@ -205,7 +205,7 @@
 306936 | Segredos escondidos num colégio e uma conexão entre garotas
 
 =293431
-74021 | Outra mudança de ambiente que faz um estudante se descobrir
+74021 | Uma mudança de ambiente que faz um estudante se descobrir
 205454 | Amizade e primeiros amores entre colegas de escola
 86066 | Voltar a estudar para recomeçar, com romance no caminho
 

@@ -1,5 +1,6 @@
 // Estante de caixas de DVD: outra forma de ver "Assistidas" e "Quero ver".
 // Só CSS 3D, sem biblioteca: funciona offline.
+import { movimentoReduzido } from './acessibilidade.js';
 import {
   parseShelf,
   sortShelf,
@@ -41,7 +42,7 @@ export function createShelf({
       memory: navigator.deviceMemory,
       cores: navigator.hardwareConcurrency,
       saveData: navigator.connection?.saveData,
-      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      reducedMotion: movimentoReduzido(),
       effects: document.documentElement.dataset.efeitos,
     });
 
@@ -65,6 +66,35 @@ export function createShelf({
       mine: { ...state.mine, [list]: order },
     });
     redraw();
+  }
+
+  // Os mesmos movimentos do arrasto, por botão.
+  function mover(list, id) {
+    const said = el('p', { className: 'small', role: 'status' });
+    const move = (step) => {
+      const visible = new Set(shown.ids);
+      const order = fullOrder(list).filter((i) => visible.has(i));
+      const at = order.indexOf(id);
+      const target = order[at + step];
+      if (target) reorder(list, id, target, step > 0);
+      said.textContent = target
+        ? `Agora na posição ${at + step + 1} de ${order.length}.`
+        : `Já é a ${step < 0 ? 'primeira' : 'última'} caixa.`;
+    };
+    const button = (textContent, step) =>
+      el('button', {
+        type: 'button',
+        className: 'so-leitor',
+        textContent,
+        onclick: () => move(step),
+      });
+    return el(
+      'div',
+      { className: 'mover' },
+      button('Mover para antes', -1),
+      button('Mover para depois', 1),
+      said,
+    );
   }
 
   function spine(list, item) {
@@ -213,7 +243,9 @@ export function createShelf({
       { className: 'stage', tabIndex: lite ? -1 : 0 },
       box,
     );
-    if (!lite) spin(stage, box);
+    stage.setAttribute('role', 'group');
+    stage.setAttribute('aria-label', `Caixa de ${show.title}`);
+    const turn = lite ? null : spin(stage, box);
 
     const closed = () => {
       dialog.replaceChildren(
@@ -239,6 +271,21 @@ export function createShelf({
             onclick: close,
           }),
         ),
+        ...(turn
+          ? [
+              el(
+                'div',
+                { className: 'mover' },
+                el('button', {
+                  type: 'button',
+                  className: 'so-leitor',
+                  textContent: 'Girar a caixa',
+                  onclick: () => turn(90),
+                }),
+              ),
+            ]
+          : []),
+        mover(list, item.id),
       );
     };
 
@@ -285,10 +332,16 @@ export function createShelf({
           el('button', {
             type: 'button',
             textContent: 'Fechar caixa',
-            onclick: closed,
+            onclick: () => {
+              closed();
+              dialog
+                .querySelector('button.main')
+                .focus({ preventScroll: true });
+            },
           }),
         ),
       );
+      dialog.querySelector('button.main').focus({ preventScroll: true });
       synopsis(show.id).then((text) => {
         about.textContent = text ?? '';
       });
@@ -339,6 +392,10 @@ export function createShelf({
       }
     });
     turn();
+    return (step) => {
+      angle += step;
+      turn();
+    };
   }
 
   function paint(list, found) {

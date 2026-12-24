@@ -1,10 +1,10 @@
 =279246
 84107 | Uma imperatriz por casamento enfrenta o poder da própria família real
-81667 | Outra mulher da corte entre o acerto de contas e o amor a um príncipe
+81667 | Uma mulher da corte entre o acerto de contas e o amor a um príncipe
 116041 | Casamentos ameaçados por segredos, vistos por três mulheres bem-sucedidas
 
 =278573
-5279 | Outro casamento arranjado com um príncipe numa Coreia monarquista
+5279 | Um casamento arranjado com um príncipe numa Coreia monarquista
 214422 | Relação de fachada que dá trabalho para sustentar, com humor
 289423 | Um acordo entre herdeiro e uma mulher nada comum vira romance leve
 94796 | Uma herdeira em romance improvável que atravessa barreiras
@@ -24,11 +24,11 @@
 =93846
 66433 | Uma viajante de outra época se envolve com príncipes e suas disputas
 43152 | A travessia inversa: um príncipe de Joseon cai na Seul atual
-46528 | Outra monarquia na Coreia moderna, com príncipe e agente especial
+46528 | Uma monarquia na Coreia moderna, com príncipe e agente especial
 65355 | Portal entre épocas e romance real, numa versão leve e divertida
 
 =153169
-217838 | Outro romance entre homens depois de uma viagem ao passado
+217838 | Um romance entre homens depois de uma viagem ao passado
 65355 | Também leva alguém de hoje à era dos reis, com humor e romance
 77428 | Irmãos em guerra pelo trono e um amor cercado de perigo
 43152 | Um príncipe de Joseon e seus companheiros atravessam 300 anos
@@ -40,7 +40,7 @@
 211747 | O mal ameaça o mundo e poucos escolhidos precisam enfrentá-lo
 
 =136368
-75820 | Outro drama coreano de época, com um soldado que volta ao país
+75820 | Um drama coreano de época, com um soldado que volta ao país
 293607 | A Coreia dos anos 1930 vista por uma batedora de carteiras espiã
 135238 | Luta pela sobrevivência em 1945, agora contra monstros
 258862 | Uma unidade em missão desesperada no meio de uma guerra
@@ -49,7 +49,7 @@
 293607 | Romance proibido em tempos duros, entre uma espiã e o filho do alvo
 135238 | A Coreia sob sombras em 1945, num clima tenso de sobrevivência
 108291 | Um amor proibido atravessa a turbulência da Seul dos anos 80
-88398 | Outro retrato de época marcado pela desigualdade de nascimento
+88398 | Um retrato de época marcado pela desigualdade de nascimento
 
 =219246
 135840 | Histórias agridoces de quem vive e trabalha na mesma ilha de Jeju
@@ -66,7 +66,7 @@
 =94796
 215720 | Herdeiros em crise no casamento redescobrem o amor, entre risos
 154825 | Comédia romântica em que um disfarce acaba em proposta
-218539 | Outra herdeira no centro de um romance divertido e fora do comum
+218539 | Uma herdeira no centro de um romance divertido e fora do comum
 60957 | Um amor improvável entre uma atriz famosa e um vizinho de outro mundo
 
 =110534
@@ -75,7 +75,7 @@
 99492 | Um sargento prestes a dar baixa encara um caso tenso no exército
 
 =295509
-197083 | Outra comédia sobre o dia a dia de recrutas com gente de todo tipo
+197083 | Uma comédia sobre o dia a dia de recrutas com gente de todo tipo
 281006 | Sabor e humor na trajetória rumo ao estrelato culinário
 316702 | A cozinha como desafio, agora entre grandes chefs em competição
 
@@ -98,7 +98,7 @@
 122182 | Guerreira disfarçada que comanda tropas em busca de justiça
 
 =75953
-240686 | Outra mulher que assume o lugar de um parente no exército
+240686 | Uma mulher que assume o lugar de um parente no exército
 122182 | Disfarçada de homem, ela lidera soldados numa missão pessoal
 92648 | Uma jovem vestida de rapaz prova seu valor na academia militar
 262741 | Um príncipe de volta da fronteira propõe um casamento estratégico
@@ -113,7 +113,7 @@
 240686 | Também luta no exército sob identidade masculina, com romance
 278127 | Uma princesa forte à frente de uma investigação na era Tang
 68358 | Sobrevivente de um massacre familiar troca de nome para se vingar
-334379 | Outra princesa que perdeu tudo e quer retomar o que é seu
+334379 | Uma princesa que perdeu tudo e quer retomar o que é seu
 
 =92648
 106424 | Disfarçada do irmão para estudar, num tom de comédia romântica
@@ -129,7 +129,7 @@
 
 =72532
 304452 | Acusação, acordo e romance com o filho de uma família poderosa
-209915 | Outra relação que começa em hostilidade no meio de campanhas militares
+209915 | Uma relação que começa em hostilidade no meio de campanhas militares
 200961 | Ele começa importunando, e a força dela o conquista em tempos de guerra
 89334 | Casamento indesejado em que os dois aprendem a achar seu lugar
 
@@ -140,13 +140,13 @@
 271016 | Mistério militar na China de época, cheio de perigos
 
 =271016
-229133 | Outra trama tensa de época, com investigação em meio ao caos
+229133 | Uma trama tensa de época, com investigação em meio ao caos
 304452 | Guerra e mistério na China republicana, com uma acusação de crime
 249855 | Um grupo se aventura no desconhecido diante de fenômenos estranhos
 203483 | Um príncipe isolado após uma emboscada, num suspense de época
 
 =129117
-86857 | Outro romance de fazer chorar com uma princesa herdeira e a corte
+86857 | Um romance de fazer chorar com uma princesa herdeira e a corte
 112542 | Amor proibido ligado a um comandante, entre política e realeza
 122182 | Tempos de guerra e uma heroína que forma o próprio exército
 99651 | Um amor proibido e doloroso que atravessa séculos
@@ -176,7 +176,7 @@
 92648 | Coragem posta à prova por conspirações em tempos de guerra
 
 =201722
-81074 | Outra expedição ao deserto, onde coisas inexplicáveis acontecem
+81074 | Uma expedição ao deserto, onde coisas inexplicáveis acontecem
 67868 | Exploração de uma tumba cheia de armadilhas, com trama de guerra
 64532 | Um imortal sem memória caça criaturas sobrenaturais pelo caminho
 290054 | Cinco jovens investigam relíquias ligadas a mortes bizarras
@@ -209,7 +209,7 @@
 70595 | Agente secreto em missão sob disfarce, agora junto a um astro
 248244 | Um agente de elite disfarçado na escola, entre ação e romance
 292044 | Romance e um passado secreto que se recusa a ficar enterrado
-260808 | Outro olhar sobre mulheres no serviço militar
+260808 | Um olhar sobre mulheres no serviço militar
 
 =274660
 216264 | Dois jovens partem em jornada atrás de uma essência, com amigos
@@ -224,7 +224,7 @@
 96128 | Amor proibido e batalhas épicas em torno de um antigo deus da guerra
 
 =8757
-239631 | Outro rapaz tirado do isolamento por uma jovem, numa jornada mágica
+239631 | Um rapaz tirado do isolamento por uma jovem, numa jornada mágica
 68083 | Um jovem espadachim carrega uma energia sombria em sua aventura
 135219 | Um casal cruza o caminho salvando casamentos, com muito humor
 95834 | Aventura de artes marciais liderada por uma jovem forte
@@ -236,7 +236,7 @@
 66561 | Viagem fantástica atrás de um tesouro, com romance entre clãs
 
 =80884
-130147 | Outro romance de fantasia atravessado por vidas e mistérios
+130147 | Um romance de fantasia atravessado por vidas e mistérios
 129117 | Sentimento proibido e de fazer chorar, agora em tempos de guerra
 130368 | Uma fada e um demônio poderoso presos ao mesmo destino
 96128 | Uma heroína que nasce sem sentidos vive um amor proibido
@@ -254,7 +254,7 @@
 243512 | Um imperador desafia o reino divino numa história de amor épica
 
 =81500
-112202 | Outro talento jovem que evolui lutando ao lado de companheiros
+112202 | Um talento jovem que evolui lutando ao lado de companheiros
 102533 | Aprendizes de magia em academias rivais, num mundo devastado
 98874 | Fantasia de clãs e divindades com um herói atrás da verdade
 96115 | Um jovem doente e astuto prepara sua vingança contra um império

@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="temas.css">
   <link rel="stylesheet" href="estante.css">
   <link rel="stylesheet" href="cinema.css">
+  <link rel="stylesheet" href="css/acessibilidade.css">
 </head>
 <body>
   <header>
@@ -41,6 +42,8 @@
   </header>
   <main>
     <div id="guide" class="guide"></div>
+    <p id="news-status" class="sr-only" role="status"></p>
+    <section id="news" aria-label="Episódios novos" hidden></section>
     <section id="list-view">
       <input id="query" type="search" placeholder="Pesquisar pelo nome" aria-label="Pesquisar pelo nome">
       <div class="filters">
@@ -51,6 +54,7 @@
         </select>
         <select id="platform" aria-label="Plataforma"></select>
         <select id="genre" aria-label="Gênero"></select>
+        <select id="tag" aria-label="Clima e tema" hidden></select>
         <select id="country" aria-label="País"></select>
         <select id="year" aria-label="Ano de lançamento"></select>
         <select id="order" aria-label="Ordem">
@@ -59,6 +63,7 @@
           <option value="title">Nome A–Z</option>
         </select>
       </div>
+      <p id="tags" class="chips" role="group" aria-label="Clima e tema escolhidos" hidden></p>
       <label class="check"><input type="checkbox" id="by-description"> Buscar pela descrição da história</label>
       <div id="ai-box" hidden>
         <p id="ai-status" class="small" role="status"></p>
@@ -66,15 +71,15 @@
       </div>
       <section id="phrase" hidden></section>
       <button id="marathon" type="button">Planejar maratona</button>
-      <div class="bar"><span id="count"></span><button id="add">+ Adicionar título</button></div>
-      <button id="city-open" type="button" hidden>🏙️ Minha cidade</button>
-      <button id="retro" type="button" hidden>✨ Minha retrospectiva</button>
-      <button id="cards-open" type="button" hidden>🃏 Ver em cartões</button>
-      <button id="pair-open" type="button" hidden>👥 Sessão a dois</button>
+      <div class="bar"><span id="count" role="status"></span><button id="add">+ Adicionar título</button></div>
+      <button id="city-open" type="button" hidden aria-label="Minha cidade">🏙️ Minha cidade</button>
+      <button id="retro" type="button" hidden aria-label="Minha retrospectiva">✨ Minha retrospectiva</button>
+      <button id="cards-open" type="button" hidden aria-label="Ver em cartões">🃏 Ver em cartões</button>
+      <button id="pair-open" type="button" hidden aria-label="Sessão a dois">👥 Sessão a dois</button>
       <p id="empty" hidden></p>
       <div id="view-toggle" role="group" aria-label="Forma de ver" hidden>
-        <button type="button" data-view="list">☰ Lista</button>
-        <button type="button" data-view="shelf">📀 Estante</button>
+        <button type="button" data-view="list" aria-label="Lista">☰ Lista</button>
+        <button type="button" data-view="shelf" aria-label="Estante">📀 Estante</button>
       </div>
       <div id="shelf" hidden></div>
       <ul id="list"></ul>
@@ -106,28 +111,54 @@
         <p id="covers-status" class="small" role="status"></p>
         <p class="small">No iPhone, adicione o app à Tela de Início: pelo Safari, os dados podem ser apagados depois de 7 dias sem uso.</p>
       </div>
+      <h2>Acessibilidade</h2>
+      <div class="group">
+        <div role="radiogroup" aria-label="Tamanho das letras">
+          <p>Tamanho das letras</p>
+          <label class="check"><input type="radio" name="textSize" value="normal"> Letras normais</label>
+          <label class="check"><input type="radio" name="textSize" value="grande"> Letras grandes</label>
+          <label class="check"><input type="radio" name="textSize" value="maior"> Letras muito grandes</label>
+        </div>
+        <p>Para ver, ouvir e tocar melhor</p>
+        <label class="check"><input type="checkbox" id="contrast"> Alto contraste: cores fortes, sem desenhos de fundo</label>
+        <label class="check"><input type="checkbox" id="calm"> Reduzir movimento</label>
+        <label class="check"><input type="checkbox" id="buttons"> Mostrar botões no lugar de arrastar</label>
+      </div>
       <h2>Aparência</h2>
       <div class="group">
-        <p>Estilo</p>
-        <label class="check"><input type="radio" name="style" value="cartoes"> Cartões: lista com capas grandes</label>
-        <label class="check"><input type="radio" name="style" value="vitrine"> Vitrine: grade de capas</label>
-        <label class="check"><input type="radio" name="style" value="romantico"> Romântico: capas em arco</label>
-        <p>Modo</p>
-        <label class="check"><input type="radio" name="mode" value="dark"> Modo escuro</label>
-        <label class="check"><input type="radio" name="mode" value="light"> Modo claro</label>
+        <div role="radiogroup" aria-label="Estilo">
+          <p>Estilo</p>
+          <label class="check"><input type="radio" name="style" value="cartoes"> Cartões: lista com capas grandes</label>
+          <label class="check"><input type="radio" name="style" value="vitrine"> Vitrine: grade de capas</label>
+          <label class="check"><input type="radio" name="style" value="romantico"> Romântico: capas em arco</label>
+        </div>
+        <div role="radiogroup" aria-label="Modo">
+          <p>Modo</p>
+          <label class="check"><input type="radio" name="mode" value="dark"> Modo escuro</label>
+          <label class="check"><input type="radio" name="mode" value="light"> Modo claro</label>
+        </div>
         <p>Cor base</p>
-        <div id="colors"></div>
-        <p>Aparência do app</p>
-        <label class="check"><input type="radio" name="look" value="normal"> Normal</label>
-        <label class="check"><input type="radio" name="look" value="genero"> Por gênero: o fundo muda com o filtro e o título</label>
-        <label class="check"><input type="radio" name="look" value="estacoes"> Estações: o fundo muda com a época do ano e a noite</label>
-        <label class="check"><input type="radio" name="look" value="ambos"> Gênero e estações</label>
-        <label class="check"><input type="radio" name="look" value="webtoon"> Webtoon: quadrinhos com a Pipoca (no lugar do estilo acima)</label>
-        <p>Movimento do fundo</p>
-        <label class="check"><input type="radio" name="effects" value="auto"> Automático: parado em aparelho fraco</label>
-        <label class="check"><input type="radio" name="effects" value="completo"> Com movimento</label>
-        <label class="check"><input type="radio" name="effects" value="leve"> Parado</label>
+        <div id="colors" role="group" aria-label="Cor base"></div>
+        <div role="radiogroup" aria-label="Aparência do app">
+          <p>Aparência do app</p>
+          <label class="check"><input type="radio" name="look" value="normal"> Normal</label>
+          <label class="check"><input type="radio" name="look" value="genero"> Por gênero: o fundo muda com o filtro e o título</label>
+          <label class="check"><input type="radio" name="look" value="estacoes"> Estações: o fundo muda com a época do ano e a noite</label>
+          <label class="check"><input type="radio" name="look" value="ambos"> Gênero e estações</label>
+          <label class="check"><input type="radio" name="look" value="webtoon"> Webtoon: quadrinhos com a Pipoca (no lugar do estilo acima)</label>
+        </div>
+        <div role="radiogroup" aria-label="Movimento do fundo">
+          <p>Movimento do fundo</p>
+          <label class="check"><input type="radio" name="effects" value="auto"> Automático: parado em aparelho fraco</label>
+          <label class="check"><input type="radio" name="effects" value="completo"> Com movimento</label>
+          <label class="check"><input type="radio" name="effects" value="leve"> Parado</label>
+        </div>
         <label class="check"><input type="checkbox" id="motion"> Capa que se move ao inclinar o celular</label>
+      </div>
+      <h2>Avisos</h2>
+      <div class="group">
+        <label class="check"><input type="checkbox" id="notices"> Avisar sobre episódios novos ao abrir o app</label>
+        <p class="small">Vale para as séries do seu Diário. O app não avisa quando está fechado.</p>
       </div>
       <h2>Sons</h2>
       <div class="group">
@@ -163,7 +194,7 @@
     </section>
   </main>
 
-  <nav>
+  <nav aria-label="Abas">
     <button data-tab="all" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Catálogo</span></button>
     <button data-tab="foryou"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Para você</span></button>
     <button data-tab="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Quero ver</span></button>

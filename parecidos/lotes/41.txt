@@ -1,21 +1,21 @@
 =4319
 119480 | Romance que nasce entre colegas, com um encontro atrapalhado antes do escritório
-326064 | Outro profissional de destaque que precisa recomeçar em um ambiente bem diferente
+326064 | Um profissional de destaque que precisa recomeçar em um ambiente bem diferente
 95293 | Também começa com uma mudança forçada de carreira, agora entre comissários e com humor
 
 =80051
-169561 | Outra comédia romântica entre homens com um protagonista muito sem sorte
+169561 | Uma comédia romântica entre homens com um protagonista muito sem sorte
 121926 | Ri dos clichês do romance entre rapazes, com um protagonista cercado de pretendentes
 214483 | Romance entre colegas de trabalho homens, agora rivais numa revista
 
 =121926
-80051 | Outra vítima de investidas inesperadas, em comédia romântica no escritório
+80051 | Uma vítima de investidas inesperadas, em comédia romântica no escritório
 224103 | Triângulo entre universitários, com o complicador de uma ex morando junto
 7030 | Comédia escolar de identidade trocada, com esporte e triângulo amoroso
 
 =16069
 4319 | Romance na Tóquio corporativa dos anos 90, com mais humor no caminho
-6100 | Outro clássico japonês dos anos 90, sobre duas pessoas em fase de impasse
+6100 | Um clássico japonês dos anos 90, sobre duas pessoas em fase de impasse
 119480 | Uma versão recente do amor entre colegas de empresa, com triângulo
 
 =119480
@@ -25,32 +25,32 @@
 
 =95293
 326975 | Também mistura trabalho, triângulo e riso, agora entre uma cantora e um CEO
-225492 | Outro romance entre homens no serviço, em que um novato se encanta pelo líder
+225492 | Um romance entre homens no serviço, em que um novato se encanta pelo líder
 215384 | Junta trabalho e triângulo entre homens, a partir de um autor de webtoon
 
 =304256
 202265 | Também aproxima um funcionário de um colega admirado numa empresa nova
-244189 | Outro desejo que muda a realidade e reabre um amor não dito entre homens
+244189 | Um desejo que muda a realidade e reabre um amor não dito entre homens
 282275 | Romance japonês com magia e outra vida, num registro bem mais sombrio
 
 =214483
 259881 | Dupla improvável que investiga junta e divide o teto, agora na área jurídica
-202265 | Outro romance entre colegas de gênios difíceis, num estúdio de computação gráfica
+202265 | Um romance entre colegas de gênios difíceis, num estúdio de computação gráfica
 279412 | Sentimentos complicados entre homens que começam no ambiente de trabalho
 
 =216576
-139547 | Outro asteroide a caminho da Terra, agora com uma professora e seus ex-alunos
+139547 | Um asteroide a caminho da Terra, agora com uma professora e seus ex-alunos
 227212 | Um amor entre homens que também ganha nova chance entre adultos de escritório
 279412 | Também acompanha um funcionário solitário e afetos não ditos entre homens
 
 =227212
-246482 | Outro amor do ensino médio entre homens que renasce anos depois
+246482 | Um amor do ensino médio entre homens que renasce anos depois
 219586 | Mais uma segunda chance entre dois homens, desta vez após uma perda de memória
 158571 | Também trata de uma nova chance entre amizade e amor na vida adulta
 
 =246482
 227212 | Amigos de infância separados que se reencontram adultos no trabalho
-219586 | Outro casal que precisa se redescobrir, depois de um acidente apagar lembranças
+219586 | Um casal que precisa se redescobrir, depois de um acidente apagar lembranças
 250060 | O reencontro com a paixão da juventude, agora com os dois sob o mesmo teto
 
 =219586
@@ -59,14 +59,14 @@
 250060 | Sentimentos mal resolvidos que voltam enquanto os dois dividem a casa
 
 =287429
-299403 | Outra casa de arranjo improvável, com romance entre homens e mais aconchego
+299403 | Uma casa de arranjo improvável, com romance entre homens e mais aconchego
 295893 | Romance japonês sob o mesmo teto, abalado por traição e um segredo perigoso
 61218 | A volta de um antigo amor complica a relação nova, em tom de comédia
 
 =224103
 217327 | Romance universitário japonês em triângulo, com uma fã de quadrinhos românticos
 65693 | Também obriga um estudante a dividir apartamento em segredo, num tom mais leve
-244015 | Outro dilema amoroso na faculdade, desta vez com um calouro na história
+244015 | Um dilema amoroso na faculdade, desta vez com um calouro na história
 
 =279412
 214483 | Colegas de trabalho que se atraem apesar do atrito, agora entre repórter e fotógrafo
@@ -74,38 +74,38 @@
 293391 | Também entra em terreno psicológico, num romance bem mais sombrio
 
 =230735
-219586 | Outro romance adulto entre homens, com um ilustrador e um vendedor
+219586 | Um romance adulto entre homens, com um ilustrador e um vendedor
 293391 | Também há um desequilíbrio de poder no casal, levado a um tom mais sombrio
 210084 | Mais um artista de mangá num romance com um homem, puxado para a comédia
 
 =104976
-205988 | Outra aproximação delicada entre dois colegas de escola muito diferentes
+205988 | Uma aproximação delicada entre dois colegas de escola muito diferentes
 138385 | Também segue um estudante solitário que se encanta por outro garoto
 135929 | A descoberta de um sentimento entre garotos na escola, com muito mais riso
 
 =242335
 105748 | Alguém vem arrumar a casa e muda a rotina, numa comédia bem aconchegante
 299403 | Comédia sobre amor e convivência que forma um lar pouco convencional
-287429 | Outro arranjo a três dentro de casa, com ciúme e nada de convencional
+287429 | Um arranjo a três dentro de casa, com ciúme e nada de convencional
 
 =209881
 244467 | Segredos entre três colegas de escola, com um mistério guardado num filme
 233452 | Também une dois garotos opostos na escola, num tom bem mais doce
-104976 | Outro amor entre estudantes japoneses, com foco no amadurecimento
+104976 | Um amor entre estudantes japoneses, com foco no amadurecimento
 
 =210084
-230735 | Outro artista de mangá adulto vivendo com um homem, numa relação mais tensa
+230735 | Um artista de mangá adulto vivendo com um homem, numa relação mais tensa
 233452 | Amizade antiga entre rapazes que esbarra em sentimentos, agora na escola
-220041 | Também parte de um amigo por quem o protagonista guarda sentimentos, com humor
+220041 | Também gira em torno de um amigo por quem o protagonista guarda sentimentos, com humor
 
 =233452
-220041 | Outro amor escondido pelo melhor amigo, com uma boa dose de humor
+220041 | Um amor escondido pelo melhor amigo, com uma boa dose de humor
 103752 | Amigos inseparáveis no colégio, com sentimentos e uma vigilância que atrapalha
 209881 | Dois colegas de personalidades opostas, numa história com fantasmas e mistério
 
 =103752
 220041 | Também há um garoto preso à amizade com quem ama, num clima mais cômico
-233452 | Outra confissão que ameaça uma amizade de longa data entre estudantes
+233452 | Uma confissão que ameaça uma amizade de longa data entre estudantes
 202460 | Atração entre colegas que precisa se esconder, agora com uma banda no meio
 
 =220041
@@ -124,7 +124,7 @@
 157208 | Atrito entre universitários que vira romance, a partir de um projeto
 
 =218177
-72328 | Outra antologia taiwanesa de romance, centrada em garotos e mais fofa
+72328 | Uma antologia taiwanesa de romance, centrada em garotos e mais fofa
 84351 | Várias histórias de amor independentes, aqui num BL tailandês com humor
 135840 | Também reúne histórias de várias pessoas, entre o amor e os baixos da vida
 
@@ -134,27 +134,27 @@
 221416 | Amor de colégio taiwanês entre rapazes, agora com crime e perda de memória
 
 =244189
-239830 | Outro romance taiwanês entre homens com um toque sobrenatural, e com crimes
+239830 | Um romance taiwanês entre homens com um toque sobrenatural, e com crimes
 216937 | Também usa magia para tentar mudar o destino de um amor em risco
 224843 | Um amor entre homens que continua por uma realidade diferente
 
 =295893
 240437 | Também leva uma funcionária a morar perto do chefe, num tom de comédia
-317787 | Outra traição do namorado que acaba empurrando a heroína para o chefe
+317787 | Uma traição do namorado que acaba empurrando a heroína para o chefe
 123491 | Publicitária que muda de casa depois do trabalho puxado, em versão leve
 
 =157208
 213304 | Romances de universitários coreanos, vividos durante a pandemia
-226331 | Outro campus coreano, com comédia sobre um rapaz inseguro sob a pose
+226331 | Um campus coreano, com comédia sobre um rapaz inseguro sob a pose
 220521 | Também começa em choque entre dois rapazes e vira romance na escola
 
 =64548
-226331 | Outra história universitária sobre a distância entre a imagem e o que se sente
+226331 | Uma história universitária sobre a distância entre a imagem e o que se sente
 126436 | A vida dos vinte e poucos na faculdade, com problemas por trás das aparências
 68349 | Romance no campus coreano, com uma atleta batalhadora e muito humor
 
 =115538
-220521 | Outro romance escolar coreano entre rapazes, começando num mal-entendido
+220521 | Um romance escolar coreano entre rapazes, começando num mal-entendido
 209881 | Também envolve o par de estudantes num mistério de cunho sobrenatural
 153169 | Romance coreano entre homens com um elemento fantástico, agora na corte antiga
 
@@ -164,61 +164,61 @@
 103752 | Também esconde um afeto proibido sob a vigilância dos pais
 
 =250833
-302330 | Outra juventude chinesa dedicada à arte, agora numa orquestra de colégio
+302330 | Uma juventude chinesa dedicada à arte, agora numa orquestra de colégio
 202460 | Dois colegas de origens diferentes unidos pela arte e um romance proibido
 247195 | Um artista em formação e um romance na escola, agora em Taiwan
 
 =99361
 65890 | Romance entre rapazes atravessado por uma família recomposta e complicada
 253357 | Também envolve um herdeiro de família empresarial, num clima bem mais tenso
-195192 | Outro drama taiwanês sobre amor entre homens adultos que se conhecem de perto
+195192 | Um drama taiwanês sobre amor entre homens adultos que se conhecem de perto
 
 =293391
-319022 | Outra atração obsessiva entre homens, com vingança e um tom ainda mais sombrio
+319022 | Uma atração obsessiva entre homens, com vingança e um tom ainda mais sombrio
 279412 | Também explora as dificuldades emocionais de quem se envolve com outro homem
 217735 | Começa na antipatia entre dois homens e evolui para uma relação complicada
 
 =217735
 217773 | Do mesmo ambiente de trabalho, um romance leve centrado no designer Jade
-293391 | Outra relação nascida do atrito, com muito mais manipulação e sombra
+293391 | Uma relação nascida do atrito, com muito mais manipulação e sombra
 121996 | Também acompanha alguém que precisa voltar a confiar no amor
 
 =89672
 106840 | A dor de amar um amigo, vivida entre dois garotos em Phuket
-157430 | Outra paixão guardada em segredo por anos, num tom mais atrapalhado
+157430 | Uma paixão guardada em segredo por anos, num tom mais atrapalhado
 122009 | Sentimentos que crescem onde não deviam, com rivalidade e muito humor
 
 =157430
 138385 | Um rapaz solitário encantado por um colega inalcançável, na versão japonesa
-135281 | Outro romance universitário tailandês, com um reencontro nas quadras
+135281 | Um romance universitário tailandês, com um reencontro nas quadras
 89672 | Também guarda um amor em segredo entre amigos, com um tom mais sofrido
 
 =121996
-106840 | Outra amizade tailandesa que vira amor, em meio a sentimentos confusos
+106840 | Uma amizade tailandesa que vira amor, em meio a sentimentos confusos
 89672 | O risco de amar o amigo próximo, num drama universitário de fazer chorar
 261981 | Também há um amigo que vira amor enquanto se enfrenta uma fase difícil
 
 =208591
-99631 | Outra comédia romântica tailandesa no campus, com um namoro de fachada
+99631 | Uma comédia romântica tailandesa no campus, com um namoro de fachada
 284828 | A conquista decidida de um colega reservado, num romance universitário fofo
 245159 | Mistura romance entre rapazes e laços de família, com um toque médico
 
 =106840
-157430 | Outra paixão escondida por um colega de escola, contada com mais confusão
+157430 | Uma paixão escondida por um colega de escola, contada com mais confusão
 89672 | Também sofre por amar um amigo próximo, agora entre estudantes de cinema
 237335 | Juventude escolar tailandesa de verão, com segredos e um trio amoroso
 
 =245159
-251309 | Outro médico tailandês em uma história cômica, ambientada nos anos 1970
+251309 | Um médico tailandês em uma história cômica, ambientada nos anos 1970
 218623 | Também tem hospital no elenco de temas, com mistério e um dom de prever
 99631 | Romance entre rapazes em tom leve, a partir de um namoro de mentira
 
 =210234
 122009 | Rivais que acabam se apaixonando, numa comédia tailandesa sobre famílias
-241613 | Outro choque entre estudantes que vira romance, agora com a família no meio
+241613 | Um choque entre estudantes que vira romance, agora com a família no meio
 213785 | Também parte do conflito para o romance no ambiente universitário
 
 =219776
 231306 | Amigos de infância que crescem juntos entre alegrias e tristezas
-292513 | Outro laço de criança que amadurece em romance, com ela puro otimismo
+292513 | Um laço de criança que amadurece em romance, com ela puro otimismo
 114898 | Romance universitário tailandês entre rapazes, divertido e bem fofo

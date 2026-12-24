@@ -4,7 +4,7 @@
 253506 | Poderosos na mira de quem quer justiça por uma morte na família
 
 =288753
-101649 | Outra gêmea forçada a viver a vida da irmã, agora entre mafiosos
+101649 | Uma gêmea forçada a viver a vida da irmã, agora entre mafiosos
 315323 | A troca de identidade entre gêmeas ganha um tom sombrio de vingança
 
 =131199
@@ -56,7 +56,7 @@
 333092 | Uma traição do marido desencadeia mistério e perigo
 
 =253506
-324115 | Outra defesa dura nos tribunais para desfazer uma acusação e achar a verdade
+324115 | Uma defesa dura nos tribunais para desfazer uma acusação e achar a verdade
 64487 | Um advogado enfrenta uma conspiração para fazer justiça à família
 90403 | Um assassinato de anos atrás une três pessoas em busca de respostas
 
@@ -71,7 +71,7 @@
 253506 | Acusações e forças ocultas levam uma dupla a buscar os verdadeiros culpados
 
 =244571
-106868 | Outro golpe para ganhar muito dinheiro, agora entre estudantes
+106868 | Um golpe para ganhar muito dinheiro, agora entre estudantes
 252135 | Gente desesperada arma um plano ousado envolvendo um esquema
 243709 | A luta de jovens para fazer uma startup dar certo
 
@@ -200,7 +200,7 @@
 257788 | Romance entre mulheres cercado por diferenças de fortuna e reencontros
 
 =284488
-309104 | Outro par de mulheres que começa em conflito, agora dividindo a casa
+309104 | Um par de mulheres que começa em conflito, agora dividindo a casa
 259288 | Competição feroz e um laço complicado entre duas garotas
 65863 | Rivais desde cedo que disputam no trabalho enquanto os afetos mudam
 

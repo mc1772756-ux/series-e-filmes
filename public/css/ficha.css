@@ -16,6 +16,22 @@ dialog p:empty {
   background: none;
   font-size: 0.85rem;
 }
+.similar h3 {
+  margin: 18px 0 4px;
+  font-size: 1rem;
+}
+.similar ul {
+  gap: 0;
+}
+.similar li button {
+  align-items: center;
+  margin: 0;
+  padding: 6px;
+}
+.similar .poster {
+  flex-basis: 44px;
+  height: 66px;
+}
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
