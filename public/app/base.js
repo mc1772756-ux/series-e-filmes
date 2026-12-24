@@ -12,7 +12,8 @@ export const load = (key, fallback) => {
     if (key === 'wishlist') value = dropSeen(value, load('watched', {}));
     const clean = cleanSaved(key, value);
     if (JSON.stringify(clean) !== JSON.stringify(value)) keepDamaged(key, raw);
-    if (JSON.stringify(value) !== JSON.stringify(parsed)) keepOriginal(key, raw);
+    if (JSON.stringify(value) !== JSON.stringify(parsed))
+      keepOriginal(key, raw);
     return clean;
   } catch {
     keepDamaged(key, raw);
