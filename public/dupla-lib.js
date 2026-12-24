@@ -146,7 +146,8 @@ export function decode(code) {
 
 // Nota a partir da qual vale indicar para a outra pessoa.
 const LIKED = 7;
-const SHOWN = 10;
+// Novidades não têm fim: bastam as melhores.
+const NEW = 30;
 
 // byId: títulos do catálogo deste aparelho. mine: listas daqui, sem alterar nada.
 // ranked(watched, wishlist) devolve os ids sugeridos para um gosto, em ordem.
@@ -154,7 +155,7 @@ export function cross(byId, mine, theirs, ranked) {
   const { watched = {}, wishlist = {}, diary = {}, dismissed = {} } = mine;
   const known = (id) => byId.has(id);
   const used = new Set();
-  const pick = (ids, max = SHOWN) => {
+  const pick = (ids, max = Infinity) => {
     const out = ids.filter((id) => known(id) && !used.has(id)).slice(0, max);
     for (const id of out) used.add(id);
     return out;
@@ -163,18 +164,26 @@ export function cross(byId, mine, theirs, ranked) {
   const theySeen = (id) => theirs.watched.has(id);
   const mineScore = (id) => watched[id]?.score ?? -1;
   const theirScore = (id) => theirs.watched.get(id) ?? -1;
-  const theirWish = [...theirs.wish].filter((id) => !theySeen(id));
-  const myWish = Object.keys(wishlist).filter((id) => !mineSeen(id));
-  const both = pick(
-    theirWish.filter((id) => wishlist[id] && !mineSeen(id)),
-    30,
-  );
-  const theyWant = pick(theirWish.filter((id) => !mineSeen(id)));
+  const hidden = (id) => Object.hasOwn(dismissed, id);
+  // A ordem dentro de cada parte é a do meu gosto, não a dos ids.
+  const mineRanked = ranked(watched, wishlist, diary);
+  const place = new Map(mineRanked.map((id, i) => [id, i]));
+  const taste = (a, b) =>
+    (place.get(a) ?? mineRanked.length) - (place.get(b) ?? mineRanked.length);
+  const theirWish = [...theirs.wish].filter((id) => !theySeen(id)).sort(taste);
+  const myWish = Object.keys(wishlist)
+    .filter((id) => !mineSeen(id))
+    .sort(taste);
+  const both = pick(theirWish.filter((id) => wishlist[id] && !mineSeen(id)));
+  const theyWant = pick(theirWish.filter((id) => !mineSeen(id) && !hidden(id)));
   const iWant = pick(myWish.filter((id) => !theySeen(id)));
   const theyLiked = pick(
     [...theirs.watched.keys()]
-      .filter((id) => !mineSeen(id) && theirScore(id) >= LIKED)
-      .sort((a, b) => theirScore(b) - theirScore(a)),
+      .filter(
+        (id) =>
+          !mineSeen(id) && !hidden(id) && !diary[id] && theirScore(id) >= LIKED,
+      )
+      .sort((a, b) => theirScore(b) - theirScore(a) || taste(a, b)),
   ).map((id) => ({ id, score: theirScore(id) }));
   const iLiked = pick(
     Object.keys(watched)
@@ -197,7 +206,7 @@ export function cross(byId, mine, theirs, ranked) {
     ).map((id, i) => [id, i]),
   );
   const fresh = pick(
-    ranked(watched, wishlist, diary)
+    mineRanked
       .map((id, i) => ({ id, rank: i + forThem.get(id) }))
       .filter(
         ({ id, rank }) =>
@@ -207,10 +216,11 @@ export function cross(byId, mine, theirs, ranked) {
           !theirs.wish.has(id) &&
           !wishlist[id] &&
           !diary[id] &&
-          !Object.hasOwn(dismissed, id),
+          !hidden(id),
       )
       .sort((a, b) => a.rank - b.rank)
       .map(({ id }) => id),
+    NEW,
   );
   const unknown = [...theirs.watched.keys(), ...theirs.wish].filter(
     (id) => !known(id),

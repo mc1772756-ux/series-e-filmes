@@ -7,13 +7,25 @@ import {
   extract,
   cross,
 } from './dupla-lib.js';
+import { manterFoco } from './acessibilidade.js';
 
 const many = (n, one, more) =>
   `${n.toLocaleString('pt-BR')} ${n === 1 ? one : more}`;
+const PAGE = 10;
+// No iPhone o link abre no Safari, que não enxerga o que o app instalado guardou.
+const outsideIphoneApp = () =>
+  (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) &&
+  navigator.standalone !== true &&
+  !matchMedia('(display-mode: standalone)').matches;
 const grade = (score) => String(score).replace('.', ',');
 
 export function createPair({ dialog, el, data, ranked, open, poster }) {
   let received = null;
+  let code = '';
+  let back = 'start';
+  // Quantos títulos cada parte está mostrando.
+  let shown = {};
   let view = 'start';
   let painted = '';
 
@@ -22,10 +34,40 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
   const note = (textContent) => el('p', { className: 'small', textContent });
   const close = () => button('Fechar', () => dialog.close());
 
+  const linkFor = (payload) =>
+    `${location.origin}${location.pathname}#${PREFIX}${payload}`;
+
+  async function copyLink(url, status, field) {
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copiado. Cole na conversa.';
+    } catch {
+      field.hidden = false;
+      field.value = url;
+      field.select();
+      status.textContent = 'Toque e segure o link para copiar.';
+    }
+  }
+
+  // O título da tela recebe o foco: o leitor de tela anuncia onde a pessoa está.
+  function toTop() {
+    dialog.scrollTop = 0;
+    const heading = dialog.querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+
   function show(next) {
+    if (next === 'send') back = view;
     view = next;
     paint();
-    dialog.scrollTop = 0;
+    toTop();
+  }
+
+  function accept(found, payload) {
+    received = found;
+    code = payload;
+    shown = {};
   }
 
   function start() {
@@ -38,9 +80,10 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
     field.setAttribute('aria-label', field.placeholder);
     const status = el('p', { className: 'status', role: 'status' });
     const use = () => {
-      const found = decode(extract(field.value));
+      const payload = extract(field.value);
+      const found = decode(payload);
       if (found) {
-        received = found;
+        accept(found, payload);
         show('result');
       } else status.textContent = INVALID;
     };
@@ -55,6 +98,9 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
       field,
       button('Ver o que assistir juntos', use, 'wide'),
       status,
+      ...(received
+        ? [button('Ver a última lista recebida', () => show('result'), 'wide')]
+        : []),
       close(),
     ];
   }
@@ -89,7 +135,7 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
         : null;
     const update = () => {
       const shared = selectShared(watched, wishlist, scores.checked);
-      url = `${location.origin}${location.pathname}#${PREFIX}${encode(shared)}`;
+      url = linkFor(encode(shared));
       link.value = url;
       status.textContent = '';
       box.replaceChildren(
@@ -113,15 +159,7 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
     };
     scores.onchange = update;
     update();
-    const copy = async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        status.textContent = 'Link copiado. Cole na conversa.';
-      } catch {
-        link.select();
-        status.textContent = 'Toque e segure o link para copiar.';
-      }
-    };
+    const copy = () => copyLink(url, status, link);
     const share = async () => {
       try {
         await navigator.share({
@@ -155,7 +193,7 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
             link,
             status,
           ].filter(Boolean)),
-      button('Voltar', () => show('start')),
+      button('Voltar', () => show(back)),
       close(),
     ];
   }
@@ -181,11 +219,39 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
     return el('li', {}, open_);
   }
 
-  function section(title, items) {
-    if (!items.length) return [];
+  function section(title, entries, draw) {
+    if (!entries.length) return [];
+    const max = shown[title] ?? PAGE;
+    const more = () => {
+      shown[title] = max + PAGE;
+      repaint();
+    };
     return [
       el('h3', { textContent: title }),
-      el('ul', { className: 'pair-list' }, ...items),
+      el('ul', { className: 'pair-list' }, ...entries.slice(0, max).map(draw)),
+      ...(entries.length > max
+        ? [button(`Mostrar mais (${entries.length - max})`, more, 'wide')]
+        : []),
+    ];
+  }
+
+  // O link recebido, para levar ao app instalado.
+  function carry(nothing) {
+    if (!nothing && !outsideIphoneApp()) return [];
+    const status = el('p', { className: 'status', role: 'status' });
+    const field = el('input', { type: 'text', readOnly: true, hidden: true });
+    field.setAttribute('aria-label', 'Link recebido');
+    return [
+      note(
+        'Usa o app instalado? Este navegador não vê o que você salvou lá. Copie o link, abra o app e cole em "Sessão a dois".',
+      ),
+      button(
+        'Copiar o link recebido',
+        () => copyLink(linkFor(code), status, field),
+        'wide',
+      ),
+      field,
+      status,
     ];
   }
 
@@ -199,21 +265,22 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
       ];
     const { byId } = mine;
     const found = cross(byId, mine, received, ranked);
-    const plain = (ids) => ids.map((id) => item(byId, id));
-    const rated = (list, who) =>
-      list.map((e) => item(byId, e.id, `${who} ${grade(e.score)}`));
+    const plain = (id) => item(byId, id);
+    const rated = (who) => (e) => item(byId, e.id, `${who} ${grade(e.score)}`);
     const sections = [
-      ...section('Os dois querem ver', plain(found.both)),
-      ...section('A outra pessoa quer ver', plain(found.theyWant)),
+      ...section('Os dois querem ver', found.both, plain),
+      ...section('A outra pessoa quer ver', found.theyWant, plain),
       ...section(
         'A outra pessoa gostou e você não viu',
-        rated(found.theyLiked, 'Nota de quem mandou:'),
+        found.theyLiked,
+        rated('Nota de quem mandou:'),
       ),
-      ...section('Novidade com a cara dos dois', plain(found.fresh)),
-      ...section('Do seu "Quero ver"', plain(found.iWant)),
+      ...section('Novidade com a cara dos dois', found.fresh, plain),
+      ...section('Do seu "Quero ver"', found.iWant, plain),
       ...section(
         'Você gostou e a outra pessoa não viu',
-        rated(found.iLiked, 'Sua nota:'),
+        found.iLiked,
+        rated('Sua nota:'),
       ),
     ];
     const nothing =
@@ -223,10 +290,7 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
       note(
         `Lista recebida: ${many(received.watched.size, 'assistido', 'assistidos')} e ${many(received.wish.size, 'no "Quero ver"', 'no "Quero ver"')}. Nada foi mudado nas suas listas.`,
       ),
-      nothing &&
-        note(
-          'Neste navegador você não tem nada salvo. Se usa o app instalado, copie o link, abra o app e cole em "Sessão a dois".',
-        ),
+      ...carry(nothing),
       found.unknown > 0 &&
         note(
           `${many(found.unknown, 'título recebido não está', 'títulos recebidos não estão')} no seu catálogo.`,
@@ -249,32 +313,47 @@ export function createPair({ dialog, el, data, ranked, open, poster }) {
     dialog.replaceChildren(...views[view]());
   }
 
+  // Repinta sem tirar a pessoa do lugar.
+  function repaint() {
+    const at = dialog.scrollTop;
+    manterFoco(dialog, paint);
+    dialog.scrollTop = at;
+  }
+
   function openView(next) {
     view = next;
     paint();
     if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
+    toTop();
+  }
+
+  // O catálogo chegou ou as listas mudaram com o resultado aberto.
+  function refresh() {
+    if (dialog.open && view === 'result' && painted !== data().version)
+      repaint();
   }
 
   // Link aberto direto: lê a parte depois do # e a tira do endereço.
   function fromAddress() {
     if (!location.hash.startsWith('#' + PREFIX)) return;
-    const found = decode(extract(location.hash));
+    const payload = extract(location.hash);
+    const found = decode(payload);
     history.replaceState(null, '', location.pathname + location.search);
-    if (found) received = found;
+    if (found) accept(found, payload);
+    // Uma janela já aberta ficaria por baixo e esconderia o que se toca aqui.
+    for (const other of document.querySelectorAll('dialog[open]'))
+      if (other !== dialog) other.close();
     openView(found ? 'result' : 'start');
     if (!found) dialog.querySelector('.status').textContent = INVALID;
   }
 
   addEventListener('hashchange', fromAddress);
+  // Fechou a ficha de um título: o que mudou nela já aparece.
+  document.addEventListener('close', () => refresh(), true);
 
   return {
     open: () => openView('start'),
     fromAddress,
-    // O catálogo chegou ou mudou com o resultado aberto.
-    refresh() {
-      if (dialog.open && view === 'result' && painted !== data().version)
-        paint();
-    },
+    refresh,
   };
 }

@@ -111,7 +111,14 @@ export function ligarPartes() {
     open: (show) => openDetail(show),
     data: () => ({
       ready: !starting || catalog.shows.length > 0,
-      version: `${catalog.version}|${starting}`,
+      version: JSON.stringify([
+        catalog.version,
+        starting,
+        Object.entries(watched).map(([id, w]) => [id, w.score]),
+        Object.keys(wishlist),
+        Object.keys(dismissed),
+        Object.keys(diary.get()),
+      ]),
       byId: new Map(allShows().map((s) => [s.id, s])),
       watched,
       wishlist,
