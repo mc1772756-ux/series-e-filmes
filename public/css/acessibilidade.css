@@ -1,0 +1,197 @@
+/* Opções de Ajustes > Acessibilidade. Sem elas ligadas, nada aqui muda o visual. */
+
+/* Botões que só o leitor de tela e o teclado veem, até a pessoa pedir para mostrar. */
+:root:not([data-botoes]) .so-leitor:not(:focus-visible) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+.mover {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.mover p {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+/* Letras maiores: quase todo o app mede em rem. */
+:root[data-letras='grande'] {
+  font-size: 118.75%;
+}
+:root[data-letras='maior'] {
+  font-size: 137.5%;
+}
+:root[data-letras] body {
+  font-size: 0.9375rem;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 10rem);
+}
+:root[data-letras] :is(.title, .bar, .release) {
+  flex-wrap: wrap;
+}
+/* O menu passa a duas fileiras, para os nomes caberem. */
+:root[data-letras] nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:root[data-letras] nav button {
+  font-size: 0.72rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:root[data-letras]:not([data-style='webtoon']) nav button {
+  flex-direction: row;
+  justify-content: center;
+}
+:root[data-letras]:is(
+    [data-style='vitrine'],
+    [data-style='romantico'],
+    [data-style='webtoon']
+  )
+  #list {
+  grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
+}
+@media (max-width: 420px) {
+  :root[data-letras='maior'] :is(.actions, .quick, .week) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:root[data-letras] #cards .actions {
+  gap: 8px;
+}
+:root[data-letras] #cards .actions button {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+/* O mapa posiciona em %, então precisa de mais altura para o texto maior. */
+:root[data-letras] #map .graph {
+  height: 36rem;
+  min-height: 36rem;
+}
+/* Em tela baixa, o cartão encolhe para o Desfazer continuar na tela. */
+:root[data-letras] #cards .pile {
+  min-height: 200px;
+}
+:root[data-letras] #query {
+  text-overflow: ellipsis;
+}
+
+/* Na lombada, o título começa abaixo da nota, que cresce com a letra. */
+:root[data-letras] #shelf .spine span {
+  top: 2.6rem;
+}
+
+/* Alto contraste: preto e branco, sem desenhos de fundo nem transparências. */
+:root[data-contraste] {
+  --bg: #000;
+  --card: #000;
+  --line: #2b2b2b;
+  --text: #fff;
+  --soft: #e6e6e6;
+  --borda: #c8c8c8;
+}
+:root[data-contraste][data-mode='light'] {
+  --bg: #fff;
+  --card: #fff;
+  --line: #e4e4e4;
+  --text: #000;
+  --soft: #222;
+  --borda: #333;
+}
+:root[data-contraste][data-hora] {
+  --hora: transparent;
+}
+:root[data-contraste] body {
+  background-image: none;
+}
+:root[data-contraste] :is(input, select, button, .file, a.button, fieldset) {
+  border-color: var(--borda) !important;
+}
+:root[data-contraste] :is(.group, dialog, nav) {
+  border-color: var(--borda);
+}
+:root[data-contraste] dialog {
+  border-style: solid;
+  border-width: 2px 2px 0;
+}
+:root[data-contraste] :is(button, input, select, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-contraste] a:not(.button) {
+  text-decoration: underline;
+}
+:root[data-contraste] nav button.on {
+  text-decoration: underline 3px;
+}
+:root[data-contraste] :is(.episodes button.future, #map button:disabled) {
+  opacity: 1;
+}
+:root[data-contraste] button:disabled {
+  opacity: 0.7;
+}
+:root[data-contraste] #shelf .spine {
+  background: hsl(var(--h) 60% 18%);
+}
+:root[data-contraste] #box :is(.front, .back) {
+  background: hsl(var(--h) 55% 16%);
+}
+:root[data-contraste] #box .front strong {
+  position: relative;
+  z-index: 1;
+  background: #000;
+}
+:root[data-contraste] .hero .over {
+  margin-top: 0;
+  padding-top: 8px;
+  background: var(--bg);
+}
+:root[data-contraste] #cards .hero .over {
+  padding-top: 8px;
+  background: var(--bg);
+}
+:root[data-contraste] #map :is(strong, small) {
+  background: var(--bg);
+}
+
+/* Linhas do mapa e prateleira da estante sem tons apagados. */
+:root[data-contraste] #map line {
+  stroke: var(--borda);
+}
+:root[data-contraste] #map .pic {
+  border-color: var(--borda);
+}
+:root[data-contraste] #map :is(.center, .seen, .wish) .pic {
+  border-color: var(--accent);
+}
+:root[data-contraste] .shelf-row {
+  background: none;
+  box-shadow: none;
+}
+
+/* Reduzir movimento, mesmo que o aparelho não peça. */
+:root[data-calmo] *,
+:root[data-calmo] *::before,
+:root[data-calmo] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+:root[data-calmo] .hero :is(h2, small, .small, .art .back) {
+  transform: none !important;
+}
+:root[data-calmo] .hero .art .front {
+  transform: translateX(-50%) !important;
+}

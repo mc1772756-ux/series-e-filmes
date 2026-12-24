@@ -39,7 +39,10 @@ export function createMap(state, openShow) {
   const dialog = el('dialog', { id: 'map' });
   dialog.setAttribute('aria-label', 'Mapa do universo dorama');
   document.body.append(dialog);
-  let people, links, index, byId;
+  let people, links, byId, ids;
+  // Ler o elenco de todo o catálogo leva segundos: uma vez por lista.
+  let loadedFor = null;
+  let opening = 0;
   let trail = [];
   let page = 0;
 
@@ -109,9 +112,25 @@ export function createMap(state, openShow) {
   }
 
   function draw() {
+    // Quem navega por teclado continua dentro do mapa, no novo centro.
+    const hadFocus = dialog.contains(document.activeElement);
+    paint();
+    if (hadFocus)
+      dialog.querySelector('button.center')?.focus({ preventScroll: true });
+  }
+
+  function paint() {
     const center = trail.at(-1);
     const { watched, wishlist } = state();
     const show = center.type === 'show' ? byId.get(center.id) : null;
+    const credits = people?.shows?.[center.id];
+    const only = new Set(
+      (center.type === 'show'
+        ? Object.keys(ROLES).flatMap((role) => credits?.[role] ?? [])
+        : [center.id]
+      ).map(String),
+    );
+    const index = indexPeople(people, ids, only);
     const items = show
       ? showNeighbors(center.id, people, index, links)
       : personNeighbors(center.id, index, byId, watched, wishlist);
@@ -209,14 +228,36 @@ export function createMap(state, openShow) {
   }
 
   return async function open(start) {
-    byId = new Map(state().shows.map((s) => [s.id, s]));
+    const { shows } = state();
+    byId = new Map(shows.map((s) => [s.id, s]));
+    // Título salvo que saiu do catálogo: o elenco dele não veio junto.
+    const extra = !byId.has(start.id);
     byId.set(start.id, byId.get(start.id) ?? start);
     // O mapa liga qualquer título a qualquer outro: precisa do elenco de todos.
+    ids = new Set(byId.keys());
+    const fresh = loadedFor !== shows || extra;
+    const turn = ++opening;
+    // Na primeira vez demora alguns segundos: responde ao toque na hora.
+    if (fresh) {
+      trail = [];
+      dialog.replaceChildren(
+        el('p', { className: 'small', textContent: 'Montando o mapa…' }),
+        el('button', {
+          type: 'button',
+          textContent: 'Fechar',
+          onclick: () => dialog.close(),
+        }),
+      );
+      if (!dialog.open) dialog.showModal();
+    }
     [people, links] = await Promise.all([
-      loadCredits([...byId.keys()]),
+      fresh ? loadCredits([...ids]) : people,
       links ?? readDataJson('links.json'),
     ]);
-    index = indexPeople(people, new Set(byId.keys()));
+    // Fechado enquanto carregava, ou já pediram outro: não reabre.
+    if (turn !== opening || (fresh && !dialog.open)) return;
+    // Faltando parte do elenco (sem internet), tenta de novo na próxima vez.
+    loadedFor = people.missing ? null : shows;
     trail = [];
     go({ type: 'show', id: start.id });
     if (!dialog.open) dialog.showModal();

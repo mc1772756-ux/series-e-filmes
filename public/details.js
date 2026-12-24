@@ -7,13 +7,17 @@ const regions =
     ? new Intl.DisplayNames(['pt-BR'], { type: 'region' })
     : null;
 
+// Perguntar o nome ao navegador é lento para repetir milhares de vezes.
+const names = new Map();
+
 // Nome em português de qualquer país. Código estragado fica como veio; sem país, undefined.
 export function countryName(code) {
   if (!code) return undefined;
   if (Object.hasOwn(COUNTRIES, code)) return COUNTRIES[code];
   // Só códigos de duas letras têm nome; o resto é arquivo estragado.
   if (!/^[A-Z]{2}$/.test(code)) return undefined;
-  return regions?.of(code) ?? code;
+  if (!names.has(code)) names.set(code, regions?.of(code) ?? code);
+  return names.get(code);
 }
 
 // Datas dos doramas e das outras séries, cada grupo num arquivo.

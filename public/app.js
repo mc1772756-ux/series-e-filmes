@@ -1,5 +1,6 @@
 // Ponto de entrada: liga cada parte na ordem em que o app precisa.
 // Mapa dos arquivos em docs/estrutura.md.
+import { ligarFoco } from './acessibilidade.js';
 import { showPrefs, ligarAjustes } from './app/ajustes.js';
 import { applyLook, applyName, ligarAparencia } from './app/aparencia.js';
 import { ligarBackup } from './app/backup.js';
@@ -14,6 +15,7 @@ import { loadCatalog } from './app/sincronizar.js';
 import { ligarSons } from './app/sons.js';
 import { changed } from './app/tela.js';
 
+ligarFoco();
 ligarPartes();
 ligarFrase();
 ligarFicha();

@@ -1,4 +1,5 @@
 // Tela de Ajustes.
+import { manterFoco } from '../acessibilidade.js';
 import { setMotion, startMotion } from '../cinema.js';
 import { PLATFORMS, COLORS } from '../lib.js';
 import { savePrefs } from './aparencia.js';
@@ -10,6 +11,9 @@ import { play } from './sons.js';
 
 // Lista em Ajustes para desfazer o "Não me interessa".
 export function paintDismissed() {
+  manterFoco($('#dismissed'), listDismissed);
+}
+function listDismissed() {
   const titles = new Map(allShows().map((s) => [s.id, s.title]));
   const items = Object.entries(dismissed)
     .map(([id, d]) => [id, String(titles.get(id) ?? d.title)])
@@ -51,7 +55,7 @@ function paintColors() {
       button.onclick = () => {
         prefs.color = name;
         savePrefs();
-        paintColors();
+        manterFoco($('#colors'), paintColors);
       };
       return button;
     }),
@@ -61,7 +65,11 @@ function paintColors() {
 export function showPrefs() {
   $('#sound').checked = prefs.sound;
   $('#motion').checked = prefs.motion;
-  setMotion(prefs.motion);
+  setMotion(prefs.motion && !prefs.calm);
+  for (const id of ['contrast', 'calm', 'buttons'])
+    $('#' + id).checked = prefs[id];
+  for (const input of document.querySelectorAll('input[name=textSize]'))
+    input.checked = input.value === prefs.textSize;
   for (const input of document.querySelectorAll('input[name=content]'))
     input.checked = (input.value === 'dorama') === prefs.doramaOnly;
   for (const input of document.querySelectorAll('input[name=style]'))
@@ -83,9 +91,24 @@ export function ligarAjustes() {
   $('#motion').onchange = (e) => {
     prefs.motion = e.target.checked;
     savePrefs();
-    setMotion(prefs.motion);
+    setMotion(prefs.motion && !prefs.calm);
     startMotion();
   };
+  for (const id of ['contrast', 'calm', 'buttons']) {
+    $('#' + id).onchange = (e) => {
+      prefs[id] = e.target.checked;
+      savePrefs();
+      paintColors();
+      setMotion(prefs.motion && !prefs.calm);
+      startMotion(); // o iPhone só libera o sensor a partir de um toque
+    };
+  }
+  for (const input of document.querySelectorAll('input[name=textSize]')) {
+    input.onchange = () => {
+      prefs.textSize = input.value;
+      savePrefs();
+    };
+  }
   $('#sound').onchange = (e) => {
     prefs.sound = e.target.checked;
     savePrefs();
