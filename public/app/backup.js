@@ -1,6 +1,6 @@
 // Exportar e importar o backup.
 import { isDiary, mergeDiary } from '../diary-lib.js';
-import { parseBackup, parsePrefs } from '../lib.js';
+import { cleanSaved, parseBackup, parsePrefs } from '../lib.js';
 import { parseMarathon } from '../planner.js';
 import { showPrefs } from './ajustes.js';
 import { savePrefs } from './aparencia.js';
@@ -86,7 +86,9 @@ export function ligarBackup() {
         save('custom', custom),
         save('dismissed', dismissed),
       ].every(Boolean);
-      const diarySaved = diary.set(mergeDiary(diary.get(), imported));
+      const diarySaved = diary.set(
+        mergeDiary(diary.get(), cleanSaved('diary', imported)),
+      );
       if (estante) shelf.restore(estante);
       // O que veio do backup também fica guardado para usar sem internet.
       keep(listPosters());

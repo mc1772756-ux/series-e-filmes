@@ -59,11 +59,50 @@ export function cleanSaved(key, value) {
   );
 }
 
+const orNull = (type) => (v) => v === null || typeof v === type;
+
+// Quantidade de episódios de cada temporada. A soma tem limite: um número absurdo
+// num arquivo alterado faria a tela desenhar milhões de botões.
+const isSeasons = (v) =>
+  Array.isArray(v) &&
+  v.length <= 500 &&
+  v.every((n) => Number.isInteger(n) && n >= 0) &&
+  v.reduce((a, b) => a + b, 0) <= 50000;
+
+const FIELDS = {
+  title: isText,
+  seasons: isSeasons,
+  dorama: (v) => typeof v === 'boolean',
+};
+for (const field of [
+  'genres',
+  'platforms',
+  'unconfirmed',
+  'themes',
+  'cast',
+  'writers',
+  'directors',
+])
+  FIELDS[field] = isList;
+for (const field of [
+  'type',
+  'originalTitle',
+  'englishTitle',
+  'country',
+  'poster',
+  'imdbId',
+  'firstSeen',
+  'ratingsAt',
+])
+  FIELDS[field] = orNull('string');
+for (const field of ['year', 'runtime', 'episodes', 'popularity'])
+  FIELDS[field] = orNull('number');
+
+// Um campo de tipo errado sai: usado como veio, ele travaria a tela a cada abertura.
 function cleanShow(show) {
   const out = { ...(isObject(show) ? show : {}) };
-  if ('title' in out && !isText(out.title)) delete out.title;
-  for (const field of ['genres', 'platforms', 'unconfirmed'])
-    if (field in out && !isList(out[field])) delete out[field];
+  for (const [field, valid] of Object.entries(FIELDS))
+    if (field in out && !valid(out[field])) delete out[field];
   return out;
 }
 
@@ -94,9 +133,9 @@ export function parseBackup(text) {
     );
   if (!watchedOk || !customOk || !wishlistOk) throw invalid;
   return {
-    watched: data.watched,
-    custom: data.custom,
-    wishlist,
+    watched: cleanSaved('watched', data.watched),
+    custom: cleanSaved('custom', data.custom),
+    wishlist: cleanSaved('wishlist', wishlist),
     dismissed: cleanDismissed(data.dismissed),
   };
 }
