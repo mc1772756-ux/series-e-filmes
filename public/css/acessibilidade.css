@@ -36,7 +36,7 @@
   font-size: 0.9375rem;
   padding-bottom: calc(env(safe-area-inset-bottom) + 10rem);
 }
-:root[data-letras] :is(.title, .bar, .release, .retro-bar, .city-bar) {
+:root[data-letras] :is(.title, .bar, .release) {
   flex-wrap: wrap;
 }
 /* O menu passa a duas fileiras, para os nomes caberem. */
@@ -73,6 +73,19 @@
   width: auto;
   flex: 1;
   min-width: 0;
+}
+
+/* O mapa posiciona em %, então precisa de mais altura para o texto maior. */
+:root[data-letras] #map .graph {
+  height: 36rem;
+  min-height: 36rem;
+}
+/* Em tela baixa, o cartão encolhe para o Desfazer continuar na tela. */
+:root[data-letras] #cards .pile {
+  min-height: 200px;
+}
+:root[data-letras] #query {
+  text-overflow: ellipsis;
 }
 
 /* Na lombada, o título começa abaixo da nota, que cresce com a letra. */
@@ -151,6 +164,21 @@
 }
 :root[data-contraste] #map :is(strong, small) {
   background: var(--bg);
+}
+
+/* Linhas do mapa e prateleira da estante sem tons apagados. */
+:root[data-contraste] #map line {
+  stroke: var(--borda);
+}
+:root[data-contraste] #map .pic {
+  border-color: var(--borda);
+}
+:root[data-contraste] #map :is(.center, .seen, .wish) .pic {
+  border-color: var(--accent);
+}
+:root[data-contraste] .shelf-row {
+  background: none;
+  box-shadow: none;
 }
 
 /* Reduzir movimento, mesmo que o aparelho não peça. */
