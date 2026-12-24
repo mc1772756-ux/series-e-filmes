@@ -44,6 +44,16 @@ export async function readDataJson(name, fallback = null) {
   }
 }
 
+// A cópia guardada é a mesma da lista do servidor? (a marca de manifest-lib.mjs)
+async function same(copy, [mark, size]) {
+  if (!globalThis.crypto?.subtle) return false;
+  const bytes = await copy.arrayBuffer();
+  if (bytes.byteLength !== size) return false;
+  const hash = await crypto.subtle.digest('SHA-1', bytes);
+  const start = [...new Uint8Array(hash, 0, mark.length / 2)];
+  return start.map((b) => b.toString(16).padStart(2, '0')).join('') === mark;
+}
+
 // Baixa o que mudou desde a última vez. `vectors` inclui os da busca por IA (depois disso
 // eles continuam atualizados). `spare(nome)` diz o que este aparelho não precisa baixar.
 // Chame ao abrir o app, depois da tela pronta.
@@ -108,7 +118,12 @@ async function sync({
   const pending = [];
   for (const name of wanted) {
     const copy = await cache.match(url(name));
-    if (local[name]?.[0] !== remote[name][0] || !copy || !usable(copy))
+    if (!copy || !usable(copy)) pending.push(name);
+    else if (
+      local[name]?.[0] !== remote[name][0] &&
+      // A tela pode ter acabado de baixar o arquivo, ainda sem registro.
+      !(await same(copy, remote[name]))
+    )
       pending.push(name);
   }
   const have = Object.fromEntries(
