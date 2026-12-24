@@ -21,7 +21,7 @@ import {
   prefs,
   limit,
 } from './estado.js';
-import { openCity, diary, cards } from './partes.js';
+import { openCity, diary, cards, shelf } from './partes.js';
 import { addCast } from './sincronizar.js';
 import { changed, render } from './tela.js';
 
@@ -130,6 +130,7 @@ export function ligarNavegacao() {
     trocarDismissed(cleanDismissed(load('dismissed', {})));
     trocarPrefs(parsePrefs(load('prefs', {})));
     diary.reload();
+    shelf.reload();
     if (event.key === 'doramas.prefs') {
       applyLook();
       applyName();
