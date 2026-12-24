@@ -120,11 +120,12 @@ export async function openRetro({ dialog, el, watched, diary, shows }) {
   select.onchange = show;
 
   dialog.replaceChildren(
-    el('h2', { textContent: 'Minha retrospectiva' }),
+    el('div', { className: 'retro-bar' },
+      el('h2', { textContent: 'Minha retrospectiva' }),
+      el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() })),
     select,
     el('p', { className: 'small', textContent: 'As horas são uma estimativa.' }),
     box,
-    el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
   );
   if (!dialog.open) dialog.showModal();
   await show();

@@ -73,6 +73,9 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 
 /* Retrospectiva do ano */
 #retro { width: 100%; margin-bottom: 10px; border-color: var(--accent); }
+.retro-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: -18px; z-index: 1; background: var(--card); background-image: linear-gradient(var(--hora, transparent), var(--hora, transparent)); margin: -18px -18px 8px; padding: 12px 18px; }
+.retro-bar h2 { margin: 0; min-width: 0; }
+.retro-bar button { flex: none; margin: 0; }
 .retro-list { display: grid; gap: 16px; margin: 8px 0; }
 .retro-card { margin: 0; text-align: center; }
 .retro-card canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
@@ -174,6 +177,7 @@ dialog p:empty { margin: 0; min-height: 0; }
 #map .wish .pic { border-style: dashed; }
 #map strong, #map .graph small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; background: color-mix(in srgb, var(--card) 85%, transparent); border-radius: 4px; }
 #map strong { font-size: .75rem; }
+#map .graph .person strong { -webkit-line-clamp: 3; }
 #map .graph small { font-size: .72rem; color: var(--soft); }
 #map .map-more { display: block; margin: 0 auto; }
 
@@ -222,7 +226,7 @@ dialog p:empty { margin: 0; min-height: 0; }
 /* Cidade das Histórias */
 #city-open { width: 100%; margin-bottom: 10px; border-color: var(--accent); }
 #city { width: min(96vw, 520px); max-height: 94dvh; padding: 10px; }
-.city-bar { display: flex; justify-content: space-between; align-items: center; color: var(--accent); position: sticky; top: -10px; z-index: 1; background: var(--bg); margin: -10px -10px 0; padding: 10px; }
+.city-bar { display: flex; justify-content: space-between; align-items: center; color: var(--accent); position: sticky; top: -10px; z-index: 1; background: var(--card); background-image: linear-gradient(var(--hora, transparent), var(--hora, transparent)); margin: -10px -10px 0; padding: 10px; }
 .city-map { display: block; width: 100%; height: auto; border-radius: 14px; }
 .city-map .district, .city-map .sign { cursor: pointer; }
 .city-map .district:focus-visible { outline: none; }
