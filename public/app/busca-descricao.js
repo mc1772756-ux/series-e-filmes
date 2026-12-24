@@ -1,5 +1,11 @@
 // Busca pela descrição da história, com ou sem a IA.
-import { buildIndex, searchText, fuse } from '../busca.js';
+import {
+  addToIndex,
+  buildIndex,
+  emptyIndex,
+  searchText,
+  fuse,
+} from '../busca.js';
 import { loadSynopses } from '../dados.js';
 import { loadAI, AIError, removeAI } from '../ia.js';
 import { $, PAGE, save, load } from './base.js';
@@ -63,25 +69,13 @@ export function loadDetails() {
 async function buildInSlices() {
   const mine = stale;
   const shows = allShows();
-  const docs = [];
-  const frequency = new Map();
-  let length = 0;
+  const next = emptyIndex();
   for (let i = 0; i < shows.length; i += SLICE) {
-    const part = buildIndex(
-      shows.slice(i, i + SLICE),
-      details ?? {},
-      tagNamesOf,
-    );
-    for (const doc of part.docs) {
-      docs.push(doc);
-      length += doc.length;
-    }
-    for (const [term, n] of part.frequency)
-      frequency.set(term, (frequency.get(term) ?? 0) + n);
+    addToIndex(next, shows.slice(i, i + SLICE), details ?? {}, tagNamesOf);
     await new Promise((resolve) => setTimeout(resolve, 0));
     if (mine !== stale) return;
   }
-  index = { docs, frequency, average: length / (docs.length || 1) };
+  index = next;
 }
 async function prepareIndex() {
   // Se o catálogo mudar no meio, começa de novo.
