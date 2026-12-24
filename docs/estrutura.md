@@ -43,8 +43,8 @@ Todo o app fica em `public/`, sem etapa de montagem.
 ## Telas próprias
 
 `diary.js`, `estante.js`, `cartoes.js`, `cinema.js`, `mapa.js`, `marathon.js`,
-`retro-view.js`, `webtoon.js`, `cidade.js` (desenho em `cidade-desenho.js`,
-`cidade-bairros.js`, `cidade-svg.js`), `temas.js` (desenhos em
+`retro-view.js`, `webtoon.js`, `cidade.js` (desenho em `cidade-desenho.js`;
+ilha, ruas e terrenos em `cidade-mapa.js`, sem tela), `temas.js` (desenhos em
 `temas-cenas.js`), `phrases.js`.
 
 ## Estilos
