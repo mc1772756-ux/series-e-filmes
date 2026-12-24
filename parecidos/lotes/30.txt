@@ -1,39 +1,39 @@
 =68791
-4755 | Outra vida em torno de um restaurante de família, agora com noivado de mentira
+4755 | Uma vida em torno de um restaurante de família, agora com noivado de mentira
 83164 | Também segue uma esposa na época, ligada à história do lámen instantâneo
 222365 | O cotidiano de uma esposa dedicada, atravessando outras épocas do Japão
 
 =6363
 247477 | Rico gastador e moça econômica, numa comédia romântica taiwanesa
-6710 | Outro herdeiro em fuga se aproxima de uma moça comum, no ramo das joias
+6710 | Um herdeiro em fuga se aproxima de uma moça comum, no ramo das joias
 99451 | A funcionária comum que cruza o caminho de um jovem rico
 
 =6710
 87370 | O sonho de desenhar joias também se mistura ao romance com um herdeiro
-6363 | Outro herdeiro rico se apaixona pela jovem que o acolhe
+6363 | Um herdeiro rico se apaixona pela jovem que o acolhe
 247477 | Romance taiwanês leve entre uma moça sem dinheiro e um rapaz abastado
 
 =247477
-6363 | Outro romance taiwanês entre um homem muito rico e uma jovem simples
+6363 | Um romance taiwanês entre um homem muito rico e uma jovem simples
 205592 | Ela conhece o que é ficar sem dinheiro, agora ao lado de um herdeiro falido
 214734 | Uma moça sem sorte se aproxima de um CEO rico, com um toque de magia
 
 =205592
-289423 | Outra comédia romântica com um herdeiro às voltas com um problema curioso
+289423 | Uma comédia romântica com um herdeiro às voltas com um problema curioso
 214734 | Azar, riqueza e risadas num romance que acrescenta um toque de magia
 247477 | O dinheiro também move o riso, entre uma moça econômica e um gastador
 
 =214734
 205592 | Comédia romântica em que um herdeiro e uma ex-falida se apaixonam
-87370 | Outra desenhista batalhadora encontra romance com o dono de um negócio
+87370 | Uma desenhista batalhadora encontra romance com o dono de um negócio
 292810 | Também há um CEO no centro, agora num reencontro dez anos depois
 
 =234491
 89796 | Herdeiros e casamento arranjado, com uma estudante no lugar da irmã
-272023 | Outra jovem herdeira presa a um casamento arranjado, em tom de comédia
+272023 | Uma jovem herdeira presa a um casamento arranjado, em tom de comédia
 
 =62610
-61544 | Outro romance entre gente muito rica, cercado de conspirações
+61544 | Um romance entre gente muito rica, cercado de conspirações
 83941 | Um amor entre quem parece ter tudo e quem parece não ter nada
 128220 | Também olha para um casamento abalado, num drama japonês de traição
 
@@ -48,7 +48,7 @@
 95015 | Magia e romance se juntam numa loja que só vê quem deseja
 
 =71497
-137471 | Outra esposa de vida invejável num grupo empresarial cheio de traições
+137471 | Uma esposa de vida invejável num grupo empresarial cheio de traições
 124426 | Mulheres de um conglomerado em meio a riqueza, segredos e mentiras
 250850 | A nova esposa que era empregada entra na disputa por um império
 
@@ -59,11 +59,11 @@
 
 =138251
 106535 | Vingança e romance usado como arma dentro de uma família chaebol
-44969 | Outra entrada calculada na vida de ricos, movida pelo desejo de vingança
+44969 | Uma entrada calculada na vida de ricos, movida pelo desejo de vingança
 133772 | A elite coreana e seus escândalos, agora pelo lado dos juristas
 
 =74473
-113416 | Outra mulher encara o mundo dos ricos, entre traição e mistério
+113416 | Uma mulher encara o mundo dos ricos, entre traição e mistério
 124426 | Duas mulheres de um conglomerado se mexem para derrubar quem atrapalha
 76330 | A vingança vira comédia quando um celular passa a punir pessoas
 
@@ -73,12 +73,12 @@
 44969 | Também há quem saia da prisão e use o romance para se vingar
 
 =137471
-250850 | Outra disputa de poder num império familiar, com uma nova esposa no meio
+250850 | Uma disputa de poder num império familiar, com uma nova esposa no meio
 297263 | A sucessão de um conglomerado racha a família, numa versão tailandesa
 71497 | A vida de luxo na família do herdeiro abalada por uma mulher misteriosa
 
 =250850
-297263 | Outra família tailandesa rica em guerra pela sucessão dos negócios
+297263 | Uma família tailandesa rica em guerra pela sucessão dos negócios
 137471 | Poder, empresa e traição dentro de uma família abastada, agora na Coreia
 71497 | Uma recém-chegada ao lado do patriarca abala a casa de um herdeiro
 
@@ -89,17 +89,17 @@
 
 =203792
 95651 | A disputa de negócios contra uma empresa poderosa, com amigos e comida
-338103 | Outra resposta a anos de humilhação, com um parceiro de vingança
+338103 | Uma resposta a anos de humilhação, com um parceiro de vingança
 99451 | Uma funcionária explorada no trabalho vive um romance com um homem rico
 
 =65939
-59726 | Outro drama coreano sobre a pobreza que abala os laços de uma família
+59726 | Um drama coreano sobre a pobreza que abala os laços de uma família
 44969 | Vingança contra quem escolheu o luxo, com muito choro e romance
 57278 | Pobreza, sacrifício e desejo de vingança num romance de lágrimas
 
 =76196
 59726 | Também mexe com a relação ferida entre uma filha e o pai
-310326 | Outra família afastada por escolhas do passado tenta se reencontrar
+310326 | Uma família afastada por escolhas do passado tenta se reencontrar
 135840 | Histórias agridoces de gente comum, num tom mais aconchegante
 
 =230524
@@ -109,7 +109,7 @@
 
 =44969
 57278 | Vingança e romance se confundem numa história de culpa e prisão
-65939 | Outra pessoa move um acerto de contas depois de uma família rica a ferir
+65939 | Uma pessoa move um acerto de contas depois de uma família rica a ferir
 106535 | Um romance fingido dentro de um plano depois de uma passagem pela prisão
 
 =220076
@@ -120,7 +120,7 @@
 =153496
 303143 | Uma segunda vida em outro tempo, ao lado de um herdeiro implacável
 57278 | Uma falsa culpa e a vingança, agora num romance de muitas lágrimas
-157383 | Outra troca de vida que leva um pobre ao posto de herdeiro rico
+157383 | Uma troca de vida que leva um pobre ao posto de herdeiro rico
 
 =68561
 57278 | Um homem tomado pela vingança se envolve num romance de muitas lágrimas
@@ -128,7 +128,7 @@
 134465 | A vingança também convive com o romance, agora numa comédia de contrato
 
 =31120
-64826 | Outra moça sem recursos conquista espaço numa empresa pelo talento
+64826 | Uma moça sem recursos conquista espaço numa empresa pelo talento
 72707 | A luta de uma jovem para subir na vida apesar das barreiras de classe
 221923 | De repente sem chão, ela precisa encarar as dívidas deixadas pelo pai
 
@@ -138,22 +138,22 @@
 250385 | Um golpe de sorte muda uma família, entre riso e romance
 
 =57278
-65939 | Outra vingança nascida da pobreza e da dor, com muitas lágrimas
+65939 | Uma vingança nascida da pobreza e da dor, com muitas lágrimas
 44969 | Também há prisão por amor e uma vingança que envolve romance
 62806 | Uma vida difícil e a tentação de ser outra pessoa, num romance tenso
 
 =74887
-62863 | Outro olhar sobre dinheiro e amor entre os herdeiros de um conglomerado
+62863 | Um olhar sobre dinheiro e amor entre os herdeiros de um conglomerado
 68410 | Ambição e desejo de construir um império, misturados a um primeiro amor
 91902 | Investigação dentro de uma família empresarial, com um advogado humilde
 
 =68410
-74887 | Outra história movida pela ganância, nos bastidores de uma empresa
+74887 | Uma história movida pela ganância, nos bastidores de uma empresa
 217431 | Recomeçar um negócio depois da queda, agora num drama chinês
 116605 | Uma mulher ambiciosa em busca de poder, agora na época de Goguryeo
 
 =79064
-78869 | Outro chefe com um problema que o isola, curado aos poucos pelo romance
+78869 | Um chefe com um problema que o isola, curado aos poucos pelo romance
 79434 | Comédia romântica de escritório com um patrão rico e cheio de si
 205592 | Riso e romance entre um herdeiro e uma mulher que já viveu sem dinheiro
 
@@ -163,7 +163,7 @@
 48462 | Ricos e pobres se esbarram entre jovens, com foco no romance
 
 =37636
-230824 | Outra troca de almas entre dois que vivem em atrito, agora no marketing
+230824 | Uma troca de almas entre dois que vivem em atrito, agora no marketing
 79064 | O arrogante rico e a jovem cheia de garra voltam a render romance
 65412 | Voltar ao mundo em outro corpo vira comédia com toques de fantasia
 
@@ -174,12 +174,12 @@
 
 =215474
 61487 | Música e romance ajudam a tratar feridas e perseguir sonhos
-292810 | Outro reencontro com um antigo amor que se tornou CEO
+292810 | Um reencontro com um antigo amor que se tornou CEO
 233349 | A volta de um amor rompido por causa de dinheiro, com humor
 
 =64826
 47084 | A caçula desacreditada tenta achar seu talento, entre risos e família
-31120 | Outra jovem de bom coração ganha chance no comando de uma empresa
+31120 | Uma jovem de bom coração ganha chance no comando de uma empresa
 135349 | Moda e romance com um presidente rico, pelos olhos de uma compradora
 
 =320406
@@ -188,12 +188,12 @@
 219346 | O luto em família visto por uma adolescente, entre risos e lágrimas
 
 =91902
-62863 | Outra filha de família rica às voltas com o peso do nome que carrega
+62863 | Uma filha de família rica às voltas com o peso do nome que carrega
 211217 | Uma morte investigada por quem está ligado a ela, em clima tenso
 64487 | Também se busca a verdade em nome da família, agora nos tribunais
 
 =129473
-61048 | Outro viúvo com três filhos vê a chegada de uma jovem, em tom de comédia
+61048 | Um viúvo com três filhos vê a chegada de uma jovem, em tom de comédia
 67084 | Uma universitária vai morar numa mansão para cuidar de jovens ricos
 89796 | Romance entre uma jovem e um herdeiro, com a diferença de idade em jogo
 
@@ -204,7 +204,7 @@
 
 =297263
 137471 | A briga pelo império da família ganha versão coreana cheia de traições
-250850 | Outro clã tailandês disputa o poder depois de perder o patriarca
+250850 | Um clã tailandês disputa o poder depois de perder o patriarca
 271890 | Sucessão de negócio familiar em tom mais caloroso, com uma viúva à frente
 
 =61487

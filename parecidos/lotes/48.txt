@@ -1,13 +1,13 @@
 =231749
-310209 | Outra mulher encara um emprego complicado, com romance e riso na empresa
+310209 | Uma mulher encara um emprego complicado, com romance e riso na empresa
 198004 | Comédia de escritório em que a relação com o superior começa na base da birra
 93097 | Riso, romance e investigação, agora numa cidade pequena e acolhedora
 =115663
-103752 | Outro romance coreano entre rapazes, agora entre colegas de escola
+103752 | Um romance coreano entre rapazes, agora entre colegas de escola
 113710 | Jovens da cidade buscando amor, num retrato leve e realista
 73575 | Um chef sonhador volta a viver um romance que pede amadurecimento
 =197072
-293608 | Outra identidade falsa dentro de uma empresa para desvendar o que há por trás
+293608 | Uma identidade falsa dentro de uma empresa para desvendar o que há por trás
 87302 | Aqui também um dom fora do comum ajuda a desvendar segredos
 129475 | Investigação conduzida por uma figura excêntrica que volta à ativa
 =137043
@@ -23,7 +23,7 @@
 216576 | Também há um meteoro a caminho, visto por um romance entre rapazes
 158258 | Alunos do ensino médio diante de uma ameaça vinda do espaço
 =209750
-227189 | Outra mulher poderosa ameaçada, com um guarda-costas e muitos segredos
+227189 | Uma mulher poderosa ameaçada, com um guarda-costas e muitos segredos
 303745 | Suspeitas dentro de um conglomerado, com infiltração e romance
 79991 | Disputa por poder na gestão, agora dentro de um grande hospital
 =212553
@@ -39,14 +39,14 @@
 110533 | Mistério tenso em plena natureza, investigado por quem a patrulha
 110534 | O cotidiano duro do serviço militar numa missão de busca a desertores
 =110533
-99492 | Outro mistério em área isolada, agora na fronteira, com cães farejadores
+99492 | Um mistério em área isolada, agora na fronteira, com cães farejadores
 63910 | Equipe de resgate em ação diante de um desastre, com tensão e romance
 =304194
 195635 | Um pai de família aparentemente feliz é jogado num pesadelo criminal
 290193 | Identidade roubada leva um homem a uma caçada cheia de mistério
 322571 | Investigação japonesa em que peças soltas vão se ligando num só caso
 =74237
-233221 | Outro recém-chegado ao sobrenatural que precisa lidar com almas para sobreviver
+233221 | Um recém-chegado ao sobrenatural que precisa lidar com almas para sobreviver
 243569 | Uma mensagem estranha no celular abre a porta para o inferno
 245292 | O cotidiano começa a falhar e puxa o protagonista para um jogo sinistro
 =236520
@@ -79,12 +79,12 @@
 303084 | Atores que confundem a cena com a vida num romance entre homens
 65890 | Morar junto aproxima dois rapazes chineses num romance intenso
 =241756
-279412 | Outro romance japonês entre homens, atravessado pelo desgaste do trabalho
+279412 | Um romance japonês entre homens, atravessado pelo desgaste do trabalho
 203990 | Comida e aconchego aproximam dois homens presos à rotina
 154916 | Refeições feitas com carinho num cotidiano sereno em Quioto
 =299403
 203990 | Delicadeza e aconchego num romance entre homens de idades diferentes
-287429 | Outro arranjo doméstico fora do padrão, com ciúme e intimidade em jogo
+287429 | Um arranjo doméstico fora do padrão, com ciúme e intimidade em jogo
 244931 | Gente diferente dividindo uma casa e virando família, em comédia de época
 =203990
 289763 | Um chefe temido revela seu lado gentil num romance de escritório
@@ -93,7 +93,7 @@
 =222974
 113756 | A comida aproxima os dois, agora entre competição e risadas
 4755 | Comédia romântica japonesa em torno de um restaurante de família
-305815 | Outro romance japonês divertido em que a pausa para comer junta o casal
+305815 | Um romance japonês divertido em que a pausa para comer junta o casal
 =287905
 204254 | A amizade antiga vira romance, com aconchego e diferença de idade
 278420 | Um amigo de longa data confessa o que sente e tudo muda
@@ -125,7 +125,7 @@
 241613 | Começa em briga de colégio e vira romance entre rapazes
 232671 | O bullying marca o início de uma virada na universidade
 =116644
-210758 | Outra história japonesa sobre uma mulher que descobre o amor aos poucos
+210758 | Uma história japonesa sobre uma mulher que descobre o amor aos poucos
 44373 | A vida intensa numa redação de revista, com trabalho em primeiro lugar
 204751 | Uma jovem se desdobra nos bastidores da mídia e amadurece
 =274359
@@ -148,13 +148,13 @@
 =251309
 246473 | A Coreia dos anos 1970 por um ângulo tenso de espionagem e poder
 229958 | Também desafia tabus, agora nos bastidores do cinema coreano dos anos 1980
-245159 | Outra história tailandesa de época sobre liberdade e costumes em choque
+245159 | Uma história tailandesa de época sobre liberdade e costumes em choque
 =75009
 83639 | Aluna misteriosa numa escola cheia de segredos, num tom mais sombrio
 287492 | Obsessões e esquemas malucos entre colegas de um colégio japonês
 89973 | Estudantes reunidos para um mistério, com poderes e humor
 =85420
-66349 | Outro homem com superpoderes se envolve num romance cheio de humor
+66349 | Um homem com superpoderes se envolve num romance cheio de humor
 87317 | Romance chinês bem-humorado com um herói de habilidades sobre-humanas
 =328190
 323005 | Um garoto reservado é surpreendido pelo afeto do colega mais popular

@@ -1,9 +1,9 @@
 =139797
 202461 | Investigação movida por uma perda pessoal, agora pelo olhar da ciência forense
-95485 | Outro caso policial tenso, com um protagonista que prevê como as pessoas morrem
+95485 | Um caso policial tenso, com um protagonista que prevê como as pessoas morrem
 =156744
 229133 | Uma jovem em queda se une à busca por justiça, com romance e tensão
-249972 | Outra mulher desprezada pela família que resolve mudar o próprio destino
+249972 | Uma mulher desprezada pela família que resolve mudar o próprio destino
 139776 | Romance de época e investigação, com uma heroína perspicaz que sonha ser ladra
 =303289
 254486 | De novo espadachins atrás de justiça contra uma conspiração de poderosos
@@ -15,12 +15,12 @@
 223276 | Aqui um ladrão vira guarda por engano e precisa investigar de verdade
 =111993
 207429 | Comércio e inteligência levam uma heroína longe numa casa nobre
-223612 | Outro romance de época com artes marciais, mais leve e cheio de disfarces
+223612 | Um romance de época com artes marciais, mais leve e cheio de disfarces
 =247264
 235619 | Identidades escondidas e desconfiança num casamento antigo cheio de mistério
 293391 | Romance entre pessoas do mesmo sexo, agora atual e bem mais sombrio
 =217838
-153169 | Outro romance entre homens no passado da Coreia, com um príncipe em exílio
+153169 | Um romance entre homens no passado da Coreia, com um príncipe em exílio
 312580 | Romance tailandês entre homens, agora com um Ceifador e uma falsa acusação
 216937 | Viagem ao passado num romance tailandês, com irmãs que mexem no destino
 =220306
@@ -35,11 +35,11 @@
 153169 | Romance entre homens com um príncipe cercado pela ambição ao trono
 278573 | Monarquia nos dias de hoje, com um príncipe e um romance por contrato
 =259486
-279323 | Outra vez o palácio assombrado pede quem saiba lidar com os mortos
+279323 | Uma vez o palácio assombrado pede quem saiba lidar com os mortos
 63106 | Criaturas sobrenaturais disputam o trono num romance de época
 45579 | Xamanismo, romance e intrigas da corte numa Coreia antiga
 =226107
-62266 | Outro herdeiro com mais de uma personalidade, entre romance e humor
+62266 | Um herdeiro com mais de uma personalidade, entre romance e humor
 246808 | Também trata de identidade dividida num romance atual com mistério
 84107 | Intrigas da família real nos dias de hoje, com uma atriz que vira imperatriz
 =117896
@@ -57,7 +57,7 @@
 =226649
 93541 | Disfarce e romance em Joseon, agora em tom de comédia
 251444 | Identidades escondidas numa pousada que desafia a hierarquia social
-129478 | Outra mulher sustenta uma identidade que não é a sua para sobreviver
+129478 | Uma mulher sustenta uma identidade que não é a sua para sobreviver
 =67050
 224819 | Mistério de época em que amor e desconfiança andam juntos
 132925 | Romance delicado em Joseon, entre um rei e sua concubina
@@ -71,14 +71,14 @@
 251444 | Jovens de Joseon aprendem juntos, com uma mulher disfarçada de homem
 =251444
 34510 | Uma mulher disfarçada de homem entre colegas, numa escola de Joseon
-205757 | Outra hospedaria de época reúne segredos, amizade e um desaparecido
+205757 | Uma hospedaria de época reúne segredos, amizade e um desaparecido
 230926 | Jovens de Joseon correm atrás de seus sonhos, num tom mais sombrio
 =45466
 34510 | Romance de época bem-humorado, com triângulo e disfarce em Joseon
 219246 | Também traz uma jovem ousada de Jeju que sonha com mais
 62645 | Jeju volta como cenário de um romance leve e aconchegante
 =205757
-251444 | Outra pousada de Joseon onde hóspedes e aprendizes guardam segredos
+251444 | Uma pousada de Joseon onde hóspedes e aprendizes guardam segredos
 130020 | Uma dupla investiga em segredo, com humor, mistério e política
 136699 | A busca por alguém desaparecido une uma turma curiosa, agora nos dias atuais
 =94615
@@ -86,7 +86,7 @@
 204321 | Equipe de policiais rebeldes investiga além do que lhe permitem
 239006 | Crimes sombrios expostos por uma equipe engraçada de um programa de TV
 =217763
-217746 | Outra jovem criada como menino, entre romance, lutas e jogos de poder
+217746 | Uma jovem criada como menino, entre romance, lutas e jogos de poder
 109331 | Romance de corte com uma jovem brilhante dividida pelo destino
 270713 | Rivais que se atraem enquanto investigam um assassinato
 =219580
@@ -95,7 +95,7 @@
 250900 | Romance de época com uma princesa e um compromisso assumido em segredo
 =275179
 284512 | Um amor entre antigos rivais começa com um homem resgatado por uma jovem astuta
-282326 | Outra nobre caída que precisa recomeçar, com romance e tensão social
+282326 | Uma nobre caída que precisa recomeçar, com romance e tensão social
 =96562
 95834 | Aventura com uma lutadora à frente de uma fortaleza, entre lutas e romance
 197813 | Uma princesa mandona e um espadachim frio partem em viagem juntos
@@ -125,7 +125,7 @@
 5381 | Comédia romântica afiada, com uma protagonista de língua solta
 =230924
 57646 | Um homem arrogante e uma mulher que vê fantasmas, com romance e humor
-134071 | Outra celebridade intocável com um problema secreto, num romance de cura
+134071 | Uma celebridade intocável com um problema secreto, num romance de cura
 82237 | Romance com uma estrela que esconde um fenômeno fora do comum
 =231462
 280946 | De volta à Coreia de 1977, com um herdeiro lutando contra a crise
@@ -147,7 +147,7 @@
 101472 | Fingimento que vira romance, com riso e moradia compartilhada
 =253767
 250060 | Dividir a casa reacende sentimentos por uma paixão de infância
-88548 | Outro romance leve que nasce entre duas pessoas sob o mesmo teto
+88548 | Um romance leve que nasce entre duas pessoas sob o mesmo teto
 101472 | Uma moça batalhadora finge um namoro que fica sério, com humor
 =108123
 7030 | Também disfarçada de garoto para ficar perto do esporte e do amor
@@ -161,9 +161,9 @@
 258025 | Fantasmas e romance bem-humorado com uma jovem xamã
 111257 | Romance de escritório japonês com humor, para quem pensa demais no amor
 =123494
-230214 | Outra mulher com prazo para casar, em comédia romântica japonesa
+230214 | Uma mulher com prazo para casar, em comédia romântica japonesa
 308275 | A pressão dos 30 anos e o amor no trabalho fazem repensar a vida
 157860 | Comédia romântica japonesa de escritório com um toque bem inusitado
 =129716
-230621 | Outro romance japonês de escritório, leve e sobre ganhar confiança
+230621 | Um romance japonês de escritório, leve e sobre ganhar confiança
 308275 | Colegas, recomeços e romance numa agência de viagens

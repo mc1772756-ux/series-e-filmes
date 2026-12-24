@@ -1,7 +1,7 @@
 =302987
 250463 | Também reergue um time escolar, com um ex-astro do rúgbi como técnico
 95484 | O beisebol visto pela gestão de um time de porão que precisa mudar
-45273 | Outro time de beisebol de colégio, com alunos delinquentes e um professor
+45273 | Um time de beisebol de colégio, com alunos delinquentes e um professor
 125437 | Jovens tentam salvar um time de badminton quase extinto, com leveza
 
 =74821
@@ -11,13 +11,13 @@
 135655 | A prisão retorna num tom brutal e sombrio, em busca de vingança
 
 =125437
-45273 | Outra equipe desacreditada que sonha alto, agora no beisebol japonês
+45273 | Uma equipe desacreditada que sonha alto, agora no beisebol japonês
 302987 | Um time de colégio em declínio atrás da vitória, com um técnico vidente
 250463 | Recomeço esportivo na escola, guiado por um ex-atleta desacreditado
 210345 | Um clube prestes a acabar ganha sobrevida, com humor e treino pesado
 
 =250463
-302987 | Outro técnico em dificuldades que assume um time de colégio decadente
+302987 | Um técnico em dificuldades que assume um time de colégio decadente
 125437 | Jovens reconstroem um time à beira da extinção, em clima leve
 203935 | Um jogador aposentado à força recomeça em outra função no esporte
 231280 | Ex-atletas em busca de novo rumo, agora dentro da polícia
@@ -35,7 +35,7 @@
 89284 | Um treinador improvável e um time sem esperança, desta vez no futebol
 
 =95484
-91472 | Outro executivo transferido que precisa reerguer um time em crise
+91472 | Um executivo transferido que precisa reerguer um time em crise
 302987 | O beisebol de um colégio em declínio e o desafio de voltar a vencer
 74821 | Um astro do beisebol atrás das grades, com amizade e humor
 250463 | Um técnico reconstrói time e carreira ao mesmo tempo
@@ -44,7 +44,7 @@
 95484 | Gestão esportiva em crise, num time de beisebol que precisa virar o jogo
 74706 | Uma velha fábrica aposta no esporte para sobreviver
 203935 | O mundo empresarial do esporte visto por um ex-jogador de futebol
-250463 | Outro líder novato no cargo que encontra propósito num time de rúgbi
+250463 | Um líder novato no cargo que encontra propósito num time de rúgbi
 
 =203935
 91472 | O esporte pelo lado corporativo, num time de rúgbi de empresa
@@ -52,7 +52,7 @@
 74706 | Negócio de família arrisca tudo num projeto ligado à corrida
 
 =74706
-91472 | Outra mistura de empresa japonesa e esporte para vencer uma crise
+91472 | Uma mistura de empresa japonesa e esporte para vencer uma crise
 311955 | A corrida de longa distância na visão de atletas e da equipe de TV
 206706 | Uma pequena fábrica de família como pano de fundo de amadurecimento
 43500 | Reconstruir a vida nos negócios, num drama de época japonês
@@ -73,7 +73,7 @@
 95486 | Romance em equipe de e-sports, com uma jogadora e seu capitão
 91470 | Um gamer expulso da equipe precisa reconquistar o sucesso
 66776 | Jogos e romance no campus, com um casal que se admira pela habilidade
-82817 | Outra garota popular na internet e um rapaz que muda seu mundo
+82817 | Uma garota popular na internet e um rapaz que muda seu mundo
 
 =82817
 66776 | Romance universitário entre talentos da computação, leve e fofo
@@ -88,14 +88,14 @@
 91470 | O lado competitivo dos games, com um craque que se reinventa
 
 =66776
-95486 | Outra jogadora talentosa conquista a atenção de um capitão de elite
+95486 | Uma jogadora talentosa conquista a atenção de um capitão de elite
 90504 | Games e romance entre um jogador famoso e uma streamer
 82817 | Romance de campus com uma aluna brilhante de informática
 127493 | Colegas que se reencontram anos depois, num romance leve e doce
 
 =221112
 247207 | Romance entre esportes e recomeço, numa estação de esqui
-73139 | Outro atleta que volta a competir depois de um baque na carreira
+73139 | Um atleta que volta a competir depois de um baque na carreira
 90504 | Disputa e romance, com um talento que viu o sonho desmoronar
 260555 | Um ex-campeão afastado e uma novata se encontram numa academia
 
@@ -106,7 +106,7 @@
 89284 | O ambiente de competição com humor, num time de futebol escolar
 
 =229302
-74706 | Outro empreendimento ousado japonês em que o negócio corre risco
+74706 | Um empreendimento ousado japonês em que o negócio corre risco
 99048 | Jovens empreendedores disputam o sucesso na alta tecnologia
 95718 | Parceria para abrir um negócio e chegar ao topo, na alta cozinha
 218038 | Um empresário puxado para uma aventura de proporções mundiais
@@ -127,25 +127,25 @@
 95486 | Romance e disputa em clima leve, dentro de uma equipe de jogos
 96293 | Escola japonesa leve em que uma garota chega a um mundo de rapazes
 125437 | Jovens em competição numa história leve e bem-humorada
-284241 | Outra menina de colégio japonês às voltas com uma competição
+284241 | Uma menina de colégio japonês às voltas com uma competição
 
 =91470
-90504 | Outro craque dos games tentando retomar o sonho do campeonato
+90504 | Um craque dos games tentando retomar o sonho do campeonato
 95486 | A rotina de uma equipe de e-sports, com um toque de romance
 66776 | Um especialista em jogos num romance de campus
 
 =238311
-157926 | Outros comediantes num desafio em que quem falha é eliminado
+157926 | Comediantes num desafio em que quem falha é eliminado
 89084 | Variedade japonesa de desafios, trocando o riso pela adrenalina
 78798 | Um time improvisa soluções em um mistério diferente a cada episódio
 
 =89084
-238311 | Outro programa japonês de desafios inesperados, agora com comediantes
+238311 | Um programa japonês de desafios inesperados, agora com comediantes
 157926 | Competição de formato diferente, com eliminação e humor
 252193 | Duelos de vida ou morte, num jogo de sobrevivência da era Meiji
 
 =89284
-273128 | Outro treino de formação em que um técnico guia jovens ao crescimento
+273128 | Um treino de formação em que um técnico guia jovens ao crescimento
 206489 | Competição escolar e a chance de refazer o que ficou para trás
 69155 | Para variar o esporte, um romance com um piloto de corrida
 295994 | Humor no mundo esportivo estudantil, com um romance entre inimigos
@@ -222,12 +222,12 @@
 
 =295994
 125450 | Romance entre rivais do esporte na escola, agora no basquete
-100803 | Outra implicância entre colegas que envolve esporte e romance
+100803 | Uma implicância entre colegas que envolve esporte e romance
 119369 | Opostos que vivem se provocando, num romance escolar leve
 216679 | De inimigos a algo mais, com uma atleta afastada por lesão
 
 =216679
-272030 | Outro romance cômico de atrito, com uma jovem que vive de bicos
+272030 | Um romance cômico de atrito, com uma jovem que vive de bicos
 260555 | O esporte e uma fase de mudança aproximam duas pessoas
 234859 | Um mal-entendido no trabalho vira romance leve
 295994 | Atrito e humor entre uma novata e um astro da natação
@@ -254,7 +254,7 @@
 261128 | Crescer numa cidade pequena entre amigos, com romance fofo
 46553 | Lembranças dos anos 90 no colégio, com amigas e primeiro amor
 68349 | Juventude e esporte com um reencontro escolar divertido
-206688 | Outra volta ao passado, com sonhos, amizade e primeiro amor
+206688 | Uma volta ao passado, com sonhos, amizade e primeiro amor
 
 =107692
 135281 | Romance entre rapazes movido pelo esporte, agora no basquete

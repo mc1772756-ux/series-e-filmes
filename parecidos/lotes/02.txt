@@ -1,5 +1,5 @@
 =93405
-156484 | Outro grupo atrás de dinheiro num programa fechado e cada vez mais perigoso
+156484 | Um grupo atrás de dinheiro num programa fechado e cada vez mais perigoso
 110316 | Também há jogos mortais em série, agora numa Tóquio paralela
 252193 | A disputa mortal para salvar a família ganha espadas na era Meiji
 
@@ -15,7 +15,7 @@
 
 =283220
 93405 | Um jogo letal em que o prêmio atrai quem não tem mais nada
-110316 | Outro Japão fora do normal onde só resta jogar para continuar vivo
+110316 | Um Japão fora do normal onde só resta jogar para continuar vivo
 332683 | Brincadeiras conhecidas por todos viram uma batalha de raciocínio
 156484 | Também transforma um programa tentador numa armadilha perigosa
 
@@ -25,7 +25,7 @@
 64840 | O tempo se dobra de novo, agora para resolver um caso antigo
 
 =96777
-135894 | Outro mistério de ficção científica sobre o que protege a humanidade
+135894 | Um mistério de ficção científica sobre o que protege a humanidade
 113622 | Segredos perigosos e muita tensão, com uma visitante do futuro
 222972 | Um grupo isolado num lugar deserto tenta sobreviver e entender tudo
 
@@ -35,7 +35,7 @@
 110316 | Jogos perigosos sem saída fácil, numa Tóquio paralela
 
 =96648
-135340 | Outro prédio isolado onde os moradores temem o vírus e uns aos outros
+135340 | Um prédio isolado onde os moradores temem o vírus e uns aos outros
 99966 | A epidemia de monstros agora cerca alunos dentro da escola
 208825 | Criaturas que tomam corpos humanos e um combate violento para detê-las
 
@@ -50,24 +50,24 @@
 233742 | O surto ganha romance e humor com um casal que tenta se reencontrar
 
 =332507
-233742 | Outro amor posto à prova por zumbis, num tom mais cômico
+233742 | Um amor posto à prova por zumbis, num tom mais cômico
 99966 | A epidemia vista por estudantes presos que lutam para não se infectar
 206696 | Um surto zumbi enfrentado por um grupo de amigas, com temática LGBT
 
 =158258
 99966 | Alunos sem saída precisam lutar juntos, agora contra uma epidemia
-208825 | Outra ameaça vinda de fora, com parasitas que tomam corpos humanos
+208825 | Uma ameaça vinda de fora, com parasitas que tomam corpos humanos
 96648 | Também junta gente comum contra monstros num mundo que desaba
 
 =206696
-217837 | Outra turma jovem busca abrigo na escola quando o vírus transforma todos
+217837 | Uma turma jovem busca abrigo na escola quando o vírus transforma todos
 99966 | Amizade e sobrevivência quando a infecção toma conta de um colégio
 233742 | O apocalipse zumbi ganha um casal, com mais humor e adrenalina
 
 =135238
 70593 | Também mistura época e monstros, agora com um príncipe contra a epidemia
 136368 | Luta pela pátria numa terra sem lei, com mais ação e tom épico
-208825 | Outro combate tenso contra criaturas, desta vez parasitas nos dias atuais
+208825 | Um combate tenso contra criaturas, desta vez parasitas nos dias atuais
 
 =208825
 96648 | Gente tomada por algo monstruoso e a luta para continuar humano
@@ -75,35 +75,35 @@
 99966 | Infecção veloz e muita correria com alunos encurralados
 
 =133274
-136699 | Outra jovem curiosa sobre o que há no céu, às voltas com um segredo
+136699 | Uma jovem curiosa sobre o que há no céu, às voltas com um segredo
 154822 | O fascínio pelo espaço vira romance a bordo de uma estação
 60957 | Também aproxima da Terra o desconhecido, num romance cômico e famoso
 
 =154822
 60957 | Romance bem-humorado entre mundos diferentes, com um extraterrestre
-92779 | Outro amor cômico com pé no espaço, entre uma alienígena e um CEO
+92779 | Um amor cômico com pé no espaço, entre uma alienígena e um CEO
 133274 | Traz o encanto pelo universo através de uma jovem astrônoma
 
 =276903
 92779 | Também mostra com leveza a convivência com uma visitante de outro planeta
 88276 | Comédia japonesa com alienígenas e heróis nada preparados
-136699 | Outra mulher comum dá de cara com o inexplicável, com humor
+136699 | Uma mulher comum dá de cara com o inexplicável, com humor
 
 =92779
-60957 | Outro romance cômico em que um dos dois veio de outro planeta
+60957 | Um romance cômico em que um dos dois veio de outro planeta
 154822 | Também leva o romance leve para perto das estrelas
 276903 | Um alienígena na vida de uma mãe solo rende comédia sem pretensão
 
 =88276
-276903 | Outra comédia japonesa em que um alienígena entra numa grande confusão
+276903 | Uma comédia japonesa em que um alienígena entra numa grande confusão
 136699 | Humor e equipe improvisada em torno de óvnis e um segredo
 
 =243975
 136699 | Também há um sumiço investigado por um grupo curioso, com humor
-88570 | Outro mistério japonês em que o clima estranho logo vira investigação
+88570 | Um mistério japonês em que o clima estranho logo vira investigação
 
 =136699
-133274 | Outra jovem movida pela curiosidade sobre os mistérios do universo
+133274 | Uma jovem movida pela curiosidade sobre os mistérios do universo
 205757 | Um grupo improvável também procura alguém desaparecido, agora em Joseon
 135894 | O lado mais tenso da ficção científica, com perseguição e um grande segredo
 
@@ -113,36 +113,36 @@
 96648 | Sobrevivência diante de gente que vira monstro, nos dias atuais
 
 =233742
-135340 | Outra epidemia em plena cidade, com moradores presos num edifício
+135340 | Uma epidemia em plena cidade, com moradores presos num edifício
 332507 | Amor em meio a zumbis, desta vez um laço proibido entre dois rapazes
 99966 | A luta contra os zumbis agora é dos alunos presos numa escola
 
 =217837
 99966 | Estudantes presos num colégio também lutam para não virar zumbis
-206696 | Outro refúgio de adolescentes diante de um vírus, com foco na amizade
+206696 | Um refúgio de adolescentes diante de um vírus, com foco na amizade
 135340 | Um vírus, um isolamento forçado e os conflitos de quem ficou preso
 
 =289517
-243569 | Outro jogo macabro num prédio fantasmagórico que engole estudantes
+243569 | Um jogo macabro num prédio fantasmagórico que engole estudantes
 285838 | Uma promessa tentadora que vira contagem para a morte
 156484 | A busca por dinheiro também leva a um lugar perigoso e misterioso
 
 =229915
 243569 | Também prende estudantes num jogo sobrenatural de vida ou morte
-285838 | Outra maldição em forma de jogo que jovens precisam quebrar
+285838 | Uma maldição em forma de jogo que jovens precisam quebrar
 105555 | Segredos sombrios da escola vêm à tona com um toque paranormal
 
 =203502
 105555 | Assombração escolar que revela os segredos de uma aluna e do colégio
-107851 | Outra antologia de terror, feita de lendas urbanas ao cair da noite
+107851 | Uma antologia de terror, feita de lendas urbanas ao cair da noite
 258306 | Mais histórias tailandesas de arrepiar, inspiradas em relatos de ouvintes
 
 =285838
 243569 | Um jogo no celular também arrasta estudantes para um perigo mortal
-229915 | Outra turma presa numa maldição tenta sobreviver e achar a origem
+229915 | Uma turma presa numa maldição tenta sobreviver e achar a origem
 
 =107851
-258306 | Outra antologia de terror, agora com relatos tailandeses de ouvintes
+258306 | Uma antologia de terror, agora com relatos tailandeses de ouvintes
 203502 | Histórias curtas de assombração, desta vez em corredores de escola
 81822 | O medo de espíritos ganha trama contínua, com investigação sombria
 
@@ -156,46 +156,46 @@
 107851 | O terror sobrenatural em contos curtos tirados de lendas urbanas
 
 =105555
-229915 | Outro colégio marcado por maldição, onde descobrir a verdade é urgente
+229915 | Um colégio marcado por maldição, onde descobrir a verdade é urgente
 203502 | Mais terror escolar, em várias histórias de fantasmas tailandesas
 103445 | Um passado terrível atrás da assombração, agora numa casa japonesa
 
 =103445
-105555 | Outra história de fantasmas ligada a segredos perturbadores
+105555 | Uma história de fantasmas ligada a segredos perturbadores
 273081 | Uma velha mansão também guarda o passado sombrio de uma família
 106761 | Espíritos e desaparecidos levam a uma busca pela verdade
 
 =243569
 229915 | Alunos também presos num jogo amaldiçoado de sobrevivência
-285838 | Outro aplicativo misterioso que põe jovens numa contagem para a morte
+285838 | Um aplicativo misterioso que põe jovens numa contagem para a morte
 289517 | Um jovem entra num pesadelo sobrenatural atrás de dinheiro
 
 =258306
 107851 | Mais uma antologia curta de terror, com lendas urbanas coreanas
-203502 | Outra coleção tailandesa de assombrações, ambientada em escolas
+203502 | Uma coleção tailandesa de assombrações, ambientada em escolas
 197294 | Antologia que também parte de casos reais, só que criminais
 
 =279323
-259486 | Outro palácio de Joseon tomado por espíritos, com toque de romance
+259486 | Um palácio de Joseon tomado por espíritos, com toque de romance
 81822 | Também enfrenta um espírito perigoso em clima de investigação sombria
 
 =222972
-95041 | Outro grupo isolado num lugar hostil, cercado por forças misteriosas
+95041 | Um grupo isolado num lugar hostil, cercado por forças misteriosas
 110316 | Desconhecidos num mundo vazio que precisam descobrir como sobreviver
 96777 | Segredos num ambiente isolado, desta vez numa estação lunar
 
 =95041
 222972 | Também deixa um grupo isolado num local estranho depois de um desastre
-99966 | Outra turma de estudantes tenta manter a esperança sem ter como sair
+99966 | Uma turma de estudantes tenta manter a esperança sem ter como sair
 83639 | Os podres de uma escola de elite, num suspense tailandês sombrio
 
 =135894
 64840 | Investigação em que passado e presente se cruzam para resolver um caso
-113622 | Outro suspense de ficção científica com uma mulher ligada ao futuro
+113622 | Um suspense de ficção científica com uma mulher ligada ao futuro
 260794 | Um inspetor atravessa o tempo atrás de um assassino
 
 =273081
-333092 | Outra mudança para a casa ancestral que transforma a família num pesadelo
+333092 | Uma mudança para a casa ancestral que transforma a família num pesadelo
 250850 | Segredos e disputas familiares num drama tailandês com mistério
 105555 | Verdades escondidas do passado surgem com acontecimentos paranormais
 
@@ -205,10 +205,10 @@
 
 =245292
 243569 | Também leva do cotidiano a um jogo assombrado em que é preciso sobreviver
-110316 | Outra porta para um mundo estranho onde jogos decidem quem sobrevive
+110316 | Uma porta para um mundo estranho onde jogos decidem quem sobrevive
 
 =6263
-6504 | Outro clássico japonês de ação, com um herói que defende um tesouro
+6504 | Um clássico japonês de ação, com um herói que defende um tesouro
 139653 | Herói poderoso contra monstros, com energia vinda do espaço
 
 =139653

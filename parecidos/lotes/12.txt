@@ -3,7 +3,7 @@
 217325 | Sair do interior rumo a Tóquio e descobrir o que se quer da vida
 37460 | O sonho de deixar a terra natal e o preço de crescer em Tóquio
 =123488
-206706 | Outra jovem tímida que acha um sonho no céu, com a família por perto
+206706 | Uma jovem tímida que acha um sonho no céu, com a família por perto
 219346 | Uma adolescente amadurece escrevendo, entre luto e bagunça em casa
 72294 | Uma moça que assume responsabilidades e cresce em outra época
 =72294
@@ -13,7 +13,7 @@
 =83164
 72294 | Também segue uma mulher que sustenta a família em tempos difíceis
 68791 | Vida de esposa e mãe entre Tóquio e Osaka, em torno da comida
-233371 | Outra trajetória feminina de Osaka, agora rumo aos palcos
+233371 | Uma trajetória feminina de Osaka, agora rumo aos palcos
 =233371
 72294 | Força de uma jovem que enfrenta a vida no Japão de outros tempos
 222365 | Uma paixão perseguida por décadas, apesar das dificuldades
@@ -23,7 +23,7 @@
 278338 | Disputa política que se mistura com as relações dentro de casa
 125215 | Intrigas de poder e família, agora na época dos clãs guerreiros
 =90955
-81006 | Outra história real dos anos 80, de um ingênuo que vira comediante
+81006 | Uma história real dos anos 80, de um ingênuo que vira comediante
 250783 | Os anos 80 e uma virada ousada que choca o país, agora no ringue
 300529 | A vida polêmica de uma celebridade real entre fama e escândalos
 =222365
@@ -71,7 +71,7 @@
 322852 | Defesa de acusados num drama que questiona verdades fáceis
 210039 | Zona moral cinzenta, com um golpista que age contra golpistas
 =249928
-322852 | Outro advogado que enfrenta aparências para livrar um acusado
+322852 | Um advogado que enfrenta aparências para livrar um acusado
 303405 | Defender quem ninguém quer defender, com dilemas éticos
 66584 | A batalha por aquele raro caso que escapa da condenação certa
 =122579
@@ -107,7 +107,7 @@
 243761 | Uma novata que aprende o ofício sob a asa de uma veterana
 95110 | O grande escritório visto pela rivalidade entre dois advogados
 =243761
-204241 | Outro mergulho em divórcios, por um advogado que já foi pianista
+204241 | Um mergulho em divórcios, por um advogado que já foi pianista
 213655 | Advogados de divórcio às voltas com a própria separação
 273418 | O cotidiano de colegas de escritório que amadurecem juntos
 =273418
@@ -147,7 +147,7 @@
 236437 | Alguém que usa as leis para barrar os poderosos, hoje em dia
 220836 | Joseon com vida dupla, ação e humor na luta contra injustiças
 =281010
-233221 | Outro advogado que passa a ver fantasmas e pega os casos deles
+233221 | Um advogado que passa a ver fantasmas e pega os casos deles
 298610 | Uma dupla que desvenda crimes com ajuda dos mortos, com romance
 152471 | Parceria forçada entre opostos por causa de espíritos, no hospital
 =136644
@@ -163,7 +163,7 @@
 137967 | Uma busca pela verdade contra mentiras montadas por poderosos
 66584 | Investigação minuciosa para livrar quem pode ser inocente
 =235577
-119772 | Outro magistrado sombrio que faz da sentença um espetáculo
+119772 | Um magistrado sombrio que faz da sentença um espetáculo
 106651 | Criaturas, condenação ao inferno e o debate sobre justiça divina
 281010 | Fantasia nos tribunais, com humor e casos do outro mundo
 =112833
@@ -176,5 +176,5 @@
 102846 | Uma manipulação sombria onde nada é o que parece
 =234630
 31422 | Um casal que vive se estranhando em meio a uma investigação
-298610 | Outra parceria inesperada que une crimes, humor e romance
+298610 | Uma parceria inesperada que une crimes, humor e romance
 194771 | Rancor antigo e romance entre uma assistente jurídica e o chefe

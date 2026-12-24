@@ -71,7 +71,7 @@
 =261792
 45923 | Dupla excêntrica contra criminosos com habilidades sobrenaturais
 121659 | Um delinquente vira detetive de casos envolvendo yokais
-315438 | Outro especialista fora da curva numa equipe de investigação
+315438 | Um especialista fora da curva numa equipe de investigação
 223890 | O sobrenatural com mortos que pedem atenção, agora com romance
 
 =248345
@@ -107,7 +107,7 @@
 275998 | Uma perda em família leva a uma busca por uma conspiração
 
 =241795
-284735 | Outra viagem pelo tempo com laços de família, agora com romance
+284735 | Uma viagem pelo tempo com laços de família, agora com romance
 210758 | Viagem no tempo ligada à escola, agora com primeiro amor
 63409 | Professora nada convencional diante de uma turma difícil
 62572 | Professores de gênios diferentes dividindo a sala, com romance
@@ -254,7 +254,7 @@
 236437 | A lei usada com astúcia para barrar presos que não se arrependem
 
 =210268
-278421 | Outra identidade e um emprego dentro da casa do alvo
+278421 | Uma identidade e um emprego dentro da casa do alvo
 110356 | Uma filha se infiltra para vingar o pai, com muita ação
 252135 | Mães que vão ao extremo para vingar o mal feito às filhas
 250850 | Disputa familiar com uma antiga empregada no centro do império

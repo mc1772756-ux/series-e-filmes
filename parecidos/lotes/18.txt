@@ -1,6 +1,6 @@
 =307853
 82762 | Universitários que se apoiam nos desafios, agora dividindo a mesma casa
-316795 | Outro afeto que cresce devagar na faculdade, aqui entre dois rapazes do direito
+316795 | Um afeto que cresce devagar na faculdade, aqui entre dois rapazes do direito
 232441 | Companheiros de carteira que viram apoio um do outro até a universidade
 
 =82762
@@ -10,12 +10,12 @@
 
 =87527
 74074 | Dividir apartamento também bagunça os sentimentos, num casamento de conveniência
-106697 | Outra casa de jovens onde querer namorar e não se prender se misturam
+106697 | Uma casa de jovens onde querer namorar e não se prender se misturam
 82762 | Cinco universitários compartilham casa, experiências de vida e amores
 
 =74074
 64010 | Aposta no afeto do dia a dia e no amadurecer, em um bairro de 1988
-214422 | Outra relação de fachada, agora com uma futura mãe solo e um solteirão convicto
+214422 | Uma relação de fachada, agora com uma futura mãe solo e um solteirão convicto
 39261 | Uma mentira sobre casamento sai do controle e vira romance cômico
 
 =206688
@@ -45,7 +45,7 @@
 
 =65693
 34408 | Casa compartilhada com o colega mais brilhante, que nem liga para ela
-64793 | Outra convivência sob o mesmo teto com o garoto mais admirado da escola
+64793 | Uma convivência sob o mesmo teto com o garoto mais admirado da escola
 88548 | Morar junto também vira rotina e romance, agora com um gênio da física
 
 =88548
@@ -71,7 +71,7 @@
 =244015
 73268 | Primeiro amor e triângulo entre amigos de infância, em tom cômico
 261600 | Turma de amigos cujos sentimentos se transformam da escola à vida adulta
-126035 | Outro romance universitário incerto, com um rapaz que flerta sem se prender
+126035 | Um romance universitário incerto, com um rapaz que flerta sem se prender
 
 =95212
 63767 | A aparência mudada pesa no reencontro com o primeiro amor, com humor
@@ -100,7 +100,7 @@
 
 =46553
 206619 | Primeiro amor e triângulo entre amigos de colégio, com esporte
-95212 | Outra história de escola que mistura riso, memória e primeiro amor
+95212 | Uma história de escola que mistura riso, memória e primeiro amor
 101857 | A música move a protagonista, num triângulo entre estudantes universitários
 
 =48235

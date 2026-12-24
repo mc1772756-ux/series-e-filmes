@@ -84,7 +84,10 @@
       "juventude, descobertas, passagem para a vida adulta"
     ],
     "luto": ["Perda e luto", "lidar com a morte de alguém, já dito na sinopse"],
-    "doenca": ["Doença", "doença ou deficiência no centro, já dito na sinopse"],
+    "doenca": [
+      "Doença ou deficiência",
+      "doença ou deficiência no centro, já dito na sinopse"
+    ],
     "mente": ["Saúde mental", "trauma, depressão, transtorno, vício"],
     "bullying": ["Bullying", "perseguição ou violência escolar ou no trabalho"],
     "traicao": [
