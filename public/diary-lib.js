@@ -70,6 +70,8 @@ export function toAnnounce(diary, data, seen, today) {
   return Object.entries(diary).flatMap(([id, entry]) => {
     if (!hasNewEpisode(entry, data[id], today)) return [];
     const { season, episode, date } = lastAired(data[id], today);
+    // Data que ainda não chegou no fuso do aparelho avisa no dia certo.
+    if (date > today) return [];
     const told = seen?.[id];
     // Data que volta atrás no TMDB não repete aviso de episódio anterior.
     if (

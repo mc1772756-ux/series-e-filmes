@@ -170,4 +170,5 @@ test('avisa cada episódio novo uma vez só', () => {
   // Data corrigida para trás não repete; episódio seguinte avisa.
   assert.deepEqual(toAnnounce(diary, data, { a: '1x4' }, '2026-03-10'), []);
   assert.equal(toAnnounce(diary, data, { a: '1x2' }, '2026-03-10').length, 1);
+  assert.deepEqual(toAnnounce(diary, data, {}, '2026-03-08'), []);
 });

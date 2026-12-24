@@ -15,12 +15,21 @@ export function announce() {
   const seen = load('avisados', {});
   const fresh = toAnnounce(diary.get(), diary.dates(), seen, localDay());
   if (!fresh.length) return;
-  for (const item of fresh) {
-    open.set(item.id, item);
-    seen[item.id] = epKey(item.season, item.episode);
-  }
-  save('avisados', seen);
+  for (const item of fresh) open.set(item.id, item);
   paintNotices();
+}
+
+// Só conta como avisado o que chegou a aparecer na tela.
+function remember() {
+  const seen = load('avisados', {});
+  let changed = false;
+  for (const [id, item] of open) {
+    const key = epKey(item.season, item.episode);
+    if (seen[id] === key) continue;
+    seen[id] = key;
+    changed = true;
+  }
+  if (changed) save('avisados', seen);
 }
 
 export function paintNotices() {
@@ -36,6 +45,7 @@ export function paintNotices() {
     box.replaceChildren();
     return;
   }
+  remember();
   const byId = new Map(allShows().map((s) => [s.id, s]));
   const items = [...open.values()]
     .map((item) => ({
@@ -53,10 +63,21 @@ export function paintNotices() {
     open.clear();
     paintNotices();
   };
+  const more = el('button', {
+    type: 'button',
+    className: 'news-more',
+    textContent: `E mais ${rest} no Diário`,
+  });
+  more.onclick = () => $('nav button[data-tab=diary]').click();
   const parts = [
-    el('h2', {
-      textContent: items.length === 1 ? 'Episódio novo' : 'Episódios novos',
-    }),
+    el(
+      'div',
+      { className: 'news-head' },
+      el('h2', {
+        textContent: items.length === 1 ? 'Episódio novo' : 'Episódios novos',
+      }),
+      close,
+    ),
     el(
       'ul',
       {},
@@ -71,12 +92,7 @@ export function paintNotices() {
         return el('li', {}, button);
       }),
     ),
-    rest > 0 &&
-      el('p', {
-        className: 'small',
-        textContent: `E mais ${rest} no Diário.`,
-      }),
-    close,
+    rest > 0 && more,
   ];
   box.replaceChildren(...parts.filter(Boolean));
 }

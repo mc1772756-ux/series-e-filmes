@@ -39,8 +39,22 @@
   padding: 12px 14px;
   margin-bottom: 10px;
 }
+.news-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
 #news h2 {
-  margin: 0 0 6px;
+  margin: 0;
+}
+#news button {
+  min-height: 44px;
+}
+.news-head button {
+  flex: none;
+  margin: 0;
 }
 #news ul {
   list-style: none;
@@ -53,11 +67,23 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  margin: 0 0 6px;
+  margin: 0;
   text-align: left;
 }
 #news li span {
   flex: none;
+  margin-left: auto;
+}
+#news li button::after {
+  content: '›' / '';
+  color: var(--soft);
+}
+#news .news-more {
+  background: none;
+  border: none;
+  color: var(--accent);
+  margin: 8px 0 0;
+  padding-left: 0;
 }
 
 /* Retrospectiva do ano */
