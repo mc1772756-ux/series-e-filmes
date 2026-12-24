@@ -1,16 +1,16 @@
 // Catálogo em memória: junção das listas, filtros e sugestões.
 import { readDataJson } from '../dados.js';
 import { mergeCatalog, byMode, byStreaming, sortShows } from '../lib.js';
-import { recommend, addCredits } from '../recommend.js';
+import { recommend } from '../recommend.js';
 import { trocarIndex } from './busca-descricao.js';
+import { castReady, castSlow } from './elenco.js';
 import { custom, prefs, tab, wishlist, watched, dismissed } from './estado.js';
 import { trocarFilled } from './filtros.js';
 import { diary } from './partes.js';
 
 // version muda quando qualquer uma das listas muda; updatedAt é a data mostrada na tela.
 export let catalog = { updatedAt: null, version: '', shows: [] };
-export let credits = null;
-export let creditsFor = null; // data do catálogo para o qual o elenco foi baixado
+export let creditsFor = null; // catálogo e salvos para os quais o elenco vale
 // O catálogo é grande: junta, filtra e ordena uma vez, não a cada letra digitada.
 let merged = null;
 let listed = { key: null, list: [] };
@@ -45,21 +45,33 @@ export function savedList(saved) {
   );
 }
 // Refaz a conta só quando algo que muda o resultado mudou, não a cada letra digitada na busca.
-let suggested = { key: null, hidden: [], list: [] };
+let suggested = { key: null, base: null, hidden: [], list: [] };
 export function suggestions() {
   const mine = [watched, wishlist, diary.get(), prefs.streamings];
-  const key = JSON.stringify([
+  // O que muda a lista toda; o resto é o que foi salvo.
+  const base = JSON.stringify([
     catalog.version,
     prefs.doramaOnly,
-    creditsFor,
+    prefs.streamings,
     custom,
-    ...mine,
   ]);
+  const key = JSON.stringify([base, creditsFor, ...mine]);
   const hidden = Object.keys(dismissed);
   // "Não me interessa" não muda a nota dos outros: tira da lista pronta, sem
   // reorganizar as primeiras.
   // Voltar a sugerir um título pede a conta de novo.
   const back = suggested.hidden.some((id) => !Object.hasOwn(dismissed, id));
+  // Salvou ou tirou um título: até o elenco dele chegar, fica a lista anterior.
+  // Assim a conta, que é a parte cara, é feita uma vez só.
+  const hold = base === suggested.base && !castReady() && !castSlow();
+  if (hold && key !== suggested.key && suggested.list.length) {
+    return suggested.list.filter(
+      ({ show }) =>
+        !watched[show.id] &&
+        !diary.get()[show.id] &&
+        !Object.hasOwn(dismissed, show.id),
+    );
+  }
   if (key !== suggested.key || back) {
     const list = recommend(
       allShows(),
@@ -68,12 +80,12 @@ export function suggestions() {
       mine[2],
       dismissed,
     );
-    suggested = { key, hidden, list };
+    suggested = { key, base, hidden, list };
   } else if (hidden.length !== suggested.hidden.length) {
     const list = suggested.list.filter(
       (r) => !Object.hasOwn(dismissed, r.show.id),
     );
-    suggested = { key, hidden, list };
+    suggested = { key, base, hidden, list };
   }
   return suggested.list;
 }
@@ -108,18 +120,12 @@ export function assemble() {
     used.length === LISTS.length && used.every((l) => l.shows.length)
       ? new Set(catalog.shows.map((s) => s.id))
       : null;
-  addCredits(catalog.shows, credits);
   return true;
 }
 
 // Outros módulos só trocam creditsFor por aqui.
 export function trocarCreditsFor(valor) {
   creditsFor = valor;
-}
-
-// Outros módulos só trocam credits por aqui.
-export function trocarCredits(valor) {
-  credits = valor;
 }
 
 // Outros módulos só trocam revision por aqui.

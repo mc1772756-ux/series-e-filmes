@@ -24,9 +24,11 @@ Todo o app fica em `public/`, sem etapa de montagem.
 | `busca-descricao.js` | busca pela descrição e IA |
 | `frase.js` | frase do dia |
 | `escolha.js` | "O que ver agora" e roleta (regras em `escolha-lib.js`) |
+| `guia.js` | guia dos doramas (regras em `lib/guia.js`) |
 | `partes.js` | cria diário, estante, cartões, mapa e cidade |
 | `navegacao.js` | abas, botões e instalação |
 | `ajustes.js` | tela de Ajustes |
+| `avisos.js` | aviso de episódio novo ao abrir o app |
 | `aparencia.js` | tema, cores e nome |
 | `backup.js` | exportar e importar |
 | `capas.js` | espaço e download das capas |
@@ -43,8 +45,8 @@ Todo o app fica em `public/`, sem etapa de montagem.
 ## Telas próprias
 
 `diary.js`, `estante.js`, `cartoes.js`, `cinema.js`, `mapa.js`, `marathon.js`,
-`retro-view.js`, `webtoon.js`, `cidade.js` (desenho em `cidade-desenho.js`,
-`cidade-bairros.js`, `cidade-svg.js`), `temas.js` (desenhos em
+`retro-view.js`, `webtoon.js`, `cidade.js` (desenho em `cidade-desenho.js`;
+ilha, ruas e terrenos em `cidade-mapa.js`, sem tela), `temas.js` (desenhos em
 `temas-cenas.js`), `phrases.js`.
 
 ## Estilos

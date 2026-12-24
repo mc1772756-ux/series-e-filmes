@@ -42,6 +42,8 @@
   </header>
   <main>
     <div id="guide" class="guide"></div>
+    <p id="news-status" class="sr-only" role="status"></p>
+    <section id="news" aria-label="Episódios novos" hidden></section>
     <section id="list-view">
       <input id="query" type="search" placeholder="Pesquisar pelo nome" aria-label="Pesquisar pelo nome">
       <div class="filters">
@@ -70,6 +72,7 @@
       <section id="phrase" hidden></section>
       <button id="pick-open" type="button">O que ver agora</button>
       <button id="roulette-open" type="button" hidden>Roleta do “Quero ver”</button>
+      <button id="guide-open" type="button" hidden aria-label="Guia dos doramas">📚 Guia dos doramas</button>
       <button id="marathon" type="button">Planejar maratona</button>
       <div class="bar"><span id="count" role="status"></span><button id="add">+ Adicionar título</button></div>
       <button id="city-open" type="button" hidden aria-label="Minha cidade">🏙️ Minha cidade</button>
@@ -153,6 +156,11 @@
           <label class="check"><input type="radio" name="effects" value="leve"> Parado</label>
         </div>
         <label class="check"><input type="checkbox" id="motion"> Capa que se move ao inclinar o celular</label>
+      </div>
+      <h2>Avisos</h2>
+      <div class="group">
+        <label class="check"><input type="checkbox" id="notices"> Avisar sobre episódios novos ao abrir o app</label>
+        <p class="small">Vale para as séries do seu Diário. O app não avisa quando está fechado.</p>
       </div>
       <h2>Sons</h2>
       <div class="group">

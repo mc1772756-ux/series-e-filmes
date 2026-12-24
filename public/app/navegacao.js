@@ -22,7 +22,7 @@ import {
   limit,
 } from './estado.js';
 import { openCity, diary, cards, shelf } from './partes.js';
-import { addCast } from './sincronizar.js';
+import { addCast } from './elenco.js';
 import { changed, render } from './tela.js';
 
 let installPrompt = null;
