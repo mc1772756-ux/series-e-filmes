@@ -154,6 +154,10 @@ button {
 .day {
   margin: 10px 0;
 }
+/* Planejar maratona: título comprido quebra em vez de alargar a janela. */
+dialog:has(.week) {
+  overflow-wrap: anywhere;
+}
 ul.agenda {
   display: block;
   list-style: disc;
