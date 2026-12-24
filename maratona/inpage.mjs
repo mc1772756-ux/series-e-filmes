@@ -32,7 +32,7 @@ export const helpers = function (cfg) {
     await t.until(() => document.readyState === 'complete', 20000, 'página carregada');
     await t.until(() => /\d/.test(t.$('#count')?.textContent || '') || t.$('#settings-view')?.hidden === false, 20000, 'primeira tela');
     await t.until(() => t.$$('#list li').length > 0 || !t.$('#empty').hidden, 20000, 'lista');
-    if (t.$('#data-status')) await t.until(() => t.$('#data-status').textContent && !t.$('#data-status').textContent.startsWith('Guardando'), 30000, 'dados prontos');
+    if (t.$('#data-status')) await t.until(() => t.$('#data-status').textContent && !t.$('#data-status').textContent.startsWith('Guardando'), 180000, 'dados prontos');
     await t.sleep(60);
   };
   t.visible = (e) => e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';

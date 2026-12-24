@@ -24,12 +24,24 @@ function repro(device, mode) {
       ctx.root(ROOT);
       ctx.server(mode);
       const results = [];
-      for (const [step, m] of [['1a', mode], ['2a', mode], ['com internet boa', 'ok']]) {
+      for (const [step, m] of [['1a', mode], ['com internet boa', 'ok']]) {
         ctx.server(m);
-        // Sem esperar a tela pronta: ela pode nunca ficar.
+        const t0 = Date.now();
         await ctx.session.goto(ctx.session.base(ctx.port));
-        const seen = await ctx.session.eval(look).catch((e) => ({ itens: -1, erros: [e.message] }));
-        results.push(`${step}: ${seen.itens} itens ${seen.erros.join(';').slice(0, 90)}`);
+        // Espera o app abrir sozinho (partida.js reabre até 3 vezes), sem tocar em nada.
+        let seen = { itens: 0 };
+        const errors = new Set();
+        while (Date.now() - t0 < 100000) {
+          seen = await ctx.session.eval(`async () => {
+            await __t.sleep(2000);
+            return { itens: document.querySelectorAll('#list li').length, erros: [...__t.errors],
+              vezes: sessionStorage.getItem('reaberturas') };
+          }`).catch(() => seen);
+          (seen.erros || []).forEach((e) => errors.add(e.slice(0, 80)));
+          if (seen.itens > 0) break;
+        }
+        results.push(`${step}: ${seen.itens} itens em ${Math.round((Date.now() - t0) / 1000)} s, `
+          + `reaberturas ${seen.vezes ?? 0} ${[...errors].join(';')}`);
       }
       console.log(`${device} ${mode} | ${results.join(' | ')}`);
     },

@@ -27,3 +27,11 @@ Alarmes falsos:
 - "undefined" na tela: o teste tinha digitado essa palavra como gênero.
 - Atualização: 30 s não bastam para guardar os dados novos com internet lenta.
 - Atualização sem internet (semente 2021): falhou uma vez e não repetiu.
+
+## Conferência no commit bedacb6
+- `mistura.mjs`: iPhone (4 de 4) ainda tem o erro, mas o app reabre sozinho e abre em 69 a 72 s.
+- 30 atualizações a partir da main 52d8c78: todas abriram, nenhuma mudança nos dados.
+- Celular fraco com internet lenta (sementes 2013 e 2028): a versão nova fica instalada
+  e esperando, a antiga segue ativa 40 s depois. Igual no 4417d27.
+- Semente 2021: não repetiu (7 tentativas).
+- Semente 3115: não repetiu (9 tentativas e `ep.mjs`). Não confirmado.

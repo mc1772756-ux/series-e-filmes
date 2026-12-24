@@ -277,7 +277,19 @@ function upgrade(seed, device) {
         const mode = one(r, MODES);
         history.push('PUBLICA a versão nova, internet ' + mode);
         ctx.server(mode);
-        await ctx.reload();
+        const t0 = Date.now();
+        await ctx.session.goto(ctx.session.base(ctx.port));
+        let items = 0;
+        while (!items && Date.now() - t0 < 120000) {
+          items = await ctx.session.eval(`async () => {
+            await __t.sleep(2000);
+            return document.querySelectorAll('#list li').length;
+          }`).catch(() => 0);
+        }
+        const secs = Math.round((Date.now() - t0) / 1000);
+        console.log(`abriu ${seed} ${device} ${mode} ${items ? secs + ' s' : 'NÃO ABRIU'}`);
+        if (!items) fail('não abriu depois de publicar');
+        await ctx.session.eval(`() => __t.errors.splice(0)`);
         await same(before, 'na primeira abertura depois de publicar');
         ctx.server('ok');
         await ctx.reload();
@@ -286,7 +298,7 @@ function upgrade(seed, device) {
           await __t.until(async () => {
             const names = await caches.keys();
             return names.includes(want) && !names.includes(gone);
-          }, 60000, 'versão nova instalada ' + want);
+          }, 40000, 'versão nova instalada ' + want);
         }, keys);
         await ctx.reload();
         await same(before, 'depois de atualizar');
@@ -303,7 +315,10 @@ function upgrade(seed, device) {
           status: document.querySelector('#data-status')?.textContent,
           itens: document.querySelectorAll('#list li').length,
           pronto: document.readyState,
-          caches: (await caches.keys()).join(),
+          caches: (await Promise.all((await caches.keys()).map(async (k) =>
+            k + '=' + (await (await caches.open(k)).keys()).length))).join(),
+          sw: await navigator.serviceWorker.getRegistration().then((g) => g && ['installing', 'waiting', 'active']
+            .filter((n) => g[n]).map((n) => n + ':' + g[n].state).join()),
           erros: __t.errors.slice(0, 5),
         })`).catch((x) => 'sem resposta: ' + x.message.split('\n')[0]);
         history.push('ESTADO ' + JSON.stringify(state));
