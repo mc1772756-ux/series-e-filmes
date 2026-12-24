@@ -202,7 +202,11 @@ test('o que a tela já baixou não é baixado de novo', async (t) => {
 
   // Um igual ao do servidor e um velho.
   await readDataJson('sinopses/0.json');
-  store.set('data/sinopses/2.json', new Response('{"tmdb-20000":"velha"}'));
+  const current = await readFile(new URL('sinopses/2.json', dir), 'utf8');
+  store.set(
+    'data/sinopses/2.json',
+    new Response(current.replace('outra', 'velha')),
+  );
   asked.length = 0;
   assert.equal((await syncData()).failed, 0);
   assert.ok(!asked.includes('data/sinopses/0.json'));
