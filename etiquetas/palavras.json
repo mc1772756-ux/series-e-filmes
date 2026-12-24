@@ -1,0 +1,117 @@
+{
+  "_": "Palavra-chave do TMDB que basta para marcar. Só entram as que não contam a trama.",
+  "temas": {
+    "romance": [
+      "romance",
+      "romcom",
+      "romantic drama",
+      "love story",
+      "historical romance",
+      "office romance",
+      "teenage romance",
+      "gay romance",
+      "high school romance",
+      "workplace romance",
+      "slow burn romance"
+    ],
+    "inimigos": ["enemies to lovers", "rivals to lovers"],
+    "amigos-amor": ["friends to lovers"],
+    "contrato": [
+      "contract marriage",
+      "fake relationship",
+      "fake marriage",
+      "marriage of convenience",
+      "contract relationship",
+      "pretend relationship"
+    ],
+    "triangulo": ["love triangle"],
+    "primeiro-amor": ["first love"],
+    "proibido": ["forbidden love"],
+    "amor-trabalho": ["office romance", "workplace romance"],
+    "idade": [
+      "older man younger woman relationship",
+      "older woman younger man relationship",
+      "age-gap relationship"
+    ],
+    "mesmo-teto": ["cohabitation"],
+    "lgbt": [
+      "boys' love (bl)",
+      "girls' love (gl)",
+      "gay romance",
+      "gay relationship",
+      "lesbian relationship",
+      "lesbian romance"
+    ],
+    "escola": ["high school", "school life", "boarding school", "college life"],
+    "hospital": ["medical drama"],
+    "tribunal": ["courtroom drama", "legal drama", "courtroom"],
+    "golpe": ["heist", "bank robbery", "con artist"],
+    "espioes": ["espionage", "spy", "secret agent"],
+    "sobreviver": ["survival", "death game", "survival horror"],
+    "tempo": ["time travel", "time loop"],
+    "magia": ["magic", "witch", "fairy tale", "xianxia"],
+    "fantasmas": [
+      "haunted house",
+      "demonic possession",
+      "exorcism",
+      "ghost hunting"
+    ],
+    "vampiros": ["vampire", "werewolf"],
+    "monstros": ["zombie", "giant monster", "kaiju"],
+    "poderes": ["superhero", "super power", "superhero team"],
+    "espaco": [
+      "alien invasion",
+      "space opera",
+      "outer space",
+      "space travel",
+      "spacecraft"
+    ],
+    "robos": [
+      "artificial intelligence (a.i.)",
+      "robot",
+      "mecha",
+      "virtual reality"
+    ],
+    "fim-mundo": ["post-apocalyptic future", "dystopia", "apocalypse"],
+    "guerra": ["world war ii", "world war i", "vietnam war"],
+    "realeza": ["royalty", "palace intrigue", "royal family", "imperial court"],
+    "epoca": [
+      "period drama",
+      "costume drama",
+      "joseon dynasty (1392–1910)",
+      "19th century",
+      "18th century",
+      "17th century",
+      "16th century",
+      "1920s",
+      "1930s",
+      "1940s",
+      "1950s",
+      "1960s"
+    ],
+    "lutas": ["martial arts", "wuxia", "kung fu", "samurai"],
+    "esporte": [
+      "sports",
+      "sports documentary",
+      "football (soccer)",
+      "baseball",
+      "basketball",
+      "boxing",
+      "american football"
+    ],
+    "musica": ["musical", "concert", "music documentary", "k-pop"],
+    "comida": ["cooking", "chef", "culinary arts"],
+    "natal": ["christmas", "santa claus", "halloween", "christmas romance"],
+    "competicao": ["reality competition", "cooking competition", "game show"],
+    "real": ["based on true story", "true crime", "biography"],
+    "crime": ["mafia", "organized crime", "drug cartel", "yakuza", "gangster"],
+    "animais": ["nature documentary", "wildlife"],
+    "amadurecer": ["coming of age"],
+    "rir": ["stand-up comedy", "sitcom"]
+  },
+  "generos": {
+    "romance": ["Romance"],
+    "criancas": ["Kids"],
+    "medo": ["Terror"]
+  }
+}

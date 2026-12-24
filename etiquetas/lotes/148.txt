@@ -1,0 +1,90 @@
+258976: romance traicao
+260566: competicao esporte
+260877: investigacao misterio serial luto
+261223: real musica amizade
+261235: -
+261681: real esporte
+261683: real esporte inspirador
+262275: real musica fama
+262418: real sombrio
+262640: real fama familia
+262821: fama leve
+270688: empresa
+270976: real esporte
+271108: familia
+271200: competicao musica
+271201: rir familia
+271899: empresa competicao
+271983: real
+272236: real fama
+272302: rir leve
+272463: real misterio investigacao
+272603: real musica
+273153: real pensar
+273266: criancas natal leve
+273319: competicao leve
+273350: tenso
+273794: rir familia
+274242: politica guerra sombrio
+274905: real tenso sombrio
+274912: romance
+274963: real musica
+275160: real investigacao misterio
+275306: real esporte fama
+275689: real pensar realeza
+276383: fama pensar
+277544: romance leve
+277789: real crime investigacao politica
+277846: espaco misterio luto
+278364: real fama
+278373: real esporte competicao
+278505: real comida
+278701: real nova-chance fama
+279158: criancas natal
+279211: criancas magia
+279392: -
+279599: real musica
+279901: real fama familia
+280416: familia idade romance
+280586: real comida fama
+280892: real espaco viagem
+280962: real pensar fama
+281037: amadurecer amizade
+281094: rir competicao
+281503: real fe
+281592: adrenalina esporte
+281794: real comida
+281898: rir leve animais
+281982: real doenca nova-chance
+282238: criancas
+282537: real crime investigacao
+282859: comida musica
+282874: real escola pensar
+283213: real sombrio tribunal
+283252: real fe sombrio
+283696: real esporte competicao
+283967: romance leve
+284401: comida
+285141: rir fama
+285636: amizade crime
+285657: real animais
+286105: real espaco
+286574: romance amigos-amor escola
+287420: real sombrio investigacao luto
+287503: romance fama
+287540: robos adrenalina luto
+287926: familia leve
+287932: romance leve
+288106: real esporte competicao
+288119: real crime sombrio identidade
+288752: amizade traicao rir
+288908: competicao esporte
+288910: competicao musica
+289085: criancas rir
+289458: traicao nova-chance
+289483: criancas leve
+290148: real esporte competicao
+290297: real sombrio
+290394: rir competicao
+290395: rir competicao
+290682: real sombrio politica guerra

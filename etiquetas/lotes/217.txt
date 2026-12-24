@@ -1,0 +1,90 @@
+331466: fama
+331636: comida leve
+331678: leve
+331999: criancas
+332270: criancas animais
+333408: rir misterio
+333559: musica real
+333575: fama
+334063: pensar leve
+334216: romance comida leve
+334382: -
+334498: fama
+334703: romance pensar
+335173: criancas amizade
+337034: real misterio espaco
+337036: animais aconchego
+337038: musica
+337039: amizade escola
+337061: magia
+339049: criancas musica
+339644: musica aconchego
+340473: viagem familia leve
+340483: real inspirador
+340871: criancas magia
+340987: esporte inspirador
+341109: sobreviver fim-mundo
+341153: poderes escola
+341160: -
+341177: real misterio investigacao identidade
+341205: pensar familia
+341260: fama
+341790: politica epoca tenso
+342840: musica real
+343058: familia traicao misterio
+343263: esporte mente inspirador
+343585: lgbt pensar familia
+343596: fim-mundo fe
+344964: criancas espaco leve
+345291: criancas musica leve
+m331: monstros sobreviver adrenalina
+m8444: pensar rir
+m12477: familia guerra sombrio chorar
+m13676: criancas magia musica
+m14162: romance leve
+m14659: romance familia rir
+m16453: rir
+m20837: rir leve
+m28522: medo monstros sobreviver
+m31968: musica
+m36153: criancas amizade
+m38612: rir
+m41002: rir magia
+m45123: rir familia luto viagem
+m45179: rir magia familia
+m46650: romance outra-vida politica
+m46712: romance viagem leve
+m48732: viagem leve
+m49073: rir familia
+m49723: romance inimigos rir esporte
+m49942: pensar amizade
+m53490: criancas fofo
+m54167: rir animais
+m54378: musica epoca politica
+m54672: esporte real inspirador
+m54680: esporte real
+m54681: real esporte inspirador doenca
+m54684: esporte real
+m54732: esporte real
+m54745: real esporte doenca
+m60142: real pensar
+m62717: real musica
+m63245: rir romance escola
+m65568: familia amadurecer
+m66002: familia chorar
+m67257: musica real epoca
+m67954: doenca chorar
+m68166: rir golpe
+m69045: rir leve
+m69057: romance proibido rir
+m69938: rir romance traicao
+m70668: musica real
+m72564: rir familia
+m73976: lgbt chorar
+m74693: espioes adrenalina
+m75789: rir romance traicao
+m77479: animais amizade
+m79978: guerra epoca sobreviver
+m80284: misterio magia
+m80763: fe luto
+m81488: musica real chorar

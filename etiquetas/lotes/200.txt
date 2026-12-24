@@ -1,0 +1,90 @@
+m1160004: rir golpe
+m1160025: sobreviver tenso
+m1160124: romance tenso
+m1160562: familia rir
+m1160923: investigacao sombrio medo
+m1161879: sombrio tenso romance
+m1162002: natal romance magia
+m1162185: real fama
+m1163045: guerra romance adrenalina
+m1163125: musica real
+m1163186: real amizade amadurecer
+m1163203: natal familia romance
+m1164488: politica tenso
+m1164492: romance rir
+m1164598: fantasmas familia
+m1164994: criancas animais
+m1165111: real sombrio
+m1165466: medo sobreviver sombrio
+m1165492: familia criancas
+m1165500: real fama
+m1165832: sobreviver tenso misterio
+m1165841: criancas animais magia
+m1166012: natal romance esporte
+m1166073: crime rir
+m1166412: real epoca sombrio politica
+m1167520: real sombrio traicao
+m1167898: lgbt romance
+m1168104: romance tenso
+m1169007: rir leve
+m1169106: amadurecer pensar
+m1169207: real esporte inspirador
+m1169361: investigacao misterio tenso
+m1169455: luto chorar sombrio
+m1169900: musica rir real
+m1170618: musica real politica
+m1170657: criancas leve
+m1170678: guerra realeza
+m1170857: lgbt misterio romance
+m1171099: real fe tribunal
+m1171640: crime familia adrenalina
+m1171693: politica sombrio
+m1171816: real musica doenca
+m1171861: real musica
+m1172009: vinganca familia tenso
+m1172291: real esporte inspirador doenca
+m1172335: rir fama
+m1172499: real investigacao sombrio tribunal
+m1172533: medo rir fantasmas
+m1172648: triangulo romance rir
+m1173370: criancas robos
+m1173883: romance rir
+m1173894: romance rir
+m1174618: medo luto misterio
+m1174775: real fama familia
+m1174917: familia pensar
+m1175075: real escola competicao
+m1175156: golpe familia rir
+m1175161: rir medo sombrio
+m1175343: misterio sombrio
+m1175697: primeiro-amor natal romance
+m1175785: familia leve
+m1176202: familia pensar
+m1176529: rir traicao
+m1176836: traicao misterio real
+m1177076: real familia pensar
+m1177623: adrenalina tenso
+m1177672: real viagem
+m1178076: fama real
+m1178734: esporte familia adrenalina
+m1179051: rir investigacao viagem
+m1179283: sombrio tenso
+m1179316: criancas musica viagem
+m1179664: misterio rir vinganca
+m1180115: real mente luto
+m1180199: romance investigacao misterio
+m1180248: real esporte misterio
+m1180262: romance rico-pobre rir
+m1180282: medo fantasmas
+m1180406: natal familia aconchego
+m1180562: real fe fama
+m1180651: natal romance espaco
+m1180660: natal romance misterio viagem
+m1180702: investigacao rir adrenalina
+m1180795: natal familia magia criancas
+m1181136: real politica sombrio
+m1181237: romance rir
+m1181538: golpe familia
+m1181545: rir familia
+m1181548: adrenalina crime politica
+m1181578: tenso crime misterio
