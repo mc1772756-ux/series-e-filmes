@@ -133,7 +133,7 @@ export const SIMILAR = [
 ];
 
 export const COUNTRY_WORDS = {
-  KR: 'coreia coreano sul korean',
+  KR: 'coreia coreano korean',
   JP: 'japao japones japanese',
   CN: 'china chines chinese',
   TW: 'taiwan taiwanes',
@@ -149,7 +149,11 @@ const from =
 // [palavras na frase, o que o título deveria ser].
 const HINTS = [
   [/ filmes? /, (s) => s.type === 'movie'],
-  [/ (series?|doramas?|drama|novela|k ?drama) /, (s) => s.type !== 'movie'],
+  // "Filme de drama" pede filme: "drama" ali é o gênero.
+  [
+    /^(?!.* filmes? ).* (series?|doramas?|drama|novela|k ?drama) /,
+    (s) => s.type !== 'movie',
+  ],
   [/ doramas? /, (s) => Boolean(s.dorama)],
   [/ anime|animacao|desenho/, genre('Animação')],
   [/ reality/, genre('Reality')],
@@ -169,6 +173,7 @@ const HINTS = [
 
 // Testes que a frase pede: ["filme coreano"] pede filme e da Coreia.
 export function hintsOf(query) {
-  const text = ` ${normalize(query)} `;
+  // Sem pontuação: "filme, romântico?" também pede filme.
+  const text = ` ${normalize(query).replace(/[^a-z0-9]+/g, ' ')} `;
   return HINTS.filter(([words]) => words.test(text)).map(([, fits]) => fits);
 }

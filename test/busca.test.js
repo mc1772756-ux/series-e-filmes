@@ -10,6 +10,7 @@ import {
   DIMS,
   MODEL,
 } from '../public/busca.js';
+import { hintsOf } from '../public/busca-palavras.js';
 import { updateVectors } from '../scripts/vectors-lib.mjs';
 
 const shows = [
@@ -151,4 +152,20 @@ test('filme, país e popularidade desempatam sem esconder ninguém', () => {
   assert.equal(order('jovem luta pela coroa')[0], 'pop');
   assert.equal(order('filme chinês sobre a coroa')[0], 'cn');
   assert.equal(order('filme chinês sobre a coroa').length, 3);
+});
+
+test('dicas ignoram pontuação e "filme de drama" pede filme', () => {
+  const movie = { type: 'movie' };
+  const series = { type: 'tv' };
+  assert.equal(hintsOf('filme, romântico?').length, 1);
+  const hints = hintsOf('filme de drama');
+  assert.equal(
+    hints.every((fits) => fits(movie)),
+    true,
+  );
+  assert.equal(
+    hints.every((fits) => fits(series)),
+    false,
+  );
+  assert.equal(hintsOf('interior do sul').length, 0);
 });

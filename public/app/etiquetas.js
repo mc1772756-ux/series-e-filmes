@@ -3,6 +3,7 @@ import { readDataJson } from '../dados.js';
 import { isDorama } from '../lib.js';
 import { hasTags, readNames, tagGroups, tagsOf } from '../lib/etiquetas.js';
 import { $, el, PAGE } from './base.js';
+import { trocarIndex } from './busca-descricao.js';
 import { prefs, trocarLimit, watched, wishlist } from './estado.js';
 import { trocarFilled } from './filtros.js';
 import { diary } from './partes.js';
@@ -49,10 +50,14 @@ async function readTags(again) {
   for (const [i, name] of missing.entries())
     if (files[i]) next[name] = files[i];
   lists = next;
+  // A busca por descrição também lê as etiquetas.
+  trocarIndex(null);
   trocarFilled(null);
   changed();
 }
 
+export const tagNamesOf = (show) =>
+  tagsOf(show, lists, names).map((tag) => tag.name);
 export const tagOptions = (shows) => tagGroups(shows, lists, names);
 export const tagFilter = () =>
   chosen.length ? hasTags(chosen, lists, names) : null;

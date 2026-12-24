@@ -172,7 +172,11 @@ function expand(index, term) {
 export function searchText(index, query) {
   const wanted = [...new Set(terms(query))].map((t) => expand(index, t));
   if (!wanted.length) return [];
-  const total = wanted.reduce((sum, w) => sum + w.cover, 0);
+  // Palavra que nenhum título tem não pode pesar contra todos.
+  const total = wanted.reduce(
+    (sum, w) => sum + (w.alternatives.length ? w.cover : 0),
+    0,
+  );
   const hints = hintsOf(query);
   const found = [];
   for (const doc of index.docs) {

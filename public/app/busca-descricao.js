@@ -1,10 +1,11 @@
 // Busca pela descrição da história, com ou sem a IA.
 import { buildIndex, searchText, fuse } from '../busca.js';
-import { loadSynopses, readDataJson } from '../dados.js';
+import { loadSynopses } from '../dados.js';
 import { loadAI, AIError, removeAI } from '../ia.js';
 import { $, PAGE, save, load } from './base.js';
 import { allShows } from './catalogo.js';
 import { trocarLimit, tab } from './estado.js';
+import { loadTags, tagNamesOf } from './etiquetas.js';
 import { render } from './tela.js';
 
 // Sinopses e índice só são carregados quando a busca por descrição é usada.
@@ -18,13 +19,11 @@ let loading = null;
 // Sobe quando as sinopses são descartadas, para ignorar um pedido antigo.
 let edition = 0;
 const SLICE = 250;
-// Nomes das etiquetas de cada título; lidas junto com as sinopses.
-let tagsOf = () => [];
 let ai = null;
 let meaning = { query: null, ranked: [] };
 export const RESULTS = 30;
 export function byDescription(shows, query) {
-  index ??= buildIndex(allShows(), details ?? {}, tagsOf);
+  index ??= buildIndex(allShows(), details ?? {}, tagNamesOf);
   const text = searchText(index, query);
   const byId = new Map(shows.map((s) => [s.id, s]));
   // Filtra antes de juntar: senão o corte das duas listas esconde quem passa no filtro.
@@ -42,13 +41,13 @@ export function loadDetails() {
   if (details) return Promise.resolve();
   // Um pedido de cada vez: dois juntos jogariam fora o índice já montado.
   const mine = edition;
+  // As etiquetas (lidas antes das sinopses chegarem) também entram no índice.
   loading ??= Promise.all([
     loadSynopses(allShows().map((s) => s.id)),
-    loadTagNames(),
+    loadTags(),
   ])
-    .then(([found, tags]) => {
+    .then(([found]) => {
       if (mine !== edition) return;
-      tagsOf = tags;
       // Sem internet e sem cópia: busca só por título e gênero, e tenta de novo depois.
       if (Object.keys(found).length) {
         details = found;
@@ -60,22 +59,6 @@ export function loadDetails() {
     });
   return loading;
 }
-// Sem os arquivos de etiquetas a busca segue só com sinopses e temas.
-async function loadTagNames() {
-  const [rows, catalog, series, filmes] = await Promise.all(
-    ['nomes', 'catalog', 'series', 'filmes'].map((name) =>
-      readDataJson(`etiquetas/${name}.json`),
-    ),
-  );
-  const names = new Map((rows ?? []).map(([letter, , name]) => [letter, name]));
-  return ({ id }) => {
-    const [, movie, number] = /^tmdb-(m?)(\d+)$/.exec(id) ?? [];
-    const letters = movie
-      ? filmes?.[number]
-      : (catalog?.[number] ?? series?.[number]);
-    return [...(letters ?? '')].map((l) => names.get(l)).filter(Boolean);
-  };
-}
 // Monta o índice em fatias, com pausas, para a tela continuar respondendo.
 async function buildInSlices() {
   const mine = stale;
@@ -84,7 +67,11 @@ async function buildInSlices() {
   const frequency = new Map();
   let length = 0;
   for (let i = 0; i < shows.length; i += SLICE) {
-    const part = buildIndex(shows.slice(i, i + SLICE), details ?? {}, tagsOf);
+    const part = buildIndex(
+      shows.slice(i, i + SLICE),
+      details ?? {},
+      tagNamesOf,
+    );
     for (const doc of part.docs) {
       docs.push(doc);
       length += doc.length;
