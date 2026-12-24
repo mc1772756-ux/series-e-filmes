@@ -250,5 +250,8 @@ export function openRoulette() {
 export function ligarEscolha() {
   $('#pick-open').onclick = openPicker;
   $('#roulette-open').onclick = openRoulette;
-  $('#picker').addEventListener('close', () => turn++);
+  // O aviso chega depois: se a janela já reabriu, o sorteio novo continua.
+  $('#picker').addEventListener('close', () => {
+    if (!$('#picker').open) turn++;
+  });
 }
