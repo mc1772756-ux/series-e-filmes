@@ -1,0 +1,90 @@
+39483: investigacao mulher-forte
+42883: romance traicao
+46100: vinganca fama empresa traicao misterio
+46101: vinganca familia epoca triangulo
+46121: serial misterio tenso traicao investigacao romance
+62017: fim-mundo guerra pensar politica tenso
+62110: escola rir adrenalina espaco
+64146: identidade familia musica criancas competicao
+66788: mente escola misterio sombrio chorar luto
+72089: criancas animais fofo leve
+74280: criancas fofo animais leve
+75006: poderes familia fim-mundo tempo misterio adrenalina
+92685: magia amizade criancas rir viagem
+93221: rir familia leve
+95205: espioes mulher-forte adrenalina identidade
+121658: investigacao adrenalina espioes
+123249: romance escola amizade rir fofo amadurecer
+135934: magia adrenalina epico amizade monstros
+208921: fama empresa romance epoca
+283428: romance escola amadurecer primeiro-amor fofo
+312359: lutas adrenalina epico magia
+m348: medo espaco monstros sobreviver tenso
+m389: tribunal pensar tenso epoca
+m673: magia escola amizade criancas misterio amadurecer
+m19995: espaco epico adrenalina guerra pensar
+m76600: espaco familia epico adrenalina
+m284053: poderes adrenalina rir epico magia
+m354912: musica familia criancas magia viagem misterio
+246: magia criancas epico lutas outra-vida adrenalina
+1777: amadurecer familia escola rir leve
+2355: criancas espaco rir animais
+3498: magia rir familia escola criancas
+4278: esporte escola aconchego amadurecer
+7448: misterio vinganca tenso musica
+42789: familia doenca chorar
+45759: familia luto
+46928: criancas realeza fofo familia
+61459: monstros sombrio adrenalina escola amizade espaco
+64500: empresa familia rico-pobre
+69557: espioes guerra tenso adrenalina politica
+71446: golpe tenso crime adrenalina
+72002: familia empresa rico-pobre
+72636: viagem magia misterio monstros
+82452: magia epico adrenalina guerra criancas
+88329: poderes natal rir adrenalina amizade
+126308: epoca guerra politica epico lutas
+205050: robos adrenalina rir
+222766: tenso espioes investigacao politica
+m862: criancas amizade rir viagem
+m4935: magia outra-vida guerra romance
+m10195: poderes magia realeza epico adrenalina familia
+m198663: sobreviver misterio tenso fim-mundo adrenalina
+m284054: poderes adrenalina realeza
+m293660: poderes rir adrenalina vinganca
+m1551025: romance natal rir amor-trabalho
+m1619544: rir traicao sombrio
+12161: rir
+33841: medo criancas natal
+42886: familia empresa romance proibido
+45815: vinganca identidade traicao tenso familia triangulo
+46019: rir politica fe pensar
+46119: romance triangulo
+59427: poderes adrenalina criancas robos
+61223: magia sombrio lutas adrenalina politica vinganca
+62117: rir identidade amizade empresa
+67026: politica tenso
+67175: criancas magia realeza mulher-forte familia
+75758: sobreviver espaco familia tenso robos
+88324: aconchego romance nova-chance hospital leve
+116135: epico epoca guerra adrenalina lutas
+138357: vampiros romance amadurecer leve
+138502: poderes adrenalina pensar
+204832: rir magia lutas escola
+245927: investigacao politica tenso misterio fim-mundo
+253372: poderes misterio tenso sobreviver
+262259: musica escola amadurecer doenca amizade romance
+303044: romance escola mesmo-teto
+m672: magia escola criancas misterio amizade monstros
+m808: rir criancas magia viagem amizade
+m10681: criancas robos fofo espaco romance fim-mundo
+m68721: poderes adrenalina
+m131631: fim-mundo mulher-forte politica tenso guerra
+m269149: criancas rir investigacao animais amizade misterio
+m545611: viagem adrenalina familia pensar lutas
+m822119: poderes adrenalina politica misterio
+m1233413: medo vampiros sombrio adrenalina familia
+m1272405: lutas rir escola adrenalina amadurecer
+167: espioes adrenalina mulher-forte tenso
+1567: criancas rir animais
+1891: epoca politica guerra traicao epico
