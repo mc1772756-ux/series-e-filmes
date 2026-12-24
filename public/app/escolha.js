@@ -14,7 +14,7 @@ import { $, el, load, save } from './base.js';
 import { poster, platformText } from './cartao.js';
 import { suggestions, visible, savedList } from './catalogo.js';
 import { dismissed, prefs, watched, wishlist } from './estado.js';
-import { loadTags, tagIds } from './etiquetas.js';
+import { loadTags, tagIds, tagLabels } from './etiquetas.js';
 import { openDetail } from './ficha.js';
 import { diary } from './partes.js';
 import { play } from './sons.js';
@@ -33,7 +33,7 @@ function frame(title, ...content) {
       onclick: () => dialog.close(),
     }),
     el('h2', { textContent: title }),
-    ...content,
+    ...content.filter(Boolean),
   );
   dialog.setAttribute('aria-label', title);
   if (!dialog.open) dialog.showModal();
@@ -95,9 +95,11 @@ export function openPicker() {
     className: 'main',
     textContent: 'Ver 3 opções',
   });
+  // Fica depois dos resultados, preso no rodapé: sempre à mão.
+  go.setAttribute('form', 'pick-form');
   const form = el(
     'form',
-    {},
+    { id: 'pick-form' },
     choices(
       'mood',
       'Qual é o humor?',
@@ -116,11 +118,13 @@ export function openPicker() {
       COMPANIES,
       known(COMPANIES, saved.company, 'so'),
     ),
-    go,
   );
   // Já mostrados: "outras 3" não repete até acabarem.
   let shown = new Set();
   form.onchange = () => {
+    // Uma busca em andamento era da resposta antiga: é descartada.
+    turn++;
+    go.disabled = false;
     shown = new Set();
     results.replaceChildren();
     go.textContent = 'Ver 3 opções';
@@ -145,6 +149,7 @@ export function openPicker() {
         ...answer,
         shows: visible(),
         tagsOf: tagIds,
+        labelsOf: tagLabels,
         skip: (s) =>
           shown.has(s.id) ||
           Boolean(watched[s.id] || started[s.id]) ||
@@ -180,6 +185,7 @@ export function openPicker() {
       el('p', { className: 'small', textContent: 'Só doramas está ligado.' }),
     form,
     results,
+    go,
   );
 }
 
@@ -227,7 +233,14 @@ export function openRoulette() {
       }
     }
     stage.hidden = true;
-    status.textContent = `Saiu: ${winner.title}`;
+    // O nome já está no cartão: repetido, só para o leitor de tela.
+    status.replaceChildren(
+      'Saiu',
+      el('span', {
+        className: 'only-reader',
+        textContent: `: ${winner.title}`,
+      }),
+    );
     result.replaceChildren(el('ul', {}, el('li', {}, row(winner))));
     again.disabled = false;
     play('save');

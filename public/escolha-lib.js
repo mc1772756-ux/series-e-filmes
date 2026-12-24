@@ -67,7 +67,10 @@ export function fits(show, time) {
   }
   const episode = `cada episódio tem ${run} min`;
   if (time === 'curto') return run <= 40 ? episode : null;
-  if (time === 'hora') return run <= 75 ? episode : null;
+  if (time === 'hora') {
+    if (run > 75) return null;
+    return run <= 35 ? `dá para ver 2 episódios de ${run} min` : episode;
+  }
   if (time === 'noite')
     return run <= 70 ? `${episode}, dá para ver alguns` : null;
   const total = run * (show.episodes || 0);
@@ -98,19 +101,23 @@ function moodPoints(show, tags, mood) {
   return wanted.genres.some((g) => genres.has(g)) ? 1 : 0;
 }
 
-function reason(item, mood, company, tags) {
-  const { show, time, wished, liked } = item;
-  const first =
-    mood === 'tanto' ? null : `tem o clima “${MOODS[mood].name.toLowerCase()}”`;
+// Uma frase por opção. `used` evita repetir o mesmo complemento nas três.
+function reason(item, company, labels, used) {
+  const { show, time, wished, liked, tags } = item;
   const imdb = Number(bestRatings(show).imdb);
-  const extra =
-    (wished && 'está no seu “Quero ver”') ||
-    (liked && 'parece com o que você gostou') ||
-    (company === 'criancas' && 'serve para ver com crianças') ||
-    (BOOST[company]?.some((t) => tags.includes(t)) &&
-      `combina com ver ${company === 'par' ? 'a dois' : 'entre amigos'}`) ||
-    (imdb >= 7.5 && `tem nota ${String(imdb).replace('.', ',')} no IMDb`) ||
-    (show.popularity >= 50 && 'está em alta');
+  const extras = [
+    wished && 'está no seu “Quero ver”',
+    imdb >= 7.5 && `tem nota ${String(imdb).replace('.', ',')} no IMDb`,
+    liked && 'parece com o que você gostou',
+    company === 'criancas' && 'serve para ver com crianças',
+    BOOST[company]?.some((t) => tags.includes(t)) &&
+      `combina com ver ${company === 'par' ? 'a dois' : 'entre amigos'}`,
+    show.popularity >= 50 && 'está em alta',
+  ].filter(Boolean);
+  const extra = extras.find((e) => !used.has(e)) ?? (wished && extras[0]);
+  if (extra) used.add(extra);
+  const own = labels.slice(0, 2).map((l) => `“${l.toLowerCase()}”`);
+  const first = own.length && `é marcado como ${own.join(' e ')}`;
   const parts = [first, time, extra].filter(Boolean);
   const last = parts.pop();
   const text = parts.length ? `${parts.join(', ')} e ${last}` : last;
@@ -124,6 +131,7 @@ export function pick({
   time = 'hora',
   company = 'so',
   tagsOf = () => [],
+  labelsOf = () => [],
   skip = () => false,
   wishlist = {},
   liked = [],
@@ -181,9 +189,10 @@ export function pick({
       if (cost(pool[i]) > cost(pool[best])) best = i;
     chosen.push(...pool.splice(best, 1));
   }
+  const used = new Set();
   return chosen.map((item) => ({
     show: item.show,
-    reason: reason(item, mood, company, item.tags),
+    reason: reason(item, company, labelsOf(item.show), used),
   }));
 }
 

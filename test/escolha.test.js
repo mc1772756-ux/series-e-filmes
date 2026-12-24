@@ -22,6 +22,7 @@ test('o tempo livre decide o que cabe', () => {
   assert.match(fits(movie, 'noite'), /130 min/);
   assert.equal(fits(movie, 'fim'), null);
   assert.match(fits(show('s'), 'hora'), /45 min/);
+  assert.match(fits(show('s', { runtime: 27 }), 'hora'), /2 episódios/);
   assert.equal(fits(show('s'), 'curto'), null);
   assert.match(fits(show('s'), 'fim'), /12 horas/);
   assert.equal(fits(show('s', { episodes: 100 }), 'fim'), null);
@@ -43,6 +44,7 @@ test('dá 3 opções do humor pedido, cada uma com uma frase', () => {
     shows,
     mood: 'rir',
     tagsOf: (s) => tags[s.id],
+    labelsOf: () => ['Para rir'],
     wishlist: { d: {} },
     random: zero,
   });
@@ -51,7 +53,7 @@ test('dá 3 opções do humor pedido, cada uma com uma frase', () => {
   assert.ok(!found.some((f) => f.show.id === 'e'));
   assert.equal(
     found[0].reason,
-    'Tem o clima “rir”, cada episódio tem 45 min e está no seu “Quero ver”.',
+    'É marcado como “para rir”, cada episódio tem 45 min e está no seu “Quero ver”.',
   );
 });
 

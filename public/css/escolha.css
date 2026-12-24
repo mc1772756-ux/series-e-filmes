@@ -30,7 +30,7 @@ dialog .pills label {
   align-items: center;
   min-height: 40px;
   padding: 6px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--soft);
   border-radius: 99px;
   font-size: 0.85rem;
 }
@@ -72,4 +72,33 @@ dialog .pills label {
   flex: none;
   width: 130px;
   height: 195px;
+}
+/* Fechar e o botão principal continuam na tela enquanto a janela rola. */
+#picker .close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  float: right;
+  margin: 0;
+  background: var(--line);
+}
+#picker h2 {
+  margin-top: 4px;
+}
+#picker > .main {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  box-shadow: 0 0 0 8px var(--card);
+}
+.picks .poster {
+  background: var(--bg);
+}
+.only-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
