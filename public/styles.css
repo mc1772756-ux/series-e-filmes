@@ -6,7 +6,7 @@ header { max-width: 720px; margin: 0 auto; padding: calc(env(safe-area-inset-top
 h1 { font-size: 1.35rem; margin: 0; letter-spacing: -.02em; }
 h1::first-letter { color: var(--accent); }
 .title { display: flex; justify-content: space-between; align-items: center; }
-#install { font-size: .8rem; padding: 6px 12px; border-radius: 99px; background: none; }
+#install { font-size: .8rem; padding: 6px 12px; border-radius: 99px; background: none; flex: none; white-space: nowrap; }
 h2 { font-size: 1.1rem; }
 /* Menu fixo embaixo. Fica fora do cabeçalho: desfoque ali prenderia o menu no alto da tela. */
 nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; background: var(--card); border-top: 1px solid var(--line); padding: 6px 4px calc(env(safe-area-inset-bottom) + 8px); }
@@ -52,7 +52,7 @@ dialog label { display: grid; gap: 4px; margin: 8px 0; }
 dialog label:not(.check) > :is(input, select) { width: 100%; min-width: 0; }
 label.check { display: flex; align-items: center; gap: 10px; margin: 2px 0; min-height: 44px; }
 label.check input { flex: none; margin: 0; width: 20px; height: 20px; accent-color: var(--accent); }
-#colors { display: grid; grid-template-columns: repeat(5, 44px); gap: 10px; }
+#colors { display: grid; grid-template-columns: repeat(auto-fill, 44px); max-width: 260px; gap: 10px; }
 #colors button { height: 44px; border-radius: 50%; padding: 0; }
 #colors button.on { outline: 3px solid var(--text); outline-offset: 2px; }
 dialog button { margin: 4px 4px 0 0; background: var(--line); border-color: transparent; }
@@ -81,7 +81,7 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 #phrase { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 8px; }
 #phrase small { display: block; color: var(--soft); }
 #phrase p { margin: 4px 0; }
-#phrase > small:first-child { padding-right: 96px; }
+#phrase > small:first-child { padding-right: 96px; min-height: 32px; }
 #phrase .phrase-text { font-size: 1.2rem; }
 #phrase button { position: absolute; top: 10px; right: 10px; padding: 6px 12px; border-radius: 99px; background: none; font-size: .8rem; }
 #phrase .status:empty { display: none; }
@@ -110,7 +110,7 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root[data-style=vitrine] #query { border-radius: 99px; }
 :root[data-style=vitrine] #list { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 10px; }
 :root[data-style=vitrine] #list button { gap: 6px; padding: 0; background: none; border: 0; }
-:root[data-style=vitrine] #list .poster { aspect-ratio: 2 / 3; border-radius: 14px; box-shadow: 0 6px 14px #0004; }
+:root[data-style=vitrine] #list .poster { aspect-ratio: 2 / 3; border-radius: 14px; box-shadow: 0 8px 8px -8px #0006; }
 :root[data-style=vitrine] #list strong { font-size: .82rem; line-height: 1.25; }
 :root[data-style=vitrine] #list small { font-size: .72rem; }
 
@@ -126,6 +126,7 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; }
 :root[data-style=romantico] #list button { align-items: center; text-align: center; gap: 8px; padding: 8px 8px 12px; border-radius: 90px 90px 18px 18px; }
 :root[data-style=romantico] #list .poster { aspect-ratio: 3 / 4; border-radius: 90px 90px 10px 10px; }
 @media (max-width: 330px) { nav button { font-size: .6rem; } }
+@media (max-width: 300px) { nav button { font-size: .54rem; } h1 { font-size: 1.2rem; } }
 
 /* Ficha do título */
 dialog p:empty { margin: 0; min-height: 0; }
@@ -179,7 +180,7 @@ dialog p:empty { margin: 0; min-height: 0; }
 /* "Não me interessa" embaixo de cada sugestão, em qualquer estilo */
 :root #list li.suggestion { display: flex; flex-direction: column; gap: 4px; }
 :root #list li.suggestion > button:first-child { flex: 1; height: auto; }
-:root #list li button.dismiss { display: block; width: auto; align-self: center; padding: 6px 12px; border-radius: 99px; box-shadow: none; background: none; color: var(--soft); font-size: .8rem; text-align: center; }
+:root #list li button.dismiss { display: block; width: auto; align-self: center; padding: 6px 12px; border-radius: 99px; box-shadow: none; background: none; color: var(--soft); font-size: .8rem; text-align: center; flex: none; height: auto; }
 #dismissed .bar span { min-width: 0; overflow-wrap: anywhere; margin-right: 8px; }
 #dismissed .bar button { flex: none; }
 

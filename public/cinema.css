@@ -9,7 +9,7 @@ dialog.cinema > :not(.hero, .cenario) { margin-left: max(16px, 50% - 280px); mar
 .hero .art .back { inset: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(22px) saturate(1.3); opacity: .7; }
 .hero .art .front { left: 50%; top: 16px; height: calc(100% - 24px); max-width: 88%; transform: translateX(-50%); object-fit: contain; filter: drop-shadow(0 12px 24px #0009); border-radius: 12px; }
 .hero .initial { position: absolute; inset: 0; display: grid; place-items: center; font-size: 6rem; color: var(--soft); }
-.hero .over { position: relative; margin-top: -72px; padding: 72px 16px 8px; max-width: 560px; margin-left: auto; margin-right: auto; background: linear-gradient(transparent, var(--bg) 72px, var(--bg) 60%, transparent); }
+.hero .over { position: relative; margin: -72px 0 0; max-width: none; padding: 72px max(16px, 50% - 280px) 8px; background: linear-gradient(transparent, var(--bg) 72px, var(--bg) 60%, transparent); }
 .hero h2 { font-size: 1.9rem; line-height: 1.1; margin: 0 0 4px; overflow-wrap: anywhere; }
 .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 dialog .quick button { margin: 0; min-height: 44px; border-color: var(--accent); }
