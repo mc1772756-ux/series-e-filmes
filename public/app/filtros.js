@@ -7,9 +7,10 @@ import {
   genreLabel,
   countryName,
 } from '../lib.js';
-import { $ } from './base.js';
+import { $, el } from './base.js';
 import { allShows } from './catalogo.js';
 import { tab, prefs } from './estado.js';
+import { tagOptions } from './etiquetas.js';
 
 function fillSelect(select, label, entries) {
   const value = select.value;
@@ -57,6 +58,14 @@ export function fillFilters() {
     $('#year'),
     'Todos os anos',
     years.map((y) => [y, String(y)]),
+  );
+  const groups = tagOptions(shows);
+  $('#tag').hidden = !groups.length;
+  $('#tag').replaceChildren(
+    new Option('Clima e tema', ''),
+    ...groups.map(({ label, tags }) =>
+      el('optgroup', { label }, ...tags.map((t) => new Option(t.name, t.id))),
+    ),
   );
 }
 

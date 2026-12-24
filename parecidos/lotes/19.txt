@@ -6,7 +6,7 @@
 =239077
 136369 | Missões junto aos anjos da morte, com um olhar sensível para a mente
 216227 | Amigos de infância que se reencontram num romance atravessado pelo luto
-312580 | Outro ceifador ligado a um grande amor, num romance entre dois homens
+312580 | Um ceifador ligado a um grande amor, num romance entre dois homens
 
 =228689
 218539 | Um ser sobrenatural excêntrico e uma herdeira, com romance e riso
@@ -14,7 +14,7 @@
 135157 | Magia e romance num mundo de feitiçaria, com mais combate
 
 =206686
-231749 | Outra transformação mágica absurda, agora entre os 20 e os 50 anos
+231749 | Uma transformação mágica absurda, agora entre os 20 e os 50 anos
 228689 | Magia e humor com um gênio excêntrico que volta para conceder desejos
 68945 | Comédia caricata em família, para continuar no riso sem levar nada a sério
 
@@ -56,7 +56,7 @@
 =222373
 270654 | Aparência impecável no escritório escondendo falhas, em versão cômica
 256381 | Romance japonês leve entre colegas que só se conhecem fora do expediente
-270655 | Outra história de afeto entre colegas, com um gerente de fama difícil
+270655 | Uma história de afeto entre colegas, com um gerente de fama difícil
 
 =270655
 230621 | Jovem que busca seu lugar no trabalho, com romance e amadurecimento
@@ -94,7 +94,7 @@
 281966 | A volta de uma estrela e um detetive romântico, num romance com risos
 
 =211705
-285916 | Outro âncora de programa que ultrapassa limites para dizer a verdade
+285916 | Um âncora de programa que ultrapassa limites para dizer a verdade
 99477 | Um âncora bonito e ríspido num romance sobre memória e recomeço
 313738 | Comédia com gente da fama metida em confusão e um romance pelo caminho
 

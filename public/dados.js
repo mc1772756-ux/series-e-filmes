@@ -45,7 +45,8 @@ export async function readDataJson(name, fallback = null) {
 }
 
 // Baixa o que mudou desde a última vez. `vectors` inclui os da busca por IA (depois disso
-// eles continuam atualizados). Chame ao abrir o app, depois da tela pronta.
+// eles continuam atualizados). `spare(nome)` diz o que este aparelho não precisa baixar.
+// Chame ao abrir o app, depois da tela pronta.
 export function syncData(options) {
   // Uma de cada vez: duas juntas apagariam o registro uma da outra.
   const next = running.then(() => sync(options));
@@ -81,7 +82,11 @@ async function dropVectors() {
   );
 }
 
-async function sync({ vectors = false, onProgress = () => {} } = {}) {
+async function sync({
+  vectors = false,
+  spare = () => false,
+  onProgress = () => {},
+} = {}) {
   const cache = await open();
   if (!cache) return null;
   let remote;
@@ -98,7 +103,7 @@ async function sync({ vectors = false, onProgress = () => {} } = {}) {
       () => ({}),
     )) ?? {};
   const wanted = Object.keys(remote).filter(
-    (n) => vectors || !n.startsWith('vetores/') || n in local,
+    (n) => n in local || (n.startsWith('vetores/') ? vectors : !spare(n)),
   );
   const pending = [];
   for (const name of wanted) {
@@ -175,6 +180,16 @@ export async function loadSynopses(ids) {
       .map((id) => [id, found[id] ? { o: found[id] } : old[id]])
       .filter(([, v]) => v),
   );
+}
+
+// Só os códigos de elenco, direção e roteiro, sem os nomes: serve para o catálogo inteiro.
+export async function loadCast(ids) {
+  const wanted = ids.filter((id) => id.startsWith('tmdb-'));
+  const { found, missing } = await readGroups(
+    'elenco',
+    groups(wanted, shardOf),
+  );
+  return { shows: found, missing };
 }
 
 // { people: {id: {name, photo}}, shows: {id: {cast, directors, writers}} } dos títulos pedidos.

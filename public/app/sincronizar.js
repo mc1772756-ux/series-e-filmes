@@ -1,8 +1,6 @@
 // Carrega o catálogo e busca o que mudou.
-import { loadCredits, syncData } from '../dados.js';
-import { isDorama } from '../lib.js';
+import { syncData } from '../dados.js';
 import { keepCovers, pruneCovers } from '../offline.js';
-import { addCredits } from '../recommend.js';
 import { $, load, save } from './base.js';
 import {
   detailsFor,
@@ -10,15 +8,12 @@ import {
   trocarDetails,
   trocarDetailsFor,
 } from './busca-descricao.js';
+import { announce } from './avisos.js';
 import { paintSpace } from './capas.js';
+import { addCast } from './elenco.js';
 import {
   allShows,
-  creditsFor,
   catalog,
-  trocarCreditsFor,
-  trocarCredits,
-  credits,
-  forget,
   loadList,
   assemble,
   lists,
@@ -35,7 +30,9 @@ import {
   starting,
   trocarStarting,
 } from './estado.js';
+import { loadTags, spareFile } from './etiquetas.js';
 import { diary } from './partes.js';
+import { spareGuide } from './guia.js';
 import { rememberAbout } from './sobre.js';
 import { render, changed } from './tela.js';
 
@@ -51,27 +48,6 @@ export const listPosters = () => {
     ),
   );
 };
-// O elenco dos doramas e dos títulos salvos alimenta o Para você: só é lido quando a aba é aberta.
-export async function addCast() {
-  if (tab !== 'foryou') return;
-  if (creditsFor !== catalog.version) {
-    trocarCreditsFor(catalog.version);
-    const saved = new Set(
-      [watched, wishlist, diary.get()].flatMap(Object.keys),
-    );
-    trocarCredits(
-      await loadCredits(
-        catalog.shows
-          .filter((s) => isDorama(s) || saved.has(s.id))
-          .map((s) => s.id),
-      ),
-    );
-    addCredits(catalog.shows, credits);
-    // As cópias com correções precisam receber o elenco também.
-    if (Object.keys(custom).length) forget();
-  }
-  render();
-}
 async function showLists(files) {
   await Promise.all(files.filter((file) => !lists[file]).map(loadList));
   if (!assemble()) return;
@@ -86,6 +62,7 @@ async function showLists(files) {
 async function update() {
   const status = $('#data-status');
   const result = await syncData({
+    spare: (name) => spareFile(name) || spareGuide(name),
     onProgress: (n, total) => {
       status.textContent = `Guardando os dados: ${n} de ${total}…`;
     },
@@ -102,7 +79,9 @@ async function update() {
     await Promise.all(LISTS.map(loadList));
     await diary.loadData();
     await showLists(LISTS);
+    await loadTags(true);
     await addCast();
+    announce();
   }
   paintSpace();
 }
@@ -112,11 +91,13 @@ async function refresh() {
   await showLists(LISTS.slice(0, 1));
   await episodes;
   changed();
+  announce();
   await showLists(LISTS);
   if (starting) {
     trocarStarting(false);
     changed();
   }
+  await loadTags();
   await addCast();
   keep(listPosters());
   await rememberAbout();

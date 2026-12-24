@@ -7,13 +7,13 @@
 229133 | Uma moça aprende a encarar a dura realidade entre romance e mistério
 115548 | Uma garota de gênio forte que faz de tudo para proteger a família
 =81502
-81133 | Outra mulher de plano paciente para descobrir a verdade, agora na corte
+81133 | Uma mulher de plano paciente para descobrir a verdade, agora na corte
 68358 | Perder o amparo da família e lutar com astúcia por justiça
 137870 | Uma filha deixada de lado que precisa ser esperta até achar o amor
 =237882
 263044 | Uma mulher decidida e um homem reservado desvendam segredos juntos
 260539 | Romance de casamento com um príncipe temido, cheio de humor
-279388 | Outra mulher de fibra num romance com encenação conjugal e disfarces
+279388 | Uma mulher de fibra num romance com encenação conjugal e disfarces
 =300146
 214172 | Uma moça simples no meio da nobreza, em clima leve de casamento
 297236 | Duas irmãs, um casamento trocado e rivais astutos dentro de casa
@@ -37,7 +37,7 @@
 =214172
 5279 | Uma garota comum na realeza, num casamento arranjado cheio de risos
 260539 | Comédia de casamento imperial com uma noiva fora do esperado
-300146 | Outra moça humilde que entra na nobreza e precisa manter as aparências
+300146 | Uma moça humilde que entra na nobreza e precisa manter as aparências
 =309812
 263044 | Um falso lugar de viúva para descobrir o destino da própria família
 262741 | Casamento arranjado que serve de fachada para uma investigação
@@ -59,7 +59,7 @@
 297236 | Vida de esposa de príncipe entre rivais, com os dois virando parceiros
 214172 | Casamento na realeza tratado com leveza e uma noiva sem cerimônia
 =123779
-260539 | Outra princesa mandada a um reino estrangeiro para um casamento cômico
+260539 | Uma princesa mandada a um reino estrangeiro para um casamento cômico
 221449 | Uma filha criada no quartel se vira na capital com inteligência
 81821 | Humor no palácio com um príncipe forçado a se casar
 =318349
@@ -175,6 +175,6 @@
 270713 | Uma garota durona que entra numa investigação ao lado de um magistrado
 106424 | Uma moça pobre que abre espaço num mundo de homens, com humor
 =124595
-222927 | Outra mulher que conquista um ofício da justiça pela própria aptidão
+222927 | Uma mulher que conquista um ofício da justiça pela própria aptidão
 278127 | Um caso misterioso investigado por uma mulher de posição na corte
 122182 | Uma heroína disfarçada que segue um objetivo na era Tang

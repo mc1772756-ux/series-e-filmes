@@ -120,11 +120,10 @@ export function addLikedCredits(shows, cast, people, savedIds) {
   for (const id of savedIds) {
     const found = cast?.[id];
     if (!found) continue;
-    const { cast: actors = [], writers = [], directors = [] } = found;
     for (const person of [
-      ...actors.slice(0, 8),
-      ...writers.slice(0, 3),
-      ...directors.slice(0, 3),
+      ...(found.cast ?? []).slice(0, 8),
+      ...(found.writers ?? []).slice(0, 3),
+      ...(found.directors ?? []).slice(0, 3),
     ]) {
       if (people?.[person]?.name) names.set(person, people[person].name);
     }
@@ -138,14 +137,19 @@ export function addLikedCredits(shows, cast, people, savedIds) {
   for (const show of shows) {
     const found = cast?.[show.id];
     if (!found) continue;
-    const { cast: actors, writers, directors } = found;
-    Object.assign(show, {
-      cast: pick(actors, 8),
-      writers: pick(writers, 3),
-      directors: pick(directors, 3),
-    });
+    keep(show, 'cast', pick(found.cast, 8));
+    keep(show, 'writers', pick(found.writers, 3));
+    keep(show, 'directors', pick(found.directors, 3));
   }
   return shows;
+}
+
+// Lista igual à anterior fica a mesma, para a ficha pronta do título continuar valendo.
+function keep(show, field, names) {
+  const old = show[field];
+  const same =
+    old?.length === names.length && names.every((n, i) => old[i] === n);
+  if (!same) show[field] = names;
 }
 
 const list = (v) =>
@@ -336,15 +340,22 @@ function explain(parts) {
     }
     p.source = best;
   }
-  const reasons = parts
-    .filter(
-      (p) =>
-        p.points > 0 &&
-        (p.kind !== 'theme' || Object.hasOwn(THEMES, p.value.toLowerCase())),
-    )
-    .slice(0, 2)
-    .map(reason);
+  const told = parts.filter(
+    (p) =>
+      p.points > 0 &&
+      (p.kind !== 'theme' || Object.hasOwn(THEMES, p.value.toLowerCase())),
+  );
+  const reasons = joinCast(told).slice(0, 2).map(reason);
   return { reasons, source: parts.find((p) => p.points > 0)?.source.id };
+}
+
+// Dois atores do mesmo título salvo viram um motivo só, e sobra lugar para outro.
+function joinCast([first, second, ...rest]) {
+  if (first?.kind !== 'cast' || second?.kind !== 'cast')
+    return [first, second, ...rest].filter(Boolean);
+  if (first.source !== second.source) return [first, second, ...rest];
+  const value = `${first.value} e ${second.value}`;
+  return [{ ...first, value }, ...rest];
 }
 
 // Devolve [{ show, reasons }] da melhor para a pior. Só entra o que ainda não foi assistido nem começado.

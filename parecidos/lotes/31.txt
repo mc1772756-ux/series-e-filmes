@@ -1,31 +1,31 @@
 =108291
 42039 | Amor puro de outra época, entre universitários, com pouco final fácil
 206688 | Os anos 80 turbulentos na Coreia, com três jovens e um primeiro amor
-210291 | Outro amor proibido cercado de intriga política, agora na corte chinesa
+210291 | Um amor proibido cercado de intriga política, agora na corte chinesa
 
 =42039
 108291 | Universitários vivem um amor proibido na Seul dos anos 80
-240947 | Outro romance que enfrenta a resistência das famílias, nos dias atuais
+240947 | Um romance que enfrenta a resistência das famílias, nos dias atuais
 66433 | Um amor de outro tempo, agora na corte, com viagem ao passado
 
 =90736
-68786 | Outra história de casada entediada no mercado arrastada para um caso
+68786 | Uma história de casada entediada no mercado arrastada para um caso
 247850 | Uma mulher casada se envolve com um estudante bem mais novo
 220860 | Também parte de um casamento insatisfatório e olha para fora dele
 
 =68786
-90736 | Outra mulher infeliz no casamento, com emprego no mercado e um novo homem
+90736 | Uma mulher infeliz no casamento, com emprego no mercado e um novo homem
 154861 | Seis casamentos infelizes e a tentação da infidelidade num prédio de luxo
 239137 | Um caso escondido abala a vida de quatro irmãs na Tóquio de 1979
 
 =87815
 154861 | A vida íntima de vários casamentos infelizes, num tom mais sombrio
 251309 | O sexo tratado como assunto de conversa, com humor, na Tailândia dos 70
-71882 | Outro casamento tranquilo posto à prova, agora por uma antiga paixão
+71882 | Um casamento tranquilo posto à prova, agora por uma antiga paixão
 
 =253451
 71882 | Também olha para um amor do passado que volta a mexer com a vida
-234674 | Outra história de amor marcada pela perda, em clima mais choroso
+234674 | Uma história de amor marcada pela perda, em clima mais choroso
 
 =240947
 295430 | Um reencontro que abre nova chance, com família e restaurante de dumplings
@@ -34,12 +34,12 @@
 
 =96164
 116041 | Três mulheres bem-sucedidas veem seus casamentos ameaçados por segredos
-214997 | Outra médica com um marido infiel, agora com humor e recomeço
+214997 | Uma médica com um marido infiel, agora com humor e recomeço
 94642 | A desconfiança num casamento aparentemente feliz, no mundo do varejo de luxo
 
 =322570
 290692 | O segredo de quem se ama ameaça um casamento que parecia perfeito
-334321 | Outra relação com algo oculto, depois de anos apagados da memória
+334321 | Uma relação com algo oculto, depois de anos apagados da memória
 272022 | A descoberta de uma traição vira recomeço, agora em tom de comédia
 
 =290692
@@ -53,17 +53,17 @@
 158017 | Várias formas de lidar com a solidão e o afeto, num tom reflexivo
 
 =80784
-69993 | Outra mulher de Tóquio lidando com carreira, amor e a idade
+69993 | Uma mulher de Tóquio lidando com carreira, amor e a idade
 235614 | A escolha entre a cidade natal e outra vida molda o caminho de uma garota
 298554 | Também acompanha uma jovem em busca de propósito no trabalho
 
 =287338
-119099 | Outro casamento arranjado em outra época que aproxima dois estranhos
+119099 | Um casamento arranjado em outra época que aproxima dois estranhos
 318349 | Casados à força, os dois vão se conhecendo em meio a disputas de família
 68293 | Um casamento de contrato que rende convívio leve sob o mesmo teto
 
 =68293
-256381 | Outro acordo romântico leve e engraçado entre pessoas de escritório
+256381 | Um acordo romântico leve e engraçado entre pessoas de escritório
 105748 | O trabalho doméstico vira convivência aconchegante, com papéis trocados
 230214 | Contrato e casamento numa comédia sobre uma mulher com pressa no amor
 
@@ -73,17 +73,17 @@
 65693 | Morar escondido com um rapaz popular vira romance leve, agora na escola
 
 =6100
-123491 | Outra mulher que se muda para dividir um apartamento e abre o coração
+123491 | Uma mulher que se muda para dividir um apartamento e abre o coração
 217325 | Uma jovem perdida na cidade grande encontra um músico pelo caminho
 101857 | Piano e diferença de idade num romance delicado sobre insegurança
 
 =210955
 234674 | A dor de um amor perdido e a chance de sentir algo outra vez
-258070 | Outro casal acompanhado através das décadas, agora em Pequim
+258070 | Um casal acompanhado através das décadas, agora em Pequim
 214478 | Primeiros namorados se reencontram anos depois e as faíscas seguem vivas
 
 =228156
-299679 | Outro primeiro amor colegial com o garoto popular e reservado
+299679 | Um primeiro amor colegial com o garoto popular e reservado
 209648 | A aproximação delicada entre uma garota retraída e um colega extrovertido
 210444 | Um amor que começou no ensino médio, num drama mais choroso
 
@@ -103,7 +103,7 @@
 
 =217325
 6100 | Um professor de piano e uma modelo se acham quando nada dá certo
-209459 | Outra mulher recomeça num lugar novo, com música e casa compartilhada
+209459 | Uma mulher recomeça num lugar novo, com música e casa compartilhada
 274660 | A jornada com música e companhia inesperada, agora em fantasia
 
 =299800
@@ -117,7 +117,7 @@
 106465 | Uma pianista recomeça entre amizade e romance, num tom aconchegante
 
 =69857
-247670 | Outro grupo se forma pela música, com amizade e amadurecimento
+247670 | Um grupo se forma pela música, com amizade e amadurecimento
 34142 | Música clássica e convivência entre amigos, agora com muito humor
 204321 | Um time pouco convencional e unido investiga uma verdade escondida
 
@@ -128,7 +128,7 @@
 
 =305644
 34142 | Piano, escola e um par de opostos, numa comédia romântica
-101857 | Outro jovem pianista num campus onde música e sentimento se misturam
+101857 | Um jovem pianista num campus onde música e sentimento se misturam
 37722 | Estudantes de uma escola de artes crescem entre amizade, música e amor
 
 =2268
@@ -139,7 +139,7 @@
 =247670
 261128 | Amizades que acompanham o amadurecer, num tom fofo e leve
 69857 | Músicos reunidos num quarteto descobrem como tocar e viver juntos
-280016 | Outro músico fora da banda busca um recomeço e encontra parceria
+280016 | Um músico fora da banda busca um recomeço e encontra parceria
 
 =138820
 205215 | Amigos de infância se reúnem para tentar o estrelato musical
@@ -148,7 +148,7 @@
 
 =39198
 61580 | Universitários da música e um rapaz talentoso, numa comédia romântica
-280016 | Outro vocalista de banda na faculdade cruza com uma estudante de música
+280016 | Um vocalista de banda na faculdade cruza com uma estudante de música
 37722 | O dia a dia de jovens artistas numa escola, entre amor e amizade
 
 =61580
@@ -167,12 +167,12 @@
 230923 | Uma fã e o astro que a confortou, num romance com viagem no tempo
 
 =212204
-230923 | Outra volta ao passado movida pela música, com primeiro amor
+230923 | Uma volta ao passado movida pela música, com primeiro amor
 71871 | Amigos, música e um triângulo, também com um toque de tempo
 280016 | Para quem quer juventude, banda e luto contados com humor
 
 =204694
-37722 | Outra escola de artes cheia de talentos, amizades e romances
+37722 | Uma escola de artes cheia de talentos, amizades e romances
 204444 | O lado da fama na música, visto por um cantor no auge
 307674 | Uma estudante de escola de artistas persegue seu sonho e teme segredos
 
@@ -204,7 +204,7 @@
 =101857
 305644 | Dois pianistas e uma escola de música de elite, com romance
 34142 | Alunos de música clássica entre harmonia difícil e amor, com humor
-96149 | Outro romance com aulas de música e diferença de idade
+96149 | Um romance com aulas de música e diferença de idade
 
 =244377
 75552 | Os bastidores da fabricação de ídolos, sem o lado sombrio
@@ -216,6 +216,6 @@
 204444 | A vida de um cantor de fama mundial, em ritmo de comédia
 
 =96149
-234073 | Outro romance com diferença de idade, agora num casamento desigual
+234073 | Um romance com diferença de idade, agora num casamento desigual
 86066 | Uma mulher frustrada recomeça e se envolve com alguém bem mais novo
 101857 | Aulas de música, idade diferente e um sentimento que cresce

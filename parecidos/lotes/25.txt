@@ -13,7 +13,7 @@
 =196906
 87187 | Um médico injustiçado arma sua resposta trabalhando numa prisão
 79070 | Medicina forense e promotoria unidas em casos cheios de suspense
-201852 | Outro advogado fora do padrão, num drama sobre revanche e justiça
+201852 | Um advogado fora do padrão, num drama sobre revanche e justiça
 66329 | Uma cirurgiã em formação num drama de hospital com acerto de contas
 
 =99490
@@ -77,7 +77,7 @@
 65890 | Atração entre dois rapazes que passam a dividir a mesma família
 
 =317308
-316540 | Outro amor entre homens preso a um arranjo e a riscos
+316540 | Um amor entre homens preso a um arranjo e a riscos
 292035 | Um jogo entre dois homens que acaba virando sentimento
 288091 | Contrato e sentimentos num romance de fantasia para se emocionar
 
@@ -112,7 +112,7 @@
 7173 | Uma noite inesperada com um estranho vira romance familiar
 
 =230198
-67802 | Outro herdeiro que precisa de uma relação de mentira por herança
+67802 | Um herdeiro que precisa de uma relação de mentira por herança
 275593 | Casamento temporário com um magnata e uma identidade a sustentar
 61192 | Um erro de uma noite enreda o sucessor de uma grande empresa
 66271 | Um triângulo romântico cômico em torno de um homem rico

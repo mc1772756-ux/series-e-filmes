@@ -1,5 +1,5 @@
 =71569
-210291 | Outro amor que a ordem da época proíbe, em meio a manobras pelo trono
+210291 | Um amor que a ordem da época proíbe, em meio a manobras pelo trono
 15135 | Corte, política e sentimentos entre classes, numa jornada inspiradora
 69395 | Barreiras sociais separam o casal, enquanto ela cresce na política
 
@@ -40,7 +40,7 @@
 
 =90711
 230822 | Fantasia romântica entre povos diferentes, com bem mais comédia
-44821 | Outra médica levada a um mundo que não é o dela, com um general
+44821 | Uma médica levada a um mundo que não é o dela, com um general
 95487 | Romance na realeza para rir, na corte dos primeiros anos Tang
 
 =117685
@@ -130,7 +130,7 @@
 
 =34642
 21013 | Justiceiro mascarado que à noite enfrenta a nobreza corrupta
-31598 | Outra versão do herói popular que protege os oprimidos
+31598 | Uma versão do herói popular que protege os oprimidos
 223276 | Um ladrão esperto vira guarda e se mete nas tramas da corte Ming
 
 =76814
@@ -219,6 +219,6 @@
 99632 | Perda de memória e identidade num mistério com política
 
 =223612
-106424 | Outra jovem disfarçada de rapaz, às voltas com o filho do ministro
+106424 | Uma jovem disfarçada de rapaz, às voltas com o filho do ministro
 221449 | Filha de guerreiro que sabe lutar e guarda mais força do que aparenta
 133060 | Ela segue o ídolo até o mesmo curso, numa comédia romântica atual

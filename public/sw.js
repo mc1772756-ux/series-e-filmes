@@ -1,4 +1,4 @@
-const APP = 'doramas-app-v35';
+const APP = 'doramas-app-v41';
 const POSTERS = 'doramas-capas-v1';
 // Dados e capas guardadas não mudam de nome a cada versão (os mesmos nomes de offline.js).
 const DATA = 'doramas-dados';
@@ -14,6 +14,8 @@ const FILES = [
   'css/ficha.css',
   'css/webtoon.css',
   'css/cidade.css',
+  'css/acessibilidade.css',
+  'acessibilidade.js',
   'temas.css',
   'temas.js',
   'cinema.css',
@@ -24,6 +26,7 @@ const FILES = [
   'app/acoes.js',
   'app/ajustes.js',
   'app/aparencia.js',
+  'app/avisos.js',
   'app/backup.js',
   'app/base.js',
   'app/busca-descricao.js',
@@ -31,11 +34,15 @@ const FILES = [
   'app/cartao.js',
   'app/catalogo.js',
   'app/editor.js',
+  'app/elenco.js',
   'app/estado.js',
+  'app/etiquetas.js',
   'app/ficha.js',
   'app/filtros.js',
   'app/frase.js',
+  'app/guia.js',
   'app/navegacao.js',
+  'app/parecidos.js',
   'app/partes.js',
   'app/sincronizar.js',
   'app/sobre.js',
@@ -43,11 +50,12 @@ const FILES = [
   'app/tela.js',
   'lib.js',
   'cidade-desenho.js',
-  'cidade-svg.js',
-  'cidade-bairros.js',
+  'cidade-mapa.js',
   'temas-cenas.js',
   'lib/ajustes.js',
   'lib/busca.js',
+  'lib/etiquetas.js',
+  'lib/guia.js',
   'lib/notas.js',
   'lib/salvos.js',
   'lib/titulos.js',

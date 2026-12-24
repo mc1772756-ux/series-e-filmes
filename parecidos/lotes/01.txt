@@ -2,10 +2,10 @@
 219246 | Aqui o esforço para vencer obstáculos atravessa gerações, em Jeju
 129888 | Sonho grande em época difícil, agora pela esgrima de uma adolescente
 119530 | Também há brilho a alcançar apesar do ambiente hostil, com música e magia
-99048 | Outra disputa pela glória, só que entre jovens empreendedores de tecnologia
+99048 | Uma disputa pela glória, só que entre jovens empreendedores de tecnologia
 
 =119530
-216310 | Outra aspirante a cantora contra as adversidades, com humor e romance
+216310 | Uma aspirante a cantora contra as adversidades, com humor e romance
 123349 | Música e magia ajudam uma adolescente em fase difícil a amadurecer
 69067 | Fantasia musical romântica que troca o sonho de cantar por saltos no tempo
 138820 | Três amigos também insistem no sonho musical apesar dos obstáculos
@@ -26,7 +26,7 @@
 69467 | Acordar em outro corpo também rende música, fama e muita risada
 135157 | Alma poderosa em corpo alheio e magia, agora num mundo de feiticeiros
 116708 | O lado dos ídolos no entretenimento, em tom leve e sem fantasia
-134071 | Outro idol no centro, em um romance de cura com uma médica
+134071 | Um idol no centro, em um romance de cura com uma médica
 
 =69467
 69850 | Troca de corpos e de vidas entre modelos, com humor e romance
@@ -52,14 +52,14 @@
 158149 | A rotina de uma pensão traz romance e amizade em tom leve
 
 =66122
-64529 | Outro chefe de agência de talentos, agora num romance cômico
+64529 | Um chefe de agência de talentos, agora num romance cômico
 75552 | Também acompanha um produtor montando um grupo musical do zero
 82834 | A rotina de uma empresa musical vira pseudodocumentário atrapalhado
 210242 | Música, empresa e amizade quando ex-ídolos administram um mercado
 
 =75552
 66122 | Um empresário reúne gente para formar uma banda, com mais humor
-116708 | Outro olhar sobre os bastidores da vida de ídolo, em tom leve
+116708 | Um olhar sobre os bastidores da vida de ídolo, em tom leve
 307674 | Aqui o sonho é ser empresária de artistas pop, ainda na escola
 64529 | Os bastidores de uma agência de K-pop, com romance e comédia
 
@@ -69,19 +69,19 @@
 307012 | Ri do mundo da música com um fã que se casa com um astro do rock
 
 =64412
-31417 | Outra garota vestida de garoto numa boyband, com romance e confusão
+31417 | Uma garota vestida de garoto numa boyband, com romance e confusão
 57238 | Disfarce masculino num grupo famoso, desta vez em versão taiwanesa
 93541 | O disfarce de gênero também gera romance cômico, na era Joseon
 
 =307674
 135685 | Jovens de uma escola de artes correm atrás do sonho de brilhar
-204694 | Outra escola de artes cênicas, com música, fama e romance
+204694 | Uma escola de artes cênicas, com música, fama e romance
 66122 | Mostra o trabalho de empresariar artistas numa pequena agência
 135355 | Alunos, música e um ídolo recém-chegado complicam a vida escolar
 
 =31417
 64412 | Garota disfarçada de garoto num grupo masculino, entre riso e romance
-7030 | Outra jovem disfarçada entre rapazes, agora no mundo do salto em altura
+7030 | Uma jovem disfarçada entre rapazes, agora no mundo do salto em altura
 106424 | Assume o lugar do irmão com um disfarce, num romance cômico de época
 3215 | Passar por homem também complica o coração, desta vez num café
 
@@ -104,7 +104,7 @@
 
 =82834
 84155 | Comédia leve de trapalhadas na rotina de um autor de webtoon
-66122 | Outra empresa musical atrapalhada no começo, formando uma banda
+66122 | Uma empresa musical atrapalhada no começo, formando uma banda
 75552 | Também se passa numa empresa de entretenimento às voltas com ídolos
 
 =62644
@@ -182,7 +182,7 @@
 93097 | Vida de mãe solo numa cidade pequena, com investigação e aconchego
 
 =96161
-278658 | Outra mãe solo redescobre o amor enquanto cuida da filha
+278658 | Uma mãe solo redescobre o amor enquanto cuida da filha
 100595 | Amor que volta após anos, num reencontro entre antigos namorados
 61218 | Comédia romântica dividida entre um novo amor e o antigo
 

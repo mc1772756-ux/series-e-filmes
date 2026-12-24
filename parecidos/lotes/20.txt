@@ -1,11 +1,11 @@
 =215072
 233742 | A luta para sobreviver vira corrida contra zumbis, com romance e humor
-294095 | Outra trama de matadores, com uma assassina que esconde a vida do marido
+294095 | Uma trama de matadores, com uma assassina que esconde a vida do marido
 53095 | Correr e lutar pela própria família, numa tensão sem pausa
 
 =205040
 155226 | Um advogado envolto num assassinato precisa achar a verdade para sobreviver
-80959 | Outros gêmeos de vidas opostas, em trama de tribunal e acerto de contas
+80959 | Gêmeos de vidas opostas, em trama de tribunal e acerto de contas
 61670 | Um repórter desenterra um mistério antigo com ligações perigosas
 
 =321559
@@ -20,7 +20,7 @@
 
 =157214
 241613 | Garotos que viram meios-irmãos e precisam aprender a conviver
-65890 | Outro colega que se torna meio-irmão, com conflitos sob o mesmo teto
+65890 | Um colega que se torna meio-irmão, com conflitos sob o mesmo teto
 220521 | Um mal-entendido na escola aproxima dois rapazes que se estranham
 
 =241613
@@ -29,7 +29,7 @@
 220521 | Começa em atrito entre alunos, num romance esportivo entre rapazes
 
 =65890
-241613 | Outro par de colegas rivais obrigado a dividir a casa pelo casamento dos pais
+241613 | Um par de colegas rivais obrigado a dividir a casa pelo casamento dos pais
 292035 | Uma provocação calculada entre dois homens que sai do controle
 293391 | Versão mais sombria e adulta de um romance entre homens que se chocam
 
@@ -49,7 +49,7 @@
 202460 | Romance proibido entre alunos, com música e disputa no grêmio
 
 =83165
-201672 | Outra professora nova envolvida com um aluno rebelde e talentoso
+201672 | Uma professora nova envolvida com um aluno rebelde e talentoso
 292126 | Aulas particulares criam um vínculo que a sociedade condena
 217327 | Romance complicado de uma universitária dividida entre ficção e realidade
 
@@ -66,7 +66,7 @@
 =208751
 247850 | Paixão arriscada com diferença de idade, agora entre arquiteta e estudante
 288430 | Romance dentro do mundo do crime, com muito mais perigo
-83165 | Outro envolvimento que precisa ficar escondido, entre professora e aluno
+83165 | Um envolvimento que precisa ficar escondido, entre professora e aluno
 
 =222368
 86066 | Aulas, segunda chance nos estudos e sentimentos com diferença de idade
@@ -99,7 +99,7 @@
 220200 | Aos trinta e poucos, recomeçar entre a carreira numa revista e o amor
 
 =234251
-86066 | Outra mulher de trinta que encara de novo o vestibular e se apaixona
+86066 | Uma mulher de trinta que encara de novo o vestibular e se apaixona
 53441 | Reencontrar um sonho quando a vida parecia parada
 222042 | Recomeço profissional de uma jovem, ao lado de um aspirante a pianista
 
@@ -109,7 +109,7 @@
 154861 | Várias mulheres infelizes no casamento cedem à tentação
 
 =257221
-237101 | Outra escola de elite onde namorar pode custar caro
+237101 | Uma escola de elite onde namorar pode custar caro
 328190 | Romance colegial leve entre um garoto fechado e um calouro alegre
 65693 | Segredo entre colegas: morar junto sem que ninguém descubra
 
@@ -129,7 +129,7 @@
 128365 | Divórcio repentino e um recomeço turbulento em casa alheia
 
 =220860
-247850 | Outra pessoa casada envolvida numa paixão que complica tudo
+247850 | Uma pessoa casada envolvida numa paixão que complica tudo
 215487 | Intimidade em crise no casamento e alguém novo no trabalho
 128220 | Um casal sem amor que ainda não se separou
 

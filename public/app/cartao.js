@@ -11,7 +11,7 @@ import { diary } from './partes.js';
 export function poster(show) {
   const box = el(
     'div',
-    { className: 'poster' },
+    { className: 'poster', ariaHidden: 'true' },
     el('span', { textContent: show.title.slice(0, 1) }),
   );
   if (show.poster) {

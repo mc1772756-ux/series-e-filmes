@@ -11,15 +11,15 @@
 =67477
 69568 | Uma garota pobre passa a morar com um herdeiro difícil da escola
 214734 | Uma moça sem sorte cruza com um CEO rico, num romance com magia
-6363 | Outra comédia de classes, com um herdeiro que perde a memória
+6363 | Uma comédia de classes, com um herdeiro que perde a memória
 
 =57255
 240437 | O chefe difícil também é colega de casa, com muitas faíscas
-230311 | Outra convivência forçada que começa em atrito entre casa e carreira
+230311 | Uma convivência forçada que começa em atrito entre casa e carreira
 158761 | Um chefe maníaco por ordem se vê abalado por quem bagunça sua rotina
 
 =38907
-57255 | Outra comédia romântica taiwanesa, com inquilina e dono em atrito
+57255 | Uma comédia romântica taiwanesa, com inquilina e dono em atrito
 65863 | Romance taiwanês no trabalho, entre dois que se conhecem desde crianças
 239017 | O que vem depois da paixão à primeira vista, com humor de casal
 
@@ -44,14 +44,14 @@
 126782 | Um triângulo no meio de negócios de beleza e criação de conteúdo
 
 =240437
-194771 | Outra jovem do meio jurídico sofre nas mãos de um chefe que já a irrita
+194771 | Uma jovem do meio jurídico sofre nas mãos de um chefe que já a irrita
 287908 | Um promotor e uma mulher que começaram da pior forma possível
 272030 | A antipatia entre os dois vira comédia romântica de trabalho
 
 =272030
 216679 | Romance leve entre dois que se estranham, com esporte e gatos
 286988 | Conflito com um executivo que acaba dando lugar à reconciliação
-240437 | Outra protagonista batalhadora às turras com um homem exigente
+240437 | Uma protagonista batalhadora às turras com um homem exigente
 
 =259698
 259771 | Amigos de escola que viram algo mais, também no mundo adulto
@@ -61,7 +61,7 @@
 =65863
 87398 | Amigos de escola com planos abalados e sentimentos que crescem
 153920 | O mundo corporativo e a disputa por resultados, com romance
-259771 | Outra amizade antiga que vai mudando de cor com o tempo
+259771 | Uma amizade antiga que vai mudando de cor com o tempo
 
 =259015
 214734 | Comédia romântica com um CEO e uma desenhista azarada, mais um toque mágico
@@ -74,7 +74,7 @@
 298610 | Um promotor ganha uma parceira improvável para resolver crimes
 
 =221102
-209482 | Outro romance entre rapazes no primeiro emprego, delicado e fofo
+209482 | Um romance entre rapazes no primeiro emprego, delicado e fofo
 121200 | O reencontro com alguém da amizade antiga, no ramo dos encontros
 130822 | Uma carteira dividida na escola e sentimentos que crescem devagar
 
@@ -91,7 +91,7 @@
 =281013
 246093 | Um chefe seguro fica sem rumo quando algo muda com quem trabalha ao lado
 253029 | Comédia romântica leve no ramo das bebidas, com emoções escondidas
-296009 | Outra surpresa balança a rotina entre um chefe e sua funcionária
+296009 | Uma surpresa balança a rotina entre um chefe e sua funcionária
 
 =209482
 229371 | Romance entre rapazes no escritório, com o novo chefe sendo um antigo amor
@@ -106,7 +106,7 @@
 =299952
 234859 | O cotidiano de trabalho vira confusão e romance leve
 233194 | Uma profissional empenhada e um executivo, em tom descontraído
-95486 | Outro romance dentro da equipe, com capitão e jogadora de e-sports
+95486 | Um romance dentro da equipe, com capitão e jogadora de e-sports
 
 =79434
 88783 | A dupla chefe e secretária rende mais uma comédia romântica
@@ -115,7 +115,7 @@
 
 =78869
 79434 | Romance divertido entre um chefe cheio de manias e quem cuida dele
-61890 | Outra comédia em que a saúde mental do par complica o romance
+61890 | Uma comédia em que a saúde mental do par complica o romance
 85011 | Um presidente com um transtorno encontra a única exceção, com humor
 
 =135895
@@ -124,7 +124,7 @@
 154825 | Encontro às cegas disfarçado que acaba em proposta, com muito riso
 
 =229371
-209482 | Outro novo chefe e funcionário novato se apaixonando no escritório
+209482 | Um novo chefe e funcionário novato se apaixonando no escritório
 211065 | A chance de rever o primeiro amor, em tom leve
 225492 | Um novato se encanta pelo líder da equipe que não cede fácil
 
@@ -135,13 +135,13 @@
 
 =89542
 259771 | Amizade no centro de um romance no mundo das empresas
-247453 | Outra identidade desconhecida entre colegas de uma mesma empresa
+247453 | Uma identidade desconhecida entre colegas de uma mesma empresa
 95831 | Romance num ambiente de trabalho, com um concorrente antigo na jogada
 
 =103741
 125984 | Uma jovem na empresa dos sonhos encara um romance que começa em atrito
 95110 | Disputa jurídica entre dois ambiciosos que também vira romance
-294456 | Outra mulher que manda na própria marca se envolve com um rival
+294456 | Uma mulher que manda na própria marca se envolve com um rival
 
 =274048
 284857 | Uma mulher ambiciosa em outra época e o homem de quem deveria desconfiar
@@ -156,7 +156,7 @@
 =95831
 153920 | O lado competitivo dos negócios acompanhado de romance
 204147 | Dois profissionais brilhantes se curam de feridas juntos
-121051 | Outro gerente viciado em trabalho que vê a rotina mudar
+121051 | Um gerente viciado em trabalho que vê a rotina mudar
 
 =276642
 326064 | Uma profissional de alto nível precisa se reinventar em outro lugar
@@ -165,7 +165,7 @@
 
 =121051
 233100 | Romance numa empresa em que a chefia só tem cabeça para o trabalho
-153920 | Outro executivo de sucesso no meio de uma disputa de mercado
+153920 | Um executivo de sucesso no meio de uma disputa de mercado
 129887 | Moda, trabalho e romances adultos se misturam
 
 =126782
@@ -195,13 +195,13 @@
 
 =102953
 101472 | Fingimento e romance num contrato que começa a parecer real
-110966 | Outro acordo amoroso cheio de coincidências e bom humor
+110966 | Um acordo amoroso cheio de coincidências e bom humor
 82237 | Uma atriz famosa, cercada de boatos, esconde algo de todos
 
 =133060
 110966 | Um relacionamento combinado entre aluna e professor, em tom cômico
 32226 | Fingir ser outra pessoa para dividir a casa, em clima de comédia
-106424 | Outra jovem se passa por homem para abrir caminho, agora em outra época
+106424 | Uma jovem se passa por homem para abrir caminho, agora em outra época
 
 =95554
 87553 | Fama e romance leve nos bastidores, pelo olhar de uma fã
@@ -211,7 +211,7 @@
 =84772
 88514 | Morar, rir e namorar no entorno de atores famosos
 313738 | Uma confusão com um astro e a casa de uma moça sem emprego
-122978 | Outra convivência atrapalhada entre uma estrela e uma mulher comum
+122978 | Uma convivência atrapalhada entre uma estrela e uma mulher comum
 
 =122978
 67802 | Antipatia e contrato de namoro com um herdeiro implacável
