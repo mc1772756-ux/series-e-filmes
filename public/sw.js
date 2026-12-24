@@ -54,6 +54,7 @@ const FILES = [
   'offline.js',
   'dados.js',
   'busca.js',
+  'busca-palavras.js',
   'details.js',
   'ia.js',
   'recommend.js',

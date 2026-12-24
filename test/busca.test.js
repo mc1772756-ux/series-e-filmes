@@ -28,8 +28,16 @@ const details = {
   b: { o: 'Um chef abre um restaurante.' },
   c: { o: 'A surgeon travels back in time.' },
 };
+// Outros títulos, para um tema presente em dois deles contar como raro.
+const others = Array.from({ length: 9 }, (_, i) => ({
+  id: `o${i}`,
+  title: `Outro ${i}`,
+  genres: [],
+}));
 const ids = (query) =>
-  searchText(buildIndex(shows, details), query).map((r) => r.id);
+  searchText(buildIndex([...shows, ...others], details), query).map(
+    (r) => r.id,
+  );
 
 test('acha pelo tema, com outras palavras e sinopse em inglês', () => {
   assert.deepEqual(
@@ -51,11 +59,27 @@ test('funciona sem sinopses, pelo título e gênero', () => {
 test('ordena vetores e junta as duas buscas', () => {
   const matrix = Int8Array.from([127, 0, 0, 127]);
   assert.equal(searchVectors(['x', 'y'], matrix, [0, 1], 2)[0].id, 'y');
+  const text = [
+    { id: 'x', score: 9 },
+    { id: 'z', score: 3 },
+  ];
+  const meaning = [
+    { id: 'x', score: 90 },
+    { id: 'y', score: 89 },
+    { id: 'z', score: 80 },
+  ];
+  // Quem vai bem nas duas fica à frente do palpite da IA.
   assert.deepEqual(
-    fuse([{ id: 'x' }, { id: 'z' }], [{ id: 'y' }, { id: 'x' }]).map(
-      (r) => r.id,
-    ),
-    ['y', 'x', 'z'],
+    fuse(text, meaning).map((r) => r.id),
+    ['x', 'y', 'z'],
+  );
+  assert.deepEqual(
+    fuse([], meaning).map((r) => r.id),
+    ['x', 'y', 'z'],
+  );
+  assert.deepEqual(
+    fuse(text, []).map((r) => r.id),
+    ['x', 'z'],
   );
 });
 
@@ -96,4 +120,35 @@ test('a busca acha o gênero pelo nome em português que aparece na tela', () =>
     { id: 'y', title: 'Y', genres: ['Soap'] },
   ];
   assert.equal(searchText(buildIndex(shows), 'novela')[0]?.id, 'y');
+});
+
+test('etiquetas, palavras parecidas e mesmo começo contam', () => {
+  const list = [
+    { id: 'm', title: 'M' },
+    { id: 'n', title: 'N' },
+  ];
+  const texts = {
+    m: { o: 'Um sicário se aposenta.' },
+    n: { o: 'Ela investigava.' },
+  };
+  const tagsOf = (show) => (show.id === 'n' ? ['Viagem no tempo'] : []);
+  const index = buildIndex(list, texts, tagsOf);
+  assert.equal(searchText(index, 'matador aposentado')[0]?.id, 'm');
+  assert.equal(searchText(index, 'viagem no tempo')[0]?.id, 'n');
+  assert.equal(searchText(index, 'investigação')[0]?.id, 'n');
+});
+
+test('filme, país e popularidade desempatam sem esconder ninguém', () => {
+  const text = 'Um jovem luta pela coroa.';
+  const list = [
+    { id: 'kr', title: 'A', country: 'KR', popularity: 1 },
+    { id: 'cn', title: 'B', country: 'CN', type: 'movie', popularity: 1 },
+    { id: 'pop', title: 'C', country: 'KR', popularity: 500 },
+  ];
+  const details = Object.fromEntries(list.map((s) => [s.id, { o: text }]));
+  const order = (q) =>
+    searchText(buildIndex(list, details), q).map((r) => r.id);
+  assert.equal(order('jovem luta pela coroa')[0], 'pop');
+  assert.equal(order('filme chinês sobre a coroa')[0], 'cn');
+  assert.equal(order('filme chinês sobre a coroa').length, 3);
 });
