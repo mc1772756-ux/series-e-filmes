@@ -37,7 +37,7 @@ function server(port, state) {
     let body;
     try { body = fs.readFileSync(path.join(state.root || ROOT, path.normalize(file))); } catch { res.writeHead(404); return res.end(); }
     // Coleta de erros e ajudantes entram antes do app, nos dois motores.
-    if (file === '/index.html') body = String(body).replace('<head>', () => `<head><script>(${helpers})(${JSON.stringify(state.inject || {})})</script>`);
+    if (file === '/index.html') body = String(body).replace(/<meta\s+http-equiv="Content-Security-Policy"[^>]*>/, '').replace('<head>', () => `<head><script>(${helpers})(${JSON.stringify(state.inject || {})})</script>`);
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'max-age=600' });
     res.end(body);
   });
@@ -119,7 +119,7 @@ async function webkitSession(device) {
 // ---------- execução ----------
 async function runOne(index, sc, port) {
   const device = devices[sc.device];
-  const state = { mode: 'ok', inject: { ua: device.engine === 'webkit' ? device.ua : null, touch: device.touch } };
+  const state = { mode: 'ok', root: sc.root, inject: { ua: device.engine === 'webkit' ? device.ua : null, touch: device.touch } };
   const srv = await server(port, state);
   let session;
   const problems = [];
@@ -170,19 +170,16 @@ const list = scenarios.map((s, i) => [i + 1, s]).filter(([i]) => !only || only.i
 fs.mkdirSync('/home/user/sim/shots', { recursive: true });
 await webkitDriver(4555);
 const results = [];
-let done = 0;
 // WebKitWebDriver aceita uma sessão por vez; o Chromium roda em paralelo.
-const N = Number(process.env.PAR || 3);
 const queues = { webkit: list.filter(([, s]) => devices[s.device].engine === 'webkit'), chromium: list.filter(([, s]) => devices[s.device].engine !== 'webkit') };
 const worker = async (queue, port) => {
   for (let item = queue.shift(); item; item = queue.shift()) {
     const r = await runOne(item[0], item[1], port);
     results.push(r);
-    done++; if (done % 25 === 0) console.log(`.. ${done}/${list.length}`);
     if (r.problems.length) console.log(`✗ ${r.index} [${r.device}] ${r.name}\n    ${r.problems.slice(0, 8).join('\n    ')}`);
   }
 };
-await Promise.all([worker(queues.webkit, 8300), ...Array.from({ length: N }, (_, i) => worker(queues.chromium, 8301 + i))]);
+await Promise.all([worker(queues.webkit, 8300), worker(queues.chromium, 8301), worker(queues.chromium, 8302), worker(queues.chromium, 8303)]);
 results.sort((a, b) => a.index - b.index);
 fs.writeFileSync(process.env.OUT || '/home/user/sim/result.json', JSON.stringify(results, null, 1));
 console.log(`TOTAL ${results.length}, com problema ${results.filter((r) => r.problems.length).length}`);

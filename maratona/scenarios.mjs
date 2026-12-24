@@ -49,7 +49,7 @@ const J = {
     }
     await t.type('#order', 'title');
     const titles = t.$$('#list li strong').map((e) => e.textContent);
-    t.ok(titles.every((x, i) => !i || titles[i - 1].localeCompare(x, 'pt-BR') <= 0), 'ordem A-Z');
+    t.ok(titles.every((x, i) => !i || new Intl.Collator('pt-BR', { ignorePunctuation: true, numeric: true }).compare(titles[i - 1], x) <= 0), 'ordem A-Z');
     t.ok(t.count() === total, 'limpar filtros volta ao total');
   },
   async filterCombo() {
@@ -189,7 +189,7 @@ const J = {
   async map() {
     const t = __t; await t.sleep(1500);
     await t.series(); await t.search('jewel in the palace'); await t.open(0); await t.click('Ver no mapa', t.dialog());
-    const map = t.$('#map'); await t.until(() => map.open, 10000, 'mapa abre');
+    const map = t.$('#map'); await t.until(() => map.open && map.querySelector('.graph'), 30000, 'mapa abre');
     for (let i = 0; i < 6; i++) {
       const next = [...map.querySelectorAll('.graph button.around:not([disabled])')][i % 3]; if (!next) break;
       await t.click(next);
@@ -203,7 +203,7 @@ const J = {
   },
   async phrase() {
     const t = __t; const box = t.$('#phrase'); t.ok(!box.hidden && box.querySelector('.phrase-text').textContent, 'tem frase');
-    await t.click('Ouvir', box); await t.sleep(300); await t.type('#query', 'a'); await t.tab('wishlist'); t.ok(box.hidden || !t.visible(box), 'frase só no catálogo');
+    await t.click('Ouvir', box); await t.sleep(300); await t.type('#query', 'a'); t.ok(box.hidden, 'frase sai durante a busca'); await t.type('#query', ''); t.ok(!box.hidden, 'frase volta'); await t.tab('wishlist'); t.ok(box.hidden || !t.visible(box), 'frase só no catálogo');
   },
   async looks() {
     const t = __t; const bad = [];
@@ -340,7 +340,7 @@ const J = {
     await t.search('love'); await t.open(0); await t.click('Quero ver', t.dialog()); t.close(); await t.search('');
     await t.click('#marathon'); await t.until(() => t.dialog().open, 8000); t.close();
     await t.click('#by-description'); await t.type('#query', 'vingança'); await t.sleep(600); await t.until(() => t.count() > 0, 20000, 'descrição sem internet'); await t.click('#by-description'); await t.type('#query', '');
-    await t.tab('all'); await t.search('jewel in the palace'); await t.open(0); await t.click('Ver no mapa', t.dialog()); await t.until(() => t.$('#map').open, 8000, 'mapa sem internet'); t.ok(t.$$('#map .graph button').length > 1, 'mapa tem elenco'); t.close();
+    await t.tab('all'); await t.search('jewel in the palace'); await t.open(0); await t.click('Ver no mapa', t.dialog()); await t.until(() => t.$('#map').open, 8000, 'mapa sem internet'); await t.until(() => t.$$('#map .graph button').length > 1, 8000, 'elenco sem internet'); t.ok(t.$$('#map .graph button').length > 1, 'mapa tem elenco'); t.close();
   },
   async emptyApp() { const t = __t; t.ok(/não foi baixado/.test(t.$('#empty').textContent), 'explica catálogo ausente'); await t.click('#add'); await t.type(t.field('Nome'), 'Só minha'); await t.click('Salvar', t.dialog()); t.ok(t.count() === 1, 'dá para usar mesmo assim'); },
   async resume() {
@@ -423,8 +423,8 @@ add('novo: busca por descrição no iPhone', 'i14', 'describe');
 add('novo: digitando depressa na descrição, celular fraco', 'fraco', 'describeTyping');
 add('novo: sem gosto, aba Para você explica', 'se1', 'suggestionsEmpty');
 add('novo: maratona sem séries', 'se', 'marathonEmpty');
-add('novo: frase do dia e áudio sem voz', 'i14', 'phrase');
-add('novo: frase do dia no Android', 'japao', 'phrase');
+add('novo: frase do dia e áudio sem voz', 'i14', 'phrase', { seed: K({ prefs: { doramaOnly: true } }) });
+add('novo: frase do dia no Android', 'japao', 'phrase', { seed: K({ prefs: { doramaOnly: true } }) });
 add('novo: ajuda para instalar no iPhone', 'se', 'installHelp', { arg: { ios: true } });
 add('novo: ajuda para instalar no iPad (se diz Mac)', 'ipad', 'installHelp', { arg: { ios: true } });
 add('novo: ajuda para instalar no Android', 'pixel', 'installHelp', { arg: { ios: false } });

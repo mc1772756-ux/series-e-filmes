@@ -79,7 +79,13 @@ export const helpers = function (cfg) {
     const W = document.documentElement.clientWidth;
     if (document.documentElement.scrollWidth > W + 1) out.push(`tela rola para o lado (${document.documentElement.scrollWidth} > ${W})`);
     for (const d of t.$$('dialog[open]')) {
-      if (d.scrollWidth > d.clientWidth + 1) out.push(`janela rola para o lado (${d.scrollWidth} > ${d.clientWidth})`);
+      if (d.scrollWidth > d.clientWidth + 1) out.push(`janela rola para o lado (${d.scrollWidth} > ${d.clientWidth}) `
+        + [...d.querySelectorAll('*')]
+          .filter((e) => e.getBoundingClientRect().right > d.getBoundingClientRect().right + 1)
+          .slice(0, 5)
+          .map((e) => `${e.tagName}.${e.className}«${e.textContent.trim().slice(0, 40)}»`
+            + Math.round(e.getBoundingClientRect().width))
+          .join(' ') + ` [${d.id} ${document.documentElement.dataset.style} ${innerWidth}px]`);
     }
     const scope = t.$$('dialog[open]')[0] || document.body;
     const scroller = (e) => { for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(p).overflowX) && p !== document.body) return true; return false; };
@@ -93,7 +99,7 @@ export const helpers = function (cfg) {
       if (b.scrollWidth > b.clientWidth + 2 && b.clientWidth > 0 && getComputedStyle(b).overflow === 'visible' && !b.closest('#map')) { out.push(`texto não cabe no botão "${b.textContent.trim().slice(0, 30)}" (${b.scrollWidth} > ${b.clientWidth})`); break; }
     }
     const bad = scope.innerText.match(/\bundefined\b|\bNaN\b|\[object [A-Za-z]+\]|\bnull\b|Invalid Date/);
-    if (bad) out.push(`texto estranho na tela: ${bad[0]}`);
+    if (bad) out.push(`texto estranho na tela: ${bad[0]} em «${scope.innerText.slice(Math.max(0, bad.index - 60), bad.index + 30).replace(/\n/g, ' / ')}»`);
     // Contraste do texto sobre o fundo.
     const rgb = (c) => { const n = c.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0]; if (c.startsWith('color(srgb')) return [n[0] * 255, n[1] * 255, n[2] * 255, n[3] ?? 1]; return [n[0], n[1], n[2], n[3] ?? 1]; };
     const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
@@ -105,13 +111,13 @@ export const helpers = function (cfg) {
     };
     const seen = new Set();
     for (const e of scope.querySelectorAll('button, a, h1, h2, h3, strong, small, p, label, em, span')) {
-      if (!t.visible(e) || e.closest('.poster, .pic, [disabled], .future') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+      if (!t.visible(e) || e.closest('.poster, .pic, .disc, [disabled], .future') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
       const s = getComputedStyle(e);
       const [a, b] = [lum(rgb(s.color)), lum(background(e))].sort((x, y) => y - x);
       const ratio = (a + 0.05) / (b + 0.05);
       const need = parseFloat(s.fontSize) >= 18.6 ? 3 : 4.3;
       const key = `${e.tagName}.${e.className}`;
-      if (ratio < need && !seen.has(key)) { seen.add(key); out.push(`contraste baixo ${ratio.toFixed(1)}: ${key} "${e.textContent.trim().slice(0, 25)}" [${document.documentElement.dataset.style}/${document.documentElement.dataset.mode}]`); }
+      if (ratio < need && !seen.has(key)) { seen.add(key); out.push(`contraste baixo ${ratio.toFixed(1)}: ${key} "${e.textContent.trim().slice(0, 25)}" [${document.documentElement.dataset.style}/${document.documentElement.dataset.mode}] ${e.parentElement.outerHTML.slice(0, 220)} cor ${s.color} fundo ${background(e).map(Math.round)}`); }
       if (seen.size > 3) break;
     }
     return out;

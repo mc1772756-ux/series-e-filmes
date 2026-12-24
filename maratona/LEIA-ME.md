@@ -1,23 +1,29 @@
-# Maratona de testes (em andamento)
+# Maratona de testes
 
-Sessões aleatórias com semente, sobre uma cópia local do app. Nunca no site publicado.
+Sessões aleatórias com semente sobre uma cópia local do app. Nunca no site publicado.
 
-Preparar: ver as dependências em `testes-simulacao/LEIA-ME.md` (pasta do projeto).
-Os caminhos estão fixos em `/home/user/sim`: copie os `.mjs` para lá e o app para `/home/user/sim/app`.
+Preparar: dependências em `testes-simulacao/LEIA-ME.md` (pasta do projeto).
+Caminhos fixos em `/home/user/sim`: copie os `.mjs` para lá.
+App novo em `sim/app`, app publicado em `sim/old` (com `data/manifest.json` gerado).
 
-    ROOT=/home/user/sim/app SCEN=./maratona.mjs SESSOES=300 xvfb-run -a node harness.mjs
+    export ROOT=/home/user/sim/app
+    SCEN=./maratona.mjs SEMENTE=3000 SESSOES=30 LOTES=9 xvfb-run -a node harness.mjs
+    SCEN=./maratona.mjs TIPO=atualizacao SEMENTE=2004 SESSOES=26 xvfb-run -a node harness.mjs
+    SCEN=./mistura.mjs xvfb-run -a node harness.mjs    # tela em branco ao atualizar
+    SCEN=./largura.mjs xvfb-run -a node harness.mjs    # fichas que rolam para o lado
 
-`SEMENTE=1013 SESSOES=1` repete uma sessão. `LOTES` muda o tamanho (10 ações por lote).
-Falhas vão para `falhas.jsonl`; ações lentas (mais de 2,5 s) para `falhas.jsonl.lento`.
-A repetição pode variar um pouco, por causa do tempo de rede e do relógio.
+Blocos de 30 sessões cabem em 10 minutos. Falhas em `falhas.jsonl` (ou `FALHAS=`).
 
-## Primeira amostra (main 83c5ae3, 15 sessões)
-Ainda sem analisar: pode ser defeito do app ou alarme falso do teste.
-- semente 1000 (iPhone SE): contraste 1,1 num texto, visual webtoon escuro.
-- semente 1013 (Android): texto "undefined" na tela (o teste digita essa palavra: provável alarme falso).
-- semente 1008 (celular fraco): toques levando de 2,5 a 5,6 s com listas grandes.
-
-## Falta
-- Analisar as falhas e rodar milhares de sessões.
-- Atualização de versões antigas do app (ainda não escrita).
-- Repetir no código dividido e nos recursos novos.
+## Resultado no commit 4417d27 (30 atualizações e 170 sessões)
+Reais:
+- iPhone com internet lenta: primeira abertura depois de publicar fica em branco
+  (`Importing binding name 'THEME_COLORS' is not found`). Reabrir resolve. `mistura.mjs`.
+- "Planejar maratona" em 280 px com letras grandes rola para o lado (306 > 280).
+  Semente 3064 (repetiu 1 de 3 vezes).
+Não confirmado:
+- Semente 3115 (iPhone SE, letras muito grandes): janela 446 > 367. Não repetiu.
+Alarmes falsos:
+- Contraste 1,1 no disco da caixa (fundo é um degradê claro que o teste não lê).
+- "undefined" na tela: o teste tinha digitado essa palavra como gênero.
+- Atualização: 30 s não bastam para guardar os dados novos com internet lenta.
+- Atualização sem internet (semente 2021): falhou uma vez e não repetiu.

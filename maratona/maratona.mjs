@@ -14,6 +14,20 @@ const series = read('catalog.json').shows;
 let movies = [];
 try { const m = read('filmes.json'); movies = m.shows ?? m.movies ?? []; } catch {}
 const all = [...series, ...movies];
+const episodes = read('episodes.json').shows;
+const today = new Date().toISOString().slice(0, 10);
+const airing = series.filter((s) => episodes[s.id]?.upcoming?.some((u) => u.date >= today));
+const dupla = await import(ROOT + '/dupla-lib.js');
+
+// Link de sessão a dois: de uma lista qualquer, ou estragado.
+function link(r) {
+  if (r() < 0.25) return one(r, ['', 'AAAA', '%%%', 'x'.repeat(13000), 'AQ__--']);
+  const size = one(r, [1, 10, 200, 1400]);
+  const list = Array.from({ length: size }, () => one(r, all));
+  const watched = Object.fromEntries(list.map((s) => [s.id, { score: int(r, 11) }]));
+  const wished = Array.from({ length: int(r, 60) }, () => [one(r, all).id, {}]);
+  return dupla.encode(dupla.selectShared(watched, Object.fromEntries(wished)));
+}
 
 export const rng = (seed) => () => {
   seed = (seed + 0x6D2B79F5) | 0;
@@ -39,8 +53,14 @@ export function user(r) {
     prefs: {
       style: one(r, ['cartoes', 'vitrine', 'romantico']), mode: one(r, ['dark', 'light']),
       look: one(r, ['normal', 'genero', 'estacoes', 'ambos', 'webtoon']), doramaOnly: r() < 0.3,
+      textSize: one(r, ['normal', 'normal', 'grande', 'maior']), contrast: r() < 0.2,
+      calm: r() < 0.2, buttons: r() < 0.3, notices: r() < 0.8,
     },
   };
+  // Diário de séries no ar, para o aviso de episódio novo aparecer.
+  for (const s of airing.slice(0, int(r, 8))) {
+    data.diary[s.id] = { show: s, updatedAt: now, episodes: { '1x1': { at: now, min: 60 } } };
+  }
   return Object.fromEntries(Object.entries(data).map(([k, v]) => ['doramas.' + k, JSON.stringify(v)]));
 }
 
@@ -59,7 +79,7 @@ export async function batch({ seed, n, webkit }) {
   const log = [];
   const slow = [];
   const words = ['', 'a', 'amor', 'médica que viaja no tempo', '花', '대장금', 'the', '<b>x</b>', '"\'&',
-    '🙂', 'x'.repeat(200), '   ', '0', '10', '8,5', '-1', '1e9', 'undefined', '__proto__', 'constructor'];
+    '🙂', 'x'.repeat(200), '   ', '0', '10', '8,5', '-1', '1e9', '__proto__', 'constructor'];
   t.answer = () => r() < 0.6;
   window.open = () => null;
   const skip = (e) => e.matches('#ai-on, #covers, input[type=file]')
@@ -83,7 +103,13 @@ export async function batch({ seed, n, webkit }) {
         document.dispatchEvent(new Event('visibilitychange'));
         dispatchEvent(new Event(r() < 0.5 ? 'online' : 'offline'));
         did = 'segundo plano / rede';
-      } else if (roll < 0.13 && !open.length) {
+      } else if (roll >= 0.11 && roll < 0.19 && !open.length) {
+        const ids = ['#pick-open', '#roulette-open', '#guide-open', '#city-open', '#medals-open',
+          '#themes-open', '#pair-open', '#cards-open', '#retro', '#marathon', '#add', '#news button'];
+        const shown = ids.map((q) => t.$(q)).filter((e) => e && t.visible(e) && !e.disabled);
+        const e = shown.length ? one(shown) : one(t.$$('nav button'));
+        e.click(); did = 'abre ' + name(e);
+      } else if (roll < 0.11 && !open.length) {
         const tab = one(t.$$('nav button'));
         tab.click(); did = 'aba ' + tab.textContent.trim();
       } else if (!found.length) { open.forEach((d) => d.close()); did = 'nada para tocar'; }
@@ -135,7 +161,7 @@ export async function batch({ seed, n, webkit }) {
   return { log, slow, errors: t.errors.splice(0) };
 }
 
-const snapshot = () => Object.fromEntries(['watched', 'wishlist', 'custom', 'diary', 'dismissed', 'prefs']
+const snapshot = () => Object.fromEntries(['watched', 'wishlist', 'custom', 'diary', 'dismissed', 'lists', 'prefs']
   .map((k) => [k, localStorage.getItem('doramas.' + k)]));
 const MODES = ['ok', 'ok', 'ok', 'slow', 'slowdata', 'lag', 'data500', 'data404', 'datajunk', 'datacut', 'portal', 'down'];
 const names = Object.keys(devices);
@@ -188,6 +214,13 @@ function session(seed, device) {
             const w = one(r, [280, 320, 390, 430, 800]);
             history.push('gira/redimensiona ' + w);
             await ctx.session.resize(w, one(r, [568, 844, 390, 1100]));
+          } else if (roll >= 0.26 && roll < 0.34) {
+            const code = link(r);
+            history.push('abre link de sessão a dois ' + code.slice(0, 40));
+            await ctx.run((c) => {
+              document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+              location.hash = 'dupla=' + c;
+            }, code);
           } else if (roll < 0.26) {
             const mode = one(r, MODES);
             ctx.server(mode);
@@ -203,7 +236,87 @@ function session(seed, device) {
   };
 }
 
+// Atualização: usa a versão publicada, troca para a nova e confere dados e versão.
+const OLD = process.env.OLD || '/home/user/sim/old';
+const version = (root) => /const APP = '([^']+)'/.exec(fs.readFileSync(root + '/sw.js', 'utf8'))[1];
+
+function upgrade(seed, device) {
+  return {
+    name: `atualização ${seed}`,
+    device,
+    root: OLD,
+    noCheck: true,
+    async run(ctx) {
+      const r = rng(seed);
+      const failures = [];
+      const history = [];
+      const fail = (what) => failures.push(
+        { seed, device, step: 'atualização', what, last: history.slice(-30) });
+      const use = async (times) => {
+        for (let i = 0; i < times; i++) {
+          const out = await ctx.run(batch, { seed: int(r, 1e9), n: 10 });
+          history.push(...out.log);
+          out.errors.forEach(fail);
+        }
+      };
+      const same = async (before, when) => {
+        const after = await ctx.session.eval(`${snapshot}`);
+        for (const k of Object.keys(before)) {
+          if (before[k] !== after[k]) fail(`dados mudaram ${when}: ${k}`);
+        }
+      };
+      try {
+        const data = user(r);
+        if (data) await ctx.session.eval(`(d) => { localStorage.clear();
+          Object.entries(d).forEach(([k, v]) => localStorage.setItem(k, v)); }`, data);
+        await ctx.reload();
+        await ctx.sw();
+        await use(3);
+        const before = await ctx.session.eval(`${snapshot}`);
+        ctx.root(ROOT);
+        const mode = one(r, MODES);
+        history.push('PUBLICA a versão nova, internet ' + mode);
+        ctx.server(mode);
+        await ctx.reload();
+        await same(before, 'na primeira abertura depois de publicar');
+        ctx.server('ok');
+        await ctx.reload();
+        const keys = { want: version(ROOT), gone: version(OLD) };
+        await ctx.run(async ({ want, gone }) => {
+          await __t.until(async () => {
+            const names = await caches.keys();
+            return names.includes(want) && !names.includes(gone);
+          }, 60000, 'versão nova instalada ' + want);
+        }, keys);
+        await ctx.reload();
+        await same(before, 'depois de atualizar');
+        await ctx.sw();
+        ctx.server('down');
+        history.push('reabre sem internet');
+        await ctx.reload();
+        await same(before, 'sem internet depois de atualizar');
+        await use(2);
+        (await ctx.session.eval(`() => __t.audit()`)).forEach(fail);
+      } catch (e) {
+        const state = await ctx.session.eval(`async () => ({
+          count: document.querySelector('#count')?.textContent,
+          status: document.querySelector('#data-status')?.textContent,
+          itens: document.querySelectorAll('#list li').length,
+          pronto: document.readyState,
+          caches: (await caches.keys()).join(),
+          erros: __t.errors.slice(0, 5),
+        })`).catch((x) => 'sem resposta: ' + x.message.split('\n')[0]);
+        history.push('ESTADO ' + JSON.stringify(state));
+        fail('falha: ' + e.message.split('\n')[0]);
+      }
+      for (const f of failures) fs.appendFileSync(OUT, JSON.stringify(f) + '\n');
+      if (failures.length) throw new Error(failures.slice(0, 4).map((f) => f.what).join(' | '));
+    },
+  };
+}
+
+const UPGRADING = process.env.TIPO === 'atualizacao';
 export const scenarios = Array.from({ length: COUNT }, (_, i) => {
   const seed = FIRST + i;
-  return session(seed, names[seed % names.length]);
+  return (UPGRADING ? upgrade : session)(seed, names[seed % names.length]);
 });
