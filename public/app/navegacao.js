@@ -140,7 +140,8 @@ export function ligarNavegacao() {
     trocarPrefs(parsePrefs(load('prefs', {})));
     diary.reload();
     shelf.reload();
-    themeLists.reload();
+    // Só as listas: outra mudança apagaria o que está sendo digitado.
+    if (event.key === 'doramas.lists') themeLists.reload();
     if (event.key === 'doramas.prefs') {
       applyLook();
       applyName();

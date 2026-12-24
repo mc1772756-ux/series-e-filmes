@@ -1,5 +1,6 @@
 // Telas das listas com tema. Nada fica em memória: cada ação lê o que está
 // salvo, para duas abas não se apagarem.
+import { manterFoco } from './acessibilidade.js';
 import { THEME_COLORS, THEME_EMOJIS } from './lib.js';
 import * as lib from './listas-lib.js';
 
@@ -122,7 +123,7 @@ export function createLists({
     const fresh = { name: '', emoji: THEME_EMOJIS[0], color: THEME_COLORS[0] };
     const made = (values) => {
       const id = create(values);
-      if (id) paintOne(id);
+      if (id) go(id);
     };
     const parts = [
       el('h2', { textContent: 'Minhas listas' }),
@@ -136,7 +137,7 @@ export function createLists({
                 {},
                 el(
                   'button',
-                  { type: 'button', onclick: () => paintOne(id) },
+                  { type: 'button', onclick: () => go(id) },
                   cover(list),
                   el('strong', { textContent: list.name }),
                   el('small', { textContent: count(list) }),
@@ -176,7 +177,7 @@ export function createLists({
     current = { id };
     const found = entries(list);
     const change = (next) => {
-      if (store(next)) paintOne(id);
+      if (store(next)) manterFoco(dialog, () => paintOne(id));
     };
     const values = { ...list };
     const coverOf = el(
@@ -190,7 +191,7 @@ export function createLists({
     coverOf.onchange = () =>
       change(lib.editList(all(), id, { cover: coverOf.value || null }));
     dialog.replaceChildren(
-      button('‹ Todas as listas', paintAll),
+      button('‹ Todas as listas', () => go(null)),
       cover(list, found),
       el('h2', { textContent: list.name }),
       el('p', { className: 'small', textContent: count(list) }),
@@ -233,13 +234,22 @@ export function createLists({
           'Apagar lista',
           () => {
             if (!confirm(`Apagar a lista "${list.name}"?`)) return;
-            if (store(lib.removeList(all(), id))) paintAll();
+            if (store(lib.removeList(all(), id))) go(null);
           },
           { className: 'theme-erase' },
         ),
       ),
       close(),
     );
+  }
+
+  // Troca de tela dentro da janela: o foco vai para o título da nova.
+  function go(id) {
+    id ? paintOne(id) : paintAll();
+    const heading = dialog.querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    dialog.scrollTop = 0;
   }
 
   return {
@@ -251,7 +261,9 @@ export function createLists({
     reload() {
       if (!current || !dialog.open) return;
       if (dialog.querySelector('.themes, .theme-items, .theme-form'))
-        current.id ? paintOne(current.id) : paintAll();
+        manterFoco(dialog, () =>
+          current.id ? paintOne(current.id) : paintAll(),
+        );
     },
     // Bloco "Listas" na tela de um título.
     section(title) {

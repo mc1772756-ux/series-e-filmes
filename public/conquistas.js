@@ -7,7 +7,7 @@ export function createMedals({ el, load, save, dialog, data, show }) {
 
   function hide() {
     clearTimeout(timer);
-    toast?.remove();
+    toast?.parentElement.remove();
     toast = null;
   }
 
@@ -22,8 +22,11 @@ export function createMedals({ el, load, save, dialog, data, show }) {
         open();
       },
     });
-    toast.setAttribute('role', 'status');
-    document.body.append(toast);
+    // O aviso é lido pelo leitor de tela sem deixar de ser um botão.
+    const box = el('div', {});
+    box.setAttribute('role', 'status');
+    document.body.append(box);
+    box.append(toast);
     timer = setTimeout(hide, 6000);
   }
 

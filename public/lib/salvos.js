@@ -27,8 +27,6 @@ export function cleanDismissed(saved) {
   );
 }
 
-// Listas guardadas no aparelho com algo estragado não podem derrubar o app:
-// o que não dá para mostrar sai, e o que falta é completado.
 // Capa de uma lista com tema: desenho e cor, ou a capa de um título dela.
 export const THEME_EMOJIS = [
   '📋',
@@ -81,6 +79,8 @@ export function cleanLists(saved) {
   );
 }
 
+// Listas guardadas no aparelho com algo estragado não podem derrubar o app:
+// o que não dá para mostrar sai, e o que falta é completado.
 export function cleanSaved(key, value) {
   if (key === 'lists') return cleanLists(value);
   if (!['watched', 'wishlist', 'custom', 'diary'].includes(key)) return value;
