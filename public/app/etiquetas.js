@@ -23,7 +23,13 @@ export const spareFile = (name) =>
   /^etiquetas\/(series|filmes)\.json$/.test(name) && onlyDoramas();
 
 // Lê o que falta; com `again`, relê tudo (os arquivos mudaram).
-export async function loadTags(again = false) {
+// Uma leitura de cada vez: a mais antiga não pode apagar a mais nova.
+let running = Promise.resolve();
+export function loadTags(again = false) {
+  running = running.then(() => readTags(again)).catch(() => {});
+  return running;
+}
+async function readTags(again) {
   const wanted = ['catalog', 'series', 'filmes'].filter(
     (name) => !spareFile(`etiquetas/${name}.json`),
   );
@@ -33,9 +39,12 @@ export async function loadTags(again = false) {
     ['nomes', ...missing].map((name) => readDataJson(`etiquetas/${name}.json`)),
   );
   const read = readNames(rows);
-  if (read.size) names = read;
   // Sem internet nem cópia: nada a redesenhar.
-  if (!read.size && !files.some(Boolean)) return;
+  if (!files.some(Boolean) && (names.size || !read.size)) return;
+  if (read.size) names = read;
+  // Etiqueta que deixou de existir não fica presa no filtro.
+  const ids = new Set([...names.values()].map((tag) => tag.id));
+  chosen = chosen.filter((id) => ids.has(id));
   const next = { ...lists };
   for (const [i, name] of missing.entries())
     if (files[i]) next[name] = files[i];
@@ -81,18 +90,21 @@ function showTag(id) {
   chosen = [id];
   $('nav button[data-tab=all]').click();
 }
-export async function fillTags(box, show) {
+// `shown` são os gêneros já escritos na ficha, para não repetir.
+export async function fillTags(box, show, shown) {
   const paint = () =>
     box.replaceChildren(
-      ...tagsOf(show, lists, names).map((tag) => {
-        const button = el('button', {
-          type: 'button',
-          textContent: tag.name,
-          onclick: () => showTag(tag.id),
-        });
-        button.setAttribute('aria-label', `Ver mais com ${tag.name}`);
-        return button;
-      }),
+      ...tagsOf(show, lists, names)
+        .filter((tag) => !shown.includes(tag.name))
+        .map((tag) => {
+          const button = el('button', {
+            type: 'button',
+            textContent: tag.name,
+            onclick: () => showTag(tag.id),
+          });
+          button.setAttribute('aria-label', `Ver mais com ${tag.name}`);
+          return button;
+        }),
     );
   paint();
   await loadTags();

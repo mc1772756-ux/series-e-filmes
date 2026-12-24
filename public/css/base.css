@@ -309,7 +309,7 @@ dialog[data-tema] {
   padding: 6px 13px;
   border: 1px solid var(--line);
   border-radius: 99px;
-  background: none;
+  background: var(--card);
   font-size: 0.8rem;
 }
 .chips:has(button) {
@@ -319,7 +319,6 @@ dialog[data-tema] {
   margin: 8px 0 0;
 }
 #tags button {
-  background: var(--card);
   border-color: var(--accent);
   color: var(--accent);
 }

@@ -157,7 +157,8 @@ export function openDetail(show) {
   const about = el('div', {});
   fillAbout(about, show);
   const tags = el('p', { className: 'chips' });
-  fillTags(tags, show);
+  const genres = [...categoriesOf(show)].map(genreLabel);
+  fillTags(tags, show, genres);
   const similar = el('div', { className: 'similar' });
   fillSimilar(similar, show, (other) => {
     openDetail(other);
@@ -238,7 +239,7 @@ export function openDetail(show) {
     el(
       'p',
       { className: 'chips' },
-      ...[...[...categoriesOf(show)].map(genreLabel), platformText(show)]
+      ...[...genres, platformText(show)]
         .filter(Boolean)
         .map((textContent) => el('span', { textContent })),
     ),
