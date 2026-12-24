@@ -137,7 +137,7 @@ async function sync({
   let done = 0;
   let failed = 0;
   const worker = async (queue) => {
-    for (let name; (name = queue.shift()); ) {
+    for (let name; (name = queue.shift());) {
       try {
         // A marca no endereço evita receber a versão antiga guardada pelo servidor.
         const res = await fetch(`${url(name)}?v=${remote[name][0]}`, {
@@ -210,6 +210,15 @@ export async function loadCast(ids) {
     groups(wanted, shardOf),
   );
   return { shows: found, missing };
+}
+
+// { people: {id: {name, photo}} } só das pessoas pedidas (e vizinhas de arquivo).
+export async function loadNames(ids) {
+  const { found, missing } = await readGroups(
+    'pessoas',
+    groups(ids, (id) => id % 64),
+  );
+  return { people: found, missing };
 }
 
 // { people: {id: {name, photo}}, shows: {id: {cast, directors, writers}} } dos títulos pedidos.

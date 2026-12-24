@@ -11,17 +11,22 @@ export const ROLES = {
 // Com `only`, olha só essas pessoas: indexar o catálogo inteiro trava o celular.
 export function indexPeople(data, showIds, only = null) {
   const index = new Map();
-  for (const [showId, credits] of Object.entries(data?.shows ?? {})) {
+  const roles = Object.keys(ROLES);
+  // Os códigos vêm como número: comparar sem virar texto poupa meio segundo.
+  const wanted = only && new Set([...only].flatMap((k) => [k, Number(k)]));
+  const shows = data?.shows ?? {};
+  for (const showId in shows) {
     if (!showIds.has(showId)) continue;
-    for (const role of Object.keys(ROLES)) {
+    const credits = shows[showId];
+    for (const role of roles) {
       for (const personId of credits[role] ?? []) {
+        if (wanted && !wanted.has(personId)) continue;
         const key = String(personId);
-        if (only && !only.has(key)) continue;
         if (!data.people?.[key]) continue;
         if (!index.has(key)) index.set(key, new Map());
-        const shows = index.get(key);
-        if (!shows.has(showId)) shows.set(showId, []);
-        if (!shows.get(showId).includes(role)) shows.get(showId).push(role);
+        const found = index.get(key);
+        if (!found.has(showId)) found.set(showId, []);
+        if (!found.get(showId).includes(role)) found.get(showId).push(role);
       }
     }
   }

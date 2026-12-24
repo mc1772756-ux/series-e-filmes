@@ -6,7 +6,7 @@ import {
   personNeighbors,
   ringPositions,
 } from './mapa-lib.js';
-import { loadCredits, readDataJson } from './dados.js';
+import { loadCast, loadCredits, loadNames, readDataJson } from './dados.js';
 
 const PAGE = 8;
 const SVG = 'http://www.w3.org/2000/svg';
@@ -40,18 +40,42 @@ export function createMap(state, openShow) {
   dialog.setAttribute('aria-label', 'Mapa do universo dorama');
   document.body.append(dialog);
   let people, links, byId, ids;
-  // Ler o elenco de todo o catálogo leva segundos: uma vez por lista.
+  // Ler o elenco de todo o catálogo demora no celular fraco: uma vez por lista.
   let loadedFor = null;
   let opening = 0;
+  let step = 0;
   let trail = [];
   let page = 0;
 
-  const go = (center) => {
+  // Os nomes de todo mundo pesam bem mais que o elenco: só os da tela são lidos.
+  const unnamed = (center) =>
+    (center.type === 'show'
+      ? Object.keys(ROLES).flatMap(
+          (role) => people.shows[center.id]?.[role] ?? [],
+        )
+      : [center.id]
+    ).filter((id) => !people.people[id]);
+  async function addNames(ids) {
+    const data = people;
+    const names = await loadNames(ids);
+    Object.assign(data.people, names.people);
+    // Sem internet e sem cópia: tenta de novo na próxima vez.
+    if (names.missing) loadedFor = null;
+  }
+  const enter = (center) => {
     trail.push(center);
     page = 0;
     draw();
   };
+  const go = async (center) => {
+    const mine = ++step;
+    const ids = unnamed(center);
+    if (ids.length) await addNames(ids);
+    // Enquanto lia os nomes a pessoa voltou, fechou ou tocou em outro.
+    if (mine === step && dialog.open) enter(center);
+  };
   const back = () => {
+    step++;
     trail.pop();
     page = 0;
     draw();
@@ -237,6 +261,7 @@ export function createMap(state, openShow) {
     ids = new Set(byId.keys());
     const fresh = loadedFor !== shows || extra;
     const turn = ++opening;
+    step++;
     // Na primeira vez demora alguns segundos: responde ao toque na hora.
     if (fresh) {
       trail = [];
@@ -250,16 +275,28 @@ export function createMap(state, openShow) {
       );
       if (!dialog.open) dialog.showModal();
     }
-    [people, links] = await Promise.all([
-      fresh ? loadCredits([...ids]) : people,
+    const readCast = async () => {
+      const cast = await loadCast([...ids]);
+      // Arquivo faltando: o caminho completo ainda acha a cópia do formato antigo.
+      return cast.missing
+        ? loadCredits([...ids])
+        : { people: {}, shows: cast.shows, missing: false };
+    };
+    const [credits, found] = await Promise.all([
+      fresh ? readCast() : people,
       links ?? readDataJson('links.json'),
     ]);
-    // Fechado enquanto carregava, ou já pediram outro: não reabre.
-    if (turn !== opening || (fresh && !dialog.open)) return;
+    if (turn !== opening) return;
+    [people, links] = [credits, found];
     // Faltando parte do elenco (sem internet), tenta de novo na próxima vez.
     loadedFor = people.missing ? null : shows;
+    const center = { type: 'show', id: start.id };
+    const names = unnamed(center);
+    if (names.length) await addNames(names);
+    // Fechado enquanto carregava, ou já pediram outro: não reabre.
+    if (turn !== opening || (fresh && !dialog.open)) return;
     trail = [];
-    go({ type: 'show', id: start.id });
+    enter(center);
     if (!dialog.open) dialog.showModal();
   };
 }
