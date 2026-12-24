@@ -1,0 +1,904 @@
+{
+ "versao": 1,
+ "conferidoEm": "2026-12-24",
+ "categorias": [
+  {
+   "id": "costumes",
+   "nome": "Costumes"
+  },
+  {
+   "id": "datas",
+   "nome": "Festas e datas"
+  },
+  {
+   "id": "comidas",
+   "nome": "Comidas e bebidas"
+  },
+  {
+   "id": "expressoes",
+   "nome": "Expressões"
+  },
+  {
+   "id": "dia-a-dia",
+   "nome": "Lugares e dia a dia"
+  },
+  {
+   "id": "doramas",
+   "nome": "Por dentro dos doramas"
+  }
+ ],
+ "itens": [
+  {
+   "id": "mais-velho-primeiro",
+   "categoria": "costumes",
+   "titulo": "O mais velho começa",
+   "texto": "À mesa, espera-se que a pessoa mais velha dê a primeira garfada antes dos outros.",
+   "fontes": [
+    "https://overseas.mofa.go.kr/no-en/brd/m_21237/view.do?seq=111"
+   ]
+  },
+  {
+   "id": "servir-bebida",
+   "categoria": "costumes",
+   "titulo": "Ninguém enche o próprio copo",
+   "texto": "Servir a própria bebida pega mal. O normal é esperar que alguém sirva você.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_etiquette",
+    "https://overseas.mofa.go.kr/no-en/brd/m_21237/view.do?seq=111"
+   ]
+  },
+  {
+   "id": "duas-maos",
+   "categoria": "costumes",
+   "titulo": "Com as duas mãos",
+   "texto": "Entregar ou receber algo com uma mão só pode soar grosseiro. Usam-se as duas mãos ou, pelo menos, a direita.",
+   "fontes": [
+    "https://overseas.mofa.go.kr/no-en/brd/m_21237/view.do?seq=111",
+    "https://en.wikipedia.org/wiki/Korean_etiquette"
+   ]
+  },
+  {
+   "id": "reverencia",
+   "categoria": "costumes",
+   "titulo": "A reverência",
+   "texto": "Curvar o corpo é o cumprimento tradicional. Entre homens, muitas vezes vem junto com um aperto de mão.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_etiquette"
+   ]
+  },
+  {
+   "id": "sapatos",
+   "categoria": "costumes",
+   "titulo": "Sapatos ficam na entrada",
+   "texto": "Visitas tiram os sapatos antes de pisar dentro de casa.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_etiquette"
+   ]
+  },
+  {
+   "id": "palitinhos-em-pe",
+   "categoria": "costumes",
+   "titulo": "Palitinhos nunca em pé",
+   "texto": "Não se deixa colher ou palitinho espetado na comida, principalmente no arroz.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_etiquette"
+   ]
+  },
+  {
+   "id": "tigela-na-mesa",
+   "categoria": "costumes",
+   "titulo": "A tigela fica na mesa",
+   "texto": "Diferente do que se faz no Japão e na China, a tigela de arroz ou de sopa não é levada à boca.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_etiquette",
+    "https://en.wikipedia.org/wiki/Hansik"
+   ]
+  },
+  {
+   "id": "tinta-vermelha",
+   "categoria": "costumes",
+   "titulo": "Nome em vermelho, não",
+   "coreano": "빨간색 이름",
+   "leitura": "ppalgansaek ireum",
+   "texto": "Escrever o nome de alguém com tinta vermelha é visto como mau agouro, ligado à morte.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Superstition_in_Korea"
+   ]
+  },
+  {
+   "id": "numero-quatro",
+   "categoria": "costumes",
+   "titulo": "O azarado número 4",
+   "coreano": "사",
+   "leitura": "sa",
+   "texto": "\"Quatro\" soa como a palavra para \"morte\". Por isso muitos elevadores trocam o 4 pela letra F.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Superstition_in_Korea"
+   ]
+  },
+  {
+   "id": "sapato-de-presente",
+   "categoria": "costumes",
+   "titulo": "Sapato de presente",
+   "texto": "Há quem acredite que dar sapatos de presente faz a pessoa amada ir embora.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Superstition_in_Korea"
+   ]
+  },
+  {
+   "id": "ventilador",
+   "categoria": "costumes",
+   "titulo": "O medo do ventilador",
+   "coreano": "선풍기 사망설",
+   "leitura": "seonpunggi samangseol",
+   "texto": "Uma crença popular diz que dormir de ventilador ligado num quarto fechado pode matar. Não há prova disso.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Superstition_in_Korea"
+   ]
+  },
+  {
+   "id": "idade",
+   "categoria": "costumes",
+   "titulo": "A idade coreana",
+   "coreano": "한국 나이",
+   "leitura": "hanguk nai",
+   "texto": "No costume antigo, o bebê nasce com 1 ano e todos envelhecem no Ano-Novo. Desde 28 de junho de 2023, a regra em assuntos civis e administrativos é contar pela data de nascimento.",
+   "fontes": [
+    "https://blogs.loc.gov/law/2023/01/koreans-becoming-younger-unification-of-age-counting-systems/"
+   ]
+  },
+  {
+   "id": "seollal",
+   "categoria": "datas",
+   "titulo": "Seollal, o Ano-Novo lunar",
+   "coreano": "설날",
+   "leitura": "seollal",
+   "texto": "Um dos maiores feriados. A família se curva diante dos mais velhos (sebae), que costumam retribuir com dinheiro ou presentes, e homenageia os antepassados.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Korean_traditional_festivals"
+   ]
+  },
+  {
+   "id": "chuseok",
+   "categoria": "datas",
+   "titulo": "Chuseok, a festa da colheita",
+   "coreano": "추석",
+   "leitura": "chuseok",
+   "texto": "Cai no 15º dia do 8º mês lunar. Muita gente viaja para a cidade natal, faz oferendas e cuida dos túmulos da família.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Chuseok"
+   ]
+  },
+  {
+   "id": "ganggang-sullae",
+   "categoria": "datas",
+   "titulo": "A roda sob a lua cheia",
+   "coreano": "강강술래",
+   "leitura": "ganggang sullae",
+   "texto": "Numa brincadeira tradicional do Chuseok, mulheres de hanbok dão as mãos em roda e cantam.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Chuseok"
+   ]
+  },
+  {
+   "id": "cem-dias",
+   "categoria": "datas",
+   "titulo": "Os 100 dias do bebê",
+   "coreano": "백일",
+   "leitura": "baegil",
+   "texto": "A comemoração vem de um tempo em que muitas crianças morriam cedo: chegar aos 100 dias era um bom sinal.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_birthday_celebrations"
+   ]
+  },
+  {
+   "id": "primeiro-aniversario",
+   "categoria": "datas",
+   "titulo": "O primeiro aniversário",
+   "coreano": "돌잡이",
+   "leitura": "doljabi",
+   "texto": "Na festa, o bebê escolhe um objeto numa mesa, e a escolha \"prevê\" o futuro: linha é vida longa, lápis ou livro é estudo.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_birthday_celebrations"
+   ]
+  },
+  {
+   "id": "sessenta-anos",
+   "categoria": "datas",
+   "titulo": "Os 60 anos",
+   "coreano": "환갑",
+   "leitura": "hwangap",
+   "texto": "É um aniversário especial porque fecha o ciclo de 60 anos do calendário tradicional. Os filhos oferecem um banquete.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_birthday_celebrations"
+   ]
+  },
+  {
+   "id": "suneung",
+   "categoria": "datas",
+   "titulo": "O dia do vestibular",
+   "coreano": "수능",
+   "leitura": "suneung",
+   "texto": "O exame nacional é em novembro. Durante a prova de escuta em inglês, aviões ficam em terra, e a polícia pode levar de moto quem está atrasado.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/College_Scholastic_Ability_Test"
+   ]
+  },
+  {
+   "id": "lanternas",
+   "categoria": "datas",
+   "titulo": "Festa das lanternas",
+   "coreano": "연등회",
+   "leitura": "yeondeunghoe",
+   "texto": "Na época do aniversário de Buda, o país faz desfiles de lanternas coloridas. A festa é patrimônio cultural da Unesco.",
+   "fontes": [
+    "https://ich.unesco.org/en/RL/yeondeunghoe-lantern-lighting-festival-in-the-republic-of-korea-00882"
+   ]
+  },
+  {
+   "id": "dano",
+   "categoria": "datas",
+   "titulo": "Dano, no 5º mês lunar",
+   "coreano": "단오",
+   "leitura": "dano",
+   "texto": "Festa da primavera com luta coreana e balanço. Na tradição, as mulheres lavavam o cabelo em água fervida com uma planta aromática.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Korean_traditional_festivals"
+   ]
+  },
+  {
+   "id": "pepero",
+   "categoria": "datas",
+   "titulo": "Dia do Pepero",
+   "coreano": "빼빼로 데이",
+   "leitura": "ppaeppaero dei",
+   "texto": "Em 11 de novembro, as pessoas trocam palitos de biscoito com chocolate. A data 11/11 lembra os próprios palitos.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pepero_Day"
+   ]
+  },
+  {
+   "id": "black-day",
+   "categoria": "datas",
+   "titulo": "Black Day",
+   "coreano": "블랙데이",
+   "leitura": "beullaek dei",
+   "texto": "Em 14 de abril, quem está solteiro se reúne para comer macarrão com molho preto, depois dos dias dos namorados de fevereiro e março.",
+   "fontes": [
+    "https://www.koreajoongangdaily.com/korea/iconic-food-jajangmyeon-a-dish-full-of-emotions-the-famous-black-noodles-have-gone-from-special-luxury-to-a-cheap-comfort/11908666"
+   ]
+  },
+  {
+   "id": "banchan",
+   "categoria": "comidas",
+   "titulo": "Banchan",
+   "coreano": "반찬",
+   "leitura": "banchan",
+   "texto": "Os pratinhos de acompanhamento que cobrem a mesa e são divididos entre todos.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik",
+    "https://www.korea.net/NewsFocus/Culture/view?articleId=204690"
+   ]
+  },
+  {
+   "id": "kimchi",
+   "categoria": "comidas",
+   "titulo": "Kimchi",
+   "coreano": "김치",
+   "leitura": "gimchi",
+   "texto": "Verdura fermentada, quase sempre acelga (couve chinesa) ou nabo, presente em praticamente toda refeição.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik"
+   ]
+  },
+  {
+   "id": "gimjang",
+   "categoria": "comidas",
+   "titulo": "O mutirão do kimchi",
+   "coreano": "김장",
+   "leitura": "gimjang",
+   "texto": "Perto de novembro, prepara-se de uma vez o kimchi para o inverno inteiro. A tradição entrou na lista da Unesco em 2013.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Gimjang"
+   ]
+  },
+  {
+   "id": "gimbap",
+   "categoria": "comidas",
+   "titulo": "Gimbap",
+   "coreano": "김밥",
+   "leitura": "gimbap",
+   "texto": "Arroz e recheios enrolados em alga e cortados em rodelas. É comida de rua e de lanche.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik",
+    "https://www.korea.net/NewsFocus/Culture/view?articleId=204690"
+   ]
+  },
+  {
+   "id": "tteokbokki",
+   "categoria": "comidas",
+   "titulo": "Tteokbokki",
+   "coreano": "떡볶이",
+   "leitura": "tteokbokki",
+   "texto": "Bolinhos de arroz em molho de pimenta, um clássico das barracas de rua.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik",
+    "https://en.wikipedia.org/wiki/Pojangmacha"
+   ]
+  },
+  {
+   "id": "samgyeopsal",
+   "categoria": "comidas",
+   "titulo": "Samgyeopsal e ssam",
+   "coreano": "삼겹살",
+   "leitura": "samgyeopsal",
+   "texto": "Barriga de porco grelhada na mesa e enrolada numa folha de alface com arroz, alho e molho.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik"
+   ]
+  },
+  {
+   "id": "soju",
+   "categoria": "comidas",
+   "titulo": "Soju",
+   "coreano": "소주",
+   "leitura": "soju",
+   "texto": "Bebida destilada transparente, muito vista nos doramas quando um personagem afoga as mágoas.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik",
+    "https://dramabeans.com/about/glossary"
+   ]
+  },
+  {
+   "id": "makgeolli",
+   "categoria": "comidas",
+   "titulo": "Makgeolli",
+   "coreano": "막걸리",
+   "leitura": "makgeolli",
+   "texto": "Bebida de arroz leitosa e turva, tradicionalmente ligada aos agricultores.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik"
+   ]
+  },
+  {
+   "id": "doenjang-jjigae",
+   "categoria": "comidas",
+   "titulo": "Doenjang jjigae",
+   "coreano": "된장찌개",
+   "leitura": "doenjang jjigae",
+   "texto": "Ensopado de pasta de soja fermentada, servido fervendo numa panela de barro.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik"
+   ]
+  },
+  {
+   "id": "gochujang",
+   "categoria": "comidas",
+   "titulo": "Gochujang",
+   "coreano": "고추장",
+   "leitura": "gochujang",
+   "texto": "Pasta de pimenta fermentada: picante, salgada e um pouco doce.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Hansik"
+   ]
+  },
+  {
+   "id": "miyeokguk",
+   "categoria": "comidas",
+   "titulo": "Sopa de algas no aniversário",
+   "coreano": "미역국",
+   "leitura": "miyeokguk",
+   "texto": "A sopa de algas aparece nas comemorações de nascimento e aniversário.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_birthday_celebrations"
+   ]
+  },
+  {
+   "id": "comida-de-prova",
+   "categoria": "comidas",
+   "titulo": "O que comer (ou não) antes da prova",
+   "coreano": "엿",
+   "leitura": "yeot",
+   "texto": "Doce grudento (yeot) ajuda a \"grudar\" na aprovação. Sopa de algas, escorregadia, faria a pessoa \"escorregar\".",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Superstition_in_Korea"
+   ]
+  },
+  {
+   "id": "tteokguk",
+   "categoria": "comidas",
+   "titulo": "Sopa do Ano-Novo",
+   "coreano": "떡국",
+   "leitura": "tteokguk",
+   "texto": "No Seollal se toma sopa de fatias de bolo de arroz. No costume antigo, é nesse dia que todos ficam um ano mais velhos.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Korean_traditional_festivals"
+   ]
+  },
+  {
+   "id": "songpyeon",
+   "categoria": "comidas",
+   "titulo": "Songpyeon",
+   "coreano": "송편",
+   "leitura": "songpyeon",
+   "texto": "Bolinho de arroz em forma de meia-lua, recheado e cozido no vapor sobre folhas de pinheiro. É o doce do Chuseok.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Chuseok"
+   ]
+  },
+  {
+   "id": "samgyetang",
+   "categoria": "comidas",
+   "titulo": "Frango com ginseng no calorão",
+   "coreano": "삼계탕",
+   "leitura": "samgyetang",
+   "texto": "Nos dias mais quentes do verão, come-se um caldo de frango inteiro com ginseng para aguentar o calor.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Korean_traditional_festivals"
+   ]
+  },
+  {
+   "id": "patjuk",
+   "categoria": "comidas",
+   "titulo": "Mingau de feijão vermelho",
+   "coreano": "팥죽",
+   "leitura": "patjuk",
+   "texto": "Comido no solstício de inverno. Acreditava-se que o vermelho afastava maus espíritos.",
+   "fontes": [
+    "https://www.mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=60"
+   ]
+  },
+  {
+   "id": "jajangmyeon",
+   "categoria": "comidas",
+   "titulo": "Jajangmyeon",
+   "coreano": "짜장면",
+   "leitura": "jjajangmyeon",
+   "texto": "Macarrão com molho preto, o pedido típico no dia da mudança.",
+   "fontes": [
+    "https://www.koreajoongangdaily.com/korea/iconic-food-jajangmyeon-a-dish-full-of-emotions-the-famous-black-noodles-have-gone-from-special-luxury-to-a-cheap-comfort/11908666"
+   ]
+  },
+  {
+   "id": "tofu-prisao",
+   "categoria": "comidas",
+   "titulo": "Tofu na saída da prisão",
+   "coreano": "두부",
+   "leitura": "dubu",
+   "texto": "Quem sai da cadeia recebe tofu. As explicações populares falam em recomeçar \"branco\", sem crime, e em recuperar as forças.",
+   "fontes": [
+    "https://askakorean.blogspot.com/2014/03/tofu-after-prison.html"
+   ]
+  },
+  {
+   "id": "ramyeon-convite",
+   "categoria": "comidas",
+   "titulo": "\"Quer comer um ramyeon?\"",
+   "coreano": "라면 먹고 갈래?",
+   "leitura": "ramyeon meokgo gallae?",
+   "texto": "Dito tarde da noite, na porta de casa, o convite é uma paquera: não é só sobre macarrão. A fala ficou famosa com um filme de 2001.",
+   "fontes": [
+    "https://www.koreaherald.com/article/3285839"
+   ]
+  },
+  {
+   "id": "oppa",
+   "categoria": "expressoes",
+   "titulo": "Oppa",
+   "coreano": "오빠",
+   "leitura": "oppa",
+   "texto": "Como uma mulher chama um irmão, amigo ou namorado mais velho. Entre quem não é parente, pode ter um tom romântico.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_honorifics",
+    "https://dramabeans.com/about/glossary"
+   ]
+  },
+  {
+   "id": "hyung",
+   "categoria": "expressoes",
+   "titulo": "Hyung",
+   "coreano": "형",
+   "leitura": "hyeong",
+   "texto": "Como um homem chama um irmão ou amigo mais velho.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_honorifics",
+    "https://www.korea.net/NewsFocus/Society/view?articleId=264601"
+   ]
+  },
+  {
+   "id": "noona",
+   "categoria": "expressoes",
+   "titulo": "Noona",
+   "coreano": "누나",
+   "leitura": "nuna",
+   "texto": "Como um homem chama uma irmã ou amiga mais velha.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_honorifics",
+    "https://dramabeans.com/about/glossary"
+   ]
+  },
+  {
+   "id": "unni",
+   "categoria": "expressoes",
+   "titulo": "Unni",
+   "coreano": "언니",
+   "leitura": "eonni",
+   "texto": "Como uma mulher chama uma irmã ou amiga mais velha.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_honorifics"
+   ]
+  },
+  {
+   "id": "sunbae",
+   "categoria": "expressoes",
+   "titulo": "Sunbae e hubae",
+   "coreano": "선배 / 후배",
+   "leitura": "seonbae / hubae",
+   "texto": "Veterano e novato, na escola ou no trabalho. O veterano é chamado de \"sunbae\"; o novato costuma ser chamado pelo nome.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_honorifics",
+    "https://dramabeans.com/about/glossary"
+   ]
+  },
+  {
+   "id": "maknae",
+   "categoria": "expressoes",
+   "titulo": "Maknae",
+   "coreano": "막내",
+   "leitura": "maknae",
+   "texto": "A pessoa mais nova da família ou do grupo.",
+   "fontes": [
+    "https://www.korea.net/NewsFocus/Society/view?articleId=264601"
+   ]
+  },
+  {
+   "id": "ssi-nim",
+   "categoria": "expressoes",
+   "titulo": "-ssi e -nim",
+   "coreano": "씨 / 님",
+   "leitura": "ssi / nim",
+   "texto": "Terminações de respeito depois do nome ou cargo. \"-ssi\" é a comum entre iguais; \"-nim\" é mais cerimoniosa.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_honorifics"
+   ]
+  },
+  {
+   "id": "banmal",
+   "categoria": "expressoes",
+   "titulo": "Banmal e jondaenmal",
+   "coreano": "반말 / 존댓말",
+   "leitura": "banmal / jondaenmal",
+   "texto": "Fala informal e fala respeitosa. A informal fica para amigos próximos e pessoas mais novas; com um desconhecido, é grosseria.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_honorifics",
+    "https://dramabeans.com/about/glossary"
+   ]
+  },
+  {
+   "id": "hwaiting",
+   "categoria": "expressoes",
+   "titulo": "Hwaiting!",
+   "coreano": "화이팅",
+   "leitura": "hwaiting",
+   "texto": "Grito de incentivo, algo como \"vai lá!\". Veio do inglês \"fighting\", mas não tem nada a ver com briga.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Paiting"
+   ]
+  },
+  {
+   "id": "daebak",
+   "categoria": "expressoes",
+   "titulo": "Daebak",
+   "coreano": "대박",
+   "leitura": "daebak",
+   "texto": "\"Que incrível!\". Também se diz de algo que fez um sucesso enorme.",
+   "fontes": [
+    "https://www.korea.net/NewsFocus/Culture/view?articleId=204690"
+   ]
+  },
+  {
+   "id": "nunchi",
+   "categoria": "expressoes",
+   "titulo": "Nunchi",
+   "coreano": "눈치",
+   "leitura": "nunchi",
+   "texto": "A arte de perceber o clima e o que não foi dito. Ao pé da letra, \"medida do olho\".",
+   "fontes": [
+    "https://www.koreatimes.co.kr/opinion/20261017/nunchi-levels-up"
+   ]
+  },
+  {
+   "id": "jeong",
+   "categoria": "expressoes",
+   "titulo": "Jeong",
+   "coreano": "정",
+   "leitura": "jeong",
+   "texto": "O apego e o carinho que crescem com a convivência, por pessoas e até por objetos.",
+   "fontes": [
+    "https://en.wiktionary.org/wiki/%EC%A0%95"
+   ]
+  },
+  {
+   "id": "aegyo",
+   "categoria": "expressoes",
+   "titulo": "Aegyo",
+   "coreano": "애교",
+   "leitura": "aegyo",
+   "texto": "Fofura de propósito, na voz, nos gestos e no rosto, para demonstrar afeto ou pedir algo.",
+   "fontes": [
+    "https://www.koreaherald.com/article/3299428"
+   ]
+  },
+  {
+   "id": "ssum",
+   "categoria": "expressoes",
+   "titulo": "Sseom",
+   "coreano": "썸",
+   "leitura": "sseom",
+   "texto": "A fase em que duas pessoas se interessam uma pela outra, mas ainda não namoram. Vem do inglês \"something\".",
+   "fontes": [
+    "https://keia.org/analysis/ten-useful-korean-dating-terms/"
+   ]
+  },
+  {
+   "id": "mildang",
+   "categoria": "expressoes",
+   "titulo": "Mildang",
+   "coreano": "밀당",
+   "leitura": "mildang",
+   "texto": "O \"empurra e puxa\" da conquista: fazer-se de difícil.",
+   "fontes": [
+    "https://keia.org/analysis/ten-useful-korean-dating-terms/"
+   ]
+  },
+  {
+   "id": "mossol",
+   "categoria": "expressoes",
+   "titulo": "Mossol",
+   "coreano": "모쏠",
+   "leitura": "mossol",
+   "texto": "Quem nunca namorou na vida.",
+   "fontes": [
+    "https://keia.org/analysis/ten-useful-korean-dating-terms/"
+   ]
+  },
+  {
+   "id": "skinship",
+   "categoria": "expressoes",
+   "titulo": "Skinship",
+   "coreano": "스킨십",
+   "leitura": "seukinsip",
+   "texto": "Contato físico carinhoso, como abraços e mãos dadas, entre família, amigos ou casais.",
+   "fontes": [
+    "https://www.npr.org/2021/10/14/1046105037/oxford-english-dictionary-korean-oed"
+   ]
+  },
+  {
+   "id": "jjimjilbang",
+   "categoria": "dia-a-dia",
+   "titulo": "Jjimjilbang",
+   "coreano": "찜질방",
+   "leitura": "jjimjilbang",
+   "texto": "Casa de banho e sauna, muitas abertas 24 horas. Os clientes usam um conjunto de camiseta e short, e há quem durma lá.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Jjimjilbang"
+   ]
+  },
+  {
+   "id": "noraebang",
+   "categoria": "dia-a-dia",
+   "titulo": "Noraebang",
+   "coreano": "노래방",
+   "leitura": "noraebang",
+   "texto": "A sala de karaokê coreana.",
+   "fontes": [
+    "https://www.korea.net/NewsFocus/Society/view?articleId=264601"
+   ]
+  },
+  {
+   "id": "pc-bang",
+   "categoria": "dia-a-dia",
+   "titulo": "PC bang",
+   "coreano": "PC방",
+   "leitura": "pisi bang",
+   "texto": "Casa de computadores paga por hora, ponto de encontro para jogar.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/PC_bang"
+   ]
+  },
+  {
+   "id": "pojangmacha",
+   "categoria": "dia-a-dia",
+   "titulo": "Pojangmacha",
+   "coreano": "포장마차",
+   "leitura": "pojangmacha",
+   "texto": "Barraca de rua com petiscos e bebida à noite, cenário constante dos doramas.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pojangmacha"
+   ]
+  },
+  {
+   "id": "gosiwon",
+   "categoria": "dia-a-dia",
+   "titulo": "Gosiwon",
+   "coreano": "고시원",
+   "leitura": "gosiwon",
+   "texto": "Quartinho minúsculo com banheiro e cozinha compartilhados. Surgiu para quem estudava para concursos e hoje abriga também trabalhadores de baixa renda.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Gosiwon"
+   ]
+  },
+  {
+   "id": "jeonse",
+   "categoria": "dia-a-dia",
+   "titulo": "Jeonse",
+   "coreano": "전세",
+   "leitura": "jeonse",
+   "texto": "Aluguel em que se deixa um depósito muito alto, em geral por dois anos, no lugar da mensalidade.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_English_words_of_Korean_origin"
+   ]
+  },
+  {
+   "id": "ondol",
+   "categoria": "dia-a-dia",
+   "titulo": "Ondol",
+   "coreano": "온돌",
+   "leitura": "ondol",
+   "texto": "Aquecimento por baixo do piso, usado há muitos séculos. O calor passa por canais sob o chão e aquece pedras que o liberam aos poucos.",
+   "fontes": [
+    "https://www.koreatimes.co.kr/opinion/20261209/ondol-the-traditional-korean-underfloor-heating-system"
+   ]
+  },
+  {
+   "id": "coracao-com-dedos",
+   "categoria": "dia-a-dia",
+   "titulo": "Coração com os dedos",
+   "coreano": "손가락 하트",
+   "leitura": "songarak hateu",
+   "texto": "Juntar as pontas do polegar e do indicador forma um coraçãozinho, gesto espalhado pelos ídolos do K-pop.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Finger_heart"
+   ]
+  },
+  {
+   "id": "mukbang",
+   "categoria": "dia-a-dia",
+   "titulo": "Mukbang",
+   "coreano": "먹방",
+   "leitura": "meokbang",
+   "texto": "Vídeo em que alguém come e conversa com o público. O formato nasceu na Coreia.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Mukbang"
+   ]
+  },
+  {
+   "id": "hanbok",
+   "categoria": "dia-a-dia",
+   "titulo": "Hanbok",
+   "coreano": "한복",
+   "leitura": "hanbok",
+   "texto": "A roupa tradicional: a parte de cima é o jeogori; embaixo, a saia chima ou a calça baji.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Korean_clothing"
+   ]
+  },
+  {
+   "id": "gat",
+   "categoria": "dia-a-dia",
+   "titulo": "Gat e binyeo",
+   "coreano": "갓 / 비녀",
+   "leitura": "gat / binyeo",
+   "texto": "O gat é o chapéu usado pelos homens na era Joseon; o binyeo é um grampo grande que prende o cabelo.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Korean_clothing"
+   ]
+  },
+  {
+   "id": "norigae",
+   "categoria": "dia-a-dia",
+   "titulo": "Norigae",
+   "coreano": "노리개",
+   "leitura": "norigae",
+   "texto": "Pingente com nós e franjas preso ao hanbok, enfeite e amuleto ao mesmo tempo.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Norigae"
+   ]
+  },
+  {
+   "id": "sageuk",
+   "categoria": "doramas",
+   "titulo": "Sageuk",
+   "coreano": "사극",
+   "leitura": "sageuk",
+   "texto": "O dorama histórico, com personagens ou acontecimentos do passado coreano.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Sageuk",
+    "https://en.wikipedia.org/wiki/Korean_drama"
+   ]
+  },
+  {
+   "id": "sageuk-fusao",
+   "categoria": "doramas",
+   "titulo": "Sageuk de fusão",
+   "coreano": "퓨전 사극",
+   "leitura": "pyujeon sageuk",
+   "texto": "Época real com história inventada e jeito moderno. O estilo ganhou força nos anos 2000.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Sageuk"
+   ]
+  },
+  {
+   "id": "titulos-da-corte",
+   "categoria": "doramas",
+   "titulo": "Como chamar a realeza",
+   "coreano": "전하 / 저하 / 마마",
+   "leitura": "jeonha / jeoha / mama",
+   "texto": "\"Jeonha\" é para o rei; \"jeoha\", para o príncipe; \"mama\" aparece ao falar com mulheres da família real.",
+   "fontes": [
+    "https://www.koreaherald.com/article/10642310"
+   ]
+  },
+  {
+   "id": "makjang",
+   "categoria": "doramas",
+   "titulo": "Makjang",
+   "coreano": "막장",
+   "leitura": "makjang",
+   "texto": "A novela do exagero, com reviravoltas absurdas. O termo costuma ter tom de crítica, a não ser quando a própria série assume o exagero.",
+   "fontes": [
+    "https://dramabeans.com/about/glossary"
+   ]
+  },
+  {
+   "id": "chaebol",
+   "categoria": "doramas",
+   "titulo": "Chaebol",
+   "coreano": "재벌",
+   "leitura": "jaebeol",
+   "texto": "Grande grupo empresarial controlado por uma família. Nos doramas, a palavra também aponta os herdeiros ricos.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_English_words_of_Korean_origin",
+    "https://dramabeans.com/about/glossary"
+   ]
+  },
+  {
+   "id": "gravacao-ao-vivo",
+   "categoria": "doramas",
+   "titulo": "Gravando em cima da hora",
+   "texto": "Muitas séries estreiam com poucos episódios prontos. O restante é gravado durante a exibição, e a reação do público pode mudar o roteiro.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_drama"
+   ]
+  },
+  {
+   "id": "ost",
+   "categoria": "doramas",
+   "titulo": "OST",
+   "texto": "A trilha sonora feita para a série, muitas vezes cantada por artistas do K-pop, que entra nas paradas junto com o sucesso do dorama.",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Korean_drama"
+   ]
+  },
+  {
+   "id": "ppl",
+   "categoria": "doramas",
+   "titulo": "PPL, a propaganda na cena",
+   "texto": "Marcas pagam para aparecer na história. Em 2021, estimava-se que isso cobria de 20% a 30% do custo de produção.",
+   "fontes": [
+    "https://www.koreatimes.co.kr/amp/entertainment/shows-dramas/20211102/drama-fans-irked-by-excessive-product-placement"
+   ]
+  },
+  {
+   "id": "caminhao-de-cafe",
+   "categoria": "doramas",
+   "titulo": "Caminhão de café",
+   "coreano": "커피차",
+   "leitura": "keopicha",
+   "texto": "Fãs e amigos mandam um caminhão com bebidas e lanches ao set para apoiar o ator e a equipe.",
+   "fontes": [
+    "https://www.mashed.com/886833/the-heartfelt-reason-korean-celebrities-often-have-coffee-trucks"
+   ]
+  }
+ ]
+}
