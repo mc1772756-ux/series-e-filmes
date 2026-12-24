@@ -29,7 +29,60 @@ export function cleanDismissed(saved) {
 
 // Listas guardadas no aparelho com algo estragado não podem derrubar o app:
 // o que não dá para mostrar sai, e o que falta é completado.
+// Capa de uma lista com tema: desenho e cor, ou a capa de um título dela.
+export const THEME_EMOJIS = [
+  '📋',
+  '😭',
+  '🎄',
+  '😂',
+  '❤️',
+  '😱',
+  '🍿',
+  '🌙',
+  '☀️',
+  '✨',
+];
+export const THEME_COLORS = [
+  '#b4436c',
+  '#3f6fb5',
+  '#2f8f6b',
+  '#c9752b',
+  '#7a55b8',
+  '#a83a3a',
+];
+
+// Listas com tema: { "<id>": { name, emoji, color, cover, createdAt, items } }.
+// items tem o formato de "Quero ver": { "<id do título>": { show, addedAt } }.
+export function cleanLists(saved) {
+  if (!isObject(saved)) return {};
+  return Object.fromEntries(
+    Object.entries(saved)
+      .filter(([, list]) => isObject(list))
+      .map(([id, list]) => {
+        const items = cleanSaved('wishlist', list.items ?? {});
+        const name = isText(list.name) ? list.name.trim().slice(0, 40) : '';
+        return [
+          id,
+          {
+            name: name || 'Sem nome',
+            emoji: THEME_EMOJIS.includes(list.emoji)
+              ? list.emoji
+              : THEME_EMOJIS[0],
+            color: THEME_COLORS.includes(list.color)
+              ? list.color
+              : THEME_COLORS[0],
+            cover: Object.hasOwn(items, list.cover) ? list.cover : null,
+            createdAt:
+              typeof list.createdAt === 'string' ? list.createdAt : null,
+            items,
+          },
+        ];
+      }),
+  );
+}
+
 export function cleanSaved(key, value) {
+  if (key === 'lists') return cleanLists(value);
   if (!['watched', 'wishlist', 'custom', 'diary'].includes(key)) return value;
   if (!isObject(value)) return {};
   return Object.fromEntries(
@@ -131,12 +184,26 @@ export function parseBackup(text) {
     Object.values(wishlist).every(
       (w) => isObject(w) && isShow(w.show) && isText(w.show.title),
     );
-  if (!watchedOk || !customOk || !wishlistOk) throw invalid;
+  // Nem as listas com tema.
+  const lists = data.lists ?? {};
+  const listsOk =
+    isObject(lists) &&
+    Object.values(lists).every(
+      (l) =>
+        isObject(l) &&
+        isText(l.name) &&
+        isObject(l.items) &&
+        Object.values(l.items).every(
+          (i) => isObject(i) && isShow(i.show) && isText(i.show.title),
+        ),
+    );
+  if (!watchedOk || !customOk || !wishlistOk || !listsOk) throw invalid;
   return {
     watched: cleanSaved('watched', data.watched),
     custom: cleanSaved('custom', data.custom),
     wishlist: cleanSaved('wishlist', wishlist),
     dismissed: cleanDismissed(data.dismissed),
+    lists: cleanLists(lists),
   };
 }
 

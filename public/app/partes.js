@@ -1,9 +1,11 @@
 // Telas criadas uma vez: diário, estante, cartões, mapa e cidade.
 import { createCards } from '../cartoes.js';
 import { createCity } from '../cidade.js';
+import { createMedals } from '../conquistas.js';
 import { createDiary } from '../diary.js';
 import { createShelf } from '../estante.js';
 import { genreLabel, isMovie, countryName, categoriesOf } from '../lib.js';
+import { createLists } from '../listas.js';
 import { createMap } from '../mapa.js';
 import { aplicarTema, porGenero, temaDe } from '../temas.js';
 import { cardList, pending, cardAction, cardUndo } from './acoes.js';
@@ -12,7 +14,8 @@ import { loadDetails, details } from './busca-descricao.js';
 import { poster, platformText } from './cartao.js';
 import { allShows, gone } from './catalogo.js';
 import { wishlist, watched } from './estado.js';
-import { openDetail } from './ficha.js';
+import { openDetail, plainDialog } from './ficha.js';
+import { keep } from './sincronizar.js';
 import { play } from './sons.js';
 import { render } from './tela.js';
 
@@ -21,6 +24,25 @@ export let shelf;
 export let cards;
 export let openMap;
 export let openCity;
+export let medalsScreen;
+export let themeLists;
+
+// A janela do título serve a estas telas também: sai o visual do título.
+function showPlain(dialog) {
+  plainDialog(dialog);
+  aplicarTema(dialog, null);
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+// O catálogo só muda de vez em quando: o índice é refeito junto.
+let indexed = { list: null, map: new Map() };
+function showsById() {
+  const list = allShows();
+  if (list !== indexed.list)
+    indexed = { list, map: new Map(list.map((s) => [s.id, s])) };
+  return indexed.map;
+}
 
 export function ligarPartes() {
   diary = createDiary({
@@ -87,6 +109,27 @@ export function ligarPartes() {
       aplicarTema(element, show && porGenero() ? temaDe(show) : null),
     changed: () => render(),
   });
+  medalsScreen = createMedals({
+    el,
+    load,
+    save,
+    dialog: $('#detail'),
+    data: () => ({ watched, diary: diary.get(), shows: showsById() }),
+    show: showPlain,
+  });
+  themeLists = createLists({
+    el,
+    load,
+    save,
+    dialog: $('#detail'),
+    shows: allShows,
+    poster,
+    open: (show) => openDetail(show),
+    show: showPlain,
+    keep,
+  });
+  // Conquista ganha com uma janela aberta é avisada quando ela fecha.
+  document.addEventListener('close', () => medalsScreen.later(), true);
   openMap = createMap(
     () => ({ shows: allShows(), watched, wishlist }),
     (show) => openDetail(show),

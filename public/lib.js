@@ -26,6 +26,9 @@ export {
 export {
   cleanDismissed,
   cleanSaved,
+  cleanLists,
+  THEME_EMOJIS,
+  THEME_COLORS,
   parseBackup,
   correctionFor,
 } from './lib/salvos.js';

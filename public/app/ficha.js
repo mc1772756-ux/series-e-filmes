@@ -17,7 +17,7 @@ import { $, load, el, field, save } from './base.js';
 import { ratingsText, platformText } from './cartao.js';
 import { openEditor } from './editor.js';
 import { watched, wishlist, dismissed } from './estado.js';
-import { diary, openMap, cards } from './partes.js';
+import { diary, openMap, cards, themeLists } from './partes.js';
 import { aboutOf } from './sobre.js';
 import { play } from './sons.js';
 import { render } from './tela.js';
@@ -248,6 +248,7 @@ export function openDetail(show) {
       }),
     ),
     diary.section(show),
+    themeLists.section(show),
     guide,
     field('Minha nota', score),
     ratings,

@@ -35,19 +35,19 @@ Todo o app fica em `public/`, sem etapa de montagem.
   `notas`, `salvos`, `ajustes`).
 - `recommend.js` (Para você), `busca.js` (índice da busca por descrição),
   `diary-lib.js`, `planner.js`, `retro.js`, `mapa-lib.js`, `cidade-lib.js`,
-  `cinema-lib.js`, `estante-lib.js`.
+  `cinema-lib.js`, `estante-lib.js`, `conquistas-lib.js`, `listas-lib.js`.
 
 ## Telas próprias
 
 `diary.js`, `estante.js`, `cartoes.js`, `cinema.js`, `mapa.js`, `marathon.js`,
-`retro-view.js`, `webtoon.js`, `cidade.js` (desenho em `cidade-desenho.js`,
+`retro-view.js`, `webtoon.js`, `conquistas.js`, `listas.js`, `cidade.js` (desenho em `cidade-desenho.js`,
 `cidade-bairros.js`, `cidade-svg.js`), `temas.js` (desenhos em
 `temas-cenas.js`), `phrases.js`.
 
 ## Estilos
 
 `css/` (nesta ordem em `index.html`): `base`, `diario`, `estilos`, `ficha`,
-`webtoon`, `cidade`. Depois `temas.css`, `estante.css`, `cinema.css`.
+`webtoon`, `cidade`, `conquistas`. Depois `temas.css`, `estante.css`, `cinema.css`.
 
 ## Regras da casa
 
