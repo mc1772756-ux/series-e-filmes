@@ -23,6 +23,7 @@ Todo o app fica em `public/`, sem etapa de montagem.
 | `sobre.js` | sinopse, elenco e direção guardados |
 | `busca-descricao.js` | busca pela descrição e IA |
 | `frase.js` | frase do dia |
+| `escolha.js` | "O que ver agora" e roleta (regras em `escolha-lib.js`) |
 | `guia.js` | guia dos doramas (regras em `lib/guia.js`) |
 | `partes.js` | cria diário, estante, cartões, mapa e cidade |
 | `navegacao.js` | abas, botões e instalação |

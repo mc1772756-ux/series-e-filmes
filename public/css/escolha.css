@@ -1,0 +1,104 @@
+/* "O que ver agora" e roleta */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  margin: 12px 0;
+  padding: 0;
+}
+.pills legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+dialog .pills label {
+  display: block;
+  margin: 0;
+  position: relative;
+}
+.pills input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.pills span {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--soft);
+  border-radius: 99px;
+  font-size: 0.85rem;
+}
+.pills input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.pills input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#picker .main {
+  width: 100%;
+  margin: 8px 0 0;
+  min-height: 46px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+#picker .main:disabled {
+  opacity: 0.6;
+}
+.picks ul {
+  margin-top: 12px;
+}
+.picks li button {
+  margin: 0;
+}
+.reel {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-height: 230px;
+  text-align: center;
+}
+.reel .poster {
+  flex: none;
+  width: 130px;
+  height: 195px;
+}
+/* Fechar e o botão principal continuam na tela enquanto a janela rola. */
+#picker .close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  float: right;
+  margin: 0;
+  background: var(--line);
+}
+#picker h2 {
+  margin-top: 4px;
+}
+#picker > .main {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  box-shadow: 0 0 0 8px var(--card);
+}
+.picks .poster {
+  background: var(--bg);
+}
+.only-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

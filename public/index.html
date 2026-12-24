@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/ficha.css">
   <link rel="stylesheet" href="css/webtoon.css">
   <link rel="stylesheet" href="css/cidade.css">
+  <link rel="stylesheet" href="css/escolha.css">
   <link rel="stylesheet" href="temas.css">
   <link rel="stylesheet" href="estante.css">
   <link rel="stylesheet" href="cinema.css">
@@ -69,6 +70,8 @@
         <button id="ai-on" type="button">Entender o sentido da frase (IA)</button>
       </div>
       <section id="phrase" hidden></section>
+      <button id="pick-open" type="button">O que ver agora</button>
+      <button id="roulette-open" type="button" hidden>Roleta do “Quero ver”</button>
       <button id="guide-open" type="button" hidden aria-label="Guia dos doramas">📚 Guia dos doramas</button>
       <button id="marathon" type="button">Planejar maratona</button>
       <div class="bar"><span id="count" role="status"></span><button id="add">+ Adicionar título</button></div>
@@ -202,6 +205,7 @@
     <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Ajustes</span></button>
   </nav>
 
+  <dialog id="picker"></dialog>
   <dialog id="detail"></dialog>
   <dialog id="box" aria-label="Caixa de DVD"></dialog>
   <dialog id="cards" aria-label="Cartões"></dialog>

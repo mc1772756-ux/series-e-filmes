@@ -98,6 +98,12 @@ export function render() {
   paintChosen();
   const forYou = tab === 'foryou';
   $('#marathon').hidden = Boolean(filters.query.trim());
+  $('#pick-open').hidden =
+    !(tab === 'all' || forYou) ||
+    Boolean(filters.query.trim()) ||
+    !catalog.shows.length;
+  $('#roulette-open').hidden =
+    tab !== 'wishlist' || !Object.keys(wishlist).length;
   $('#order').hidden = forYou;
   if (forYou) addCast();
   $('#add').hidden = forYou;
