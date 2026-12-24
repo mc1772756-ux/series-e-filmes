@@ -1,7 +1,9 @@
 // Rede de segurança da abertura. Na troca de versão com internet lenta, o
 // service worker antigo pode entregar um arquivo velho junto com módulos
-// novos, e o app não chega a abrir. Espera o download terminar e reabre.
+// novos, e o app não chega a abrir. Reabre, dando cada vez mais tempo para o
+// download terminar.
 const KEY = 'reaberturas';
+const WAITS = [5000, 15000, 40000];
 const tries = () => Number(sessionStorage.getItem(KEY) ?? 0);
 let waiting = false;
 
@@ -12,14 +14,16 @@ addEventListener(
     const code =
       event instanceof ErrorEvent || event.target?.tagName === 'SCRIPT';
     if (!code || document.documentElement.dataset.ready || waiting) return;
+    let wait;
     try {
-      if (tries() >= 2) return;
+      wait = WAITS[tries()];
+      if (!wait) return;
       sessionStorage.setItem(KEY, tries() + 1);
     } catch {
       return; // Sem onde contar, reabrir poderia não parar nunca.
     }
     waiting = true;
-    setTimeout(() => location.reload(), 5000);
+    setTimeout(() => location.reload(), wait);
   },
   true,
 );
