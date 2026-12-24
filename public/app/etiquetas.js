@@ -54,6 +54,7 @@ async function readTags(again) {
 }
 
 export const tagOptions = (shows) => tagGroups(shows, lists, names);
+export const tagIds = (show) => tagsOf(show, lists, names).map((tag) => tag.id);
 export const tagFilter = () =>
   chosen.length ? hasTags(chosen, lists, names) : null;
 

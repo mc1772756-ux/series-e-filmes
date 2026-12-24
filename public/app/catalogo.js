@@ -35,10 +35,12 @@ export function catalogList(order) {
   return listed.list;
 }
 // "Quero ver" e "Assistidos" mostram tudo o que foi salvo, em qualquer modo.
-export function savedShows() {
+export const savedShows = () =>
+  savedList(tab === 'wishlist' ? wishlist : watched);
+export function savedList(saved) {
   const byId = new Map(allShows().map((s) => [s.id, s]));
   // Uma série salva continua na lista mesmo se sair do catálogo.
-  return Object.entries(tab === 'wishlist' ? wishlist : watched).map(
+  return Object.entries(saved).map(
     ([id, w]) => byId.get(id) ?? { ...w.show, id },
   );
 }
