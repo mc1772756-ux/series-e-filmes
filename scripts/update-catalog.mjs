@@ -1,5 +1,6 @@
 import { createClient, buildCatalog, PROVIDERS } from './catalog-lib.mjs';
 import { addDetails } from './details-lib.mjs';
+import { readTranslations, tidyTitles, translate } from './correcoes-lib.mjs';
 import { LISTS, listOf, readLists, writeLists, readDetails, writeDetails } from './store-lib.mjs';
 
 const key = process.env.TMDB_API_KEY?.trim();
@@ -14,7 +15,8 @@ const before = await readDetails();
 const details = await addDetails(get, catalog.shows, before);
 // Sinopse que veio vazia desta vez não apaga a que já havia.
 const texts = Object.fromEntries(catalog.shows.map((s) => [s.id, overviews[s.id]?.o || before.overviews[s.id] || '']));
-await writeDetails(catalog.shows, details.people, texts);
+tidyTitles(catalog.shows);
+await writeDetails(catalog.shows, details.people, translate(texts, await readTranslations()));
 await writeLists(catalog);
 console.log(`detalhes: ${details.asked} consultados, ${details.failed} com falha, ${Object.keys(details.people.people).length} pessoas`);
 

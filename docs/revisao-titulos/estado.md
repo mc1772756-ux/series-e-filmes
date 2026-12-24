@@ -1,24 +1,18 @@
-# Revisão dos títulos (em fila, pausada)
+# Revisão e tradução dos títulos
 
-Auditoria: `node docs/revisao-titulos/auditoria.mjs`. Nenhum dado ou código do app foi alterado.
+## Feito
+- 2.790 sinopses traduzidas (Sonnet), em `scripts/traducoes/`; amostra lado a lado em `amostra-100.md`.
+  O Opus revisou a amostra e os alertas de números (16 correções); os demais lotes só passaram por
+  conferência automática.
+- `scripts/correcoes-lib.mjs`: o robô semanal reaplica a tradução enquanto o TMDB devolver o mesmo texto.
+- Espaços sobrando nos títulos removidos. Ids, notas e elenco iguais aos da main.
 
-## Achados (main em 2026-12-24, 21.427 títulos)
-- Nenhum id repetido.
-- Sinopses: 228 vazias; cerca de 2.750 em inglês (721 mil caracteres); algumas são só "Sem sinopse", "to be announced" ou "No Plot Available".
-- 151 sem capa; nenhum caminho de capa mal formado (não foi conferido se as imagens abrem).
-- 490 sem gênero; 89 sem país; 61 com título em escrita não latina; 17 com espaços sobrando no título.
-- Repetidos prováveis: Pocoyo (tmdb-339206, marcado como dorama, repete tmdb-2437), Cooked (tmdb-117840 / tmdb-65517), Vida (tmdb-278755 / tmdb-77031), Be Water (tmdb-m1525169 / tmdb-m653733).
-  Hackers, Glitch!, Anastasia e Big Shot têm mesmo nome mas parecem obras diferentes.
-- tmdb-m631331 (True: Tricky Treat Day) está com o código IMDb da série tmdb-73275.
+## Ao juntar
+Se `public/data` conflitar (o robô grava na main todo dia), fique com os dados da main e rode
+`node scripts/aplicar-correcoes.mjs`.
 
-## Plano
-1. `scripts/correcoes-lib.mjs` + arquivo de correções por id, aplicado no fim de `update-catalog.mjs` e uma vez nos dados atuais.
-   Sinopse traduzida guarda a marca do texto em inglês: se o TMDB trouxer outro texto, vale o novo.
-2. Repetidos: campo `duplicateOf` e ocultar só na navegação (`filterShows`); o id continua existindo, listas salvas não mudam.
-3. Espaços nos títulos e sinopses de enchimento: limpar. Vazias ficam vazias (não inventar).
-4. Depois: `node scripts/update-manifest.mjs`, testes, e juntar sobre `madrugada`.
-
-## Tradução
-Sem chave do TMDB aqui (é segredo do GitHub). Testando tradutor local `Helsinki-NLP/opus-mt-tc-big-en-pt` (saída `>>pob<<`).
-`pip install torch ctranslate2 transformers sentencepiece` funciona pelo PyPI; o download do modelo falhou no host Xet
-do Hugging Face: tentar `HF_HUB_DISABLE_XET=1`. Qualidade ainda não avaliada; alternativa é traduzir por agente.
+## Ficou de fora (dados não inventados)
+230 sinopses vazias, 151 sem capa, 490 sem gênero, 61 títulos em escrita não latina.
+Repetidos prováveis (ocultar exige mexer no app): tmdb-339206=tmdb-2437 (Pocoyo), tmdb-117840=tmdb-65517
+(Cooked), tmdb-278755=tmdb-77031 (Vida), tmdb-m1525169=tmdb-m653733 (Be Water).
+tmdb-m631331 está com o código IMDb da série tmdb-73275.

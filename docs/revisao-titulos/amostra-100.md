@@ -64,7 +64,7 @@
 
 **Original:** Equipment reviews, taste tests, and recipes from the test kitchen to the home cook. A team of test cooks that viewers have come to love and trust deconstruct recipes and reveal the test kitchen’s secrets to foolproof cooking at home.
 
-**Tradução:** Avaliações de equipamentos, testes de sabor e receitas, da cozinha de testes para o cozinheiro caseiro. Uma equipe de cozinheiros que o público aprendeu a amar e a confiar desconstrói receitas e revela os segredos da cozinha de testes para cozinhar em casa sem erro.
+**Tradução:** Avaliações de equipamentos, testes de sabor e receitas, da cozinha de testes para o cozinheiro caseiro. Uma equipe de cozinheiros que conquistou o carinho e a confiança do público desconstrói receitas e revela os segredos da cozinha de testes para cozinhar em casa sem erro.
 
 ## 12. Song of Phoenix (série)
 
@@ -190,13 +190,13 @@
 
 **Original:** Set in a small restaurant in the corner of a shopping district. The unusual eatery is only open after midnight, and its standard menu consists of just a single choice. However, the customers still come for the amusing chatter and the proprietor's willingness to cook any dish that they request. This drama depicts the lives of the restaurant's patrons, including a yakuza, an unsuccessful actor, a group of office ladies, a newspaper delivery boy, and a stripper.
 
-**Tradução:** A história se passa em um pequeno restaurante na esquina de um bairro comercial. O estabelecimento incomum só abre depois da meia-noite, e seu cardápio fixo tem apenas uma única opção. No entanto, os clientes continuam indo pela conversa divertida e pela disposição do dono de preparar qualquer prato que pedirem. Este drama retrata a vida dos frequentadores do restaurante, entre eles um yakuza, um ator fracassado, um grupo de funcionárias de escritório, um entregador de jornais e uma stripper.
+**Tradução:** A história se passa em um pequeno restaurante em um canto de um bairro comercial. O estabelecimento incomum só abre depois da meia-noite, e seu cardápio fixo tem apenas uma única opção. No entanto, os clientes continuam indo pela conversa divertida e pela disposição do dono de preparar qualquer prato que pedirem. Este drama retrata a vida dos frequentadores do restaurante, entre eles um yakuza, um ator fracassado, um grupo de funcionárias de escritório, um entregador de jornais e uma stripper.
 
 ## 33. The Hidden Shadows (série)
 
 **Original:** After finding her twin sister Mutta’s body, Munin assumes her identity to uncover the truth behind her death and seek revenge. She targets powerful minister Nopnopha and her family, causing scandals that destroy careers and relationships.
 
-**Tradução:** Depois de encontrar o corpo da irmã gêmea, Mutta, Munin assume sua identidade para descobrir a verdade por trás da morte dela e buscar vingança. Ela tem como alvo o poderoso ministro Nopnopha e sua família, causando escândalos que destroem carreiras e relacionamentos.
+**Tradução:** Depois de encontrar o corpo da irmã gêmea, Mutta, Munin assume sua identidade para descobrir a verdade por trás da morte dela e buscar vingança. Ela tem como alvo a poderosa ministra Nopnopha e sua família, causando escândalos que destroem carreiras e relacionamentos.
 
 ## 34. Nuevo Rico Nuevo Pobre (série)
 
@@ -322,7 +322,7 @@
 
 **Original:** Ning Yi, a determined woman from a cold background, grows through poetry, business, and martial arts, taking on increasing responsibilities and, with the help of her friends and family, using courage and wisdom to protect Lin An.
 
-**Tradução:** Ning Yi, uma mulher determinada de origem fria, cresce por meio da poesia, dos negócios e das artes marciais, assumindo responsabilidades cada vez maiores e, com a ajuda dos amigos e da família, usando coragem e sabedoria para proteger Lin An.
+**Tradução:** Ning Yi, uma mulher determinada de origem humilde, cresce por meio da poesia, dos negócios e das artes marciais, assumindo responsabilidades cada vez maiores e, com a ajuda dos amigos e da família, usando coragem e sabedoria para proteger Lin An.
 
 ## 55. The Blossoming Love (série)
 
@@ -358,7 +358,7 @@
 
 **Original:** Surya Murthy lives a very wealthy lifestyle in India along with his parents, his niece, and a younger look-alike brother, Satya. His parents would like him to get married, but he refuses until Satya, who himself is anxious to get married to his girlfriend, selects a bride named Vasundhara. Events prove that Vasundhara is indeed the ideal bride for Surya, and both get married
 
-**Tradução:** Surya Murthy leva uma vida de muito luxo na Índia com os pais, a sobrinha e um irmão mais novo muito parecido com ele, Satya. Os pais querem que ele se case, mas ele se recusa até que Satya, que está ansioso para se casar com a namorada, escolhe uma noiva chamada Vasundhara. Os acontecimentos provam que Vasundhara é de fato a noiva ideal para Surya, e os dois casais se casam
+**Tradução:** Surya Murthy leva uma vida de muito luxo na Índia com os pais, a sobrinha e um irmão mais novo muito parecido com ele, Satya. Os pais querem que ele se case, mas ele se recusa até que Satya, que está ansioso para se casar com a namorada, escolhe uma noiva chamada Vasundhara. Os acontecimentos provam que Vasundhara é de fato a noiva ideal para Surya, e os dois se casam
 
 ## 61. Tokyo Love Story (série)
 
@@ -370,7 +370,7 @@
 
 **Original:** A top PR crisis manager and a rookie find unexpected synergy, turning professional rivalry into a powerful partnership that changes both their lives.
 
-**Tradução:** Uma das melhores gestoras de crises de relações públicas e um novato descobrem uma sinergia inesperada, transformando a rivalidade profissional em uma poderosa parceria que muda a vida dos dois.
+**Tradução:** Um dos melhores gestores de crises de relações públicas e um talento iniciante descobrem uma sinergia inesperada, transformando a rivalidade profissional em uma poderosa parceria que muda a vida dos dois.
 
 ## 63. SPEC ~ First Blood (série)
 
@@ -418,7 +418,7 @@
 
 **Original:** Follow the adventures of an endearing young spider as he and his friends try to navigate the big world around them.
 
-**Tradução:** Acompanhe as aventuras de uma cativante aranha e seus amigos enquanto tentam desbravar o grande mundo ao seu redor.
+**Tradução:** Acompanhe as aventuras de uma jovem e cativante aranha e seus amigos enquanto tentam desbravar o grande mundo ao seu redor.
 
 ## 71. The Silent Noise (série)
 
@@ -478,7 +478,7 @@
 
 **Original:** During the Ming Dynasty, Yu Qilin arrives in the capital with her foster mother’s token, seeking justice. She crosses paths with Jin Yuanbao, a wealthy and arrogant young master, and ends up in an unexpected marriage under a false identity.
 
-**Tradução:** Durante a Dinastia Ming, Yu Qilin chega à capital com o amuleto de sua mãe adotiva, em busca de justiça. Ela cruza o caminho de Jin Yuanbao, um jovem senhor rico e arrogante, e acaba em um casamento inesperado sob uma identidade falsa.
+**Tradução:** Durante a Dinastia Ming, Yu Qilin chega à capital com uma lembrança de sua mãe adotiva, em busca de justiça. Ela cruza o caminho de Jin Yuanbao, um jovem senhor rico e arrogante, e acaba em um casamento inesperado sob uma identidade falsa.
 
 ## 81. The Legend of Qin (série)
 
@@ -556,7 +556,7 @@
 
 **Original:** Set during the 14th year of Chenghua Emperor's reign, Tang Fan, a sixth rank official and Sui Zhou, an embroidered uniform guard, join hands to crush a conspiracy to maintain peace and order for the people.
 
-**Tradução:** Ambientada no 14º ano do reinado do imperador Chenghua, Tang Fan, um oficial de sexto escalão, e Sui Zhou, um guarda de uniforme bordado, unem forças para esmagar uma conspiração e manter a paz e a ordem para o povo.
+**Tradução:** No 14º ano do reinado do imperador Chenghua, Tang Fan, um oficial de sexto escalão, e Sui Zhou, membro da Guarda do Uniforme Bordado, unem forças para esmagar uma conspiração e manter a paz e a ordem para o povo.
 
 ## 94. The Song of Glory (série)
 
@@ -574,13 +574,13 @@
 
 **Original:** A mysterious mathematical formula accidentally took Lin Chaoqi to a parallel world when she was 13 years old. In this strange adventure, with the previous years of accumulated experience in the Olympiad competition Lin Chaoqi with a buff suddenly found that those who had let down the time, abandoned beliefs, unfinished dreams, missed ties, and even her father's incurable disease, as she enters this alternate universe, everything can be made up for. Even those who have the worst possible starting point, there is still infinite possibilities.
 
-**Tradução:** Uma misteriosa fórmula matemática levou acidentalmente Lin Chaoqi a um mundo paralelo quando ela tinha 13 anos. Nessa estranha aventura, com a experiência acumulada em anos anteriores de competições da Olimpíada, Lin Chaoqi, com essa vantagem, de repente descobre que o tempo desperdiçado, as crenças abandonadas, os sonhos inacabados, os laços perdidos e até a doença incurável do pai, ao entrar neste universo alternativo, tudo pode ser compensado. Mesmo para quem tem o pior ponto de partida possível, ainda há infinitas possibilidades.
+**Tradução:** Uma misteriosa fórmula matemática levou acidentalmente Lin Chaoqi a um mundo paralelo quando ela tinha 13 anos. Nessa estranha aventura, com a experiência acumulada em anos anteriores de olimpíadas do conhecimento, Lin Chaoqi, com essa vantagem, de repente descobre que, ao entrar neste universo alternativo, o tempo desperdiçado, as crenças abandonadas, os sonhos inacabados, os laços perdidos e até a doença incurável do pai, tudo pode ser compensado. Mesmo para quem tem o pior ponto de partida possível, ainda há infinitas possibilidades.
 
 ## 97. Brocade Odyssey (série)
 
 **Original:** Ji Yingying, a spirited woman from the Shu brocade, strives to restore her family’s honor and rebuild their legacy. Facing powerful rivals and the looming threat of Nanzhao Kingdom, she joins forces with Yang Jinglan to revive the Shu brocade industry and safeguard its artisans.
 
-**Tradução:** Ji Yingying, uma mulher determinada do brocado de Shu, luta para restaurar a honra da família e reconstruir seu legado. Enfrentando rivais poderosos e a ameaça iminente do Reino de Nanzhao, ela une forças com Yang Jinglan para reerguer a indústria do brocado de Shu e proteger seus artesãos.
+**Tradução:** Ji Yingying, uma mulher determinada do ramo do brocado de Shu, luta para restaurar a honra da família e reconstruir seu legado. Enfrentando rivais poderosos e a ameaça iminente do Reino de Nanzhao, ela une forças com Yang Jinglan para reerguer a indústria do brocado de Shu e proteger seus artesãos.
 
 ## 98. Amarte así, Frijolito (série)
 
