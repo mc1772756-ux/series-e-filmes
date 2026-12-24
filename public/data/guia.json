@@ -120,7 +120,7 @@
    "id": "sapato-de-presente",
    "categoria": "costumes",
    "titulo": "Sapato de presente",
-   "texto": "Há quem acredite que dar sapatos ao par faz a pessoa ir embora.",
+   "texto": "Há quem acredite que dar sapatos de presente faz a pessoa amada ir embora.",
    "fontes": [
     "https://en.wikipedia.org/wiki/Superstition_in_Korea"
    ]
@@ -286,7 +286,7 @@
    "titulo": "Kimchi",
    "coreano": "김치",
    "leitura": "gimchi",
-   "texto": "Verdura fermentada, quase sempre acelga ou nabo, presente em praticamente toda refeição.",
+   "texto": "Verdura fermentada, quase sempre acelga (couve chinesa) ou nabo, presente em praticamente toda refeição.",
    "fontes": [
     "https://en.wikipedia.org/wiki/Hansik"
    ]
@@ -532,8 +532,8 @@
    "id": "sunbae",
    "categoria": "expressoes",
    "titulo": "Sunbae e hubae",
-   "coreano": "선배",
-   "leitura": "seonbae",
+   "coreano": "선배 / 후배",
+   "leitura": "seonbae / hubae",
    "texto": "Veterano e novato, na escola ou no trabalho. O veterano é chamado de \"sunbae\"; o novato costuma ser chamado pelo nome.",
    "fontes": [
     "https://en.wikipedia.org/wiki/Korean_honorifics",
@@ -565,7 +565,7 @@
   {
    "id": "banmal",
    "categoria": "expressoes",
-   "titulo": "Banmal e jondaetmal",
+   "titulo": "Banmal e jondaenmal",
    "coreano": "반말 / 존댓말",
    "leitura": "banmal / jondaenmal",
    "texto": "Fala informal e fala respeitosa. A informal fica para amigos próximos e pessoas mais novas; com um desconhecido, é grosseria.",
@@ -756,7 +756,7 @@
    "titulo": "Coração com os dedos",
    "coreano": "손가락 하트",
    "leitura": "songarak hateu",
-   "texto": "Cruzar o polegar e o indicador forma um coraçãozinho, gesto espalhado pelos ídolos do K-pop.",
+   "texto": "Juntar as pontas do polegar e do indicador forma um coraçãozinho, gesto espalhado pelos ídolos do K-pop.",
    "fontes": [
     "https://en.wikipedia.org/wiki/Finger_heart"
    ]
@@ -845,7 +845,7 @@
    "titulo": "Makjang",
    "coreano": "막장",
    "leitura": "makjang",
-   "texto": "A novela do exagero, com reviravoltas absurdas. Costuma ser crítica, a não ser quando a própria série assume.",
+   "texto": "A novela do exagero, com reviravoltas absurdas. O termo costuma ter tom de crítica, a não ser quando a própria série assume o exagero.",
    "fontes": [
     "https://dramabeans.com/about/glossary"
    ]
