@@ -1,0 +1,209 @@
+// Maratona: sessões aleatórias com semente. SCEN=./maratona.mjs node mharness.mjs
+// SEMENTE=1000 (primeira semente) SESSOES=300 LOTES=12 (lotes de 10 ações)
+import fs from 'node:fs';
+import { devices } from './scenarios.mjs';
+export { devices };
+
+const ROOT = process.env.ROOT;
+const OUT = process.env.FALHAS || '/home/user/sim/falhas.jsonl';
+const FIRST = Number(process.env.SEMENTE || 1000);
+const COUNT = Number(process.env.SESSOES || 60);
+const BATCHES = Number(process.env.LOTES || 12);
+const read = (f) => JSON.parse(fs.readFileSync(`${ROOT}/data/${f}`));
+const series = read('catalog.json').shows;
+let movies = [];
+try { const m = read('filmes.json'); movies = m.shows ?? m.movies ?? []; } catch {}
+const all = [...series, ...movies];
+
+export const rng = (seed) => () => {
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const int = (r, n) => Math.floor(r() * n);
+const one = (r, list) => list[int(r, list.length)];
+
+// Usuário aleatório: vazio, comum, grande ou gigante.
+export function user(r) {
+  const size = one(r, [0, 0, 8, 8, 40, 40, 300, 1000, 2500]);
+  if (!size) return null;
+  const now = new Date().toISOString();
+  const pickN = (n) => Array.from({ length: n }, () => one(r, all));
+  const score = () => (r() < 0.3 ? null : int(r, 21) / 2);
+  const data = {
+    watched: Object.fromEntries(pickN(size).map((s) => [s.id, { score: score(), at: now, show: s }])),
+    wishlist: Object.fromEntries(pickN(size >> 1).map((s) => [s.id, { show: s, addedAt: now }])),
+    diary: Object.fromEntries(pickN(Math.min(80, size >> 2)).filter((s) => s.type !== 'movie')
+      .map((s) => [s.id, { show: s, updatedAt: now, episodes: { '1x1': { at: now, min: 60 } } }])),
+    prefs: {
+      style: one(r, ['cartoes', 'vitrine', 'romantico']), mode: one(r, ['dark', 'light']),
+      look: one(r, ['normal', 'genero', 'estacoes', 'ambos', 'webtoon']), doramaOnly: r() < 0.3,
+    },
+  };
+  return Object.fromEntries(Object.entries(data).map(([k, v]) => ['doramas.' + k, JSON.stringify(v)]));
+}
+
+// Um lote de ações dentro da página.
+export async function batch({ seed, n, webkit }) {
+  const t = __t;
+  let s = seed;
+  const r = () => {
+    s = (s + 0x6D2B79F5) | 0;
+    let x = Math.imul(s ^ (s >>> 15), 1 | s);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+  const int = (m) => Math.floor(r() * m);
+  const one = (l) => l[int(l.length)];
+  const log = [];
+  const slow = [];
+  const words = ['', 'a', 'amor', 'médica que viaja no tempo', '花', '대장금', 'the', '<b>x</b>', '"\'&',
+    '🙂', 'x'.repeat(200), '   ', '0', '10', '8,5', '-1', '1e9', 'undefined', '__proto__', 'constructor'];
+  t.answer = () => r() < 0.6;
+  window.open = () => null;
+  const skip = (e) => e.matches('#ai-on, #covers, input[type=file]')
+    || (e.tagName === 'A' && /^https?:/.test(e.getAttribute('href') || ''));
+  const name = (e) => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''} "${(e.getAttribute('aria-label')
+    || e.textContent || e.name || '').trim().slice(0, 30)}"`;
+  const pointer = (e, type, x, y) => e.dispatchEvent(new PointerEvent(type,
+    { bubbles: true, clientX: x, clientY: y, pointerId: 1, isPrimary: true, button: 0 }));
+  for (let i = 0; i < n; i++) {
+    const open = t.$$('dialog[open]');
+    const root = open.length ? open[open.length - 1] : document.body;
+    const found = [...root.querySelectorAll('button,a,select,input,textarea,summary,[role=button],canvas,svg g')]
+      .filter((e) => t.visible(e) && !e.disabled && !skip(e));
+    const roll = r();
+    const start = performance.now();
+    let did;
+    try {
+      if (roll < 0.03) { open.forEach((d) => d.close()); did = 'fecha janelas'; }
+      else if (roll < 0.05) { scrollTo(0, int(document.body.scrollHeight)); did = 'rola a tela'; }
+      else if (roll < 0.06) {
+        document.dispatchEvent(new Event('visibilitychange'));
+        dispatchEvent(new Event(r() < 0.5 ? 'online' : 'offline'));
+        did = 'segundo plano / rede';
+      } else if (roll < 0.13 && !open.length) {
+        const tab = one(t.$$('nav button'));
+        tab.click(); did = 'aba ' + tab.textContent.trim();
+      } else if (!found.length) { open.forEach((d) => d.close()); did = 'nada para tocar'; }
+      else {
+        // Metade das vezes pega qualquer coisa; metade prefere o que não é item de lista.
+        const rest = found.filter((e) => !e.closest('#list'));
+        const e = one(r() < 0.5 && rest.length ? rest : found);
+        if (e.tagName === 'SELECT') {
+          const o = e.options[int(e.options.length)];
+          if (o) { e.value = o.value; e.dispatchEvent(new Event('change', { bubbles: true })); }
+          e.dispatchEvent(new Event('input', { bubbles: true }));
+          did = `escolhe ${name(e).slice(0, 20)} = ${o?.value}`;
+        } else if (e.matches('textarea, input:not([type=checkbox]):not([type=radio]):not([type=range])')) {
+          const v = one(words);
+          e.value = v;
+          e.dispatchEvent(new Event('input', { bubbles: true }));
+          e.dispatchEvent(new Event('change', { bubbles: true }));
+          if (r() < 0.3) e.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+          did = `digita ${name(e)} = ${v.slice(0, 20)}`;
+        } else if (e.matches('canvas, svg g') || r() < 0.06) {
+          const b = e.getBoundingClientRect();
+          const x = b.left + r() * b.width;
+          const y = b.top + r() * b.height;
+          const dx = int(600) - 300;
+          pointer(e, 'pointerdown', x, y);
+          pointer(e, 'pointermove', x + dx / 2, y);
+          pointer(e, 'pointermove', x + dx, y + int(100) - 50);
+          pointer(e, r() < 0.1 ? 'pointercancel' : 'pointerup', x + dx, y);
+          e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y }));
+          did = `arrasta ${name(e)} ${dx}`;
+        } else {
+          did = 'toca ' + name(e);
+          e.click?.();
+          if (r() < 0.08) { e.click?.(); e.click?.(); did += ' x3'; }
+        }
+      }
+    } catch (error) { t.errors.push('ação falhou: ' + error.message); }
+    log.push(did);
+    await t.sleep(r() < 0.1 ? 250 : 15);
+    const ms = performance.now() - start;
+    if (ms > 2500) slow.push(`${Math.round(ms)} ms: ${did}`);
+    if (t.errors.length) break;
+  }
+  for (const key of Object.keys(localStorage)) {
+    if (!key.startsWith('doramas.')) continue;
+    if (key.endsWith('.danificado')) t.errors.push('o app gravou dado que ele mesmo acha estragado: ' + key);
+    try { JSON.parse(localStorage.getItem(key)); } catch { t.errors.push('dado ilegível: ' + key); }
+  }
+  return { log, slow, errors: t.errors.splice(0) };
+}
+
+const snapshot = () => Object.fromEntries(['watched', 'wishlist', 'custom', 'diary', 'dismissed', 'prefs']
+  .map((k) => [k, localStorage.getItem('doramas.' + k)]));
+const MODES = ['ok', 'ok', 'ok', 'slow', 'slowdata', 'lag', 'data500', 'data404', 'datajunk', 'datacut', 'portal', 'down'];
+const names = Object.keys(devices);
+
+function session(seed, device) {
+  return {
+    name: `semente ${seed}`,
+    device,
+    noCheck: true,
+    async run(ctx) {
+      const r = rng(seed);
+      const failures = [];
+      const history = [];
+      const fail = (what, step) => failures.push({ seed, device, step, what, last: history.slice(-25) });
+      try {
+        const data = user(r);
+        if (data) {
+          await ctx.session.eval(`(d) => { localStorage.clear(); Object.entries(d).forEach(([k, v]) => localStorage.setItem(k, v)); }`, data);
+          await ctx.reload();
+        }
+        let controlled = false;
+        for (let step = 0; step < BATCHES && !failures.length; step++) {
+          const out = await ctx.run(batch, { seed: int(r, 1e9), n: 10, webkit: ctx.device.engine === 'webkit' });
+          history.push(...out.log);
+          out.errors.forEach((e) => fail(e, step));
+          out.slow.forEach((e) => fs.appendFileSync(OUT + '.lento', `${seed} ${device} ${e}\n`));
+          if (step % 3 === 2) {
+            const audit = await ctx.session.eval(`() => __t.audit()`);
+            audit.forEach((e) => fail(e, step));
+          }
+          const roll = r();
+          if (roll < 0.15) {
+            if (!controlled && r() < 0.6) {
+              ctx.server('ok');
+              history.push('espera o app instalar');
+              await ctx.sw();
+              controlled = true;
+            }
+            let mode = one(r, MODES);
+            if (mode === 'down' && !controlled) mode = 'lag';
+            const before = await ctx.session.eval(`${snapshot}`);
+            ctx.server(mode);
+            history.push('reabre com internet ' + mode);
+            await ctx.reload();
+            const after = await ctx.session.eval(`${snapshot}`);
+            for (const k of Object.keys(before)) {
+              if (before[k] !== after[k]) fail(`dados mudaram ao reabrir: ${k}`, step);
+            }
+          } else if (roll < 0.2) {
+            const w = one(r, [280, 320, 390, 430, 800]);
+            history.push('gira/redimensiona ' + w);
+            await ctx.session.resize(w, one(r, [568, 844, 390, 1100]));
+          } else if (roll < 0.26) {
+            const mode = one(r, MODES);
+            ctx.server(mode);
+            history.push('internet vira ' + mode);
+          }
+        }
+      } catch (e) {
+        fail('falha: ' + e.message.split('\n')[0], -1);
+      }
+      for (const f of failures) fs.appendFileSync(OUT, JSON.stringify(f) + '\n');
+      if (failures.length) throw new Error(failures.slice(0, 4).map((f) => f.what).join(' | '));
+    },
+  };
+}
+
+export const scenarios = Array.from({ length: COUNT }, (_, i) => {
+  const seed = FIRST + i;
+  return session(seed, names[seed % names.length]);
+});
