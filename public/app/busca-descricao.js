@@ -11,6 +11,13 @@ import { render } from './tela.js';
 export let details = null;
 export let detailsFor = null;
 let index = null;
+// Sobe quando o índice deixa de valer, para abandonar uma montagem pela metade.
+let stale = 0;
+let preparing = null;
+let loading = null;
+// Sobe quando as sinopses são descartadas, para ignorar um pedido antigo.
+let edition = 0;
+const SLICE = 250;
 let ai = null;
 let meaning = { query: null, ranked: [] };
 export const RESULTS = 30;
@@ -29,14 +36,58 @@ export function byDescription(shows, query) {
     .filter(Boolean)
     .slice(0, RESULTS);
 }
-export async function loadDetails() {
-  if (details) return;
-  const found = await loadSynopses(allShows().map((s) => s.id));
-  // Sem internet e sem cópia: busca só por título e gênero, e tenta de novo depois.
-  if (Object.keys(found).length) {
-    details = found;
-    index = null;
+export function loadDetails() {
+  if (details) return Promise.resolve();
+  // Um pedido de cada vez: dois juntos jogariam fora o índice já montado.
+  const mine = edition;
+  loading ??= loadSynopses(allShows().map((s) => s.id))
+    .then((found) => {
+      if (mine !== edition) return;
+      // Sem internet e sem cópia: busca só por título e gênero, e tenta de novo depois.
+      if (Object.keys(found).length) {
+        details = found;
+        trocarIndex(null);
+      }
+    })
+    .finally(() => {
+      if (mine === edition) loading = null;
+    });
+  return loading;
+}
+// Monta o índice em fatias, com pausas, para a tela continuar respondendo.
+async function buildInSlices() {
+  const mine = stale;
+  const shows = allShows();
+  const docs = [];
+  const frequency = new Map();
+  let length = 0;
+  for (let i = 0; i < shows.length; i += SLICE) {
+    const part = buildIndex(shows.slice(i, i + SLICE), details ?? {});
+    for (const doc of part.docs) {
+      docs.push(doc);
+      length += doc.length;
+    }
+    for (const [term, n] of part.frequency)
+      frequency.set(term, (frequency.get(term) ?? 0) + n);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    if (mine !== stale) return;
   }
+  index = { docs, frequency, average: length / (docs.length || 1) };
+}
+async function prepareIndex() {
+  // Se o catálogo mudar no meio, começa de novo.
+  while (!index) {
+    preparing ??= buildInSlices().finally(() => {
+      preparing = null;
+    });
+    await preparing;
+  }
+}
+// Quem já usou a busca por descrição a encontra pronta: monta com o app parado.
+async function warmUp() {
+  if (!allShows().length) return;
+  await loadDetails();
+  await prepareIndex();
 }
 let typing = null;
 export function describe() {
@@ -49,6 +100,11 @@ export function describe() {
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
     await loadDetails();
+    // Ligada a busca, o índice vai sendo montado enquanto a frase é digitada.
+    if ($('#by-description').checked && tab !== 'foryou') {
+      const ready = prepareIndex();
+      if ($('#query').value.trim()) await ready;
+    }
     render();
     const query = $('#query').value;
     if (
@@ -105,11 +161,14 @@ async function startAI() {
 // Outros módulos só trocam index por aqui.
 export function trocarIndex(valor) {
   index = valor;
+  stale++;
 }
 
 // Outros módulos só trocam details por aqui.
 export function trocarDetails(valor) {
   details = valor;
+  edition++;
+  loading = null;
 }
 
 // Outros módulos só trocam detailsFor por aqui.
@@ -118,8 +177,10 @@ export function trocarDetailsFor(valor) {
 }
 
 export function ligarBuscaDescricao() {
+  if (load('descricao', false)) setTimeout(warmUp, 5000);
   $('#by-description').onchange = () => {
     describe();
+    save('descricao', $('#by-description').checked);
     if ($('#by-description').checked && !ai && load('ia', false)) startAI();
   };
   $('#ai-on').onclick = () => {

@@ -43,7 +43,7 @@ export function savedShows() {
   );
 }
 // Refaz a conta só quando algo que muda o resultado mudou, não a cada letra digitada na busca.
-let suggested = { key: null, list: [] };
+let suggested = { key: null, hidden: [], list: [] };
 export function suggestions() {
   const mine = [watched, wishlist, diary.get(), prefs.streamings];
   const key = JSON.stringify([
@@ -51,20 +51,28 @@ export function suggestions() {
     prefs.doramaOnly,
     creditsFor,
     custom,
-    dismissed,
     ...mine,
   ]);
-  if (key !== suggested.key)
-    suggested = {
-      key,
-      list: recommend(
-        allShows(),
-        ...mine.slice(0, 2),
-        mine[3],
-        mine[2],
-        dismissed,
-      ),
-    };
+  const hidden = Object.keys(dismissed);
+  // "Não me interessa" não muda a nota dos outros: tira da lista pronta, sem
+  // reorganizar as primeiras.
+  // Voltar a sugerir um título pede a conta de novo.
+  const back = suggested.hidden.some((id) => !Object.hasOwn(dismissed, id));
+  if (key !== suggested.key || back) {
+    const list = recommend(
+      allShows(),
+      ...mine.slice(0, 2),
+      mine[3],
+      mine[2],
+      dismissed,
+    );
+    suggested = { key, hidden, list };
+  } else if (hidden.length !== suggested.hidden.length) {
+    const list = suggested.list.filter(
+      (r) => !Object.hasOwn(dismissed, r.show.id),
+    );
+    suggested = { key, hidden, list };
+  }
   return suggested.list;
 }
 // catalog.json tem os doramas. As três são sempre carregadas, também em "só doramas":
