@@ -1,4 +1,5 @@
 // Temas por gênero e estação: qual vale agora e como aplicar.
+import { altoContraste } from './acessibilidade.js';
 import { categoriesOf } from './lib.js';
 import { SCENES } from './temas-cenas.js';
 
@@ -118,7 +119,8 @@ export function aplicarTema(
   const root = document.documentElement;
   const host = element === root ? document.body : element;
   const old = host.querySelector(':scope > .cenario');
-  if (!SCENES[id]) {
+  // No alto contraste não há desenho nem cores de tema.
+  if (!SCENES[id] || altoContraste()) {
     delete element.dataset.tema;
     old?.remove();
     return;
