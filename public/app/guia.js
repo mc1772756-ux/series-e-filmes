@@ -72,7 +72,6 @@ async function openGuide() {
   const dialog = $('#detail');
   const close = el('button', {
     type: 'button',
-    className: 'close',
     textContent: '✕',
     ariaLabel: 'Fechar',
     onclick: () => dialog.close(),
@@ -83,11 +82,13 @@ async function openGuide() {
     textContent: 'Abrindo o guia…',
   });
   const box = el('div', { className: 'kguide' }, status);
-  dialog.replaceChildren(
-    close,
+  const bar = el(
+    'div',
+    { className: 'retro-bar' },
     el('h2', { textContent: 'Guia dos doramas' }),
-    box,
+    close,
   );
+  dialog.replaceChildren(bar, box);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   const groups = guideGroups(await readDataJson(FILE));

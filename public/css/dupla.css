@@ -2,7 +2,7 @@
 #pair-open {
   display: block;
   width: 100%;
-  margin-top: 8px;
+  margin: 0 0 10px;
 }
 #pair input[type='text'] {
   width: 100%;

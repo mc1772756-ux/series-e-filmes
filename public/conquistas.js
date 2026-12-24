@@ -56,7 +56,16 @@ export function createMedals({ el, load, save, dialog, data, show }) {
     const list = medals(data());
     const earned = list.filter((m) => m.earned).length;
     dialog.replaceChildren(
-      el('h2', { textContent: 'Conquistas' }),
+      el(
+        'div',
+        { className: 'retro-bar' },
+        el('h2', { textContent: 'Conquistas' }),
+        el('button', {
+          type: 'button',
+          textContent: 'Fechar',
+          onclick: () => dialog.close(),
+        }),
+      ),
       el('p', {
         className: 'small',
         textContent: `${earned} de ${list.length} conquistadas`,
@@ -84,12 +93,6 @@ export function createMedals({ el, load, save, dialog, data, show }) {
           ),
         ),
       ),
-      el('button', {
-        type: 'button',
-        className: 'wide',
-        textContent: 'Fechar',
-        onclick: () => dialog.close(),
-      }),
     );
     show(dialog);
   }

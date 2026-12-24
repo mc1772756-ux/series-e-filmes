@@ -89,7 +89,9 @@ dialog .pills label {
   position: sticky;
   bottom: 0;
   z-index: 1;
-  box-shadow: 0 0 0 8px var(--card);
+  box-shadow:
+    0 0 0 8px var(--hora, transparent),
+    0 0 0 8px var(--card);
 }
 .picks .poster {
   background: var(--bg);
