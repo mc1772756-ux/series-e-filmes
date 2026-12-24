@@ -1,4 +1,5 @@
 // Janela da Cidade das Histórias.
+import { movimentoReduzido } from './acessibilidade.js';
 import { el } from './app/base.js';
 import {
   HEIGHT,
@@ -13,15 +14,10 @@ import { SPECIAL, buildCity, nextStep } from './cidade-lib.js';
 import { CENTERS, plan } from './cidade-mapa.js';
 import { noite } from './temas.js';
 
-// Opção do app (Ajustes) ou do aparelho; efeitos em "leve" também param tudo.
+// Reduzir movimento (app ou aparelho) e efeitos em "leve" deixam tudo parado.
 const still = () => {
-  const { calmo, efeitos } = document.documentElement.dataset;
-  return (
-    calmo !== undefined ||
-    efeitos === 'leve' ||
-    efeitos === 'desligado' ||
-    matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const { efeitos } = document.documentElement.dataset;
+  return movimentoReduzido() || efeitos === 'leve' || efeitos === 'desligado';
 };
 
 const counted = (d) =>
