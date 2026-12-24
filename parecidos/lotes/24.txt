@@ -11,7 +11,7 @@
 84772 | Convivência forçada com um astro, puxada para a comédia
 
 =255095
-263218 | Outro reencontro de ex que mexe com mágoas e sentimentos guardados
+263218 | Um reencontro de ex que mexe com mágoas e sentimentos guardados
 216028 | Depois do término, o destino os coloca na mesma empresa
 281231 | Recomeçar do zero e reencontrar alguém, com uma heroína decidida
 250060 | Uma paixão antiga volta quando os dois acabam sob o mesmo teto
@@ -89,7 +89,7 @@
 =258070
 278577 | Juventude, afeto e a entrada no mundo do trabalho
 244621 | Colegas de escola se reaproximam num romance acolhedor
-291392 | Outra história de amor que cresce junto com o casal nos anos 90
+291392 | Uma história de amor que cresce junto com o casal nos anos 90
 295430 | Calor familiar e apoio mútuo para atravessar dificuldades
 
 =281005
@@ -135,14 +135,14 @@
 131673 | O primeiro amor reaparece como médica, num tom cômico
 
 =211065
-276472 | Outro casal da adolescência que se revê uma década depois
+276472 | Um casal da adolescência que se revê uma década depois
 260555 | Coração partido em recuperação com um romance leve
 229371 | O antigo amor vira chefe e a história se reacende
 281005 | O reencontro adulto de quem nunca esqueceu o romance
 
 =261981
 261902 | Amigos de infância diante da verdade sobre o primeiro amor
-281005 | Outro amor antigo retomado na vida adulta, com humor
+281005 | Um amor antigo retomado na vida adulta, com humor
 256725 | Cidade pequena, amizade de juventude e primeiro amor
 278658 | O primeiro amor reaparece em plena vida adulta
 
@@ -223,7 +223,7 @@
 261600 | Vizinhança, adolescência e amizade que ganha outro sentido
 
 =201346
-81315 | Outra troca de corpos no colégio, agora movida por inveja
+81315 | Uma troca de corpos no colégio, agora movida por inveja
 95651 | O peso das críticas cruéis sobre uma garota na escola
 84607 | Um romance escolar entre mundos sociais bem distantes
 

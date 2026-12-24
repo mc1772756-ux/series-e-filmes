@@ -64,6 +64,25 @@ export function hasNewEpisode(entry, info, today, days = 14) {
   return !entry?.episodes?.[epKey(last.season, last.episode)];
 }
 
+// Episódios novos das séries acompanhadas que ainda não foram avisados.
+// seen guarda o último avisado de cada série ({ "<id>": "1x3" }), para avisar uma vez só.
+export function toAnnounce(diary, data, seen, today) {
+  return Object.entries(diary).flatMap(([id, entry]) => {
+    if (!hasNewEpisode(entry, data[id], today)) return [];
+    const { season, episode, date } = lastAired(data[id], today);
+    // Data que ainda não chegou no fuso do aparelho avisa no dia certo.
+    if (date > today) return [];
+    const told = seen?.[id];
+    // Data que volta atrás no TMDB não repete aviso de episódio anterior.
+    if (
+      typeof told === 'string' &&
+      after([season, episode], parseKey(told)) <= 0
+    )
+      return [];
+    return [{ id, season, episode, date }];
+  });
+}
+
 // "Parei neste": marca tudo até ele e desmarca o que vier depois.
 // Sem a quantidade de episódios das temporadas anteriores, elas ficam como estão.
 export function markUpTo(entry, info, season, episode, stamp) {

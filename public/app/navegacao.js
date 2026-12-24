@@ -29,7 +29,7 @@ import {
   medalsScreen,
   themeLists,
 } from './partes.js';
-import { addCast } from './sincronizar.js';
+import { addCast } from './elenco.js';
 import { changed, render } from './tela.js';
 
 let installPrompt = null;

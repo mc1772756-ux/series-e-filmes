@@ -2,9 +2,11 @@
 import { manterFoco } from '../acessibilidade.js';
 import { isMovie, filterShows, byMode, sortShows } from '../lib.js';
 import { hasTaste } from '../recommend.js';
+import { addCast } from './elenco.js';
 import { paintGuide, tabLine } from '../webtoon.js';
 import { paintDismissed } from './ajustes.js';
 import { paintTheme } from './aparencia.js';
+import { paintNotices } from './avisos.js';
 import { $ } from './base.js';
 import { byDescription, RESULTS } from './busca-descricao.js';
 import { paintSpace } from './capas.js';
@@ -18,8 +20,10 @@ import {
   catalogList,
 } from './catalogo.js';
 import { prefs, watched, wishlist, tab, limit, starting } from './estado.js';
+import { paintChosen, tagFilter } from './etiquetas.js';
 import { fillFilters } from './filtros.js';
 import { renderPhrase } from './frase.js';
+import { paintGuideButton } from './guia.js';
 import { diary, shelf, medalsScreen } from './partes.js';
 
 function paintBadge() {
@@ -64,6 +68,7 @@ export function render() {
   paintBadge();
   paintTheme();
   paintTopGuide();
+  paintNotices();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -84,15 +89,19 @@ export function render() {
     return;
   }
   renderPhrase();
+  paintGuideButton();
   const filters = Object.fromEntries(
     ['query', 'type', 'platform', 'genre', 'country', 'year'].map((k) => [
       k,
       $('#' + k).value,
     ]),
   );
+  filters.tagged = tagFilter();
+  paintChosen();
   const forYou = tab === 'foryou';
   $('#marathon').hidden = Boolean(filters.query.trim());
   $('#order').hidden = forYou;
+  if (forYou) addCast();
   $('#add').hidden = forYou;
   // O motivo só é calculado para os cartões que aparecem.
   const why = new Map(forYou ? suggestions().map((r) => [r.show.id, r]) : []);

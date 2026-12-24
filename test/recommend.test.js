@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { recommend, hasTaste, addCredits } from '../public/recommend.js';
+import {
+  recommend,
+  hasTaste,
+  addCredits,
+  addLikedCredits,
+} from '../public/recommend.js';
 
 const show = (id, extra = {}) => ({
   id,
@@ -151,4 +156,23 @@ test('"Não me interessa" só esconde, sem mudar as outras', () => {
     after,
     before.filter((x) => x.show.id !== 'mesmo-elenco'),
   );
+});
+
+test('liga ao catálogo só as pessoas do que está salvo', () => {
+  const list = [
+    show('salvo', { type: 'movie' }),
+    show('outro', { type: 'movie', cast: ['antigo'] }),
+    show('sem-ficha', { type: 'movie' }),
+  ];
+  const cast = {
+    salvo: { cast: [1], directors: [2], writers: [] },
+    outro: { cast: [3, 1], directors: [4], writers: [2] },
+  };
+  const people = { 1: { name: 'Ana' }, 2: { name: 'Rui' } };
+  addLikedCredits(list, cast, people, ['salvo']);
+  assert.deepEqual(
+    [list[1].cast, list[1].writers, list[1].directors, list[2].cast],
+    [['Ana'], ['Rui'], [], undefined],
+  );
+  assert.doesNotThrow(() => addLikedCredits(list, {}, undefined, ['x']));
 });

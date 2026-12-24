@@ -4,6 +4,7 @@ import { cleanSaved, parseBackup, parsePrefs } from '../lib.js';
 import { mergeLists } from '../listas-lib.js';
 import { parseMarathon } from '../planner.js';
 import { showPrefs } from './ajustes.js';
+import { loadTags } from './etiquetas.js';
 import { savePrefs } from './aparencia.js';
 import { $, load, el, save } from './base.js';
 import { forget } from './catalogo.js';
@@ -115,6 +116,7 @@ export function ligarBackup() {
       }
       themeLists.reload();
       changed();
+      loadTags();
       alert(
         !listsSaved || !settingsSaved
           ? 'O backup não pôde ser salvo neste aparelho. Libere espaço e importe de novo.'

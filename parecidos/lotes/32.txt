@@ -1,27 +1,27 @@
 =233912
 90761 | Amizade e mistério num mundo de magia, com rivalidades entre clãs
 303289 | Também move uma investigação de crime, com lutas, num cenário antigo
-102533 | Outro jovem treina magia e combate num universo de forças sobrenaturais
+102533 | Um jovem treina magia e combate num universo de forças sobrenaturais
 
 =272938
 254476 | Mundo de cultivo imortal com alguém que chega de fora, agora com romance
-210638 | Outra jornada épica por vidas e reinos celestiais, puxada pelo romance
+210638 | Uma jornada épica por vidas e reinos celestiais, puxada pelo romance
 135219 | Humanos e imortais juntos numa aventura que também sabe fazer rir
 
 =262928
 210524 | Identidade escondida num épico de reinos onde convivem deuses e demônios
 223612 | Uma heroína disfarçada numa academia, com romance, lutas e risos
-207668 | Outro romance épico de fantasia entre um deus e grandes batalhas
+207668 | Um romance épico de fantasia entre um deus e grandes batalhas
 
 =252320
-236667 | Outra jovem tem a vida virada ao cruzar o caminho de um homem poderoso
+236667 | Uma jovem tem a vida virada ao cruzar o caminho de um homem poderoso
 233860 | Uma moradora comum cai num mundo de guerreiros, com romance e magia
 258865 | Poder espiritual e romance épico, agora com uma senhora dos fantasmas
 
 =251600
 302330 | Uma jovem busca seu lugar entre rivais, agora numa orquestra escolar
 283161 | Um laço entre jovens num mundo dividido em clãs, com grandes batalhas
-243081 | Outra protagonista descobre a própria força, agora criando uma marca
+243081 | Uma protagonista descobre a própria força, agora criando uma marca
 
 =230468
 233860 | Um romance com espadas em cenário antigo, em tom de aventura
@@ -31,10 +31,10 @@
 =243081
 233194 | Romance leve entre uma profissional determinada e o mundo dos negócios
 278577 | A passagem para a vida profissional de uma jovem alegre, com romance
-158170 | Outra mulher encara o mercado de trabalho num clima leve e familiar
+158170 | Uma mulher encara o mercado de trabalho num clima leve e familiar
 
 =71920
-233860 | Outro romance ligado ao mundo das artes marciais e das espadas
+233860 | Um romance ligado ao mundo das artes marciais e das espadas
 37681 | Triângulo amoroso e casamento de interesse na corte antiga
 71673 | Lutas e romance em tempos caóticos, com uma heroína que precisa resistir
 
@@ -44,12 +44,12 @@
 197107 | Uma chef talentosa conquista pela comida, agora num palácio imperial
 
 =243084
-278331 | Outra garota vira personagem secundária da história e precisa se virar
+278331 | Uma garota vira personagem secundária da história e precisa se virar
 262905 | Transportada a um mundo estranho, ela entra na disputa da realeza
 258865 | Romance fantástico envolvendo o mundo dos espíritos e um jovem general
 
 =278275
-207668 | Outro romance mágico de grandes batalhas, entre uma guerreira e um deus
+207668 | Um romance mágico de grandes batalhas, entre uma guerreira e um deus
 235878 | O universo dos demônios raposa num amor de muitas vidas e lágrimas
 239631 | Jovens em viagem por um mundo mágico, unidos por uma missão
 
@@ -66,21 +66,21 @@
 =235878
 297236 | Uma nova chance para mudar o destino, agora entre intrigas de duas irmãs
 318884 | Um amor que atravessa milênios, marcado por sofrimento e separação
-99651 | Outro romance de muitas vidas e espera longa, com um reino perdido
+99651 | Um romance de muitas vidas e espera longa, com um reino perdido
 
 =70936
 212290 | Uma garota boa de briga vira guarda-costas de um rico problemático
-68657 | Outra jovem lutadora batalha para chegar ao topo, agora no taekwondo
+68657 | Uma jovem lutadora batalha para chegar ao topo, agora no taekwondo
 199925 | Mulher determinada persegue a carreira sonhada ao lado de um rival
 
 =136973
 130265 | Romance entre lados inimigos num mundo de deuses e mortais em guerra
 240461 | Um ser mágico com um segredo vive um romance, agora numa ilha tailandesa
-80884 | Outro amor fantástico e complicado, entre uma fada e divindades
+80884 | Um amor fantástico e complicado, entre uma fada e divindades
 
 =130265
 130368 | Um amor proibido entre seres de lados opostos, com destinos amarrados
-130270 | Outro épico romântico entre uma princesa e um príncipe de grande poder
+130270 | Um épico romântico entre uma princesa e um príncipe de grande poder
 80884 | Deuses em guerra e um triângulo amoroso em torno de uma fada
 
 =88146
@@ -89,7 +89,7 @@
 130265 | Dois seres encantados se apaixonam sem saber que estão em lados opostos
 
 =99651
-96128 | Outro amor de fantasia ligado a batalhas antigas e ao destino
+96128 | Um amor de fantasia ligado a batalhas antigas e ao destino
 125061 | Um romance que atravessa três vidas entre uma criada e um dragão
 110432 | A ruína causada por intrigas na corte move outra história épica
 
@@ -105,7 +105,7 @@
 
 =218560
 210638 | Um ser da natureza ganha forma no mundo das fadas e vive um romance
-81141 | Outro amor antigo entre uma monarca e um deus do Reino Celestial
+81141 | Um amor antigo entre uma monarca e um deus do Reino Celestial
 90819 | O deus da guerra e uma batalha contra as trevas num romance épico
 
 =196157
@@ -129,7 +129,7 @@
 41891 | Uma aventura épica de magia e fantasmas, com rivais que se cruzam
 
 =207108
-288091 | Outro romance em que salvar quem se ama cobra um preço alto
+288091 | Um romance em que salvar quem se ama cobra um preço alto
 240772 | Primeiro amor, magia e lágrimas em clima delicado de escola
 95015 | Um toque de magia sobre relacionamentos que não vão bem
 
@@ -154,7 +154,7 @@
 8757 | Um casal atravessa um mundo de magia, entre viagem e reencontros
 
 =137800
-214309 | Outro mistério antigo que une romance e morte em torno de duas casas
+214309 | Um mistério antigo que une romance e morte em torno de duas casas
 99463 | Uma investigadora peculiar resolve casos enquanto o romance cresce
 203230 | Um militar e uma noiva sobrenatural, com romance e investigação
 
@@ -179,7 +179,7 @@
 41724 | Uma princesa no centro de paixões e lutas pelo poder
 
 =107231
-263034 | Outra pessoa de hoje assume um corpo num mundo de artes marciais
+263034 | Uma pessoa de hoje assume um corpo num mundo de artes marciais
 84435 | Romance e magia que atravessam o tempo em busca de um amor
 210596 | Uma heroína de mau destino cultiva poderes ao lado de um imortal
 
@@ -196,7 +196,7 @@
 =227562
 210732 | Uma escritora dá de cara com o vilão que criou
 280916 | Puxada para dentro de um romance antigo, uma consultora amorosa se vira
-253193 | Outra protagonista presa num roteiro trágico, agora com muito humor
+253193 | Uma protagonista presa num roteiro trágico, agora com muito humor
 
 =231488
 280916 | Também cai dentro de uma história, com romance e riso
@@ -209,7 +209,7 @@
 223890 | Um fotógrafo dos mortos e uma mulher que o protege se aproximam
 
 =230822
-89334 | Outra princesa desorientada às voltas com um casamento e um príncipe
+89334 | Uma princesa desorientada às voltas com um casamento e um príncipe
 103635 | Comédia de fantasia em que ela acorda num mundo de regras estranhas
 86072 | Levada a um mundo de jogo, ela acaba num casamento com um rival
 
