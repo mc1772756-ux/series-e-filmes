@@ -15,6 +15,8 @@ let index = null;
 let stale = 0;
 let preparing = null;
 let loading = null;
+// Sobe quando as sinopses são descartadas, para ignorar um pedido antigo.
+let edition = 0;
 const SLICE = 250;
 let ai = null;
 let meaning = { query: null, ranked: [] };
@@ -37,8 +39,10 @@ export function byDescription(shows, query) {
 export function loadDetails() {
   if (details) return Promise.resolve();
   // Um pedido de cada vez: dois juntos jogariam fora o índice já montado.
+  const mine = edition;
   loading ??= loadSynopses(allShows().map((s) => s.id))
     .then((found) => {
+      if (mine !== edition) return;
       // Sem internet e sem cópia: busca só por título e gênero, e tenta de novo depois.
       if (Object.keys(found).length) {
         details = found;
@@ -46,7 +50,7 @@ export function loadDetails() {
       }
     })
     .finally(() => {
-      loading = null;
+      if (mine === edition) loading = null;
     });
   return loading;
 }
@@ -163,6 +167,8 @@ export function trocarIndex(valor) {
 // Outros módulos só trocam details por aqui.
 export function trocarDetails(valor) {
   details = valor;
+  edition++;
+  loading = null;
 }
 
 // Outros módulos só trocam detailsFor por aqui.
@@ -174,7 +180,7 @@ export function ligarBuscaDescricao() {
   if (load('descricao', false)) setTimeout(warmUp, 5000);
   $('#by-description').onchange = () => {
     describe();
-    if ($('#by-description').checked) save('descricao', true);
+    save('descricao', $('#by-description').checked);
     if ($('#by-description').checked && !ai && load('ia', false)) startAI();
   };
   $('#ai-on').onclick = () => {

@@ -54,7 +54,8 @@ export function suggestions() {
     ...mine,
   ]);
   const hidden = Object.keys(dismissed);
-  // "Não me interessa" não muda a nota dos outros: basta tirar da lista pronta.
+  // "Não me interessa" não muda a nota dos outros: tira da lista pronta, sem
+  // reorganizar as primeiras.
   // Voltar a sugerir um título pede a conta de novo.
   const back = suggested.hidden.some((id) => !Object.hasOwn(dismissed, id));
   if (key !== suggested.key || back) {

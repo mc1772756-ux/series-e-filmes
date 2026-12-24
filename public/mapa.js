@@ -222,10 +222,12 @@ export function createMap(state, openShow) {
   return async function open(start) {
     const { shows } = state();
     byId = new Map(shows.map((s) => [s.id, s]));
+    // Título salvo que saiu do catálogo: o elenco dele não veio junto.
+    const extra = !byId.has(start.id);
     byId.set(start.id, byId.get(start.id) ?? start);
     // O mapa liga qualquer título a qualquer outro: precisa do elenco de todos.
     ids = new Set(byId.keys());
-    const fresh = loadedFor !== shows || !byId.has(start.id);
+    const fresh = loadedFor !== shows || extra;
     const turn = ++opening;
     // Na primeira vez demora alguns segundos: responde ao toque na hora.
     if (fresh) {
@@ -246,8 +248,8 @@ export function createMap(state, openShow) {
     ]);
     // Fechado enquanto carregava, ou já pediram outro: não reabre.
     if (turn !== opening || (fresh && !dialog.open)) return;
-    // Sem elenco (sem internet), tenta de novo na próxima vez.
-    loadedFor = Object.keys(people.shows).length ? shows : null;
+    // Faltando parte do elenco (sem internet), tenta de novo na próxima vez.
+    loadedFor = people.missing ? null : shows;
     trail = [];
     go({ type: 'show', id: start.id });
     if (!dialog.open) dialog.showModal();

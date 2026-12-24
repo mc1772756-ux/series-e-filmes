@@ -169,9 +169,13 @@ export async function loadCredits(ids) {
     ...(c.directors ?? []),
     ...(c.writers ?? []),
   ]);
-  const { found: people } = await readGroups(
+  const { found: people, missing: noNames } = await readGroups(
     'pessoas',
     groups(persons, (id) => id % 64),
   );
-  return { people: { ...old?.people, ...people }, shows };
+  return {
+    people: { ...old?.people, ...people },
+    shows,
+    missing: missing || noNames,
+  };
 }
