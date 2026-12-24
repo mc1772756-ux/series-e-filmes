@@ -99,6 +99,7 @@ export const SIMILAR = [
   'briga, luta, combate, lutador',
   'casamento, matrimonio, esposa, marido, noivo',
   'namoro, romance, amor, paixao, apaixonado',
+  'divida, dividas, endividado, endividada, falido, falida',
   'filho, filha, crianca, bebe',
   'mae, pai, pais, familia',
   'irmao, irma',
