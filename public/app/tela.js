@@ -21,6 +21,7 @@ import { prefs, watched, wishlist, tab, limit, starting } from './estado.js';
 import { paintChosen, tagFilter } from './etiquetas.js';
 import { fillFilters } from './filtros.js';
 import { renderPhrase } from './frase.js';
+import { paintGuideButton } from './guia.js';
 import { diary, shelf } from './partes.js';
 
 function paintBadge() {
@@ -83,6 +84,7 @@ export function render() {
     return;
   }
   renderPhrase();
+  paintGuideButton();
   const filters = Object.fromEntries(
     ['query', 'type', 'platform', 'genre', 'country', 'year'].map((k) => [
       k,

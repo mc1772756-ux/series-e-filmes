@@ -1,4 +1,4 @@
-const APP = 'doramas-app-v37';
+const APP = 'doramas-app-v38';
 const POSTERS = 'doramas-capas-v1';
 // Dados e capas guardadas não mudam de nome a cada versão (os mesmos nomes de offline.js).
 const DATA = 'doramas-dados';
@@ -38,6 +38,7 @@ const FILES = [
   'app/ficha.js',
   'app/filtros.js',
   'app/frase.js',
+  'app/guia.js',
   'app/navegacao.js',
   'app/parecidos.js',
   'app/partes.js',
@@ -53,6 +54,7 @@ const FILES = [
   'lib/ajustes.js',
   'lib/busca.js',
   'lib/etiquetas.js',
+  'lib/guia.js',
   'lib/notas.js',
   'lib/salvos.js',
   'lib/titulos.js',

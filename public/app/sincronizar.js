@@ -37,6 +37,7 @@ import {
 } from './estado.js';
 import { loadTags, spareFile } from './etiquetas.js';
 import { diary } from './partes.js';
+import { spareGuide } from './guia.js';
 import { rememberAbout } from './sobre.js';
 import { render, changed } from './tela.js';
 
@@ -87,7 +88,7 @@ async function showLists(files) {
 async function update() {
   const status = $('#data-status');
   const result = await syncData({
-    spare: spareFile,
+    spare: (name) => spareFile(name) || spareGuide(name),
     onProgress: (n, total) => {
       status.textContent = `Guardando os dados: ${n} de ${total}…`;
     },
