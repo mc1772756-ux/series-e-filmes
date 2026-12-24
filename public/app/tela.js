@@ -124,7 +124,7 @@ export function render() {
   $('#query').setAttribute('aria-label', $('#query').placeholder);
   // Na busca por descrição a ordem é a de semelhança, não a escolhida.
   $('#order').disabled = describing && Boolean(filters.query.trim());
-  const found = forYou
+  let found = forYou
     ? filterShows(
         byMode(allShows(), prefs.doramaOnly).filter((s) => why.has(s.id)),
         filters,
@@ -140,6 +140,8 @@ export function render() {
       : tab === 'all'
         ? filterShows(catalogList($('#order').value), filters)
         : sortShows(filterShows(savedShows(), filters), $('#order').value);
+  const preparing = found === null;
+  found ??= [];
   // As sugestões saem na ordem do recomendador, não na do catálogo.
   if (forYou) {
     const rank = new Map([...why.keys()].map((id, i) => [id, i]));
@@ -158,6 +160,7 @@ export function render() {
   // A busca por descrição mostra só as mais parecidas; sem avisar, pareceria que não há outras.
   if (describing && filters.query.trim() && found.length === RESULTS)
     $('#count').textContent = `Os ${RESULTS} títulos mais parecidos`;
+  if (preparing) $('#count').textContent = 'Preparando a busca…';
   const rated = Object.values(watched).filter(
     (w) => typeof w?.score === 'number',
   ).length;
@@ -170,7 +173,7 @@ export function render() {
   $('#themes-open').hidden = forYou;
   $('#cards-open').hidden = !forYou || !allShows().length;
   $('#pair-open').hidden = tab !== 'foryou' && tab !== 'wishlist';
-  $('#empty').hidden = found.length > 0;
+  $('#empty').hidden = preparing || found.length > 0;
   $('#empty').textContent =
     forYou && !hasTaste(watched, wishlist, diary.get())
       ? 'Para receber sugestões, abra no Catálogo alguns títulos que você já viu e dê nota (a partir de 7 conta como gostei), ou toque em "Quero ver" nos que chamaram sua atenção.'

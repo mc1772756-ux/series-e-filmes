@@ -22,8 +22,12 @@ const SLICE = 250;
 let ai = null;
 let meaning = { query: null, ranked: [] };
 export const RESULTS = 30;
+// Devolve null enquanto o índice não está pronto; desenha de novo quando estiver.
 export function byDescription(shows, query) {
-  index ??= buildIndex(allShows(), details ?? {}, tagNamesOf);
+  if (!index) {
+    renderWhenReady();
+    return null;
+  }
   const text = searchText(index, query);
   const byId = new Map(shows.map((s) => [s.id, s]));
   // Filtra antes de juntar: senão o corte das duas listas esconde quem passa no filtro.
@@ -91,6 +95,20 @@ async function prepareIndex() {
     });
     await preparing;
   }
+}
+// Montar o índice de uma vez, ao escolher um filtro, travaria a tela por segundos.
+let waiting = null;
+function renderWhenReady() {
+  waiting ??= loadDetails()
+    .catch(() => {})
+    .then(prepareIndex)
+    .then(() => {
+      waiting = null;
+      render();
+    })
+    .catch(() => {
+      waiting = null;
+    });
 }
 // Quem já usou a busca por descrição a encontra pronta: monta com o app parado.
 async function warmUp() {
