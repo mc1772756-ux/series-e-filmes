@@ -1,0 +1,142 @@
+// Busca pela descrição da história, com ou sem a IA.
+import { buildIndex, searchText, fuse } from '../busca.js';
+import { loadSynopses } from '../dados.js';
+import { loadAI, AIError, removeAI } from '../ia.js';
+import { $, PAGE, save, load } from './base.js';
+import { allShows } from './catalogo.js';
+import { trocarLimit, tab } from './estado.js';
+import { render } from './tela.js';
+
+// Sinopses e índice só são carregados quando a busca por descrição é usada.
+export let details = null;
+export let detailsFor = null;
+let index = null;
+let ai = null;
+let meaning = { query: null, ranked: [] };
+export const RESULTS = 30;
+export function byDescription(shows, query) {
+  index ??= buildIndex(allShows(), details ?? {});
+  const text = searchText(index, query);
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  // Filtra antes de juntar: senão o corte das duas listas esconde quem passa no filtro.
+  const inside = (list) => list.filter((r) => byId.has(r.id));
+  const ranked =
+    ai && meaning.query === query
+      ? fuse(inside(text), inside(meaning.ranked), 300)
+      : text;
+  return ranked
+    .map((r) => byId.get(r.id))
+    .filter(Boolean)
+    .slice(0, RESULTS);
+}
+export async function loadDetails() {
+  if (details) return;
+  const found = await loadSynopses(allShows().map((s) => s.id));
+  // Sem internet e sem cópia: busca só por título e gênero, e tenta de novo depois.
+  if (Object.keys(found).length) {
+    details = found;
+    index = null;
+  }
+}
+let typing = null;
+export function describe() {
+  clearTimeout(typing);
+  trocarLimit(PAGE);
+  typing = setTimeout(async () => {
+    // A primeira busca leva alguns segundos no celular: avisa antes de travar a tela montando o índice.
+    if (!index && $('#query').value.trim() && tab !== 'foryou') {
+      $('#count').textContent = 'Preparando a busca…';
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    await loadDetails();
+    render();
+    const query = $('#query').value;
+    if (
+      ai &&
+      query.trim() &&
+      tab !== 'foryou' &&
+      $('#by-description').checked
+    ) {
+      let ranked;
+      try {
+        ranked = await ai(query);
+      } catch {
+        $('#ai-status').textContent =
+          'A IA falhou neste aparelho. A busca segue sem ela.';
+        return;
+      }
+      // Uma resposta atrasada não pode apagar a da frase atual.
+      if ($('#query').value === query) {
+        meaning = { query, ranked };
+        render();
+      }
+    }
+  }, 300);
+}
+async function startAI() {
+  const status = $('#ai-status');
+  $('#ai-on').disabled = true;
+  // Não dá para apagar no meio do download.
+  $('#ai-off').disabled = true;
+  status.textContent = 'Preparando a IA…';
+  try {
+    ai = await loadAI(
+      (bytes) => {
+        status.textContent = `Baixando a IA: ${Math.round(bytes / 1e6)} MB. Deixe o app aberto.`;
+      },
+      () => {
+        status.textContent = 'O download falhou. Tentando de novo…';
+      },
+    );
+    save('ia', true);
+    $('#ai-on').hidden = true;
+    status.textContent = 'IA ligada.';
+    describe();
+  } catch (error) {
+    status.textContent =
+      error instanceof AIError
+        ? error.message
+        : 'Não foi possível ligar a IA. Confira a internet e o espaço no aparelho.';
+  }
+  $('#ai-on').disabled = false;
+  $('#ai-off').disabled = false;
+}
+
+// Outros módulos só trocam index por aqui.
+export function trocarIndex(valor) {
+  index = valor;
+}
+
+// Outros módulos só trocam details por aqui.
+export function trocarDetails(valor) {
+  details = valor;
+}
+
+// Outros módulos só trocam detailsFor por aqui.
+export function trocarDetailsFor(valor) {
+  detailsFor = valor;
+}
+
+export function ligarBuscaDescricao() {
+  $('#by-description').onchange = () => {
+    describe();
+    if ($('#by-description').checked && !ai && load('ia', false)) startAI();
+  };
+  $('#ai-on').onclick = () => {
+    if (
+      load('ia', false) ||
+      confirm(
+        'A IA baixa cerca de 140 MB uma única vez. Use de preferência no Wi-Fi. Continuar?',
+      )
+    )
+      startAI();
+  };
+  $('#ai-off').onclick = async () => {
+    await removeAI();
+    ai = null;
+    save('ia', false);
+    $('#ai-on').hidden = false;
+    $('#ai-status').textContent = '';
+    alert('IA apagada.');
+  };
+}
