@@ -89,9 +89,8 @@ export function render() {
   $('#marathon').hidden = Boolean(filters.query.trim());
   $('#order').hidden = forYou;
   $('#add').hidden = forYou;
-  const why = new Map(
-    forYou ? suggestions().map((r) => [r.show.id, r.reasons]) : [],
-  );
+  // O motivo só é calculado para os cartões que aparecem.
+  const why = new Map(forYou ? suggestions().map((r) => [r.show.id, r]) : []);
   // Busca por descrição não se mistura com as sugestões.
   const describing = !forYou && $('#by-description').checked;
   $('#ai-box').hidden = !describing;
@@ -128,7 +127,7 @@ export function render() {
     found.splice(30);
   }
   $('#list').replaceChildren(
-    ...found.slice(0, limit).map((s) => card(s, why.get(s.id))),
+    ...found.slice(0, limit).map((s) => card(s, why.get(s.id)?.reasons)),
   );
   const noun = forYou ? ['sugestão', 'sugestões'] : nouns(filters.type);
   $('#count').textContent =
