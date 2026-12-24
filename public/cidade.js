@@ -34,27 +34,48 @@ const counted = (d) =>
     .filter(Boolean)
     .join(', ');
 
-// Placas que se sobrepõem sobem ou descem o mínimo, sem sair do mapa.
+// Para onde uma placa pode andar sem se afastar do bairro, do mais perto ao
+// mais longe.
+const NUDGES = [];
+for (let x = -48; x <= 48; x += 8)
+  for (let y = -44; y <= 44; y += 4) NUDGES.push([x, y]);
+NUDGES.sort(
+  (a, b) => Math.hypot(a[0], a[1] * 1.5) - Math.hypot(b[0], b[1] * 1.5),
+);
+
 function spread(signs, stage) {
   const limit = stage.getBoundingClientRect();
   const placed = [];
-  for (const sign of signs) sign.style.marginTop = '0px';
+  for (const sign of signs) sign.style.margin = '0';
   for (const sign of [...signs].sort((a, b) => a.offsetTop - b.offsetTop)) {
     const box = sign.getBoundingClientRect();
-    const free = (shift) =>
-      box.top + shift >= limit.top &&
-      box.bottom + shift <= limit.bottom &&
-      !placed.some(
-        (o) =>
-          box.left < o.right &&
-          box.right > o.left &&
-          box.top + shift < o.bottom &&
-          box.bottom + shift > o.top,
+    const overlap = ([x, y]) =>
+      placed.reduce(
+        (sum, o) =>
+          sum +
+          Math.max(
+            0,
+            Math.min(box.right + x, o.right) - Math.max(box.left + x, o.left),
+          ) *
+            Math.max(
+              0,
+              Math.min(box.bottom + y, o.bottom) - Math.max(box.top + y, o.top),
+            ),
+        0,
       );
-    let shift = 0;
-    for (let step = 1; step < 120 && !free(shift); step++)
-      shift = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 4;
-    sign.style.marginTop = `${free(shift) ? shift : 0}px`;
+    const inside = NUDGES.filter(
+      ([x, y]) =>
+        box.left + x >= limit.left &&
+        box.right + x <= limit.right &&
+        box.top + y >= limit.top &&
+        box.bottom + y <= limit.bottom,
+    );
+    let best = inside[0] ?? [0, 0];
+    for (const nudge of inside) {
+      if (overlap(nudge) < overlap(best)) best = nudge;
+      if (!overlap(best)) break;
+    }
+    sign.style.margin = `${best[1]}px 0 0 ${best[0]}px`;
     placed.push(sign.getBoundingClientRect());
   }
 }
@@ -65,9 +86,21 @@ export function createCity(state, openShow) {
   dialog.setAttribute('aria-label', 'Cidade das Histórias');
   document.body.append(dialog);
   let frame = 0;
-  dialog.addEventListener('close', () => cancelAnimationFrame(frame));
+  let watcher = null;
+  let repaint = null;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    watcher?.disconnect();
+  };
+  // O aviso de fechar chega atrasado: se já reabriu, não para a cidade nova.
+  dialog.addEventListener('close', () => !dialog.open && stop());
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener(
+    'change',
+    () => dialog.open && repaint(),
+  );
 
   return function open() {
+    stop();
     const { shows, watched, diary } = state();
     const city = buildCity(shows, watched, diary);
     const map = plan(city, SPECIAL);
@@ -124,7 +157,7 @@ export function createCity(state, openShow) {
     canvas.setAttribute('role', 'img');
     canvas.setAttribute(
       'aria-label',
-      `Mapa da cidade com ${map.houses.length} construções`,
+      `Mapa da cidade: ${map.houses.length} construções e ${map.specials.length} prédios especiais`,
     );
     const signs = city.districts
       .filter((d) => map.open.has(d.id))
@@ -139,7 +172,8 @@ export function createCity(state, openShow) {
           onclick: () => show(d.id),
         });
         sign.dataset.id = d.id;
-        sign.setAttribute('aria-label', counted(d));
+        // O nome lido começa pelo que está escrito, para o comando de voz.
+        sign.setAttribute('aria-label', `${d.short}. ${counted(d)}`);
         sign.style.left = `${(x / WIDTH) * 100}%`;
         sign.style.top = `${((y + 8) / HEIGHT) * 100}%`;
         sign.style.borderColor = LOOK[d.id][2];
@@ -147,6 +181,18 @@ export function createCity(state, openShow) {
       });
     const stage = el('div', { className: 'city-stage' }, canvas, ...signs);
     const view = el('div', { className: 'city-view' }, stage);
+
+    canvas.onclick = (event) => {
+      const box = canvas.getBoundingClientRect();
+      const x = ((event.clientX - box.left) / box.width) * WIDTH;
+      const y = ((event.clientY - box.top) / box.height) * HEIGHT;
+      const far = (id) => {
+        const [cx, cy] = project(...CENTERS[id]);
+        return Math.hypot(x - cx, y - cy);
+      };
+      const [near] = [...map.open].sort((a, b) => far(a) - far(b));
+      if (near && far(near) < 50) show(near);
+    };
 
     let night = noite();
     const base = document.createElement('canvas');
@@ -163,19 +209,20 @@ export function createCity(state, openShow) {
       }
       const under = base.getContext('2d');
       under.setTransform(scale, 0, 0, scale, 0, 0);
-      paintStill(under, city, map, night);
+      const boxes = paintStill(under, city, map, night);
       const g = canvas.getContext('2d');
       const draw = (seconds) => {
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.drawImage(base, 0, 0);
         g.setTransform(scale, 0, 0, scale, 0, 0);
-        paintMoving(g, map, people, night, seconds);
+        paintMoving(g, map, people, night, seconds, boxes);
       };
-      draw(0);
+      draw(still() ? 0 : performance.now() / 1000);
       if (!still()) {
         let last = 0;
         const tick = (now) => {
           if (!dialog.open) return;
+          if (still()) return draw(0);
           // Cerca de 20 quadros por segundo bastam e poupam bateria.
           if (now - last > 48) {
             last = now;
@@ -187,6 +234,7 @@ export function createCity(state, openShow) {
       }
       spread(signs, stage);
     };
+    repaint = paint;
 
     const sky = el('button', { type: 'button' });
     const zoom = el('button', { type: 'button', textContent: '🔍 Ampliar' });
@@ -203,6 +251,7 @@ export function createCity(state, openShow) {
       zoom.textContent = big ? '🔍 Ver inteira' : '🔍 Ampliar';
       paint();
       view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+      view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
     };
     label();
 
@@ -230,5 +279,17 @@ export function createCity(state, openShow) {
     dialog.showModal();
     dialog.scrollTop = 0;
     paint();
+    // Girar o celular ou mudar a janela: pinta de novo na largura nova.
+    let width = stage.clientWidth;
+    let waiting = 0;
+    watcher = new ResizeObserver(() => {
+      clearTimeout(waiting);
+      waiting = setTimeout(() => {
+        if (!dialog.open || stage.clientWidth === width) return;
+        width = stage.clientWidth;
+        paint();
+      }, 150);
+    });
+    watcher.observe(stage);
   };
 }

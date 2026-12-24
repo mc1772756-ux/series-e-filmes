@@ -9,9 +9,13 @@ import {
   nextStep,
 } from '../public/cidade-lib.js';
 import {
-  LOTS,
+  CENTERS,
   LOTS_PER_DISTRICT,
   MAX_FLOORS,
+  RIVER,
+  ROADS,
+  distance,
+  districtLots,
   plan,
 } from '../public/cidade-mapa.js';
 
@@ -105,10 +109,12 @@ const cityOf = (n, extra = {}) =>
 const size = (map) => map.houses.reduce((sum, h) => sum + 1 + h.floors, 0);
 
 test('cada título visto faz a cidade crescer um pouco', () => {
-  const cap = (LOTS_PER_DISTRICT - 1) * MAX_FLOORS;
+  const cap = (LOTS_PER_DISTRICT - 2) * MAX_FLOORS;
   for (let n = 0; n <= cap; n++)
     assert.equal(size(plan(cityOf(n), SPECIAL)), n, `com ${n} títulos`);
-  assert.equal(size(plan(cityOf(2000), SPECIAL)), cap);
+  const huge = plan(cityOf(cap + 7), SPECIAL);
+  assert.equal(size(huge), cap);
+  assert.equal(huge.gardens[0].flowers, 7);
 });
 
 test('o que já foi construído não muda de lugar', () => {
@@ -134,9 +140,30 @@ test('série em andamento vira obra e abre o bairro', () => {
   assert.ok(map.open.has('misterio'));
 });
 
-test('todo bairro tem terreno de sobra', () => {
-  for (const { id } of DISTRICTS)
-    assert.equal(LOTS[id].length, LOTS_PER_DISTRICT, id);
+test('todo bairro tem terreno em volta do próprio centro', () => {
+  for (const { id } of DISTRICTS) {
+    const lots = districtLots()[id];
+    assert.equal(lots.length, LOTS_PER_DISTRICT, id);
+    for (const { u, v } of lots) {
+      const far = (other) =>
+        Math.hypot(u - CENTERS[other][0], v - CENTERS[other][1]);
+      assert.ok(far(id) < 3.401, id);
+      assert.ok(
+        Object.keys(CENTERS).every((o) => far(o) >= far(id)),
+        id,
+      );
+    }
+  }
+});
+
+test('as ruas cruzam o rio, não andam dentro dele', () => {
+  for (const { ids, points } of ROADS) {
+    let run = 0;
+    for (const [u, v] of points) {
+      run = distance(u, v, RIVER) < 0.55 ? run + 1 : 0;
+      assert.ok(run <= 6, ids.join(' '));
+    }
+  }
 });
 
 test('o catálogo atual se espalha por vários bairros e o app guarda os arquivos para uso offline', () => {

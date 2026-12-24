@@ -13,7 +13,7 @@ import {
 // Medidas do desenho, antes de ampliar para o tamanho da tela.
 export const WIDTH = 500;
 export const HEIGHT = 390;
-const K = 15.2;
+const K = 14.6;
 const OX = WIDTH / 2;
 const OY = HEIGHT / 2 + 14;
 
@@ -159,12 +159,12 @@ function streets(b, roads) {
   for (const r of roads) b.path(r.points, 9, b.mix('#cdbb95'));
   for (const r of roads) b.path(r.points, 6, b.mix('#8d8783'));
   // Pontes onde a rua cruza o rio.
-  for (const r of roads)
-    for (const [u, v] of r.points)
-      if (distance(u, v, RIVER) < 0.55) {
-        const [x, y] = project(u, v);
-        b.oval(x, y - 2, 6, 3.6, b.mix('#b98a62'));
-      }
+  for (const r of roads) {
+    const over = r.points.filter(([u, v]) => distance(u, v, RIVER) < 0.6);
+    if (over.length < 2) continue;
+    b.path(over, 9, b.mix('#7a5a40'));
+    b.path(over, 6, b.mix('#c99a6c'));
+  }
   b.oval(...project(...PLAZA), 27, 13.5, b.mix('#d8c6a2'));
 }
 
@@ -389,6 +389,30 @@ function special(b, night, lights, at) {
   }
 }
 
+// Fio de lanternas entre dois postes: uma por título com nota 9 ou mais.
+function lanterns(b, night, lights, u, v, count) {
+  const [x, y] = project(u, v);
+  for (const side of [-28, 28])
+    b.line([x + side, y], [x + side, y - 24], '#776', 1.4);
+  b.line([x - 28, y - 23], [x + 28, y - 23], '#ffffff88');
+  for (let i = 0; i < count; i++) {
+    const lx = x - 22 + i * 7.3;
+    b.oval(lx, y - 19, 2.6, 3.4, i % 2 ? '#ff5c8d' : '#ff9d5c');
+    if (night) lights.push([lx, y - 19, 8, '255,120,120']);
+  }
+}
+
+// Canteiros dos bairros que já não têm onde construir.
+function garden(b, u, v, flowers) {
+  const next = random(5 + Math.round(u * 31 + v * 57));
+  for (let i = 0; i < flowers; i++) {
+    const a = next() * 6.283;
+    const d = 0.3 + next() * 2.4;
+    const [x, y] = project(u + Math.cos(a) * d, v + Math.sin(a) * d);
+    b.dot(x, y, 1.6, ['#ff5c8d', '#ffd24a', '#ffffff', '#b07cff'][i % 4]);
+  }
+}
+
 function lamp(b, night, lights, u, v) {
   const [x, y] = project(u, v);
   b.line([x, y], [x, y - 12], '#667', 1.4);
@@ -398,13 +422,15 @@ function lamp(b, night, lights, u, v) {
   b.oval(x, y, 11, 4.5, '#ffd07722');
 }
 
-// Desenha tudo que não se mexe. Devolve onde ficam as luzes das obras.
+// Desenha tudo que não se mexe. Devolve onde há prédios, para os moradores.
 export function paintStill(g, city, map, night) {
   const b = brush(g, night);
   b.context = g;
   const lights = [];
+  const boxes = [];
   land(g, b, night);
   streets(b, map.roads);
+  for (const g2 of map.gardens) garden(b, ...CENTERS[g2.district], g2.flowers);
 
   const things = [];
   const add = (u, v, draw) => things.push({ depth: u + v, draw });
@@ -415,12 +441,13 @@ export function paintStill(g, city, map, night) {
     b.line([x, y - 1], [x, y - 11], night ? '#cfe' : '#fff', 2);
     b.dot(x, y - 12, 3, '#e6f8ffcc');
   });
-  map.houses.forEach((house, i) =>
+  map.houses.forEach((house) =>
     add(house.u, house.v, () => {
       const [wall, roof] = LOOK[house.district];
       const h = house.h + house.floors * 8;
       const z = height(house.u, house.v);
       const [x, y] = project(house.u, house.v, z);
+      boxes.push({ x, y, w: 9, h: h + 12, depth: house.u + house.v });
       b.oval(x + 9, y + 1, 14, 5.5, night ? '#0004' : '#22331f33');
       const tone =
         '#' +
@@ -428,7 +455,7 @@ export function paintStill(g, city, map, night) {
           .map((c) => Math.round(Math.min(255, c * house.tone)))
           .map((c) => c.toString(16).padStart(2, '0'))
           .join('');
-      building(b, night, lights, 7 + i * 13, { ...house, h }, tone, roof, z);
+      building(b, night, lights, house.seed, { ...house, h }, tone, roof, z);
       if (house.district === 'hospital' && house.first) {
         const [cx, cy] = project(house.u, house.v, z + h + 9);
         g.fillStyle = '#e23b4e';
@@ -438,7 +465,11 @@ export function paintStill(g, city, map, night) {
     }),
   );
   for (const at of map.specials)
-    add(at.u, at.v, () => special(b, night, lights, at));
+    add(at.u, at.v, () => {
+      const [x, y] = project(at.u, at.v);
+      boxes.push({ x, y, w: 22, h: 68, depth: at.u + at.v });
+      special(b, night, lights, at);
+    });
   // Obra: um andaime onde a série em andamento vai virar casa.
   for (const { u, v } of map.sites)
     add(u, v, () => {
@@ -455,20 +486,13 @@ export function paintStill(g, city, map, night) {
       const [u, v] = road.points[i];
       add(u + 0.35, v, () => lamp(b, night, lights, u + 0.35, v));
     }
-  things.sort((a, z) => a.depth - z.depth).forEach((t) => t.draw());
-
-  // Lanternas: uma por título com nota 9 ou mais, até sete por bairro.
   for (const d of city.districts) {
     const count = Math.min(7, d.lanterns);
     if (!count) continue;
-    const [x, y] = project(...CENTERS[d.id]);
-    b.line([x - 28, y - 30], [x + 28, y - 30], '#ffffff66');
-    for (let i = 0; i < count; i++) {
-      const lx = x - 24 + i * 8;
-      b.oval(lx, y - 26, 2.8, 3.6, i % 2 ? '#ff5c8d' : '#ff9d5c');
-      if (night) lights.push([lx, y - 26, 8, '255,120,120']);
-    }
+    const [u, v] = CENTERS[d.id];
+    add(u, v, () => lanterns(b, night, lights, u, v, count));
   }
+  things.sort((a, z) => a.depth - z.depth).forEach((t) => t.draw());
 
   if (night) {
     g.globalCompositeOperation = 'lighter';
@@ -487,12 +511,14 @@ export function paintStill(g, city, map, night) {
     g.fillStyle = warm;
     g.fillRect(0, 0, WIDTH, HEIGHT);
   }
+  return boxes;
 }
 
 // Moradores: cada um vai e volta numa rua. Crescem com a cidade, até 40.
 export function residents(total, roads) {
   if (!total || !roads.length) return [];
-  const next = random(total * 7 + 3);
+  // Semente fixa: um título novo traz um morador sem embaralhar os outros.
+  const next = random(3);
   return Array.from(
     { length: Math.min(40, 2 + Math.ceil(total / 3)) },
     (_, i) => ({
@@ -506,7 +532,7 @@ export function residents(total, roads) {
 }
 
 // O que se mexe, por cima da imagem parada. seconds fixo = tudo parado.
-export function paintMoving(g, map, people, night, seconds) {
+export function paintMoving(g, map, people, night, seconds, boxes = []) {
   const b = brush(g, night);
   for (const p of people) {
     const t = (p.start + seconds * p.speed) % 2;
@@ -516,6 +542,15 @@ export function paintMoving(g, map, people, night, seconds) {
     const u = p.road[i][0] + (p.road[i + 1][0] - p.road[i][0]) * f + p.side;
     const v = p.road[i][1] + (p.road[i + 1][1] - p.road[i][1]) * f;
     const [x, y] = project(u, v);
+    // Quem está atrás de um prédio não aparece por cima do telhado.
+    const hidden = boxes.some(
+      (o) =>
+        o.depth > u + v &&
+        Math.abs(x - o.x) < o.w &&
+        y - 5 < o.y &&
+        y - 5 > o.y - o.h,
+    );
+    if (hidden) continue;
     b.oval(x + 2, y, 3, 1.2, '#0004');
     b.line([x, y - 3], [x, y - 6], b.mix(p.color, 1, night ? 30 : 0), 3.4);
     b.line([x - 0.8, y], [x - 0.8, y - 2], '#2a2233');

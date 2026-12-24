@@ -36,6 +36,9 @@
 .city-stage.big {
   width: 250%;
 }
+.city-view:has(.big) {
+  max-height: 58dvh;
+}
 .city-canvas {
   display: block;
   width: 100%;
@@ -55,6 +58,11 @@
   background: #140f1cd9;
   border: 1.5px solid;
   border-radius: 99px;
+}
+#city .city-sign::after {
+  content: '';
+  position: absolute;
+  inset: -6px -2px;
 }
 .city-tools {
   display: flex;
