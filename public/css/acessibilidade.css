@@ -75,6 +75,11 @@
   min-width: 0;
 }
 
+/* Na lombada, o título começa abaixo da nota, que cresce com a letra. */
+:root[data-letras] #shelf .spine span {
+  top: 2.6rem;
+}
+
 /* Alto contraste: preto e branco, sem desenhos de fundo nem transparências. */
 :root[data-contraste] {
   --bg: #000;
