@@ -347,7 +347,9 @@ function speak(phrase, status) {
 
 function renderPhrase() {
   const box = $('#phrase');
-  box.hidden = tab !== 'all';
+  // A frase do dia é só do modo "Só doramas".
+  box.hidden = tab !== 'all' || !prefs.doramaOnly;
+  if (box.hidden) return;
   const show = currentSeries(diary.get(), watched, allShows());
   // Quem só viu títulos em outros idiomas não recebe frase; sem nada visto, começa pelo coreano.
   const started = Object.keys(watched).length || Object.values(diary.get()).some((d) => Object.keys(d.episodes ?? {}).length);
