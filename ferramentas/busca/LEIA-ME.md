@@ -23,7 +23,7 @@ versão. `qvec.json` (cache) e `erros.json` saem na pasta atual.
 |---|---|---|
 | main 83c5ae3 | 41 / 69 / 75 | 25 / 69 / 76 |
 | madrugada, busca antiga | 45 / 70 / 80 | 25 / 71 / 80 |
-| busca-melhor | 64 / 89 / 96 | 70 / 90 / 98 |
+| busca-melhor | 65 / 89 / 96 | 70 / 90 / 98 |
 
 Frases feitas de sinopses são mais parecidas com o texto do que as de uma
 pessoa: os números servem para comparar versões, não como promessa.
