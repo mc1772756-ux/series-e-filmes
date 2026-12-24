@@ -8,7 +8,7 @@ import { ligarCapas } from './app/capas.js';
 import { ligarFicha } from './app/ficha.js';
 import { ligarFrase } from './app/frase.js';
 import { ligarNavegacao } from './app/navegacao.js';
-import { ligarPartes } from './app/partes.js';
+import { ligarPartes, pair } from './app/partes.js';
 import { loadCatalog } from './app/sincronizar.js';
 import { ligarSons } from './app/sons.js';
 import { changed } from './app/tela.js';
@@ -27,6 +27,7 @@ applyName();
 showPrefs();
 ligarCapas();
 changed();
+pair.fromAddress();
 // O catálogo não espera a instalação do modo offline, que pode demorar ou falhar.
 navigator.serviceWorker?.register('sw.js').catch(() => {});
 loadCatalog();

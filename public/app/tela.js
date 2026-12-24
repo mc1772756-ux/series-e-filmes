@@ -19,7 +19,7 @@ import {
 import { prefs, watched, wishlist, tab, limit, starting } from './estado.js';
 import { fillFilters } from './filtros.js';
 import { renderPhrase } from './frase.js';
-import { diary, shelf } from './partes.js';
+import { diary, shelf, pair } from './partes.js';
 
 function paintBadge() {
   const news = diary.newCount();
@@ -61,6 +61,7 @@ export function render() {
   paintBadge();
   paintTheme();
   paintTopGuide();
+  pair.refresh();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -144,6 +145,7 @@ export function render() {
   $('#city-open').hidden = tab !== 'watched';
   $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
   $('#cards-open').hidden = !forYou || !allShows().length;
+  $('#pair-open').hidden = tab !== 'foryou' && tab !== 'wishlist';
   $('#empty').hidden = found.length > 0;
   $('#empty').textContent =
     forYou && !hasTaste(watched, wishlist, diary.get())
