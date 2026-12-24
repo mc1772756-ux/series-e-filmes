@@ -420,6 +420,7 @@ export function createDiary({
     summary,
     newCount: () => fresh().length,
     get: () => diary,
+    dates: () => dates,
     reload: () => {
       diary = load('diary', {});
     },

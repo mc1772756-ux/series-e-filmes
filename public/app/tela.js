@@ -6,6 +6,7 @@ import { addCast } from './elenco.js';
 import { paintGuide, tabLine } from '../webtoon.js';
 import { paintDismissed } from './ajustes.js';
 import { paintTheme } from './aparencia.js';
+import { paintNotices } from './avisos.js';
 import { $ } from './base.js';
 import { byDescription, RESULTS } from './busca-descricao.js';
 import { paintSpace } from './capas.js';
@@ -63,6 +64,7 @@ export function render() {
   paintBadge();
   paintTheme();
   paintTopGuide();
+  paintNotices();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';

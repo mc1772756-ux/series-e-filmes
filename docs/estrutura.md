@@ -24,6 +24,7 @@ Todo o app fica em `public/`, sem etapa de montagem.
 | `partes.js` | cria diário, estante, cartões, mapa e cidade |
 | `navegacao.js` | abas, botões e instalação |
 | `ajustes.js` | tela de Ajustes |
+| `avisos.js` | aviso de episódio novo ao abrir o app |
 | `aparencia.js` | tema, cores e nome |
 | `backup.js` | exportar e importar |
 | `capas.js` | espaço e download das capas |

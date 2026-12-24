@@ -31,6 +31,61 @@
   font-size: 0.85rem;
 }
 
+/* Aviso de episódio novo */
+#news {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.news-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+#news h2 {
+  margin: 0;
+}
+#news button {
+  min-height: 44px;
+}
+.news-head button {
+  flex: none;
+  margin: 0;
+}
+#news ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#news li button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+#news li span {
+  flex: none;
+  margin-left: auto;
+}
+#news li button::after {
+  content: '›' / '';
+  color: var(--soft);
+}
+#news .news-more {
+  background: none;
+  border: none;
+  color: var(--accent);
+  margin: 8px 0 0;
+  padding-left: 0;
+}
+
 /* Retrospectiva do ano */
 #retro {
   width: 100%;

@@ -8,6 +8,7 @@ import {
   trocarDetails,
   trocarDetailsFor,
 } from './busca-descricao.js';
+import { announce } from './avisos.js';
 import { paintSpace } from './capas.js';
 import { addCast } from './elenco.js';
 import {
@@ -69,6 +70,7 @@ async function update() {
     await diary.loadData();
     await showLists(LISTS);
     await addCast();
+    announce();
   }
   paintSpace();
 }
@@ -78,6 +80,7 @@ async function refresh() {
   await showLists(LISTS.slice(0, 1));
   await episodes;
   changed();
+  announce();
   await showLists(LISTS);
   if (starting) {
     trocarStarting(false);

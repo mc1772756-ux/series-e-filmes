@@ -3,6 +3,7 @@ import { manterFoco } from '../acessibilidade.js';
 import { setMotion, startMotion } from '../cinema.js';
 import { PLATFORMS, COLORS } from '../lib.js';
 import { savePrefs } from './aparencia.js';
+import { announce } from './avisos.js';
 import { $, load, el, save } from './base.js';
 import { allShows } from './catalogo.js';
 import { dismissed, prefs } from './estado.js';
@@ -63,6 +64,7 @@ function paintColors() {
 // Deixa a tela de Ajustes igual ao que está salvo.
 export function showPrefs() {
   $('#sound').checked = prefs.sound;
+  $('#notices').checked = prefs.notices;
   $('#motion').checked = prefs.motion;
   setMotion(prefs.motion && !prefs.calm);
   for (const id of ['contrast', 'calm', 'buttons'])
@@ -108,6 +110,11 @@ export function ligarAjustes() {
       savePrefs();
     };
   }
+  $('#notices').onchange = (e) => {
+    prefs.notices = e.target.checked;
+    savePrefs();
+    announce();
+  };
   $('#sound').onchange = (e) => {
     prefs.sound = e.target.checked;
     savePrefs();
