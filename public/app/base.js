@@ -11,8 +11,8 @@ export const load = (key, fallback) => {
     let value = moveRepeated(key, parsed);
     if (key === 'wishlist') value = dropSeen(value, load('watched', {}));
     const clean = cleanSaved(key, value);
-    // A cópia vale também para o que mudou ao juntar títulos repetidos.
-    if (JSON.stringify(clean) !== JSON.stringify(parsed)) keepDamaged(key, raw);
+    if (JSON.stringify(clean) !== JSON.stringify(value)) keepDamaged(key, raw);
+    if (JSON.stringify(value) !== JSON.stringify(parsed)) keepOriginal(key, raw);
     return clean;
   } catch {
     keepDamaged(key, raw);
@@ -23,6 +23,15 @@ export const load = (key, fallback) => {
 function keepDamaged(key, raw) {
   try {
     if (raw) localStorage.setItem('doramas.' + key + '.danificado', raw);
+  } catch {
+    /* sem espaço */
+  }
+}
+// Antes de juntar títulos repetidos: guarda o original uma vez só.
+function keepOriginal(key, raw) {
+  const name = 'doramas.' + key + '.antes-repetidos';
+  try {
+    if (raw && !localStorage.getItem(name)) localStorage.setItem(name, raw);
   } catch {
     /* sem espaço */
   }

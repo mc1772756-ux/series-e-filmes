@@ -59,7 +59,8 @@ function watch(left) {
     .then((found) => {
       registration = found;
       if (opened()) return;
-      if (found?.installing || found?.waiting) show();
+      // A troca pode terminar entre duas perguntas: aí vale o 'changed'.
+      if (changed || found?.installing || found?.waiting) show();
       else if (left) setTimeout(watch, 2000, left - 1);
     })
     .catch(() => {});
@@ -70,6 +71,7 @@ sw?.addEventListener('controllerchange', () => {
   if (!before) return;
   changed = true;
   if (waiting) location.reload();
+  else show();
 });
 
 addEventListener(
