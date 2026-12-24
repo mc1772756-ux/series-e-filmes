@@ -76,7 +76,7 @@ O que estiver em assistidas, "Quero ver" ou Diário continua pela cópia `show` 
 - Base (esta): `scripts/{catalog,details,episodes,links,vectors}-lib.mjs`, os `update-*` deles e o workflow.
 - Notas do IMDb: `scripts/ratings-lib.mjs`, `scripts/update-ratings.mjs` e o passo "Buscar notas".
   Devem ler e gravar os três arquivos de lista.
-- Tela / só doramas: `public/index.html`, `app.js`, `lib.js`, `sw.js`, `styles.css`.
+- Tela / só doramas: `public/index.html`, `app.js`, `app/`, `lib.js`, `sw.js`, `css/`.
 - Funções para filmes: `diary*`, `planner`, `marathon`, `retro*`, `recommend`, `mapa*`, `phrases`, `busca`.
 
 Várias threads usam o mesmo branch: faça `git pull --rebase` antes de cada `git push` e não use `--force`.

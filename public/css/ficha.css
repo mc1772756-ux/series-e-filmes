@@ -1,0 +1,251 @@
+/* Ficha do título */
+dialog p:empty {
+  margin: 0;
+  min-height: 0;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.links :is(a.button, button) {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  font-size: 0.85rem;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.actions button {
+  margin: 0;
+}
+.actions .wide {
+  grid-column: 1 / -1;
+}
+.actions .main {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.episodes {
+  margin-bottom: 10px;
+}
+:root[data-mode='light'] dialog :is(button, a.button) {
+  border-color: #cfcad6;
+}
+#diary-view li button {
+  padding: 10px;
+  border-radius: 14px;
+}
+:root[data-style='webtoon'] #diary-view li button {
+  border-radius: 6px;
+}
+
+/* Ajustes em blocos */
+#settings-view h2 {
+  margin: 22px 4px 8px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+.group {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px 14px 10px;
+  overflow-wrap: anywhere;
+}
+.group p {
+  margin: 8px 0;
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+.group label.check {
+  margin: 0;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+}
+.group label.check input {
+  order: 2;
+  margin-left: auto;
+}
+.group :is(button, .file, input[type='text']) {
+  background: var(--line);
+  border-color: transparent;
+  font-size: 0.9rem;
+}
+.group > button {
+  margin: 4px 4px 0 0;
+}
+.group input[type='text'] {
+  width: 100%;
+}
+#colors button {
+  border-color: var(--line);
+}
+/* Sobre o cenário, o título do bloco precisa de fundo. */
+:root[data-tema] #settings-view h2 {
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--card);
+}
+:root[data-style='webtoon'] .group {
+  border: 2.5px solid var(--text);
+  border-radius: 6px;
+}
+:root[data-style='webtoon'] #settings-view h2 {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+/* Mapa do universo dorama */
+#map {
+  max-width: 560px;
+}
+#map .map-bar {
+  display: flex;
+  justify-content: space-between;
+}
+#map .graph {
+  position: relative;
+  height: min(62vh, 520px);
+  min-height: 400px;
+  margin: 8px 0;
+}
+#map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#map line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+#map .graph button {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 26%;
+  max-width: 110px;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: center;
+  line-height: 1.15;
+}
+#map .graph button.center {
+  left: 50%;
+  top: 50%;
+  width: 30%;
+}
+#map .graph button:disabled {
+  cursor: default;
+  opacity: 0.7;
+  color: var(--text);
+}
+#map .pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 66px;
+  overflow: hidden;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+#map .person .pic {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+#map .center .pic {
+  width: 70px;
+  height: 96px;
+  border-color: var(--accent);
+}
+#map .center.person .pic {
+  width: 84px;
+  height: 84px;
+}
+#map .pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#map .seen .pic,
+#map .wish .pic {
+  border-color: var(--accent);
+  border-width: 3px;
+}
+#map .wish .pic {
+  border-style: dashed;
+}
+#map strong,
+#map .graph small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  border-radius: 4px;
+}
+#map strong {
+  font-size: 0.75rem;
+}
+#map .graph small {
+  font-size: 0.72rem;
+  color: var(--soft);
+}
+#map .map-more {
+  display: block;
+  margin: 0 auto;
+}
+
+/* "Não me interessa" embaixo de cada sugestão, em qualquer estilo */
+:root #list li.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+:root #list li.suggestion > button:first-child {
+  flex: 1;
+  height: auto;
+}
+:root #list li button.dismiss {
+  display: block;
+  width: auto;
+  align-self: center;
+  padding: 6px 12px;
+  border-radius: 99px;
+  box-shadow: none;
+  background: none;
+  color: var(--soft);
+  font-size: 0.8rem;
+  text-align: center;
+  flex: none;
+  height: auto;
+}
+#dismissed .bar span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin-right: 8px;
+}
+#dismissed .bar button {
+  flex: none;
+}

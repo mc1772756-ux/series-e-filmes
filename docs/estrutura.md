@@ -1,0 +1,58 @@
+# Onde está cada parte
+
+Todo o app fica em `public/`, sem etapa de montagem.
+
+## Telas e ações (`public/app/`)
+
+`app.js` só liga as partes, na ordem.
+
+| Arquivo | Papel |
+| --- | --- |
+| `base.js` | seletor, dados salvos no aparelho, criação de elementos |
+| `estado.js` | listas da pessoa, ajustes, aba atual |
+| `catalogo.js` | catálogo em memória, filtros salvos e sugestões (Para você) |
+| `sincronizar.js` | carrega o catálogo e busca o que mudou |
+| `tela.js` | desenha a aba atual |
+| `cartao.js` | cada título na lista |
+| `filtros.js` | caixas de filtro |
+| `acoes.js` | assistido, quero ver, dispensar, cartões |
+| `ficha.js` | janela de um título |
+| `editor.js` | corrigir ou adicionar título |
+| `sobre.js` | sinopse, elenco e direção guardados |
+| `busca-descricao.js` | busca pela descrição e IA |
+| `frase.js` | frase do dia |
+| `partes.js` | cria diário, estante, cartões, mapa e cidade |
+| `navegacao.js` | abas, botões e instalação |
+| `ajustes.js` | tela de Ajustes |
+| `aparencia.js` | tema, cores e nome |
+| `backup.js` | exportar e importar |
+| `capas.js` | espaço e download das capas |
+| `sons.js` | sons dos botões |
+
+## Regras sem tela
+
+- `lib.js` reúne os nomes; o código está em `lib/` (`titulos`, `busca`,
+  `notas`, `salvos`, `ajustes`).
+- `recommend.js` (Para você), `busca.js` (índice da busca por descrição),
+  `diary-lib.js`, `planner.js`, `retro.js`, `mapa-lib.js`, `cidade-lib.js`,
+  `cinema-lib.js`, `estante-lib.js`.
+
+## Telas próprias
+
+`diary.js`, `estante.js`, `cartoes.js`, `cinema.js`, `mapa.js`, `marathon.js`,
+`retro-view.js`, `webtoon.js`, `cidade.js` (desenho em `cidade-desenho.js`,
+`cidade-bairros.js`, `cidade-svg.js`), `temas.js` (desenhos em
+`temas-cenas.js`), `phrases.js`.
+
+## Estilos
+
+`css/` (nesta ordem em `index.html`): `base`, `diario`, `estilos`, `ficha`,
+`webtoon`, `cidade`. Depois `temas.css`, `estante.css`, `cinema.css`.
+
+## Regras da casa
+
+- Linhas de até 80 colunas: `npx prettier@3 --write "public/**/*.{js,css}"
+  "!public/data/**" "test/*.js" "scripts/*.mjs"`.
+- Arquivo novo em `public/` entra em `FILES` no `sw.js`, e a versão `APP` sobe.
+  `test/estrutura.test.js` confere.
+- Outro módulo não atribui a uma variável importada: usa a função `trocarX`.

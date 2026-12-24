@@ -1,0 +1,117 @@
+// Conferir o que foi salvo, o backup e as correções.
+
+const isObject = (v) =>
+  Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+
+const isList = (v) =>
+  v === undefined ||
+  (Array.isArray(v) && v.every((x) => typeof x === 'string'));
+
+const isShow = (v) =>
+  isObject(v) &&
+  [v.genres, v.platforms, v.unconfirmed].every(isList) &&
+  (v.title === undefined || isText(v.title));
+
+const isScore = (v) =>
+  v === null || v === undefined || (typeof v === 'number' && v >= 0 && v <= 10);
+
+// Séries marcadas com "Não me interessa". Entrada estragada é ignorada: não vale perder o backup por ela.
+export function cleanDismissed(saved) {
+  if (!isObject(saved)) return {};
+  return Object.fromEntries(
+    Object.entries(saved)
+      .filter(([, d]) => isObject(d))
+      .map(([id, d]) => [id, { ...d, title: isText(d.title) ? d.title : id }]),
+  );
+}
+
+// Listas guardadas no aparelho com algo estragado não podem derrubar o app:
+// o que não dá para mostrar sai, e o que falta é completado.
+export function cleanSaved(key, value) {
+  if (!['watched', 'wishlist', 'custom', 'diary'].includes(key)) return value;
+  if (!isObject(value)) return {};
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([, entry]) => isObject(entry))
+      .flatMap(([id, entry]) => {
+        if (key === 'custom') {
+          const change = cleanShow(entry);
+          if (id.startsWith('manual-') && !change.title)
+            change.title = 'Sem nome';
+          return [[id, change]];
+        }
+        const show = cleanShow(entry.show);
+        if (!show.title) show.title = id;
+        if (key !== 'diary') return [[id, { ...entry, show }]];
+        return [
+          [
+            id,
+            {
+              ...entry,
+              show,
+              episodes: isObject(entry.episodes) ? entry.episodes : {},
+            },
+          ],
+        ];
+      }),
+  );
+}
+
+function cleanShow(show) {
+  const out = { ...(isObject(show) ? show : {}) };
+  if ('title' in out && !isText(out.title)) delete out.title;
+  for (const field of ['genres', 'platforms', 'unconfirmed'])
+    if (field in out && !isList(out[field])) delete out[field];
+  return out;
+}
+
+export function parseBackup(text) {
+  const invalid = new Error('O arquivo não é um backup válido.');
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw invalid;
+  }
+  if (!isObject(data) || !isObject(data.watched) || !isObject(data.custom))
+    throw invalid;
+  const watchedOk = Object.values(data.watched).every(
+    (w) =>
+      isObject(w) && isScore(w.score) && isShow(w.show) && isText(w.show.title),
+  );
+  // Uma série incluída à mão precisa de nome; uma correção pode mudar só outros campos.
+  const customOk = Object.entries(data.custom).every(
+    ([id, c]) => isShow(c) && (!id.startsWith('manual-') || isText(c.title)),
+  );
+  // Backups antigos não têm a lista "Quero ver".
+  const wishlist = data.wishlist ?? {};
+  const wishlistOk =
+    isObject(wishlist) &&
+    Object.values(wishlist).every(
+      (w) => isObject(w) && isShow(w.show) && isText(w.show.title),
+    );
+  if (!watchedOk || !customOk || !wishlistOk) throw invalid;
+  return {
+    watched: data.watched,
+    custom: data.custom,
+    wishlist,
+    dismissed: cleanDismissed(data.dismissed),
+  };
+}
+
+// Guarda só o que difere do catálogo, para o resto continuar sendo atualizado.
+export function correctionFor(original, edited) {
+  if (!original) return edited;
+  const same = (a, b) =>
+    JSON.stringify(Array.isArray(a) ? [...a].sort() : (a ?? null)) ===
+    JSON.stringify(Array.isArray(b) ? [...b].sort() : (b ?? null));
+  const change = Object.fromEntries(
+    Object.entries(edited).filter(
+      ([key, value]) => key !== 'unconfirmed' && !same(value, original[key]),
+    ),
+  );
+  if (change.platforms) change.unconfirmed = edited.unconfirmed;
+  return change;
+}

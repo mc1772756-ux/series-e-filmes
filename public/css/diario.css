@@ -1,0 +1,95 @@
+/* Diário de episódios */
+.episodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+}
+.episodes button {
+  margin: 0;
+  padding: 10px 0;
+  background: var(--bg);
+  border-color: var(--line);
+}
+.episodes button.seen {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.episodes button.future {
+  opacity: 0.65;
+  border-style: dashed;
+}
+.release {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.release a.button {
+  flex: none;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Retrospectiva do ano */
+#retro {
+  width: 100%;
+  margin-bottom: 10px;
+  border-color: var(--accent);
+}
+.retro-list {
+  display: grid;
+  gap: 16px;
+  margin: 8px 0;
+}
+.retro-card {
+  margin: 0;
+  text-align: center;
+}
+.retro-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Frase do dia */
+#phrase {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 8px;
+}
+#phrase small {
+  display: block;
+  color: var(--soft);
+}
+#phrase p {
+  margin: 4px 0;
+}
+#phrase > small:first-child {
+  padding-right: 96px;
+  min-height: 32px;
+}
+#phrase .phrase-text {
+  font-size: 1.2rem;
+}
+#phrase button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: none;
+  font-size: 0.8rem;
+}
+#phrase .status:empty {
+  display: none;
+}
+#phrase .status {
+  min-height: 0;
+  margin: 0;
+}
