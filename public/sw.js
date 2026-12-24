@@ -1,4 +1,4 @@
-const APP = 'doramas-app-v34';
+const APP = 'doramas-app-v35';
 const POSTERS = 'doramas-capas-v1';
 // Dados e capas guardadas não mudam de nome a cada versão (os mesmos nomes de offline.js).
 const DATA = 'doramas-dados';
