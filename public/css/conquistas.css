@@ -31,6 +31,9 @@
   border: 1px solid var(--line);
   border-radius: 14px;
 }
+.medals li.locked {
+  border: 1px dashed var(--soft);
+}
 .medals li.earned {
   border-color: var(--accent);
 }
@@ -109,6 +112,28 @@ dialog summary {
   padding: 10px 0;
   cursor: pointer;
   font-weight: 600;
+}
+.theme-cover + h2 {
+  margin: 12px 0 0;
+}
+dialog > .theme-cover {
+  margin-top: 10px;
+}
+.theme-items + details select,
+dialog details select {
+  margin-bottom: 8px;
+}
+.theme-form button[type='submit'] {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+dialog .theme-erase {
+  display: block;
+  margin-top: 20px;
+}
+.theme-section + * {
+  margin-top: 8px;
 }
 .theme-new {
   display: flex;

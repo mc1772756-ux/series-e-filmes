@@ -124,7 +124,7 @@ export function createLists({
       const id = create(values);
       if (id) paintOne(id);
     };
-    dialog.replaceChildren(
+    const parts = [
       el('h2', { textContent: 'Minhas listas' }),
       lists.length
         ? el(
@@ -149,6 +149,8 @@ export function createLists({
             textContent:
               'Junte títulos por tema. Depois, na tela de um título, toque em "Listas" para colocar ele numa delas.',
           }),
+      SUGGESTIONS.some(([name]) => !names.has(name)) &&
+        el('p', { className: 'small', textContent: 'Criar com um toque:' }),
       el(
         'p',
         { className: 'chips' },
@@ -164,7 +166,8 @@ export function createLists({
         form(fresh, 'Criar lista', made),
       ),
       close(),
-    );
+    ];
+    dialog.replaceChildren(...parts.filter(Boolean));
   }
 
   function paintOne(id) {
@@ -179,7 +182,7 @@ export function createLists({
     const coverOf = el(
       'select',
       {},
-      new Option('O desenho escolhido', ''),
+      new Option('Só o desenho', ''),
       ...found.map((s) => new Option(`Capa de ${s.title}`, s.id)),
     );
     coverOf.value = list.cover ?? '';
@@ -226,10 +229,14 @@ export function createLists({
         form(values, 'Salvar', ({ name, emoji, color }) =>
           change(lib.editList(all(), id, { name, emoji, color })),
         ),
-        button('Apagar lista', () => {
-          if (!confirm(`Apagar a lista "${list.name}"?`)) return;
-          if (store(lib.removeList(all(), id))) paintAll();
-        }),
+        button(
+          'Apagar lista',
+          () => {
+            if (!confirm(`Apagar a lista "${list.name}"?`)) return;
+            if (store(lib.removeList(all(), id))) paintAll();
+          },
+          { className: 'theme-erase' },
+        ),
       ),
       close(),
     );
@@ -258,7 +265,7 @@ export function createLists({
         const lists = Object.entries(all());
         const name = el('input', {
           maxLength: 40,
-          placeholder: 'Nova lista, ex.: Natal',
+          placeholder: 'Nova lista',
         });
         name.setAttribute('aria-label', 'Nome da nova lista');
         const add = () => {

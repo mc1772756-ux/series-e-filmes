@@ -32,6 +32,10 @@ function showPlain(dialog) {
   plainDialog(dialog);
   aplicarTema(dialog, null);
   if (!dialog.open) dialog.showModal();
+  // Sem isto o foco cai no primeiro botão e a janela pode abrir rolada.
+  const title = dialog.querySelector('h2');
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
   dialog.scrollTop = 0;
 }
 
