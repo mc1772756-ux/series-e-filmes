@@ -3,12 +3,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   DISTRICTS,
-  HOUSES,
+  SPECIAL,
   buildCity,
   districtOf,
-  houses,
   nextStep,
 } from '../public/cidade-lib.js';
+import {
+  LOTS,
+  LOTS_PER_DISTRICT,
+  MAX_FLOORS,
+  plan,
+} from '../public/cidade-mapa.js';
 
 const show = (id, genres = [], themes = []) => ({
   id,
@@ -45,10 +50,6 @@ test('sem gênero conhecido, ou sem dados, vai para o Centro', () => {
   );
 });
 
-test('uma casa a cada cinco títulos, com limite', () => {
-  assert.deepEqual([0, 4, 5, 9, 10, 500].map(houses), [0, 0, 1, 1, 2, HOUSES]);
-});
-
 test('a cidade sai das assistidas e do diário, sem contar nada duas vezes', () => {
   const shows = [
     show('1', ['Comédia']),
@@ -82,16 +83,60 @@ test('título que saiu do catálogo continua na cidade', () => {
 });
 
 test('texto do próximo passo', () => {
-  const d = (n, watching = []) => ({
-    seen: Array(n).fill(0),
-    watching,
-    houses: houses(n),
-  });
+  const d = (n, watching = []) => ({ seen: Array(n).fill(0), watching });
   assert.match(nextStep(d(0)), /Marque um título/);
   assert.match(nextStep(d(0, [1])), /Termine/);
-  assert.equal(nextStep(d(4)), 'Falta 1 para a próxima casa.');
-  assert.equal(nextStep(d(7)), 'Faltam 3 para a próxima casa.');
-  assert.equal(nextStep(d(20)), 'Bairro completo.');
+  assert.equal(nextStep(d(24)), 'Falta 1 para o prédio especial.');
+  assert.equal(nextStep(d(7)), 'Faltam 18 para o prédio especial.');
+  assert.equal(nextStep(d(SPECIAL)), 'O prédio especial já está de pé.');
+});
+
+const cityOf = (n, extra = {}) =>
+  buildCity(
+    [],
+    Object.fromEntries(
+      Array.from({ length: n }, (_, i) => [
+        i,
+        { show: show(String(i), ['Comédia']) },
+      ]),
+    ),
+    extra,
+  );
+const size = (map) => map.houses.reduce((sum, h) => sum + 1 + h.floors, 0);
+
+test('cada título visto faz a cidade crescer um pouco', () => {
+  const cap = (LOTS_PER_DISTRICT - 1) * MAX_FLOORS;
+  for (let n = 0; n <= cap; n++)
+    assert.equal(size(plan(cityOf(n), SPECIAL)), n, `com ${n} títulos`);
+  assert.equal(size(plan(cityOf(2000), SPECIAL)), cap);
+});
+
+test('o que já foi construído não muda de lugar', () => {
+  const places = (n) =>
+    plan(cityOf(n), SPECIAL).houses.map((h) => `${h.u},${h.v}`);
+  const big = places(60);
+  assert.deepEqual(big.slice(0, 5), places(5));
+});
+
+test('o prédio especial aparece aos 25 títulos do bairro', () => {
+  assert.equal(plan(cityOf(SPECIAL - 1), SPECIAL).specials.length, 0);
+  assert.equal(plan(cityOf(SPECIAL), SPECIAL).specials.length, 1);
+});
+
+test('série em andamento vira obra e abre o bairro', () => {
+  const map = plan(
+    cityOf(0, {
+      a: { episodes: { '1x1': {} }, show: show('a', ['Crime']) },
+    }),
+    SPECIAL,
+  );
+  assert.equal(map.sites.length, 1);
+  assert.ok(map.open.has('misterio'));
+});
+
+test('todo bairro tem terreno de sobra', () => {
+  for (const { id } of DISTRICTS)
+    assert.equal(LOTS[id].length, LOTS_PER_DISTRICT, id);
 });
 
 test('o catálogo atual se espalha por vários bairros e o app guarda os arquivos para uso offline', () => {

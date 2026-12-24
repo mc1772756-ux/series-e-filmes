@@ -49,19 +49,18 @@ const RULES = [
   { id: 'romance', genre: /romance/, theme: /\b(romance|romcom|romantic)\b/ },
 ];
 
-// Na ordem em que aparecem no mapa, do fundo para a frente (fileiras de 2, 1, 2, 1, 2, 1, 2).
 export const DISTRICTS = [
-  { id: 'terror', name: 'Castelo Assombrado' },
-  { id: 'fantasia', name: 'Bosque da Fantasia' },
-  { id: 'historico', name: 'Palácio Histórico' },
-  { id: 'hospital', name: 'Hospital' },
-  { id: 'misterio', name: 'Delegacia' },
-  { id: 'centro', name: 'Centro' },
-  { id: 'romance', name: 'Café do Romance' },
-  { id: 'escola', name: 'Escola' },
-  { id: 'comedia', name: 'Circo da Comédia' },
-  { id: 'ficcao', name: 'Base Espacial' },
-  { id: 'acao', name: 'Arena de Ação' },
+  { id: 'terror', name: 'Castelo Assombrado', short: 'Castelo' },
+  { id: 'fantasia', name: 'Bosque da Fantasia', short: 'Fantasia' },
+  { id: 'historico', name: 'Palácio Histórico', short: 'Palácio' },
+  { id: 'hospital', name: 'Hospital', short: 'Hospital' },
+  { id: 'misterio', name: 'Delegacia', short: 'Delegacia' },
+  { id: 'centro', name: 'Centro', short: 'Centro' },
+  { id: 'romance', name: 'Café do Romance', short: 'Romance' },
+  { id: 'escola', name: 'Escola', short: 'Escola' },
+  { id: 'comedia', name: 'Circo da Comédia', short: 'Comédia' },
+  { id: 'ficcao', name: 'Base Espacial', short: 'Espaço' },
+  { id: 'acao', name: 'Arena de Ação', short: 'Ação' },
 ];
 
 export function districtOf(show) {
@@ -73,9 +72,8 @@ export function districtOf(show) {
   );
 }
 
-// Uma casa nova a cada 5 títulos, até caber no quarteirão.
-export const HOUSES = 4;
-export const houses = (count) => Math.min(HOUSES, Math.floor(count / 5));
+// Títulos vistos no bairro para ele ganhar o prédio especial.
+export const SPECIAL = 25;
 
 // watched e diary: o que o app já salva. shows: catálogo atual, que tem os temas mais novos.
 export function buildCity(shows, watched = {}, diary = {}) {
@@ -101,7 +99,6 @@ export function buildCity(shows, watched = {}, diary = {}) {
   }
 
   const list = [...districts.values()];
-  for (const d of list) d.houses = houses(d.seen.length);
   return {
     districts: list,
     total: list.reduce((sum, d) => sum + d.seen.length, 0),
@@ -114,7 +111,7 @@ export function nextStep(district) {
     return district.watching.length
       ? 'Termine uma série para abrir este bairro.'
       : 'Marque um título como assistido para abrir este bairro.';
-  if (district.houses >= HOUSES) return 'Bairro completo.';
-  const left = 5 - (count % 5);
-  return `Falta${left === 1 ? '' : 'm'} ${left} para a próxima casa.`;
+  if (count >= SPECIAL) return 'O prédio especial já está de pé.';
+  const left = SPECIAL - count;
+  return `Falta${left === 1 ? '' : 'm'} ${left} para o prédio especial.`;
 }

@@ -25,22 +25,46 @@
   margin: -10px -10px 0;
   padding: 10px;
 }
-.city-map {
-  display: block;
-  width: 100%;
-  height: auto;
+.city-view {
+  overflow: auto;
   border-radius: 14px;
 }
-.city-map .district,
-.city-map .sign {
-  cursor: pointer;
+.city-stage {
+  position: relative;
+  width: 100%;
 }
-.city-map .district:focus-visible {
-  outline: none;
+.city-stage.big {
+  width: 250%;
 }
-.city-map .district:focus-visible > polygon:first-child {
-  stroke: #fff;
-  stroke-width: 6;
+.city-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 500 / 390;
+}
+#city .city-sign {
+  position: absolute;
+  transform: translateX(-50%);
+  margin: 0;
+  min-height: 24px;
+  padding: 1px 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+  background: #140f1cd9;
+  border: 1.5px solid;
+  border-radius: 99px;
+}
+.city-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.city-tools button {
+  flex: 1;
+  margin: 0;
+  min-height: 44px;
 }
 .city-panel {
   scroll-margin-top: 60px;
@@ -65,17 +89,6 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .city-map .blink {
-    animation: city-blink 1.6s steps(2, start) infinite;
-  }
-  @keyframes city-blink {
-    to {
-      opacity: 0.15;
-    }
-  }
-}
-
 /* Telas muito estreitas: nada pode empurrar a página para o lado. */
 #list {
   grid-template-columns: minmax(0, 1fr);
