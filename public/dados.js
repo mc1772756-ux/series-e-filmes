@@ -137,7 +137,7 @@ async function sync({
   let done = 0;
   let failed = 0;
   const worker = async (queue) => {
-    for (let name; (name = queue.shift());) {
+    for (let name; (name = queue.shift()); ) {
       try {
         // A marca no endereço evita receber a versão antiga guardada pelo servidor.
         const res = await fetch(`${url(name)}?v=${remote[name][0]}`, {
