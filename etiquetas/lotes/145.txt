@@ -1,0 +1,90 @@
+204481: golpe empresa
+204667: esporte real
+204748: amizade leve
+204777: leve
+205032: lgbt fe familia
+205426: esporte real pensar
+205434: real sombrio investigacao
+205439: musica leve
+205600: fama real
+205722: mulher-forte empresa
+205793: competicao comida
+205857: comida real
+205874: lgbt romance amadurecer
+205902: fama familia
+206017: musica amadurecer
+206185: rir fama
+206419: musica real
+206492: real sombrio familia
+206637: tenso investigacao politica
+206817: real sombrio investigacao
+207258: familia leve
+207269: investigacao tenso sombrio
+207320: musica real
+207366: sobreviver viagem
+207461: romance competicao
+207512: empresa
+207519: comida viagem
+207611: romance familia
+207627: familia epoca guerra
+207651: esporte leve
+207661: romance amizade
+207933: hospital rir leve
+208130: real sombrio misterio
+208422: esporte real
+208991: real fama politica
+209072: romance fama
+209343: romance empresa
+210162: -
+210386: criancas familia leve
+210523: criancas rir adrenalina
+210529: competicao
+210818: viagem adrenalina
+210834: criancas leve
+210971: romance
+211011: real
+211104: competicao comida
+211177: magia
+211192: real sombrio fe
+211269: esporte real
+211301: criancas musica amizade
+212186: real misterio sombrio
+212933: amizade musica
+213254: competicao comida
+213288: medo fantasmas
+213333: real sombrio
+213803: crime real tenso
+214217: doenca musica
+214269: rir fama
+214302: romance traicao
+214454: rir escola
+214669: competicao leve
+215091: competicao criancas leve
+215117: investigacao real sombrio
+215662: rir
+215788: esporte real
+215837: real politica
+215871: investigacao real sombrio
+215875: romance competicao
+216260: amadurecer aconchego
+216569: fama real
+217062: esporte real
+217201: musica real inspirador
+217278: rir fama
+217460: crime mulher-forte
+217615: real sombrio misterio
+217616: investigacao real sombrio
+217681: romance traicao
+217701: politica real pensar
+218655: romance doenca chorar
+218659: fama medo
+218804: mulher-forte realeza traicao
+218909: fe real
+218946: -
+219004: criancas musica leve
+219305: esporte familia
+219396: rir fama
+219463: familia mulher-forte
+219635: fama leve
+219704: misterio tenso
+220368: viagem pensar
