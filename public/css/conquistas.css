@@ -1,8 +1,19 @@
 /* Conquistas e listas com tema */
-#medals-open,
-#themes-open {
-  width: 100%;
+.mine-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 10px;
+}
+.mine-row:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.mine-row button {
+  flex: 1 1 130px;
+}
+/* O título recebe o foco ao abrir a janela; não é um botão. */
+dialog h2[tabindex]:focus {
+  outline: none;
 }
 .toast {
   position: fixed;
