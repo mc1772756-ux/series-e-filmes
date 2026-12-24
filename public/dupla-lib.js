@@ -82,9 +82,8 @@ export function encode({ watched, wish }) {
 // Aceita o link inteiro (colado com o recado junto) ou só o que vem depois do #.
 export function extract(text) {
   const clean = String(text ?? '').slice(0, MAX_CHARS * 2);
-  const at = clean.indexOf('#' + PREFIX);
-  if (at < 0) return null;
-  return /^[\w-]*/.exec(clean.slice(at + PREFIX.length + 1))[0];
+  const found = /(?:#|^\s*)dupla=([\w-]*)/.exec(clean);
+  return found ? found[1] : null;
 }
 
 // Devolve null para qualquer coisa fora do formato; nunca "conserta" pela metade.

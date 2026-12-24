@@ -84,6 +84,7 @@ test('link estragado ou malicioso é recusado', () => {
 test('acha o código num recado colado', () => {
   assert.equal(extract('veja https://x.io/app/#dupla=AbC_-1 ok?'), 'AbC_-1');
   assert.equal(extract('https://x.io/app/'), null);
+  assert.equal(extract('dupla=AbC'), 'AbC');
 });
 
 test('cruza sem repetir e sem mexer nas listas', () => {
