@@ -1,6 +1,7 @@
 // Desenha a aba atual.
 import { isMovie, filterShows, byMode, sortShows } from '../lib.js';
 import { hasTaste } from '../recommend.js';
+import { addCast } from './elenco.js';
 import { paintGuide, tabLine } from '../webtoon.js';
 import { paintDismissed } from './ajustes.js';
 import { paintTheme } from './aparencia.js';
@@ -88,6 +89,7 @@ export function render() {
   const forYou = tab === 'foryou';
   $('#marathon').hidden = Boolean(filters.query.trim());
   $('#order').hidden = forYou;
+  if (forYou) addCast();
   $('#add').hidden = forYou;
   // O motivo só é calculado para os cartões que aparecem.
   const why = new Map(forYou ? suggestions().map((r) => [r.show.id, r]) : []);

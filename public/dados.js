@@ -151,6 +151,13 @@ export async function loadSynopses(ids) {
   );
 }
 
+// Só os códigos de elenco, direção e roteiro, sem os nomes: serve para o catálogo inteiro.
+export async function loadCast(ids) {
+  const wanted = ids.filter((id) => id.startsWith('tmdb-'));
+  const { found } = await readGroups('elenco', groups(wanted, shardOf));
+  return found;
+}
+
 // { people: {id: {name, photo}}, shows: {id: {cast, directors, writers}} } dos títulos pedidos.
 export async function loadCredits(ids) {
   const wanted = ids.filter((id) => id.startsWith('tmdb-'));
