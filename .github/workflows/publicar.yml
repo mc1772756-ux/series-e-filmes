@@ -8,28 +8,32 @@ on:
     - cron: '30 10 * * *' # notas: todo dia, por causa do limite diário do OMDb
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+# Cada etapa só tem a permissão que usa.
+permissions: {}
 
 concurrency:
   group: publicar
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  dados:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    outputs:
+      commit: ${{ steps.versao.outputs.commit }}
+      falhou: ${{ steps.catalogo.outcome == 'failure' || steps.episodios.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.ligacoes.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - id: versao
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - run: npm test
       # Em envios de código não remonta os dados: leva cerca de meia hora.
       - name: Atualizar catálogo
@@ -75,13 +79,104 @@ jobs:
         if: github.event_name != 'push' && github.event.schedule != '30 10 * * *'
         continue-on-error: true
         run: node scripts/update-links.mjs
-      - name: Preparar a busca com IA
+      - name: Guardar os dados para as próximas etapas
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dados
+          path: public/data
+          if-no-files-found: error
+          retention-days: 1
+
+  # Única etapa que baixa e roda código de terceiros (a biblioteca da IA): não pode
+  # gravar no repositório nem publicar, e dela só saem os arquivos de vetores.
+  vetores:
+    needs: dados
+    if: github.event_name != 'push' && github.event.schedule != '30 10 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.dados.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: rm -rf public/data
+      - uses: actions/download-artifact@v8
+        with:
+          name: dados
+          path: public/data
+      # Versões fixas em package-lock.json, sem rodar os scripts de instalação dos pacotes.
+      - run: npm ci --ignore-scripts
+      - run: node scripts/update-vectors.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vetores
+          path: public/data/vetores
+          if-no-files-found: error
+          retention-days: 1
+
+  publicar:
+    needs: [dados, vetores]
+    # Uma falha nos vetores não pode impedir a publicação do app.
+    if: ${{ !cancelled() && needs.dados.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      # Parte da versão usada para montar os dados: o que entrou na main depois disso
+      # é juntado em "Salvar catálogo", em vez de ser apagado.
+      - run: git reset --hard "$COMMIT"
+        env:
+          COMMIT: ${{ needs.dados.outputs.commit }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - if: github.event_name != 'push'
+        run: rm -rf public/data
+      - if: github.event_name != 'push'
+        uses: actions/download-artifact@v8
+        with:
+          name: dados
+          path: public/data
+      - if: needs.vetores.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: vetores
+          path: ${{ runner.temp }}/vetores
+      - name: Trocar os vetores da busca com IA
         id: vetores
-        if: github.event_name != 'push' && github.event.schedule != '30 10 * * *'
+        if: needs.vetores.result == 'success'
         continue-on-error: true
+        env:
+          NOVOS: ${{ runner.temp }}/vetores
         run: |
-          npm install --no-save --no-package-lock @huggingface/transformers@4.3.2
-          node scripts/update-vectors.mjs
+          # Só arquivos simples com os nomes esperados (12.json, 12.bin).
+          if find "$NOVOS" -mindepth 1 \( ! -type f -o ! -regex '.*/[0-9]+\.\(json\|bin\)' \) | grep -q .; then
+            echo "::error::Arquivo inesperado entre os vetores. Ficam os anteriores."
+            exit 1
+          fi
+          # Copia antes de apagar: se faltar espaço, ficam os anteriores.
+          if ! cp -r "$NOVOS" public/data/vetores.novo; then
+            rm -rf public/data/vetores.novo
+            exit 1
+          fi
+          rm -rf public/data/vetores
+          mv public/data/vetores.novo public/data/vetores
       - name: Marcar o que mudou
         id: manifesto
         continue-on-error: true
@@ -96,7 +191,11 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Atualiza catálogo"
-            git pull --rebase
+            if ! git pull --rebase; then
+              # Sem isto, os arquivos iriam para o site com as marcas do conflito.
+              git rebase --abort
+              exit 1
+            fi
             git push
           fi
       - uses: actions/configure-pages@v6
@@ -106,7 +205,7 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v5
       - name: Avisar se o catálogo falhou
-        if: steps.catalogo.outcome == 'failure' || steps.episodios.outcome == 'failure' || steps.notas.outcome == 'failure' || steps.salvar.outcome == 'failure' || steps.ligacoes.outcome == 'failure' || steps.vetores.outcome == 'failure' || steps.manifesto.outcome == 'failure'
+        if: needs.dados.outputs.falhou == 'true' || needs.vetores.result == 'failure' || steps.vetores.outcome == 'failure' || steps.manifesto.outcome == 'failure' || steps.salvar.outcome == 'failure'
         run: |
           echo "::error::O app foi publicado, mas o catálogo, as notas ou a busca com IA não foram atualizados."
           exit 1

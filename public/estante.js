@@ -404,6 +404,9 @@ export function createShelf({
   });
 
   return {
+    reload() {
+      state = parseShelf(load('estante', {}));
+    },
     backup: () => ({ order: state.order, mine: state.mine }),
     // Traz a arrumação de um backup sem trocar entre lista e estante.
     restore(saved) {

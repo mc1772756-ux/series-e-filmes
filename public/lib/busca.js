@@ -13,7 +13,11 @@ export function byStreaming(shows, mine = []) {
 // Busca no Spotify: abre o aplicativo ou o site, sem login neste app nem chave.
 export function spotifyLinks(show) {
   // O título em inglês é o mais usado nos álbuns de trilha.
-  const name = show.englishTitle || show.title;
+  // Meio emoji solto (título cortado) não pode virar endereço: encodeURIComponent falharia.
+  const name = String(show.englishTitle || show.title).replace(
+    /\p{Surrogate}/gu,
+    '',
+  );
   const search = (query, kind) =>
     `https://open.spotify.com/search/${encodeURIComponent(query)}/${kind}`;
   return {

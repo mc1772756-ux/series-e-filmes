@@ -1,0 +1,90 @@
+m347264: rir
+m347294: medo tenso investigacao
+m348035: rir
+m348513: leve musica
+m349068: tenso sombrio investigacao
+m352812: leve
+m352917: tenso sombrio
+m352996: familia tenso esporte
+m355950: rir romance traicao
+m359573: medo misterio investigacao sombrio
+m360142: vinganca animais rir
+m362988: rir
+m364601: amizade amadurecer leve
+m366517: real familia traicao chorar
+m368725: -
+m371084: rir
+m373221: romance primeiro-amor luto
+m373371: real sombrio pensar
+m373748: real doenca
+m375801: romance amigos-amor rir
+m377322: musica
+m377460: real esporte
+m377725: real sombrio
+m378137: rir
+m378216: aconchego comida
+m378671: real pensar
+m379284: rir familia
+m379315: sombrio familia romance
+m381725: romance nova-chance rir
+m383567: rir
+m385566: romance rir
+m387778: romance rico-pobre
+m387800: espaco familia
+m387806: rir traicao romance
+m388296: viagem misterio
+m388427: luto magia
+m390352: rir
+m390520: real esporte sombrio
+m391301: real esporte competicao
+m392051: medo fantasmas investigacao
+m393775: real animais
+m394019: criancas musica
+m400130: rir golpe viagem
+m401305: criancas adrenalina
+m401313: medo tenso escola sombrio
+m410537: medo fantasmas tenso
+m410965: rir
+m412848: real inspirador familia musica
+m413209: real mente mulher-forte pensar
+m413484: medo fantasmas tenso
+m413872: real
+m414907: fe real
+m415004: criancas adrenalina
+m420056: rir fantasmas magia
+m420292: traicao
+m420322: lgbt familia doenca
+m420977: sombrio familia tenso
+m421854: rir
+m423122: rir familia
+m423617: aconchego amizade familia
+m423734: rir
+m425003: rir
+m425498: rir pensar
+m427674: tenso crime
+m427713: mente fe
+m428040: natal amadurecer bullying familia
+m429126: rir
+m429324: real espaco
+m429491: inspirador esporte amadurecer
+m430557: criancas leve
+m432959: rir
+m435351: rir
+m437023: rir familia luto
+m438426: sombrio mente pensar
+m438658: romance triangulo contrato rir
+m439107: rir
+m441498: real pensar
+m442965: fama inspirador
+m444513: rir fama
+m445113: misterio tenso traicao
+m445402: real epoca pensar
+m448723: rir familia
+m449295: fe familia rir
+m450005: real sombrio
+m451709: rir
+m452080: investigacao adrenalina tenso
+m452221: real pensar mente
+m453068: adrenalina crime
+m454361: rir pensar
+m454402: real musica

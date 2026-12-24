@@ -1,0 +1,90 @@
+m448448: real politica
+m448933: viagem amadurecer doenca
+m448949: rir familia
+m449359: rir leve
+m449684: medo sobreviver esporte
+m450841: familia fe
+m450975: tenso misterio sombrio
+m450997: romance pensar
+m451105: outra-vida familia rir
+m451122: familia rir
+m451409: rir empresa
+m451491: luto misterio tenso
+m451563: romance pensar
+m451914: epoca investigacao realeza
+m452103: epoca crime tenso
+m452551: golpe crime investigacao
+m452731: pensar aconchego
+m452947: medo tenso familia
+m454286: fe tribunal
+m454291: animais real criancas
+m454776: rir amizade
+m455470: romance primeiro-amor pensar
+m455520: investigacao vinganca tenso
+m455546: criancas magia amizade
+m455601: rir leve
+m455803: misterio luto tenso
+m456193: rir leve
+m456210: rir leve
+m456529: medo mente misterio
+m456756: crime rir tenso
+m457258: romance rir familia
+m457842: hospital pensar
+m457917: rir politica esporte
+m457962: investigacao crime familia tenso
+m458264: amadurecer amizade musica
+m458310: rir familia
+m458342: familia pensar
+m459075: robos tempo familia adrenalina
+m459295: rir leve
+m459475: medo fantasmas familia misterio
+m459667: medo tenso sobreviver
+m459965: fama familia pensar
+m460096: tenso misterio familia
+m460735: adrenalina politica
+m460822: rir amizade
+m461038: criancas amizade viagem
+m461774: tenso sombrio
+m461783: amadurecer primeiro-amor
+m462104: real esporte competicao
+m462108: rir leve
+m462357: epoca adrenalina
+m462385: rir tenso
+m462436: robos monstros adrenalina
+m462469: romance musica
+m462718: chorar animais politica
+m463680: criancas amadurecer inspirador
+m464315: romance rico-pobre
+m464757: medo fantasmas tenso
+m465026: lgbt romance rir
+m465099: romance rir triangulo
+m466174: medo tenso sobreviver familia
+m466175: vinganca luto tenso
+m466190: crime adrenalina
+m466205: epoca investigacao misterio
+m466550: crime adrenalina golpe
+m466614: guerra epoca amizade
+m466987: rir leve
+m467412: romance nova-chance rir
+m467482: real doenca inspirador
+m467634: rir esporte romance
+m467649: romance primeiro-amor
+m467796: rir romance familia
+m467915: traicao romance tenso
+m467980: romance fofo tempo
+m468339: crime epoca real
+m468362: espioes guerra real
+m469078: tenso misterio escola
+m470616: rir leve
+m470819: real animais inspirador
+m470894: poderes escola amizade tenso
+m470906: rir musica
+m471335: romance escola
+m472138: epico adrenalina guerra
+m472424: real musica inspirador
+m472805: romance proibido crime
+m473234: romance mente sombrio
+m473277: rir politica
+m473408: real pensar
+m473415: real investigacao
+m473812: rir real

@@ -1,0 +1,90 @@
+m866127: real serial investigacao epoca
+m866319: criancas magia
+m866413: romance rir familia
+m868660: politica familia
+m868668: politica adrenalina
+m869112: romance primeiro-amor rir
+m869140: familia rir
+m869641: rir viagem
+m870358: natal criancas adrenalina
+m870387: aconchego familia
+m871964: medo sombrio
+m872177: adrenalina tenso
+m873126: vinganca tenso luto
+m873797: romance rir magia
+m874068: familia leve
+m874196: natal competicao familia
+m874948: tribunal misterio tenso
+m875188: amizade amadurecer
+m876716: criancas fofo rir
+m877004: natal magia aconchego
+m877181: -
+m877657: fama real
+m878375: real sobreviver fe
+m878926: espioes vinganca tenso
+m878988: musica real
+m879805: real musica doenca inspirador
+m883502: adrenalina tenso
+m884184: medo misterio fe
+m884434: rico-pobre rir familia
+m885184: politica amizade
+m887109: investigacao tenso
+m888234: triangulo rir empresa
+m888500: natal romance aconchego
+m888710: tribunal pensar rir
+m888768: esporte fofo
+m890116: natal misterio tenso
+m890322: romance
+m890541: misterio rir familia
+m890656: poderes adrenalina vinganca
+m890771: medo sobreviver
+m892515: golpe romance traicao
+m893086: tenso pensar
+m893653: real epoca crime adrenalina
+m893752: rir realeza
+m894246: esporte inspirador doenca
+m895001: medo misterio
+m896485: investigacao adrenalina
+m898713: real epoca lgbt pensar
+m899524: real guerra epoca politica doenca
+m900222: misterio tenso
+m901315: esporte romance
+m901908: rir amizade
+m902478: romance nova-chance rir
+m908397: misterio sobreviver
+m910371: investigacao vinganca crime
+m911129: romance sombrio
+m911177: animais fofo
+m911645: romance
+m913001: criancas amizade fofo
+m913823: real romance luto
+m913862: real empresa
+m913868: real realeza luto
+m914216: real realeza
+m915831: crime rir
+m916821: investigacao adrenalina tenso
+m917007: medo familia
+m918864: escola inspirador pensar
+m920125: esporte amizade rir
+m920220: fe doenca inspirador
+m921655: real animais fofo
+m923632: real golpe crime
+m926392: musica real
+m926599: medo fantasmas
+m926980: medo misterio escola
+m927070: animais familia
+m927081: real esporte viagem
+m927342: real guerra inspirador
+m928333: romance primeiro-amor amadurecer
+m928381: tenso crime
+m928769: romance robos
+m929563: criancas rir espaco
+m929739: amizade chorar mente
+m930600: medo fantasmas real
+m931231: romance rir familia
+m934323: real fama
+m934419: musica familia mente
+m934641: crime sombrio tenso
+m934756: romance rir viagem
+m934809: fama
+m936622: adrenalina guerra

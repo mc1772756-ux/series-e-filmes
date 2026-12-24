@@ -1,0 +1,90 @@
+m1728113: musica fama
+m1730999: real chorar viagem
+m1732625: criancas magia rir
+m1736062: fama
+m1739202: real esporte fama
+m1740313: rir
+m1740614: investigacao misterio tenso
+m1740877: criancas aconchego
+m1744876: real musica
+m1752159: real guerra pensar
+m1755566: romance rir fofo
+m1756138: real rir fama
+m1756286: real esporte inspirador
+m1756307: real rir fama
+m1758536: real crime sombrio serial
+m1763619: rir familia empresa
+m1773587: real misterio politica tenso
+m1773759: rir amizade romance
+m1776531: real medo pensar
+m1790050: fama musica
+m1790935: real pensar misterio
+m1791526: tenso sobreviver viagem
+m1802464: familia luto aconchego
+m1802674: criancas adrenalina
+m1822873: real musica mente fama
+m1823586: natal poderes rir
+m1823907: real crime sombrio
+m1829270: real fama
+m1841173: real politica pensar
+704: esporte
+7428: pensar empresa
+30276: animais
+30306: animais
+37995: musica competicao
+46861: real doenca chorar familia
+56317: animais
+58559: fama
+59234: criancas animais amizade
+60870: fe inspirador epoca
+64553: rir
+65434: pensar rir
+68874: real investigacao tenso
+69273: fama
+69959: comida
+71270: animais
+71852: real musica fama
+72572: real robos pensar
+72888: rir
+73073: real pensar
+73113: rir criancas
+73807: real adrenalina sobreviver
+75140: real tenso sombrio
+75293: rir crime
+75409: familia doenca misterio
+75768: romance magia
+75892: real crime sombrio pensar
+76175: aconchego
+76453: animais tenso
+76808: real esporte inspirador
+76809: criancas magia amizade
+76993: amizade rir
+77692: real viagem
+77700: real sombrio pensar
+77964: -
+77977: musica competicao
+78412: competicao
+78616: animais
+78827: rir familia
+79099: romance competicao
+79168: rir politica
+79932: real sombrio tenso
+79953: rir crime sombrio
+80057: real adrenalina tenso
+80246: criancas amizade
+80321: criancas rir
+81002: real viagem medo
+81281: investigacao misterio tenso
+81520: animais tenso
+81521: real doenca pensar
+81689: musica real
+81852: real pensar
+82157: real sombrio
+82498: real esporte adrenalina
+82623: criancas musica monstros
+82631: fama tenso
+82640: real musica epoca
+82949: musica competicao fama
+83108: musica fama
+83462: real tenso sombrio
+83545: real adrenalina fama

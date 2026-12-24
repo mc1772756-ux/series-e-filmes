@@ -1,0 +1,90 @@
+m1438118: romance traicao
+m1438337: real fama
+m1440654: rir escola esporte
+m1441687: real pensar
+m1442440: real golpe
+m1444778: lutas vinganca sombrio
+m1447043: aconchego
+m1447046: natal aconchego
+m1448273: real magia
+m1449447: romance
+m1450866: real fama
+m1453684: rir amizade
+m1455859: pensar
+m1457516: familia musica
+m1457917: romance nova-chance luto
+m1459775: real musica
+m1462313: rir luto
+m1465731: real musica chorar
+m1468114: triangulo romance familia
+m1468376: real pensar
+m1469890: -
+m1471491: real doenca musica
+m1475442: -
+m1475770: pensar
+m1476477: leve
+m1476606: -
+m1477566: real misterio
+m1478762: real pensar familia
+m1478880: real fama
+m1478884: real fama
+m1479133: real fe
+m1479645: amizade romance pensar
+m1481297: rir
+m1481908: fama
+m1482055: rir
+m1482240: crime amizade adrenalina
+m1485328: rir leve
+m1485414: -
+m1486575: rir magia
+m1491364: tenso adrenalina
+m1491753: romance doenca
+m1492109: romance nova-chance mente
+m1492331: real pensar
+m1492696: lgbt pensar
+m1493808: romance pensar
+m1494064: real fe familia
+m1495110: rir leve
+m1497984: real fama
+m1497985: real fama rir
+m1499924: romance rir
+m1500513: real doenca
+m1503019: real mente sombrio
+m1504091: rir
+m1505214: real musica
+m1505352: luto fantasmas misterio
+m1506130: rir
+m1506448: real crime investigacao
+m1507191: rir
+m1507650: romance rir
+m1510725: rir familia
+m1511831: criancas familia
+m1515355: espaco misterio
+m1515487: real politica pensar
+m1515527: rir
+m1515791: pensar mente
+m1516025: espaco
+m1516099: fe pensar
+m1516417: real competicao adrenalina
+m1517426: rir sombrio
+m1518685: rir leve
+m1518812: doenca sombrio
+m1525169: real politica tenso
+m1525499: real fe
+m1526203: medo
+m1527333: crime traicao sobreviver
+m1528803: familia tenso doenca
+m1529197: real fe pensar
+m1530079: medo
+m1532602: romance
+m1533898: rir
+m1534708: guerra sombrio
+m1536191: real investigacao golpe
+m1537638: real esporte mente
+m1539046: rir golpe
+m1540867: real esporte
+m1544567: luto pensar
+m1546933: real musica
+m1547050: real musica lgbt
+m1549499: real musica
+m1551200: real empresa pensar

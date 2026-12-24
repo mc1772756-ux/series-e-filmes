@@ -1,0 +1,90 @@
+m1274358: real musica chorar
+m1274686: misterio
+m1276429: escola tenso sombrio
+m1278497: investigacao tenso misterio escola
+m1278725: real investigacao sombrio
+m1280105: medo natal
+m1280368: real sobreviver inspirador
+m1281402: rir
+m1282600: real esporte
+m1282954: rir familia
+m1284856: real fe chorar
+m1284968: real esporte aconchego
+m1287144: real fama
+m1287600: real esporte musica
+m1287932: rir leve
+m1289045: rir primeiro-amor
+m1290125: leve animais
+m1290627: real esporte
+m1291397: leve
+m1292856: familia doenca amizade
+m1294017: real golpe
+m1294075: real musica fama
+m1294403: romance
+m1294966: real pensar
+m1295257: romance comida
+m1297188: romance nova-chance rir
+m1297317: romance rir
+m1297508: rir musica
+m1297640: pensar
+m1300132: real animais
+m1300506: real epoca sombrio
+m1301273: medo fantasmas
+m1301788: tenso sombrio luto familia
+m1302630: sombrio pensar
+m1304206: real familia
+m1304472: real musica
+m1305218: rir leve
+m1306040: real animais
+m1306592: crime tenso
+m1306599: investigacao tenso
+m1307264: romance
+m1308398: rir amizade
+m1309066: real esporte inspirador
+m1310259: romance rir contrato
+m1310735: real musica
+m1310954: -
+m1311289: real sobreviver
+m1311570: real esporte animais
+m1314717: romance rir
+m1315309: real fama
+m1315504: romance amigos-amor misterio
+m1316054: sombrio
+m1317931: real sombrio investigacao
+m1317989: real esporte inspirador
+m1318318: misterio identidade tenso
+m1320870: real animais
+m1322982: crime tenso familia
+m1323763: luto amizade
+m1324387: -
+m1325824: real musica
+m1328053: animais sobreviver
+m1328705: luto amizade
+m1329193: real fe
+m1330413: real esporte
+m1330591: real musica fama
+m1332077: rir pensar
+m1336863: rir leve
+m1337318: familia aconchego
+m1337723: empresa traicao
+m1339172: romance doenca familia
+m1339174: rir
+m1339504: esporte sombrio
+m1352149: rir pensar
+m1352858: medo fantasmas familia
+m1353629: robos
+m1354124: real esporte
+m1354314: rir amizade
+m1354550: musica leve
+m1354672: tenso vinganca
+m1354922: rir amizade
+m1355945: esporte familia
+m1356300: tenso misterio
+m1356321: real doenca
+m1357542: real musica fama
+m1359497: pensar
+m1359870: rir leve
+m1360244: rir familia
+m1361449: real sombrio mente
+m1361452: real esporte fama
+m1361465: real pensar

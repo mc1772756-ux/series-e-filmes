@@ -20,7 +20,9 @@ test('todo arquivo do app entra na cópia offline', () => {
 test('a cópia offline não pede arquivo que não existe', () => {
   const list = read('sw.js').match(/const FILES = \[([\s\S]*?)\];/)[1];
   const files = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  const missing = files.filter((f) => f !== './' && !existsSync(new URL(f, root)));
+  const missing = files.filter(
+    (f) => f !== './' && !existsSync(new URL(f, root)),
+  );
   assert.deepEqual(missing, []);
 });
 
