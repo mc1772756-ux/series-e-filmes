@@ -5,8 +5,10 @@ import { readFile, readdir } from 'node:fs/promises';
 
 const FOLDER = new URL('./traducoes/', import.meta.url);
 
+// Espaço ou quebra de linha a mais não faz o texto ser outro.
+const squash = (text) => text.replace(/\s+/g, ' ').trim();
 export const mark = (text) =>
-  createHash('sha1').update(text).digest('hex').slice(0, 12);
+  createHash('sha1').update(squash(text)).digest('hex').slice(0, 12);
 
 // { id: { src: marca do texto original, pt: tradução } }
 export async function readTranslations(dir = FOLDER) {

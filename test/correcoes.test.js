@@ -39,3 +39,8 @@ test('as traduções gravadas têm o formato certo', async () => {
     assert.equal(typeof pt, 'string');
   }
 });
+
+test('espaço a mais no texto original ainda é traduzido', () => {
+  const table = { a: { src: mark('Old text'), pt: 'Texto antigo' } };
+  assert.equal(translate({ a: 'Old  text\n' }, table).a, 'Texto antigo');
+});
