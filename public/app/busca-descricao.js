@@ -79,6 +79,12 @@ async function prepareIndex() {
     await preparing;
   }
 }
+// Quem já usou a busca por descrição a encontra pronta: monta com o app parado.
+async function warmUp() {
+  if (!allShows().length) return;
+  await loadDetails();
+  await prepareIndex();
+}
 let typing = null;
 export function describe() {
   clearTimeout(typing);
@@ -165,8 +171,10 @@ export function trocarDetailsFor(valor) {
 }
 
 export function ligarBuscaDescricao() {
+  if (load('descricao', false)) setTimeout(warmUp, 5000);
   $('#by-description').onchange = () => {
     describe();
+    if ($('#by-description').checked) save('descricao', true);
     if ($('#by-description').checked && !ai && load('ia', false)) startAI();
   };
   $('#ai-on').onclick = () => {

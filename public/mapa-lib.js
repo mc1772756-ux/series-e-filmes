@@ -8,13 +8,15 @@ export const ROLES = {
 };
 
 // Para cada pessoa, as séries do app em que ela aparece e em quais funções.
-export function indexPeople(data, showIds) {
+// Com `only`, olha só essas pessoas: indexar o catálogo inteiro trava o celular.
+export function indexPeople(data, showIds, only = null) {
   const index = new Map();
   for (const [showId, credits] of Object.entries(data?.shows ?? {})) {
     if (!showIds.has(showId)) continue;
     for (const role of Object.keys(ROLES)) {
       for (const personId of credits[role] ?? []) {
         const key = String(personId);
+        if (only && !only.has(key)) continue;
         if (!data.people?.[key]) continue;
         if (!index.has(key)) index.set(key, new Map());
         const shows = index.get(key);
