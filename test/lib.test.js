@@ -172,6 +172,7 @@ test('preferências inválidas voltam ao padrão e há dez cores', () => {
       color: 'Rosa',
       sound: true,
       motion: true,
+      notices: true,
       doramaOnly: false,
       look: 'normal',
       effects: 'auto',

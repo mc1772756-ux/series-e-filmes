@@ -70,6 +70,7 @@ export function parsePrefs(saved) {
       : 'Rosa',
     sound: p.sound !== false,
     motion: p.motion !== false,
+    notices: p.notices !== false,
     doramaOnly: p.doramaOnly === true,
     look: LOOKS.includes(p.look) ? p.look : LOOKS[0],
     effects: EFFECTS.includes(p.effects) ? p.effects : EFFECTS[0],

@@ -12,6 +12,7 @@ import {
   toIcs,
   isDiary,
   mergeDiary,
+  toAnnounce,
 } from '../public/diary-lib.js';
 import { buildEpisodes } from '../scripts/episodes-lib.mjs';
 
@@ -148,4 +149,25 @@ test('coleta de datas e mantém o anterior em caso de erro', async () => {
   });
   assert.deepEqual(result.shows.b, { last: null, upcoming: [] });
   assert.equal(result.shows.c, undefined);
+});
+
+test('avisa cada episódio novo uma vez só', () => {
+  const diary = { a: { episodes: {} }, b: { episodes: { '1x2': {} } }, c: {} };
+  const info = (episode, date) => ({
+    last: { season: 1, episode, date },
+    upcoming: [],
+  });
+  const data = {
+    a: info(3, '2026-03-09'),
+    b: info(2, '2026-03-09'),
+    c: info(1, '2026-01-01'),
+  };
+  const first = toAnnounce(diary, data, {}, '2026-03-10');
+  assert.deepEqual(first, [
+    { id: 'a', season: 1, episode: 3, date: '2026-03-09' },
+  ]);
+  assert.deepEqual(toAnnounce(diary, data, { a: '1x3' }, '2026-03-10'), []);
+  // Data corrigida para trás não repete; episódio seguinte avisa.
+  assert.deepEqual(toAnnounce(diary, data, { a: '1x4' }, '2026-03-10'), []);
+  assert.equal(toAnnounce(diary, data, { a: '1x2' }, '2026-03-10').length, 1);
 });
