@@ -8,10 +8,17 @@ const idNumber = (id) => Number(String(id).replace(/^tmdb-m?/, ''));
 export const shardOf = (id) => Math.floor(idNumber(id) / 10000);
 
 // Sem Cache Storage (modo privado, por exemplo) o app segue pela internet.
-const open = async () => { try { return await globalThis.caches.open(DATA_CACHE); } catch { return null; } };
+const open = async () => {
+  try {
+    return await globalThis.caches.open(DATA_CACHE);
+  } catch {
+    return null;
+  }
+};
 
 // Wifi com tela de login responde 200 com uma página no lugar do arquivo.
-const usable = (res) => res.ok && !(res.headers.get('content-type') ?? '').includes('text/html');
+const usable = (res) =>
+  res.ok && !(res.headers.get('content-type') ?? '').includes('text/html');
 
 // Devolve o conteúdo do arquivo como Response, ou null se não há cópia nem internet.
 export async function readData(name) {
@@ -31,7 +38,7 @@ export async function readData(name) {
 
 export async function readDataJson(name, fallback = null) {
   try {
-    return await (await readData(name))?.json() ?? fallback;
+    return (await (await readData(name))?.json()) ?? fallback;
   } catch {
     return fallback;
   }
@@ -59,21 +66,32 @@ async function sync({ vectors = false, onProgress = () => {} } = {}) {
   } catch {
     return null;
   }
-  const local = await (await cache.match(url('manifest.json')))?.json().then((m) => m.files, () => ({})) ?? {};
-  const wanted = Object.keys(remote).filter((n) => vectors || !n.startsWith('vetores/') || n in local);
+  const local =
+    (await (await cache.match(url('manifest.json')))?.json().then(
+      (m) => m.files,
+      () => ({}),
+    )) ?? {};
+  const wanted = Object.keys(remote).filter(
+    (n) => vectors || !n.startsWith('vetores/') || n in local,
+  );
   const pending = [];
   for (const name of wanted) {
     const copy = await cache.match(url(name));
-    if (local[name]?.[0] !== remote[name][0] || !copy || !usable(copy)) pending.push(name);
+    if (local[name]?.[0] !== remote[name][0] || !copy || !usable(copy))
+      pending.push(name);
   }
-  const have = Object.fromEntries(wanted.filter((n) => !pending.includes(n)).map((n) => [n, remote[n]]));
+  const have = Object.fromEntries(
+    wanted.filter((n) => !pending.includes(n)).map((n) => [n, remote[n]]),
+  );
   let done = 0;
   let failed = 0;
   const worker = async (queue) => {
-    for (let name; (name = queue.shift());) {
+    for (let name; (name = queue.shift()); ) {
       try {
         // A marca no endereço evita receber a versão antiga guardada pelo servidor.
-        const res = await fetch(`${url(name)}?v=${remote[name][0]}`, { cache: 'no-cache' });
+        const res = await fetch(`${url(name)}?v=${remote[name][0]}`, {
+          cache: 'no-cache',
+        });
         if (!usable(res)) throw new Error(res.status);
         await cache.put(url(name), res);
         have[name] = remote[name];
@@ -88,15 +106,22 @@ async function sync({ vectors = false, onProgress = () => {} } = {}) {
   const queue = [...pending];
   await Promise.all(Array.from({ length: PARALLEL }, () => worker(queue)));
   // Apaga o que saiu do catálogo.
-  await Promise.all(Object.keys(local).filter((n) => !(n in remote)).map((n) => cache.delete(url(n))));
+  await Promise.all(
+    Object.keys(local)
+      .filter((n) => !(n in remote))
+      .map((n) => cache.delete(url(n))),
+  );
   // Sobras do formato antigo só saem quando o novo chegou inteiro.
   if (!failed) {
-    for (const request of await cache.keys?.() ?? []) {
+    for (const request of (await cache.keys?.()) ?? []) {
       const name = new URL(request.url).pathname.split('/data/')[1];
-      if (name && name !== 'manifest.json' && !(name in remote)) await cache.delete(request);
+      if (name && name !== 'manifest.json' && !(name in remote))
+        await cache.delete(request);
     }
   }
-  await cache.put(url('manifest.json'), new Response(JSON.stringify({ files: have }))).catch(() => {});
+  await cache
+    .put(url('manifest.json'), new Response(JSON.stringify({ files: have })))
+    .catch(() => {});
   return { updated: pending.length - failed, failed };
 }
 
@@ -104,26 +129,49 @@ const groups = (ids, keyOf) => [...new Set(ids.map(keyOf))];
 
 // Junta os arquivos pedidos; `missing` diz se algum deles não existe.
 async function readGroups(folder, keys) {
-  const files = await Promise.all(keys.map((k) => readDataJson(`${folder}/${k}.json`)));
+  const files = await Promise.all(
+    keys.map((k) => readDataJson(`${folder}/${k}.json`)),
+  );
   return { found: Object.assign({}, ...files), missing: files.includes(null) };
 }
 
 // { id: { o: sinopse } } dos títulos pedidos.
 export async function loadSynopses(ids) {
   const wanted = ids.filter((id) => id.startsWith('tmdb-'));
-  const { found, missing } = await readGroups('sinopses', groups(wanted, shardOf));
+  const { found, missing } = await readGroups(
+    'sinopses',
+    groups(wanted, shardOf),
+  );
   // Catálogo ainda no formato antigo (só doramas).
   const old = missing ? await readDataJson('sinopses.json', {}) : {};
-  return Object.fromEntries(wanted.map((id) => [id, found[id] ? { o: found[id] } : old[id]]).filter(([, v]) => v));
+  return Object.fromEntries(
+    wanted
+      .map((id) => [id, found[id] ? { o: found[id] } : old[id]])
+      .filter(([, v]) => v),
+  );
 }
 
 // { people: {id: {name, photo}}, shows: {id: {cast, directors, writers}} } dos títulos pedidos.
 export async function loadCredits(ids) {
   const wanted = ids.filter((id) => id.startsWith('tmdb-'));
-  const { found, missing } = await readGroups('elenco', groups(wanted, shardOf));
+  const { found, missing } = await readGroups(
+    'elenco',
+    groups(wanted, shardOf),
+  );
   const old = missing ? await readDataJson('people.json') : null;
-  const shows = Object.fromEntries(wanted.map((id) => [id, found[id] ?? old?.shows?.[id]]).filter(([, v]) => v));
-  const persons = Object.values(shows).flatMap((c) => [...c.cast ?? [], ...c.directors ?? [], ...c.writers ?? []]);
-  const { found: people } = await readGroups('pessoas', groups(persons, (id) => id % 64));
+  const shows = Object.fromEntries(
+    wanted
+      .map((id) => [id, found[id] ?? old?.shows?.[id]])
+      .filter(([, v]) => v),
+  );
+  const persons = Object.values(shows).flatMap((c) => [
+    ...(c.cast ?? []),
+    ...(c.directors ?? []),
+    ...(c.writers ?? []),
+  ]);
+  const { found: people } = await readGroups(
+    'pessoas',
+    groups(persons, (id) => id % 64),
+  );
   return { people: { ...old?.people, ...people }, shows };
 }

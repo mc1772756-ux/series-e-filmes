@@ -1,7 +1,11 @@
 // Funções puras do mapa: quem se liga a quem.
 // people: conteúdo de data/people.json. links: conteúdo de data/links.json.
 
-export const ROLES = { cast: 'Elenco', directors: 'Direção', writers: 'Roteiro' };
+export const ROLES = {
+  cast: 'Elenco',
+  directors: 'Direção',
+  writers: 'Roteiro',
+};
 
 // Para cada pessoa, as séries do app em que ela aparece e em quais funções.
 export function indexPeople(data, showIds) {
@@ -34,29 +38,51 @@ function interleave(...lists) {
 export function showNeighbors(showId, data, index, links) {
   const credits = data?.shows?.[showId] ?? {};
   const roles = new Map();
-  const ordered = (role) => (credits[role] ?? []).map(String).filter((id) => index.has(id));
+  const ordered = (role) =>
+    (credits[role] ?? []).map(String).filter((id) => index.has(id));
   for (const role of Object.keys(ROLES)) {
     for (const id of ordered(role)) {
       if (!roles.has(id)) roles.set(id, []);
       roles.get(id).push(role);
     }
   }
-  const people = [...new Set(interleave(ordered('cast'), ordered('directors'), ordered('writers')))].map((id) => ({
-    type: 'person', id, roles: roles.get(id), count: index.get(id).size,
+  const people = [
+    ...new Set(
+      interleave(ordered('cast'), ordered('directors'), ordered('writers')),
+    ),
+  ].map((id) => ({
+    type: 'person',
+    id,
+    roles: roles.get(id),
+    count: index.get(id).size,
   }));
-  const related = (links?.shows?.[showId] ?? []).map((l) => ({ type: 'link', id: l.id ?? null, title: l.title, rel: l.rel }));
+  const related = (links?.shows?.[showId] ?? []).map((l) => ({
+    type: 'link',
+    id: l.id ?? null,
+    title: l.title,
+    rel: l.rel,
+  }));
   return [...related, ...people];
 }
 
 // Séries de uma pessoa: primeiro as assistidas, depois "Quero ver", depois as mais novas.
-export function personNeighbors(personId, index, byId, watched = {}, wishlist = {}) {
+export function personNeighbors(
+  personId,
+  index,
+  byId,
+  watched = {},
+  wishlist = {},
+) {
   const rank = (id) => (watched[id] ? 0 : wishlist[id] ? 1 : 2);
   return [...(index.get(String(personId)) ?? [])]
     .filter(([id]) => byId.has(id))
     .map(([id, roles]) => ({ type: 'show', id, roles }))
-    .sort((a, b) => rank(a.id) - rank(b.id)
-      || (byId.get(b.id).year || 0) - (byId.get(a.id).year || 0)
-      || byId.get(a.id).title.localeCompare(byId.get(b.id).title, 'pt-BR'));
+    .sort(
+      (a, b) =>
+        rank(a.id) - rank(b.id) ||
+        (byId.get(b.id).year || 0) - (byId.get(a.id).year || 0) ||
+        byId.get(a.id).title.localeCompare(byId.get(b.id).title, 'pt-BR'),
+    );
 }
 
 // Posições em volta do centro, em % da área do mapa; a primeira fica no alto.

@@ -10,14 +10,24 @@ const SKIP = new Set(['manifest.json', 'notas.json']);
 export async function writeManifest(dir) {
   const names = (await readdir(dir, { recursive: true, withFileTypes: true }))
     .filter((e) => e.isFile())
-    .map((e) => relative(fileURLToPath(dir), join(e.parentPath, e.name)).split(sep).join('/'))
+    .map((e) =>
+      relative(fileURLToPath(dir), join(e.parentPath, e.name))
+        .split(sep)
+        .join('/'),
+    )
     .filter((n) => !SKIP.has(n) && /\.(json|bin)$/.test(n))
     .sort();
   const files = {};
   for (const name of names) {
     const bytes = await readFile(new URL(name, dir));
-    files[name] = [createHash('sha1').update(bytes).digest('hex').slice(0, 10), bytes.length];
+    files[name] = [
+      createHash('sha1').update(bytes).digest('hex').slice(0, 10),
+      bytes.length,
+    ];
   }
-  await writeFile(new URL('manifest.json', dir), JSON.stringify({ files }) + '\n');
+  await writeFile(
+    new URL('manifest.json', dir),
+    JSON.stringify({ files }) + '\n',
+  );
   return files;
 }

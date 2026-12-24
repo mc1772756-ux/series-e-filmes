@@ -6,17 +6,27 @@ import { countryName } from './details.js';
 export const MODEL = 'Xenova/multilingual-e5-small';
 export const DTYPE = 'q8';
 export const DIMS = 384;
-export const LIBRARY = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+export const LIBRARY =
+  'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 
-const STOP = new Set(('a o as os um uma uns umas de do da dos das e ou em no na nos nas num numa que se com sem por '
-  + 'pelo pela para pra ao aos ele ela eles elas seu sua seus suas quem onde como quando mas mais muito muita '
-  + 'serie dorama drama filme movie film historia sobre quero algo tem ter ser esta este essa esse isso vai '
-  + 'the an and of to in on with his her their who is are was be for from by at as it its he she they').split(' '));
+const STOP = new Set(
+  (
+    'a o as os um uma uns umas de do da dos das e ou em no na nos nas num numa que se com sem por ' +
+    'pelo pela para pra ao aos ele ela eles elas seu sua seus suas quem onde como quando mas mais muito muita ' +
+    'serie dorama drama filme movie film historia sobre quero algo tem ter ser esta este essa esse isso vai ' +
+    'the an and of to in on with his her their who is are was be for from by at as it its he she they'
+  ).split(' '),
+);
 
 // Radical simples: tira plural e a vogal final, o bastante para "médicas" achar "médico".
 export function stem(word) {
   let w = word;
-  if (w.length > 4) w = w.replace(/(oes|aes)$/, 'ao').replace(/ais$/, 'al').replace(/eis$/, 'el').replace(/ns$/, 'm');
+  if (w.length > 4)
+    w = w
+      .replace(/(oes|aes)$/, 'ao')
+      .replace(/ais$/, 'al')
+      .replace(/eis$/, 'el')
+      .replace(/ns$/, 'm');
   if (w.length > 3) w = w.replace(/([rz])es$/, '$1').replace(/s$/, '');
   if (w.length > 4) w = w.replace(/[aeo]$/, '');
   return w;
@@ -27,13 +37,18 @@ const reduced = new Map();
 function reduce(word) {
   let found = reduced.get(word);
   if (found === undefined) {
-    found = STOP.has(word) || STOP.has(word.replace(/s$/, '')) ? '' : stem(word);
+    found =
+      STOP.has(word) || STOP.has(word.replace(/s$/, '')) ? '' : stem(word);
     reduced.set(word, found);
   }
   return found;
 }
 
-const words = (text) => normalize(text).split(/[^a-z0-9]+/).map(reduce).filter(Boolean);
+const words = (text) =>
+  normalize(text)
+    .split(/[^a-z0-9]+/)
+    .map(reduce)
+    .filter(Boolean);
 
 // Cada linha é um tema: expressões em português e em inglês que querem dizer quase o mesmo.
 const CONCEPTS = [
@@ -87,8 +102,11 @@ CONCEPTS.forEach((line, concept) => {
 });
 
 const COUNTRY_WORDS = {
-  KR: 'coreia coreano sul korean', JP: 'japao japones japanese', CN: 'china chines chinese',
-  TW: 'taiwan taiwanes', TH: 'tailandia tailandes thai',
+  KR: 'coreia coreano sul korean',
+  JP: 'japao japones japanese',
+  CN: 'china chines chinese',
+  TW: 'taiwan taiwanes',
+  TH: 'tailandia tailandes thai',
 };
 
 function terms(text) {
@@ -109,16 +127,25 @@ export function buildIndex(shows, details = {}) {
     const extra = details[show.id] ?? {};
     const counts = new Map();
     const text = [
-      show.title, show.englishTitle, ...(show.genres ?? []).map(genreLabel), COUNTRY_WORDS[show.country] ?? countryName(show.country),
-      extra.o, (show.themes ?? []).join(', '),
-    ].filter(Boolean).join('. ');
+      show.title,
+      show.englishTitle,
+      ...(show.genres ?? []).map(genreLabel),
+      COUNTRY_WORDS[show.country] ?? countryName(show.country),
+      extra.o,
+      (show.themes ?? []).join(', '),
+    ]
+      .filter(Boolean)
+      .join('. ');
     const list = terms(text);
     for (const t of list) counts.set(t, (counts.get(t) ?? 0) + 1);
     return { id: show.id, counts, length: list.length };
   });
   const frequency = new Map();
-  for (const doc of docs) for (const t of doc.counts.keys()) frequency.set(t, (frequency.get(t) ?? 0) + 1);
-  const average = docs.reduce((sum, d) => sum + d.length, 0) / (docs.length || 1);
+  for (const doc of docs)
+    for (const t of doc.counts.keys())
+      frequency.set(t, (frequency.get(t) ?? 0) + 1);
+  const average =
+    docs.reduce((sum, d) => sum + d.length, 0) / (docs.length || 1);
   return { docs, frequency, average };
 }
 
@@ -135,10 +162,17 @@ export function searchText(index, query) {
       if (!n) continue;
       const df = index.frequency.get(t);
       const rarity = Math.log(1 + (index.docs.length - df + 0.5) / (df + 0.5));
-      score += rarity * (n * 2.2) / (n + 1.2 * (0.25 + 0.75 * doc.length / index.average)) * (t[0] === '#' ? 1.5 : 1);
+      score +=
+        ((rarity * (n * 2.2)) /
+          (n + 1.2 * (0.25 + (0.75 * doc.length) / index.average))) *
+        (t[0] === '#' ? 1.5 : 1);
       matched++;
     }
-    if (matched) found.push({ id: doc.id, score: score * (0.3 + matched / wanted.length) });
+    if (matched)
+      found.push({
+        id: doc.id,
+        score: score * (0.3 + matched / wanted.length),
+      });
   }
   return found.sort((a, b) => b.score - a.score);
 }
@@ -157,17 +191,19 @@ export function quantize(vector) {
 }
 
 export function searchVectors(ids, matrix, query, dims = DIMS) {
-  return ids.map((id, i) => {
-    let score = 0;
-    let square = 0;
-    for (let d = 0; d < dims; d++) {
-      const value = matrix[i * dims + d];
-      score += value * query[d];
-      square += value * value;
-    }
-    // Dividir pelo tamanho desfaz a escala de cada série.
-    return { id, score: score / (Math.sqrt(square) || 1) };
-  }).sort((a, b) => b.score - a.score);
+  return ids
+    .map((id, i) => {
+      let score = 0;
+      let square = 0;
+      for (let d = 0; d < dims; d++) {
+        const value = matrix[i * dims + d];
+        score += value * query[d];
+        square += value * value;
+      }
+      // Dividir pelo tamanho desfaz a escala de cada série.
+      return { id, score: score / (Math.sqrt(square) || 1) };
+    })
+    .sort((a, b) => b.score - a.score);
 }
 
 // Alterna as duas listas, para o melhor de cada uma ficar no topo: a IA entende a frase,
@@ -177,7 +213,10 @@ export function fuse(text, meaning, depth = 300) {
   const result = [];
   for (let i = 0; i < depth; i++) {
     for (const item of [meaning[i], text[i]]) {
-      if (item && !seen.has(item.id)) { seen.add(item.id); result.push(item); }
+      if (item && !seen.has(item.id)) {
+        seen.add(item.id);
+        result.push(item);
+      }
     }
   }
   return result;

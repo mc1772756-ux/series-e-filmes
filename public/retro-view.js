@@ -10,7 +10,8 @@ const FONT = 'system-ui, sans-serif';
 function fit(ctx, text, width) {
   if (ctx.measureText(text).width <= width) return text;
   const chars = [...text];
-  while (chars.length && ctx.measureText(chars.join('') + '…').width > width) chars.pop();
+  while (chars.length && ctx.measureText(chars.join('') + '…').width > width)
+    chars.pop();
   return chars.join('').trimEnd() + '…';
 }
 
@@ -20,10 +21,18 @@ function draw(card, year) {
   const theme = root.dataset.tema;
   delete root.dataset.tema;
   const style = getComputedStyle(root);
-  const colors = Object.fromEntries(['--bg', '--accent', '--text', '--soft'].map((n) => [n, style.getPropertyValue(n).trim()]));
+  const colors = Object.fromEntries(
+    ['--bg', '--accent', '--text', '--soft'].map((n) => [
+      n,
+      style.getPropertyValue(n).trim(),
+    ]),
+  );
   if (theme) root.dataset.tema = theme;
   const color = (name) => colors[name];
-  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const canvas = Object.assign(document.createElement('canvas'), {
+    width: W,
+    height: H,
+  });
   const ctx = canvas.getContext('2d');
   const write = (text, x, y, size, fill, weight = 400, width = W - 180) => {
     ctx.font = `${weight} ${size}px ${FONT}`;
@@ -36,7 +45,10 @@ function draw(card, year) {
   // Duas bolhas na cor escolhida pela pessoa.
   ctx.globalAlpha = 0.18;
   ctx.fillStyle = color('--accent');
-  for (const [x, y, radius] of [[W, 120, 420], [0, H - 160, 340]]) {
+  for (const [x, y, radius] of [
+    [W, 120, 420],
+    [0, H - 160, 340],
+  ]) {
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
@@ -65,13 +77,20 @@ function draw(card, year) {
   return canvas;
 }
 
-const toFile = (canvas, name) => new Promise((resolve) => {
-  canvas.toBlob((blob) => resolve(blob && new File([blob], name, { type: 'image/png' })), 'image/png');
-});
+const toFile = (canvas, name) =>
+  new Promise((resolve) => {
+    canvas.toBlob(
+      (blob) => resolve(blob && new File([blob], name, { type: 'image/png' })),
+      'image/png',
+    );
+  });
 
 function download(file) {
   const url = URL.createObjectURL(file);
-  Object.assign(document.createElement('a'), { href: url, download: file.name }).click();
+  Object.assign(document.createElement('a'), {
+    href: url,
+    download: file.name,
+  }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
@@ -79,30 +98,57 @@ async function preview(card, year, el) {
   const canvas = draw(card, year);
   // O arquivo fica pronto antes do toque: o iPhone só compartilha direto no toque.
   const file = await toFile(canvas, `doramas-${year}-${card.slug}.png`);
-  const text = [card.title, card.big && `${card.big} ${card.caption}, ${card.footnote}`,
-    ...(card.rows ?? []).map((r) => `${r.name} (${r.detail})`)].filter(Boolean).join('. ');
+  const text = [
+    card.title,
+    card.big && `${card.big} ${card.caption}, ${card.footnote}`,
+    ...(card.rows ?? []).map((r) => `${r.name} (${r.detail})`),
+  ]
+    .filter(Boolean)
+    .join('. ');
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', text);
   const buttons = [];
   if (file) {
     if (navigator.canShare?.({ files: [file] })) {
-      buttons.push(el('button', { type: 'button', textContent: 'Compartilhar', onclick: () => navigator.share({ files: [file] })
-        // Fechar a folha de compartilhamento não é erro.
-        .catch((error) => { if (error.name !== 'AbortError') download(file); }) }));
+      buttons.push(
+        el('button', {
+          type: 'button',
+          textContent: 'Compartilhar',
+          onclick: () =>
+            navigator
+              .share({ files: [file] })
+              // Fechar a folha de compartilhamento não é erro.
+              .catch((error) => {
+                if (error.name !== 'AbortError') download(file);
+              }),
+        }),
+      );
     }
-    buttons.push(el('button', { type: 'button', textContent: 'Salvar imagem', onclick: () => download(file) }));
+    buttons.push(
+      el('button', {
+        type: 'button',
+        textContent: 'Salvar imagem',
+        onclick: () => download(file),
+      }),
+    );
   }
   return el('figure', { className: 'retro-card' }, canvas, ...buttons);
 }
 
 export async function openRetro({ dialog, el, watched, diary, shows }) {
   // Sem o elenco, o cartão de atores não aparece.
-  const people = await loadCredits([...new Set([...Object.keys(watched), ...Object.keys(diary)])]);
+  const people = await loadCredits([
+    ...new Set([...Object.keys(watched), ...Object.keys(diary)]),
+  ]);
 
   const years = retroYears(watched, diary);
   const current = new Date().getFullYear();
   if (!years.length) years.push(current);
-  const select = el('select', { ariaLabel: 'Ano da retrospectiva' }, ...years.map((y) => new Option(String(y), y)));
+  const select = el(
+    'select',
+    { ariaLabel: 'Ano da retrospectiva' },
+    ...years.map((y) => new Option(String(y), y)),
+  );
   select.value = String(years.includes(current) ? current : years[0]);
   const box = el('div', { className: 'retro-list' });
   let turn = 0;
@@ -110,21 +156,38 @@ export async function openRetro({ dialog, el, watched, diary, shows }) {
   const show = async () => {
     const mine = ++turn;
     const year = Number(select.value);
-    const cards = retroCards(retrospective({ watched, diary, shows, people, year }));
+    const cards = retroCards(
+      retrospective({ watched, diary, shows, people, year }),
+    );
     const figures = await Promise.all(cards.map((c) => preview(c, year, el)));
     // Trocar de ano depressa não pode misturar os cartões.
     if (mine !== turn) return;
-    box.replaceChildren(...(figures.length ? figures
-      : [el('p', { textContent: 'Marque uma série ou um filme como assistido para montar sua retrospectiva.' })]));
+    box.replaceChildren(
+      ...(figures.length
+        ? figures
+        : [
+            el('p', {
+              textContent:
+                'Marque uma série ou um filme como assistido para montar sua retrospectiva.',
+            }),
+          ]),
+    );
   };
   select.onchange = show;
 
   dialog.replaceChildren(
     el('h2', { textContent: 'Minha retrospectiva' }),
     select,
-    el('p', { className: 'small', textContent: 'As horas são uma estimativa.' }),
+    el('p', {
+      className: 'small',
+      textContent: 'As horas são uma estimativa.',
+    }),
     box,
-    el('button', { type: 'button', textContent: 'Fechar', onclick: () => dialog.close() }),
+    el('button', {
+      type: 'button',
+      textContent: 'Fechar',
+      onclick: () => dialog.close(),
+    }),
   );
   if (!dialog.open) dialog.showModal();
   await show();

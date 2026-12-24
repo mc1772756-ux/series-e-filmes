@@ -2,7 +2,8 @@
 
 // Para onde o dedo arrastou: 'right' (Quero ver), 'left' (Não me interessa), 'up' (Já vi) ou null.
 export function swipeDirection(dx, dy, min = 80) {
-  if (Math.abs(dx) >= min && Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+  if (Math.abs(dx) >= min && Math.abs(dx) >= Math.abs(dy))
+    return dx > 0 ? 'right' : 'left';
   if (-dy >= min && -dy > Math.abs(dx)) return 'up';
   return null;
 }
@@ -18,13 +19,23 @@ function toHsl(r, g, b) {
   const d = max - min;
   if (!d) return [0, 0, l];
   const s = d / (1 - Math.abs(2 * l - 1));
-  const h = max === x ? ((y - z) / d + 6) % 6 : max === y ? (z - x) / d + 2 : (x - y) / d + 4;
+  const h =
+    max === x
+      ? ((y - z) / d + 6) % 6
+      : max === y
+        ? (z - x) / d + 2
+        : (x - y) / d + 4;
   return [h * 60, Math.min(1, s), l];
 }
 
 // Cor mais marcante de uma imagem (pontos RGBA de um canvas). null se ela for quase sem cor.
 export function mainColor(data) {
-  const buckets = Array.from({ length: 12 }, () => ({ weight: 0, x: 0, y: 0, s: 0 }));
+  const buckets = Array.from({ length: 12 }, () => ({
+    weight: 0,
+    x: 0,
+    y: 0,
+    s: 0,
+  }));
   let pixels = 0;
   for (let i = 0; i + 3 < data.length; i += 4) {
     if (data[i + 3] < 128) continue;
@@ -41,7 +52,10 @@ export function mainColor(data) {
   }
   const best = buckets.reduce((a, b) => (b.weight > a.weight ? b : a));
   if (!best.weight || best.weight < pixels * 0.008) return null;
-  return { hue: Math.round((Math.atan2(best.y, best.x) * 180) / Math.PI + 360) % 360, saturation: best.s / best.weight };
+  return {
+    hue: Math.round((Math.atan2(best.y, best.x) * 180) / Math.PI + 360) % 360,
+    saturation: best.s / best.weight,
+  };
 }
 
 // Tons legíveis da cor: claros no modo escuro, escuros no modo claro.
