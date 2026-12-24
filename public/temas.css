@@ -1,470 +1,103 @@
 /* Visual por gênero e estação. Contrato em docs/temas.md; desenhos em temas.js. */
-[data-tema='terror'] {
-  --bg: #16070a;
-  --card: #261014dd;
-  --line: #4f222a;
-  --accent: #ff6b6f !important;
-  --text: #f8eaea;
-  --soft: #cbabae;
-}
-:root[data-mode='light'] [data-tema='terror'],
-:root[data-mode='light'][data-tema='terror'] {
-  --bg: #fbf0ef;
-  --card: #ffffffdd;
-  --line: #e3c3c4;
-  --accent: #a8121d !important;
-  --text: #2a1214;
-  --soft: #72494d;
-}
-[data-tema='comedia'] {
-  --bg: #171b26;
-  --card: #222838dd;
-  --line: #3a4560;
-  --accent: #ff9ec4 !important;
-  --text: #f3f6ff;
-  --soft: #b4bdd6;
-}
-:root[data-mode='light'] [data-tema='comedia'],
-:root[data-mode='light'][data-tema='comedia'] {
-  --bg: #f2faff;
-  --card: #ffffffdd;
-  --line: #cfe0ee;
-  --accent: #b8175c !important;
-  --text: #232033;
-  --soft: #59566e;
-}
-[data-tema='romance'] {
-  --bg: #20101c;
-  --card: #321a2bdd;
-  --line: #593049;
-  --accent: #ff9fc0 !important;
-  --text: #faeef4;
-  --soft: #d0aec0;
-}
-:root[data-mode='light'] [data-tema='romance'],
-:root[data-mode='light'][data-tema='romance'] {
-  --bg: #fff1f5;
-  --card: #ffffffdd;
-  --line: #eccbd6;
-  --accent: #a8265c !important;
-  --text: #33141f;
-  --soft: #7a4c5d;
-}
-[data-tema='fantasia'] {
-  --bg: #0f0c26;
-  --card: #1c1840dd;
-  --line: #38306e;
-  --accent: #7ef2c9 !important;
-  --text: #eeecff;
-  --soft: #b3aedb;
-}
-:root[data-mode='light'] [data-tema='fantasia'],
-:root[data-mode='light'][data-tema='fantasia'] {
-  --bg: #f3f1ff;
-  --card: #ffffffdd;
-  --line: #d5cef2;
-  --accent: #5b2fb0 !important;
-  --text: #1d1738;
-  --soft: #59517c;
-}
-[data-tema='ficcao'] {
-  --bg: #060b1c;
-  --card: #101a36dd;
-  --line: #25386a;
-  --accent: #5fe9ff !important;
-  --text: #e8f6ff;
-  --soft: #a3bcd6;
-}
-:root[data-mode='light'] [data-tema='ficcao'],
-:root[data-mode='light'][data-tema='ficcao'] {
-  --bg: #eef8fc;
-  --card: #ffffffdd;
-  --line: #c5dfe9;
-  --accent: #00667c !important;
-  --text: #0d2330;
-  --soft: #47626f;
-}
-[data-tema='misterio'] {
-  --bg: #0e131a;
-  --card: #1a232edd;
-  --line: #33404f;
-  --accent: #f0cd72 !important;
-  --text: #edf1f5;
-  --soft: #a9b5c2;
-}
-:root[data-mode='light'] [data-tema='misterio'],
-:root[data-mode='light'][data-tema='misterio'] {
-  --bg: #f1f3f5;
-  --card: #ffffffdd;
-  --line: #d0d6dc;
-  --accent: #705400 !important;
-  --text: #18212b;
-  --soft: #525f6c;
-}
-[data-tema='acao'] {
-  --bg: #170c08;
-  --card: #291711dd;
-  --line: #53301f;
-  --accent: #ffb347 !important;
-  --text: #fbefe8;
-  --soft: #d0b1a0;
-}
-:root[data-mode='light'] [data-tema='acao'],
-:root[data-mode='light'][data-tema='acao'] {
-  --bg: #fff4ec;
-  --card: #ffffffdd;
-  --line: #efd2bf;
-  --accent: #9a3f00 !important;
-  --text: #2e170b;
-  --soft: #76503b;
-}
-[data-tema='historico'] {
-  --bg: #17132a;
-  --card: #262040dd;
-  --line: #453a68;
-  --accent: #ffc27a !important;
-  --text: #f8efe6;
-  --soft: #c5b6c6;
-}
-:root[data-mode='light'] [data-tema='historico'],
-:root[data-mode='light'][data-tema='historico'] {
-  --bg: #faf4ea;
-  --card: #ffffffdd;
-  --line: #e6d6bd;
-  --accent: #8a4b00 !important;
-  --text: #2d2013;
-  --soft: #6e5a42;
-}
+[data-tema=terror] { --bg: #16070a; --card: #261014dd; --line: #4f222a; --accent: #ff6b6f !important; --text: #f8eaea; --soft: #cbabae; }
+:root[data-mode=light] [data-tema=terror], :root[data-mode=light][data-tema=terror] { --bg: #fbf0ef; --card: #ffffffdd; --line: #e3c3c4; --accent: #a8121d !important; --text: #2a1214; --soft: #72494d; }
+[data-tema=comedia] { --bg: #171b26; --card: #222838dd; --line: #3a4560; --accent: #ff9ec4 !important; --text: #f3f6ff; --soft: #b4bdd6; }
+:root[data-mode=light] [data-tema=comedia], :root[data-mode=light][data-tema=comedia] { --bg: #f2faff; --card: #ffffffdd; --line: #cfe0ee; --accent: #b8175c !important; --text: #232033; --soft: #59566e; }
+[data-tema=romance] { --bg: #20101c; --card: #321a2bdd; --line: #593049; --accent: #ff9fc0 !important; --text: #faeef4; --soft: #d0aec0; }
+:root[data-mode=light] [data-tema=romance], :root[data-mode=light][data-tema=romance] { --bg: #fff1f5; --card: #ffffffdd; --line: #eccbd6; --accent: #a8265c !important; --text: #33141f; --soft: #7a4c5d; }
+[data-tema=fantasia] { --bg: #0f0c26; --card: #1c1840dd; --line: #38306e; --accent: #7ef2c9 !important; --text: #eeecff; --soft: #b3aedb; }
+:root[data-mode=light] [data-tema=fantasia], :root[data-mode=light][data-tema=fantasia] { --bg: #f3f1ff; --card: #ffffffdd; --line: #d5cef2; --accent: #5b2fb0 !important; --text: #1d1738; --soft: #59517c; }
+[data-tema=ficcao] { --bg: #060b1c; --card: #101a36dd; --line: #25386a; --accent: #5fe9ff !important; --text: #e8f6ff; --soft: #a3bcd6; }
+:root[data-mode=light] [data-tema=ficcao], :root[data-mode=light][data-tema=ficcao] { --bg: #eef8fc; --card: #ffffffdd; --line: #c5dfe9; --accent: #00667c !important; --text: #0d2330; --soft: #47626f; }
+[data-tema=misterio] { --bg: #0e131a; --card: #1a232edd; --line: #33404f; --accent: #f0cd72 !important; --text: #edf1f5; --soft: #a9b5c2; }
+:root[data-mode=light] [data-tema=misterio], :root[data-mode=light][data-tema=misterio] { --bg: #f1f3f5; --card: #ffffffdd; --line: #d0d6dc; --accent: #705400 !important; --text: #18212b; --soft: #525f6c; }
+[data-tema=acao] { --bg: #170c08; --card: #291711dd; --line: #53301f; --accent: #ffb347 !important; --text: #fbefe8; --soft: #d0b1a0; }
+:root[data-mode=light] [data-tema=acao], :root[data-mode=light][data-tema=acao] { --bg: #fff4ec; --card: #ffffffdd; --line: #efd2bf; --accent: #9a3f00 !important; --text: #2e170b; --soft: #76503b; }
+[data-tema=historico] { --bg: #17132a; --card: #262040dd; --line: #453a68; --accent: #ffc27a !important; --text: #f8efe6; --soft: #c5b6c6; }
+:root[data-mode=light] [data-tema=historico], :root[data-mode=light][data-tema=historico] { --bg: #faf4ea; --card: #ffffffdd; --line: #e6d6bd; --accent: #8a4b00 !important; --text: #2d2013; --soft: #6e5a42; }
 
 /* Silhuetas: pouco mais claras que o fundo no escuro e pouco mais escuras no claro. */
-[data-tema='terror'] {
-  --sil: #5a1d29;
-  --sil2: #47161f;
-}
-:root[data-mode='light'] [data-tema='terror'],
-:root[data-mode='light'][data-tema='terror'] {
-  --sil: #e3bcbe;
-  --sil2: #ecd2d3;
-}
-[data-tema='comedia'] {
-  --sil: #2f4a3a;
-  --sil2: #3a5a46;
-}
-:root[data-mode='light'] [data-tema='comedia'],
-:root[data-mode='light'][data-tema='comedia'] {
-  --sil: #c3e5b8;
-  --sil2: #d8efd0;
-}
-[data-tema='romance'] {
-  --sil: #5c2b47;
-  --sil2: #4a223a;
-}
-:root[data-mode='light'] [data-tema='romance'],
-:root[data-mode='light'][data-tema='romance'] {
-  --sil: #efc7d5;
-  --sil2: #f6dbe4;
-}
-[data-tema='fantasia'] {
-  --sil: #3a2d78;
-  --sil2: #2d2360;
-}
-:root[data-mode='light'] [data-tema='fantasia'],
-:root[data-mode='light'][data-tema='fantasia'] {
-  --sil: #d3caf5;
-  --sil2: #e2dcf9;
-}
-[data-tema='ficcao'] {
-  --sil: #25386a;
-  --sil2: #1c2c55;
-}
-:root[data-mode='light'] [data-tema='ficcao'],
-:root[data-mode='light'][data-tema='ficcao'] {
-  --sil: #bfdde8;
-  --sil2: #d3e8ef;
-}
-[data-tema='misterio'] {
-  --sil: #2d3a4a;
-  --sil2: #232e3c;
-}
-:root[data-mode='light'] [data-tema='misterio'],
-:root[data-mode='light'][data-tema='misterio'] {
-  --sil: #cdd4dc;
-  --sil2: #dde2e8;
-}
-[data-tema='acao'] {
-  --sil: #5a2a14;
-  --sil2: #47210f;
-}
-:root[data-mode='light'] [data-tema='acao'],
-:root[data-mode='light'][data-tema='acao'] {
-  --sil: #efcbb2;
-  --sil2: #f5dccb;
-}
-[data-tema='historico'] {
-  --sil: #4b3c70;
-  --sil2: #3a2f58;
-}
-:root[data-mode='light'] [data-tema='historico'],
-:root[data-mode='light'][data-tema='historico'] {
-  --sil: #e0ccac;
-  --sil2: #eadcc4;
-}
-[data-tema='primavera'] {
-  --sil: #2f4a38;
-  --sil2: #3a5a44;
-}
-:root[data-mode='light'] [data-tema='primavera'],
-:root[data-mode='light'][data-tema='primavera'] {
-  --sil: #c6e3bd;
-  --sil2: #d9edd3;
-}
-[data-tema='verao'] {
-  --sil: #2c3d55;
-  --sil2: #233246;
-}
-:root[data-mode='light'] [data-tema='verao'],
-:root[data-mode='light'][data-tema='verao'] {
-  --sil: #cbd9e8;
-  --sil2: #dce6f0;
-}
-[data-tema='outono'] {
-  --sil: #553020;
-  --sil2: #452618;
-}
-:root[data-mode='light'] [data-tema='outono'],
-:root[data-mode='light'][data-tema='outono'] {
-  --sil: #ecccb4;
-  --sil2: #f3ddcd;
-}
-[data-tema='inverno'] {
-  --sil: #34506e;
-  --sil2: #3d5570;
-}
-:root[data-mode='light'] [data-tema='inverno'],
-:root[data-mode='light'][data-tema='inverno'] {
-  --sil: #c6d8ee;
-  --sil2: #dbe7f5;
-}
+[data-tema=terror] { --sil: #5a1d29; --sil2: #47161f; }
+:root[data-mode=light] [data-tema=terror], :root[data-mode=light][data-tema=terror] { --sil: #e3bcbe; --sil2: #ecd2d3; }
+[data-tema=comedia] { --sil: #2f4a3a; --sil2: #3a5a46; }
+:root[data-mode=light] [data-tema=comedia], :root[data-mode=light][data-tema=comedia] { --sil: #c3e5b8; --sil2: #d8efd0; }
+[data-tema=romance] { --sil: #5c2b47; --sil2: #4a223a; }
+:root[data-mode=light] [data-tema=romance], :root[data-mode=light][data-tema=romance] { --sil: #efc7d5; --sil2: #f6dbe4; }
+[data-tema=fantasia] { --sil: #3a2d78; --sil2: #2d2360; }
+:root[data-mode=light] [data-tema=fantasia], :root[data-mode=light][data-tema=fantasia] { --sil: #d3caf5; --sil2: #e2dcf9; }
+[data-tema=ficcao] { --sil: #25386a; --sil2: #1c2c55; }
+:root[data-mode=light] [data-tema=ficcao], :root[data-mode=light][data-tema=ficcao] { --sil: #bfdde8; --sil2: #d3e8ef; }
+[data-tema=misterio] { --sil: #2d3a4a; --sil2: #232e3c; }
+:root[data-mode=light] [data-tema=misterio], :root[data-mode=light][data-tema=misterio] { --sil: #cdd4dc; --sil2: #dde2e8; }
+[data-tema=acao] { --sil: #5a2a14; --sil2: #47210f; }
+:root[data-mode=light] [data-tema=acao], :root[data-mode=light][data-tema=acao] { --sil: #efcbb2; --sil2: #f5dccb; }
+[data-tema=historico] { --sil: #4b3c70; --sil2: #3a2f58; }
+:root[data-mode=light] [data-tema=historico], :root[data-mode=light][data-tema=historico] { --sil: #e0ccac; --sil2: #eadcc4; }
+[data-tema=primavera] { --sil: #2f4a38; --sil2: #3a5a44; }
+:root[data-mode=light] [data-tema=primavera], :root[data-mode=light][data-tema=primavera] { --sil: #c6e3bd; --sil2: #d9edd3; }
+[data-tema=verao] { --sil: #2c3d55; --sil2: #233246; }
+:root[data-mode=light] [data-tema=verao], :root[data-mode=light][data-tema=verao] { --sil: #cbd9e8; --sil2: #dce6f0; }
+[data-tema=outono] { --sil: #553020; --sil2: #452618; }
+:root[data-mode=light] [data-tema=outono], :root[data-mode=light][data-tema=outono] { --sil: #ecccb4; --sil2: #f3ddcd; }
+[data-tema=inverno] { --sil: #34506e; --sil2: #3d5570; }
+:root[data-mode=light] [data-tema=inverno], :root[data-mode=light][data-tema=inverno] { --sil: #c6d8ee; --sil2: #dbe7f5; }
 
 /* As estações mudam só o fundo: a cor base escolhida continua. */
 
-[data-tema]:not(:root) {
-  color: var(--text);
-}
-[data-tema]:not(:root):not(dialog) {
-  position: relative;
-  isolation: isolate;
-  background: var(--bg);
-}
+[data-tema]:not(:root) { color: var(--text); }
+[data-tema]:not(:root):not(dialog) { position: relative; isolation: isolate; background: var(--bg); }
 
-[data-tema]:not(:root):not(dialog) > .cenario {
-  position: absolute;
-}
-.cenario {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.cenario svg {
-  position: absolute;
-}
-.cenario .sil {
-  fill: var(--sil);
-}
-.cenario .sil2 {
-  fill: var(--sil2);
-}
-.cenario .topo,
-.cenario .ceu {
-  top: 0;
-  opacity: 0.6;
-}
-.cenario .topo {
-  left: 0;
-  width: 100%;
-  height: 30px;
-}
-.cenario .ceu {
-  right: 0;
-  width: min(64vw, 300px);
-  height: min(64vw, 300px);
-}
+[data-tema]:not(:root):not(dialog) > .cenario { position: absolute; }
+.cenario { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.cenario svg { position: absolute; }
+.cenario .sil { fill: var(--sil); }
+.cenario .sil2 { fill: var(--sil2); }
+.cenario .topo, .cenario .ceu { top: 0; opacity: .6; }
+.cenario .topo { left: 0; width: 100%; height: 30px; }
+.cenario .ceu { right: 0; width: min(64vw, 300px); height: min(64vw, 300px); }
 /* Na página, o céu começa abaixo do cabeçalho, para não ficar escondido. */
-body > .cenario .topo,
-body > .cenario .ceu {
-  top: var(--topo, 0px);
-}
-.cenario .chao {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: min(30vh, 260px);
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-.cenario .chao svg {
-  position: static;
-  flex: none;
-  height: 100%;
-  aspect-ratio: 3 / 1;
-}
-:root[data-mode='light'] .cenario .topo,
-:root[data-mode='light'] .cenario .ceu {
-  opacity: 0.4;
-}
+body > .cenario .topo, body > .cenario .ceu { top: var(--topo, 0px); }
+.cenario .chao { position: absolute; bottom: 0; left: 0; width: 100%; height: min(30vh, 260px); display: flex; justify-content: center; align-items: flex-end; }
+.cenario .chao svg { position: static; flex: none; height: 100%; aspect-ratio: 3 / 1; }
+:root[data-mode=light] .cenario .topo, :root[data-mode=light] .cenario .ceu { opacity: .4; }
 /* Noite das estações: céu mais escuro no modo escuro, entardecer leve no claro. */
-.cenario.noite {
-  background: linear-gradient(#02041266, #02041200 70%);
-}
-.cenario.noite svg {
-  filter: brightness(0.85);
-}
-:root[data-mode='light'] .cenario.noite {
-  background: linear-gradient(#6a5aa040, #6a5aa000 70%);
-}
-:root[data-mode='light'] .cenario.noite svg {
-  filter: none;
-}
+.cenario.noite { background: linear-gradient(#02041266, #02041200 70%); }
+.cenario.noite svg { filter: brightness(.85); }
+:root[data-mode=light] .cenario.noite { background: linear-gradient(#6a5aa040, #6a5aa000 70%); }
+:root[data-mode=light] .cenario.noite svg { filter: none; }
 
 /* Na tela do título o fundo fica parado no lugar enquanto o texto rola. */
-dialog[data-tema] > .cenario {
-  position: sticky;
-  top: -1em;
-  inset-inline: 0;
-  bottom: auto;
-  height: 0;
-  margin: -1em -1em 0;
-  overflow: visible;
-}
-dialog[data-tema] > .cenario .chao {
-  bottom: auto;
-  top: calc(var(--alto, 60vh) - min(20vh, 160px));
-  height: min(20vh, 160px);
-  overflow: hidden;
-}
+dialog[data-tema] > .cenario { position: sticky; top: -1em; inset-inline: 0; bottom: auto; height: 0; margin: -1em -1em 0; overflow: visible; }
+dialog[data-tema] > .cenario .chao { bottom: auto; top: calc(var(--alto, 60vh) - min(20vh, 160px)); height: min(20vh, 160px); overflow: hidden; }
 
-dialog[data-tema] > .cenario .ceu {
-  opacity: 0.3;
-}
+dialog[data-tema] > .cenario .ceu { opacity: .3; }
 
 /* Textos soltos sobre o desenho ganham fundo. */
-[data-tema] .bar > span,
-[data-tema] .release > span,
-dialog[data-tema] label.check {
-  background: var(--card);
-  border-radius: 10px;
-  padding: 4px 10px;
-}
-:root[data-tema][data-style='vitrine'] #list button > div:last-child {
-  background: var(--card);
-  border-radius: 8px;
-  padding: 4px 6px;
-}
+[data-tema] .bar > span, dialog[data-tema] label.check { background: var(--card); border-radius: 10px; padding: 4px 10px; }
+:root[data-tema][data-style=vitrine] #list button > div:last-child { background: var(--card); border-radius: 8px; padding: 4px 6px; }
 
-.cenario i {
-  position: absolute;
-  width: 8px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--cor);
-  opacity: 0.5;
-}
-.cenario.pisca i {
-  width: 3px;
-  height: 3px;
-  box-shadow: 0 0 6px 1px var(--cor);
-}
-.cenario.sobe i {
-  width: 3px;
-  height: 3px;
-}
-.cenario.neve i {
-  width: 5px;
-  height: 5px;
-}
-.cenario.chuva i {
-  width: 1px;
-  height: 18px;
-  border-radius: 0;
-  rotate: 16deg;
-  opacity: 0.4;
-}
+.cenario i { position: absolute; width: 8px; height: 5px; border-radius: 50%; background: var(--cor); opacity: .5; }
+.cenario.pisca i { width: 3px; height: 3px; box-shadow: 0 0 6px 1px var(--cor); }
+.cenario.sobe i { width: 3px; height: 3px; }
+.cenario.neve i { width: 5px; height: 5px; }
+.cenario.chuva i { width: 1px; height: 18px; border-radius: 0; rotate: 16deg; opacity: .4; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-efeitos='leve']) .cenario.cai i {
-    animation: cair 14s linear infinite;
-  }
-  :root:not([data-efeitos='leve']) .cenario.neve i {
-    animation: cair 18s linear infinite;
-  }
-  :root:not([data-efeitos='leve']) .cenario.chuva i {
-    animation: chover 2.2s linear infinite;
-  }
-  :root:not([data-efeitos='leve']) .cenario.sobe i {
-    animation: subir 12s linear infinite;
-  }
-  :root:not([data-efeitos='leve']) .cenario.pisca i {
-    animation: piscar 6s ease-in-out infinite;
-  }
+  :root:not([data-efeitos=leve]) .cenario.cai i { animation: cair 14s linear infinite; }
+  :root:not([data-efeitos=leve]) .cenario.neve i { animation: cair 18s linear infinite; }
+  :root:not([data-efeitos=leve]) .cenario.chuva i { animation: chover 2.2s linear infinite; }
+  :root:not([data-efeitos=leve]) .cenario.sobe i { animation: subir 12s linear infinite; }
+  :root:not([data-efeitos=leve]) .cenario.pisca i { animation: piscar 6s ease-in-out infinite; }
 }
-@keyframes cair {
-  from {
-    transform: translate(0, -100vh) rotate(0);
-  }
-  to {
-    transform: translate(40px, 100vh) rotate(360deg);
-  }
-}
-@keyframes chover {
-  from {
-    transform: translateY(-100vh);
-  }
-  to {
-    transform: translateY(100vh);
-  }
-}
-@keyframes subir {
-  from {
-    transform: translate(0, 100vh);
-  }
-  to {
-    transform: translate(-30px, -100vh);
-  }
-}
-@keyframes piscar {
-  50% {
-    opacity: 0.15;
-  }
-}
+@keyframes cair { from { transform: translate(0, -100vh) rotate(0); } to { transform: translate(40px, 100vh) rotate(360deg); } }
+@keyframes chover { from { transform: translateY(-100vh); } to { transform: translateY(100vh); } }
+@keyframes subir { from { transform: translate(0, 100vh); } to { transform: translate(-30px, -100vh); } }
+@keyframes piscar { 50% { opacity: .15; } }
 
 /* Dia e noite em Brasília: só o tom do fundo muda, por cima de qualquer aparência; claro ou escuro continua. */
-:root[data-hora='dia'] {
-  --hora: #ffaa780d;
-}
-:root[data-hora='noite'] {
-  --hora: #080c3059;
-}
-:root[data-mode='light'][data-hora='dia'] {
-  --hora: #ffbe5a0d;
-}
-:root[data-mode='light'][data-hora='noite'] {
-  --hora: #463c8c1a;
-}
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: var(--hora, transparent);
-}
-dialog {
-  background-image: linear-gradient(
-    var(--hora, transparent),
-    var(--hora, transparent)
-  );
-}
+:root[data-hora=dia] { --hora: #ffaa780d; }
+:root[data-hora=noite] { --hora: #080c3059; }
+:root[data-mode=light][data-hora=dia] { --hora: #ffbe5a0d; }
+:root[data-mode=light][data-hora=noite] { --hora: #463c8c1a; }
+body::after { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--hora, transparent); }
+dialog { background-image: linear-gradient(var(--hora, transparent), var(--hora, transparent)); }

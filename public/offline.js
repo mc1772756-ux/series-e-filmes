@@ -9,8 +9,7 @@ export const coverUrl = (poster) => 'https://image.tmdb.org/t/p/w185' + poster;
 export function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes < 0) return '';
   const mb = bytes / 1e6;
-  if (mb >= 1000)
-    return `${(mb / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} GB`;
+  if (mb >= 1000) return `${(mb / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} GB`;
   return `${mb.toLocaleString('pt-BR', { maximumFractionDigits: mb < 10 ? 1 : 0 })} MB`;
 }
 
@@ -25,12 +24,8 @@ async function each(items, task, signal, progress, size = 6) {
   const worker = async () => {
     while (next < items.length && !stop && !signal?.aborted) {
       const item = items[next++];
-      try {
-        await task(item);
-      } catch (error) {
-        if (full(error)) stop = error;
-        else failed++;
-      }
+      try { await task(item); }
+      catch (error) { if (full(error)) stop = error; else failed++; }
       progress?.(++done, items.length);
     }
   };
@@ -40,29 +35,20 @@ async function each(items, task, signal, progress, size = 6) {
 }
 
 // Apaga as capas de títulos que saíram do catálogo (ou que trocaram de capa).
-export async function pruneCovers(
-  posters,
-  { store = caches, names = [KEPT, BROWSED] } = {},
-) {
+export async function pruneCovers(posters, { store = caches, names = [KEPT, BROWSED] } = {}) {
   const valid = new Set(posters.filter(Boolean).map(coverUrl));
   let removed = 0;
   for (const name of names) {
     const cache = await store.open(name);
     for (const request of await cache.keys()) {
-      if (!valid.has(request.url)) {
-        await cache.delete(request.url);
-        removed++;
-      }
+      if (!valid.has(request.url)) { await cache.delete(request.url); removed++; }
     }
   }
   return removed;
 }
 
 // Capas que não são apagadas para dar lugar a outras. As já guardadas não são baixadas de novo.
-export async function keepCovers(
-  posters,
-  { fetchImpl = fetch, store = caches, signal, progress } = {},
-) {
+export async function keepCovers(posters, { fetchImpl = fetch, store = caches, signal, progress } = {}) {
   const cache = await store.open(KEPT);
   const urls = [...new Set(posters.filter(Boolean).map(coverUrl))];
   // Para poucas capas, perguntar uma a uma é bem mais rápido que listar dezenas de milhares.
@@ -74,20 +60,11 @@ export async function keepCovers(
     missing = [];
     for (const url of urls) if (!(await cache.match(url))) missing.push(url);
   }
-  const failed = await each(
-    missing,
-    async (url) => {
-      // no-store: o service worker não guarda uma segunda cópia.
-      const res = await fetchImpl(url, {
-        mode: 'cors',
-        cache: 'no-store',
-        signal,
-      });
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-      await cache.put(url, res);
-    },
-    signal,
-    progress,
-  );
+  const failed = await each(missing, async (url) => {
+    // no-store: o service worker não guarda uma segunda cópia.
+    const res = await fetchImpl(url, { mode: 'cors', cache: 'no-store', signal });
+    if (!res.ok) throw new Error(`Erro ${res.status}`);
+    await cache.put(url, res);
+  }, signal, progress);
   return { asked: missing.length, failed };
 }

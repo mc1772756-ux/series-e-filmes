@@ -8,11 +8,10 @@ if (!key) {
 }
 const data = (name) => new URL(`../public/data/${name}`, import.meta.url);
 // Só a falta do arquivo é normal; um arquivo estragado não pode ser sobrescrito.
-const readJson = (name, fallback) =>
-  readFile(data(name), 'utf8').then(JSON.parse, (error) => {
-    if (error.code === 'ENOENT') return fallback;
-    throw error;
-  });
+const readJson = (name, fallback) => readFile(data(name), 'utf8').then(JSON.parse, (error) => {
+  if (error.code === 'ENOENT') return fallback;
+  throw error;
+});
 
 // Doramas, outras séries e filmes (os dois últimos podem ainda não existir).
 const lists = [];
@@ -33,9 +32,5 @@ for (const { name, list, before } of lists) {
 await writeFile(data('notas.json'), JSON.stringify(memory) + '\n');
 
 const count = (test) => titles.filter(test).length;
-console.log(
-  `${done} consultas nesta execução, ${restored} recuperadas da memória`,
-);
-console.log(
-  `com IMDb: ${count((s) => s.imdb)}, com Rotten: ${count((s) => s.rt)}, faltam consultar: ${count((s) => s.imdbId && !s.ratingsAt)}`,
-);
+console.log(`${done} consultas nesta execução, ${restored} recuperadas da memória`);
+console.log(`com IMDb: ${count((s) => s.imdb)}, com Rotten: ${count((s) => s.rt)}, faltam consultar: ${count((s) => s.imdbId && !s.ratingsAt)}`);

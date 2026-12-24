@@ -9,10 +9,7 @@ if (!key) {
   process.exit(1);
 }
 const get = createClient(key);
-for (const [list, file] of [
-  ['catalog', 'episodes'],
-  ['series', 'episodes-series'],
-]) {
+for (const [list, file] of [['catalog', 'episodes'], ['series', 'episodes-series']]) {
   const { shows } = await readJson(`${list}.json`, { shows: [] });
   if (!shows.length) continue;
   const previous = await readJson(`${file}.json`, { shows: {} });
@@ -22,7 +19,5 @@ for (const [list, file] of [
     await writeFile(new URL(`${file}.json`, DATA), JSON.stringify(next) + '\n');
   }
   const found = Object.values(next.shows);
-  console.log(
-    `${file}: ${found.length} séries com episódios, ${found.filter((s) => s.upcoming.length).length} com lançamentos marcados`,
-  );
+  console.log(`${file}: ${found.length} séries com episódios, ${found.filter((s) => s.upcoming.length).length} com lançamentos marcados`);
 }

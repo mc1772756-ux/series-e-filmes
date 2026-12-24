@@ -1,12 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  swipeDirection,
-  nearEdge,
-  mainColor,
-  shades,
-  tiltFrom,
-} from '../public/cinema-lib.js';
+import { swipeDirection, nearEdge, mainColor, shades, tiltFrom } from '../public/cinema-lib.js';
 
 test('direção do arrasto', () => {
   assert.equal(swipeDirection(120, 10), 'right');
@@ -23,28 +17,17 @@ test('toque na borda fica para o voltar do celular', () => {
   assert.ok(!nearEdge(200, 390));
 });
 
-const pixels = (...list) =>
-  Uint8ClampedArray.from(
-    list.flatMap(([rgb, n]) =>
-      Array(n)
-        .fill([...rgb, 255])
-        .flat(),
-    ),
-  );
+const pixels = (...list) => Uint8ClampedArray.from(list.flatMap(([rgb, n]) => Array(n).fill([...rgb, 255]).flat()));
 
 test('cor principal ignora preto, branco e cinza', () => {
-  const found = mainColor(
-    pixels([[0, 0, 0], 50], [[255, 255, 255], 30], [[200, 20, 30], 20]),
-  );
+  const found = mainColor(pixels([[0, 0, 0], 50], [[255, 255, 255], 30], [[200, 20, 30], 20]));
   assert.ok(found.hue >= 350 || found.hue <= 10, String(found.hue));
   assert.equal(mainColor(pixels([[90, 90, 90], 100])), null);
   assert.equal(mainColor(new Uint8ClampedArray()), null);
 });
 
 test('vermelhos dos dois lados do zero contam juntos', () => {
-  const found = mainColor(
-    pixels([[220, 30, 60], 30], [[220, 60, 30], 30], [[30, 60, 220], 40]),
-  );
+  const found = mainColor(pixels([[220, 30, 60], 30], [[220, 60, 30], 30], [[30, 60, 220], 40]));
   assert.ok(found.hue >= 340 || found.hue <= 20, String(found.hue));
 });
 
@@ -57,10 +40,7 @@ test('tom claro no escuro e escuro no claro', () => {
 test('inclinação é relativa ao descanso e tem limite', () => {
   const rest = { beta: 40, gamma: 0 };
   assert.deepEqual(tiltFrom(rest, { beta: 40, gamma: 0 }), { x: 0, y: 0 });
-  assert.deepEqual(tiltFrom(rest, { beta: 47.5, gamma: -60 }), {
-    x: -1,
-    y: 0.5,
-  });
+  assert.deepEqual(tiltFrom(rest, { beta: 47.5, gamma: -60 }), { x: -1, y: 0.5 });
 });
 
 test('pôster escuro ainda dá a cor', () => {

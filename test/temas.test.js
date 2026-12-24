@@ -1,34 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  categoriesOf,
-  filterShows,
-  parsePrefs,
-  genreLabel,
-  genreKey,
-} from '../public/lib.js';
-import {
-  temaDe,
-  temaDoGenero,
-  estacaoDe,
-  noite,
-  TEMAS,
-  porGenero,
-  porEstacao,
-} from '../public/temas.js';
+import { categoriesOf, filterShows, parsePrefs, genreLabel, genreKey } from '../public/lib.js';
+import { temaDe, temaDoGenero, estacaoDe, noite, TEMAS, porGenero, porEstacao } from '../public/temas.js';
 
 const show = (genres, themes) => ({ genres, themes });
 
 test('um título entra em várias categorias, pelos gêneros e temas', () => {
-  const found = categoriesOf(
-    show(['Drama'], ['zombie', 'high school', 'romance']),
-  );
-  assert.deepEqual([...found].sort(), [
-    'Drama',
-    'Escolar',
-    'Romance',
-    'Terror',
-  ]);
+  const found = categoriesOf(show(['Drama'], ['zombie', 'high school', 'romance']));
+  assert.deepEqual([...found].sort(), ['Drama', 'Escolar', 'Romance', 'Terror']);
 });
 
 test('bromance, fantasma sozinho e "ghosting" não viram romance nem terror', () => {
@@ -75,16 +54,6 @@ test('a aparência vem em Normal e só as opções novas mudam o fundo', () => {
   assert.equal(parsePrefs({}).look, 'normal');
   assert.equal(parsePrefs({ look: 'x' }).look, 'normal');
   assert.equal(parsePrefs({ look: 'ambos' }).look, 'ambos');
-  assert.deepEqual(
-    ['normal', 'genero', 'estacoes', 'ambos'].map((a) => [
-      porGenero(a),
-      porEstacao(a),
-    ]),
-    [
-      [false, false],
-      [true, false],
-      [false, true],
-      [true, true],
-    ],
-  );
+  assert.deepEqual(['normal', 'genero', 'estacoes', 'ambos'].map((a) => [porGenero(a), porEstacao(a)]),
+    [[false, false], [true, false], [false, true], [true, true]]);
 });

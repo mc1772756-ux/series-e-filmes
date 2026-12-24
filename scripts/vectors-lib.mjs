@@ -6,12 +6,9 @@ import { MODEL, DIMS, passageText, quantize } from '../public/busca.js';
 export async function updateVectors(shows, details, previous, embed) {
   const old = new Map();
   if (previous.index?.model === MODEL && previous.matrix) {
-    previous.index.ids.forEach((id, i) =>
-      old.set(id, {
-        hash: previous.index.hashes[i],
-        vector: previous.matrix.subarray(i * DIMS, (i + 1) * DIMS),
-      }),
-    );
+    previous.index.ids.forEach((id, i) => old.set(id, {
+      hash: previous.index.hashes[i], vector: previous.matrix.subarray(i * DIMS, (i + 1) * DIMS),
+    }));
   }
   const ids = [];
   const hashes = [];
@@ -20,8 +17,7 @@ export async function updateVectors(shows, details, previous, embed) {
   for (const [i, show] of shows.entries()) {
     const text = passageText(show, details[show.id]);
     const hash = createHash('sha1').update(text).digest('hex').slice(0, 12);
-    let vector =
-      old.get(show.id)?.hash === hash ? old.get(show.id).vector : null;
+    let vector = old.get(show.id)?.hash === hash ? old.get(show.id).vector : null;
     if (!vector) {
       const [values] = await embed([text]);
       vector = new Uint8Array(quantize(values).buffer);

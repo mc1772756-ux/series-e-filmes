@@ -1,33 +1,22 @@
 // Busca por descrição: funções puras, usadas pelo app, pelo robô e pelos testes.
 import { normalize, COUNTRIES, genreLabel } from './lib.js';
 import { countryName } from './details.js';
-import {
-  STOP,
-  CONCEPTS,
-  SIMILAR,
-  COUNTRY_WORDS,
-  hintsOf,
-} from './busca-palavras.js';
 
 // O robô e o celular precisam usar o mesmo modelo para os vetores combinarem.
 export const MODEL = 'Xenova/multilingual-e5-small';
 export const DTYPE = 'q8';
 export const DIMS = 384;
-export const LIBRARY =
-  'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+export const LIBRARY = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 
-// Radical simples: tira terminação de verbo, plural e a vogal final, o bastante
-// para "médicas" achar "médico" e "investigando" achar "investigar".
+const STOP = new Set(('a o as os um uma uns umas de do da dos das e ou em no na nos nas num numa que se com sem por '
+  + 'pelo pela para pra ao aos ele ela eles elas seu sua seus suas quem onde como quando mas mais muito muita '
+  + 'serie dorama drama filme movie film historia sobre quero algo tem ter ser esta este essa esse isso vai '
+  + 'the an and of to in on with his her their who is are was be for from by at as it its he she they').split(' '));
+
+// Radical simples: tira plural e a vogal final, o bastante para "médicas" achar "médico".
 export function stem(word) {
   let w = word;
-  if (w.length > 6)
-    w = w.replace(/(ando|endo|indo|aram|eram|iram|ou|am|ar|er|ir)$/, '');
-  if (w.length > 4)
-    w = w
-      .replace(/(oes|aes)$/, 'ao')
-      .replace(/ais$/, 'al')
-      .replace(/eis$/, 'el')
-      .replace(/ns$/, 'm');
+  if (w.length > 4) w = w.replace(/(oes|aes)$/, 'ao').replace(/ais$/, 'al').replace(/eis$/, 'el').replace(/ns$/, 'm');
   if (w.length > 3) w = w.replace(/([rz])es$/, '$1').replace(/s$/, '');
   if (w.length > 4) w = w.replace(/[aeo]$/, '');
   return w;
@@ -38,19 +27,54 @@ const reduced = new Map();
 function reduce(word) {
   let found = reduced.get(word);
   if (found === undefined) {
-    found =
-      STOP.has(word) || STOP.has(word.replace(/s$/, '')) ? '' : stem(word);
+    found = STOP.has(word) || STOP.has(word.replace(/s$/, '')) ? '' : stem(word);
     reduced.set(word, found);
   }
   return found;
 }
 
-const words = (text) =>
-  normalize(text)
-    .split(/[^a-z0-9]+/)
-    .map(reduce)
-    .filter(Boolean);
+const words = (text) => normalize(text).split(/[^a-z0-9]+/).map(reduce).filter(Boolean);
 
+// Cada linha é um tema: expressões em português e em inglês que querem dizer quase o mesmo.
+const CONCEPTS = [
+  'medico, medica, doutor, doutora, cirurgiao, cirurgia, hospital, doctor, surgeon, medical',
+  'volta no tempo, voltar no tempo, voltou no tempo, viajou no tempo, volta para o passado, volta ao passado, viagem no tempo, viaja no tempo, viajar no tempo, viajante do tempo, time travel, time slip, travels back in time',
+  'apaixona, apaixonar, apaixonou, apaixonam, paixao, amor, romance, romantico, namoro, love, romantic, falls in love',
+  'rival, rivais, inimigo, inimiga, odeia, adversario, enemy, enemies to lovers, rivalry',
+  'chefe, ceo, patrao, presidente da empresa, diretor da empresa, herdeiro, herdeira, boss, chaebol, heir',
+  'escritorio, empresa, trabalho, funcionario, colega de trabalho, office, workplace, coworker, company',
+  'escola, colegio, colegial, estudante, aluno, aluna, professor, professora, school, student, teacher, high school',
+  'universidade, faculdade, campus, university, college',
+  'vinganca, vingar, se vingar, revenge, avenge',
+  'assassinato, assassino, homicidio, crime, matar, morte misteriosa, serial killer, murder, killer',
+  'detetive, policial, policia, investigacao, investigar, investiga, delegado, detective, police, investigation',
+  'advogado, advogada, promotor, juiz, juiza, tribunal, julgamento, lawyer, attorney, prosecutor, judge, court',
+  'vampiro, vampira, vampire',
+  'fantasma, espirito, assombracao, ghost, spirit',
+  'zumbi, apocalipse, epidemia, zombie, apocalypse, virus outbreak',
+  'sobrenatural, magia, magico, bruxa, feiticeiro, demonio, deus, imortal, supernatural, magic, witch, demon, immortal, goblin',
+  'reencarnacao, reencarna, vida passada, renasce, renascer, segunda chance de vida, reincarnation, rebirth, reborn, past life',
+  'troca de corpo, trocam de corpo, corpo trocado, body swap, body switch',
+  'amnesia, perde a memoria, perdeu a memoria, memoria perdida, memory loss',
+  'rei, rainha, principe, princesa, palacio, coroa, imperador, imperatriz, dinastia, king, queen, prince, princess, palace, emperor, dynasty, royal',
+  'epoca, historico, antigamente, joseon, era antiga, historical, period drama, costume drama, ancient',
+  'contrato de casamento, casou por contrato, casamento falso, casamento por contrato, namoro falso, contract marriage, fake marriage, fake relationship',
+  'casamento, casar, casou, casam, casado, casada, marido, esposa, noivo, noiva, marriage, wedding, husband, wife',
+  'divorcio, divorciado, divorciada, separacao, divorce',
+  'amigos de infancia, amigo de infancia, amiga de infancia, primeiro amor, reencontro, childhood friend, first love, reunion',
+  'familia, mae, pai, filho, filha, irmao, irma, family, mother, father, siblings',
+  'comida, cozinha, cozinheiro, chef, restaurante, padaria, food, cooking, restaurant, bakery',
+  'cantor, cantora, idol, ator, atriz, famoso, celebridade, musica, banda, singer, actor, actress, celebrity, music, band',
+  'esporte, atleta, futebol, beisebol, natacao, luta, sports, athlete, baseball',
+  'guerra, soldado, militar, exercito, war, soldier, military, army',
+  'espiao, agente secreto, mafia, gangster, gangue, spy, secret agent, mafia, gang',
+  'sobrevivencia, sobreviver, jogo mortal, survival, death game',
+  'comedia, engracado, divertido, leve, comedy, funny, lighthearted',
+  'triste, chorar, doenca, cancer, luto, tragedia, sad, illness, grief, tragedy, terminal illness',
+  'suspense, misterio, segredo, thriller, mystery, secret',
+  'pobre, rico, riqueza, divida, dinheiro, poor, rich, debt, money',
+  'identidade falsa, disfarce, se passa por, finge ser, disguise, undercover, fake identity',
+];
 // Expressões pela primeira palavra: o texto é percorrido uma vez, sem testar cada expressão nele.
 const PHRASES = new Map();
 CONCEPTS.forEach((line, concept) => {
@@ -61,6 +85,11 @@ CONCEPTS.forEach((line, concept) => {
     PHRASES.get(first).push({ concept, rest });
   }
 });
+
+const COUNTRY_WORDS = {
+  KR: 'coreia coreano sul korean', JP: 'japao japones japanese', CN: 'china chines chinese',
+  TW: 'taiwan taiwanes', TH: 'tailandia tailandes thai',
+};
 
 function terms(text) {
   const list = words(text);
@@ -75,135 +104,41 @@ function terms(text) {
 }
 
 // details[id] = { o: sinopse }; os temas já vêm em cada série do catálogo.
-// `tagsOf(show)` devolve os nomes das etiquetas de clima e tema do título.
-export function buildIndex(shows, details = {}, tagsOf = () => []) {
+export function buildIndex(shows, details = {}) {
   const docs = shows.map((show) => {
     const extra = details[show.id] ?? {};
     const counts = new Map();
     const text = [
-      show.title,
-      show.englishTitle,
-      ...(show.genres ?? []).map(genreLabel),
-      COUNTRY_WORDS[show.country] ?? countryName(show.country),
-      extra.o,
-      (show.themes ?? []).join(', '),
-      tagsOf(show).join(', '),
-    ]
-      .filter(Boolean)
-      .join('. ');
+      show.title, show.englishTitle, ...(show.genres ?? []).map(genreLabel), COUNTRY_WORDS[show.country] ?? countryName(show.country),
+      extra.o, (show.themes ?? []).join(', '),
+    ].filter(Boolean).join('. ');
     const list = terms(text);
     for (const t of list) counts.set(t, (counts.get(t) ?? 0) + 1);
-    return { id: show.id, show, counts, length: list.length };
+    return { id: show.id, counts, length: list.length };
   });
   const frequency = new Map();
-  for (const doc of docs)
-    for (const t of doc.counts.keys())
-      frequency.set(t, (frequency.get(t) ?? 0) + 1);
-  const average =
-    docs.reduce((sum, d) => sum + d.length, 0) / (docs.length || 1);
+  for (const doc of docs) for (const t of doc.counts.keys()) frequency.set(t, (frequency.get(t) ?? 0) + 1);
+  const average = docs.reduce((sum, d) => sum + d.length, 0) / (docs.length || 1);
   return { docs, frequency, average };
 }
 
-// Ajustes medidos com as frases de ferramentas/busca.
-const K1 = 0.9;
-const B = 0.4;
-const CONCEPT_WEIGHT = 1.5;
-const SIMILAR_WEIGHT = 0.3;
-const PREFIX_WEIGHT = 0.3;
-const PREFIX = 5;
-const MISSED_HINT = 0.5;
-const POPULARITY = 0.3;
-
-const similar = new Map();
-for (const line of SIMILAR) {
-  const group = [...new Set(words(line))];
-  for (const word of group)
-    similar.set(word, [
-      ...(similar.get(word) ?? []),
-      ...group.filter((other) => other !== word),
-    ]);
-}
-
-// Palavras do índice com o mesmo começo ("investig"), montadas uma vez.
-function prefixes(index) {
-  if (!index.prefixes) {
-    index.prefixes = new Map();
-    for (const term of index.frequency.keys()) {
-      if (term.length < PREFIX) continue;
-      const key = term.slice(0, PREFIX);
-      if (!index.prefixes.has(key)) index.prefixes.set(key, []);
-      index.prefixes.get(key).push(term);
-    }
-  }
-  return index.prefixes;
-}
-
-// Cada palavra da frase, com as parecidas que também contam e o peso de cada.
-function expand(index, term) {
-  const rarity = (t) => {
-    const df = index.frequency.get(t) ?? 0;
-    return Math.log(1 + (index.docs.length - df + 0.5) / (df + 0.5));
-  };
-  const found = new Map();
-  const add = (t, weight) => {
-    if (!index.frequency.has(t) || found.get(t)?.weight >= weight) return;
-    // Uma parecida rara não pode valer mais que a palavra digitada.
-    const value = weight * Math.min(rarity(t), rarity(term));
-    found.set(t, { term: t, weight, value });
-  };
-  add(term, 1);
-  for (const t of similar.get(term) ?? []) add(t, SIMILAR_WEIGHT);
-  if (term.length >= PREFIX)
-    for (const t of (prefixes(index).get(term.slice(0, PREFIX)) ?? []).slice(
-      0,
-      12,
-    ))
-      add(t, PREFIX_WEIGHT);
-  return {
-    alternatives: [...found.values()],
-    // Quanto a palavra pesa para saber se o título atende a frase toda.
-    cover: Math.min(rarity(term), 8),
-    boost: term[0] === '#' ? CONCEPT_WEIGHT : 1,
-  };
-}
-
-// Pontuação BM25, com bônus para quem atende mais partes da descrição, para o
-// tipo de título pedido e, de leve, para os mais conhecidos.
+// Pontuação BM25, com bônus para quem atende mais partes da descrição.
 export function searchText(index, query) {
-  const wanted = [...new Set(terms(query))].map((t) => expand(index, t));
+  const wanted = [...new Set(terms(query))];
   if (!wanted.length) return [];
-  // Palavra que nenhum título tem não pode pesar contra todos.
-  const total = wanted.reduce(
-    (sum, w) => sum + (w.alternatives.length ? w.cover : 0),
-    0,
-  );
-  const hints = hintsOf(query);
   const found = [];
   for (const doc of index.docs) {
-    const size = K1 * (1 - B + (B * doc.length) / index.average);
     let score = 0;
-    let covered = 0;
-    for (const { alternatives, cover, boost } of wanted) {
-      let best = 0;
-      let weight = 0;
-      for (const option of alternatives) {
-        const n = doc.counts.get(option.term);
-        if (!n) continue;
-        const value = (option.value * (n * (K1 + 1))) / (n + size);
-        if (value > best) {
-          best = value;
-          weight = option.weight;
-        }
-      }
-      if (!best) continue;
-      score += best * boost;
-      covered += weight === 1 ? cover : cover * Math.min(1, weight * 2);
+    let matched = 0;
+    for (const t of wanted) {
+      const n = doc.counts.get(t);
+      if (!n) continue;
+      const df = index.frequency.get(t);
+      const rarity = Math.log(1 + (index.docs.length - df + 0.5) / (df + 0.5));
+      score += rarity * (n * 2.2) / (n + 1.2 * (0.25 + 0.75 * doc.length / index.average)) * (t[0] === '#' ? 1.5 : 1);
+      matched++;
     }
-    if (!covered) continue;
-    score *= 0.05 + (covered / total) ** 1.6;
-    for (const fits of hints) if (!fits(doc.show)) score *= MISSED_HINT;
-    score *= 1 + (POPULARITY * Math.log1p(doc.show.popularity || 0)) / 8;
-    found.push({ id: doc.id, score });
+    if (matched) found.push({ id: doc.id, score: score * (0.3 + matched / wanted.length) });
   }
   return found.sort((a, b) => b.score - a.score);
 }
@@ -222,39 +157,28 @@ export function quantize(vector) {
 }
 
 export function searchVectors(ids, matrix, query, dims = DIMS) {
-  return ids
-    .map((id, i) => {
-      let score = 0;
-      let square = 0;
-      for (let d = 0; d < dims; d++) {
-        const value = matrix[i * dims + d];
-        score += value * query[d];
-        square += value * value;
-      }
-      // Dividir pelo tamanho desfaz a escala de cada série.
-      return { id, score: score / (Math.sqrt(square) || 1) };
-    })
-    .sort((a, b) => b.score - a.score);
+  return ids.map((id, i) => {
+    let score = 0;
+    let square = 0;
+    for (let d = 0; d < dims; d++) {
+      const value = matrix[i * dims + d];
+      score += value * query[d];
+      square += value * value;
+    }
+    // Dividir pelo tamanho desfaz a escala de cada série.
+    return { id, score: score / (Math.sqrt(square) || 1) };
+  }).sort((a, b) => b.score - a.score);
 }
 
-const MEANING_WEIGHT = 7;
-
-// Soma as duas notas de cada título: a das palavras, de 0 a 1, e a do sentido,
-// pela distância até o último dos candidatos da IA. Quem vai bem nas duas
-// sobe, e o acerto exato não perde o lugar para um palpite da IA.
-export function fuse(text, meaning, depth = 600) {
-  const top = text[0]?.score || 1;
-  const near = meaning.slice(0, depth);
-  const best = near[0]?.score || 1;
-  const floor = near.at(-1)?.score ?? 0;
-  const scores = new Map();
-  for (const { id, score } of text.slice(0, depth)) scores.set(id, score / top);
-  for (const { id, score } of near)
-    scores.set(
-      id,
-      (scores.get(id) ?? 0) + (MEANING_WEIGHT * (score - floor)) / best,
-    );
-  return [...scores]
-    .map(([id, score]) => ({ id, score }))
-    .sort((a, b) => b.score - a.score);
+// Alterna as duas listas, para o melhor de cada uma ficar no topo: a IA entende a frase,
+// e o texto acerta palavras exatas que ela deixa passar.
+export function fuse(text, meaning, depth = 300) {
+  const seen = new Set();
+  const result = [];
+  for (let i = 0; i < depth; i++) {
+    for (const item of [meaning[i], text[i]]) {
+      if (item && !seen.has(item.id)) { seen.add(item.id); result.push(item); }
+    }
+  }
+  return result;
 }

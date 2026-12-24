@@ -1,21 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  parseShelf,
-  sortShelf,
-  moveId,
-  chunk,
-  spineLook,
-  scoreText,
-  isLight,
-} from '../public/estante-lib.js';
+import { parseShelf, sortShelf, moveId, chunk, spineLook, scoreText, isLight } from '../public/estante-lib.js';
 
 const item = (id, title, score, at) => ({ id, show: { title }, score, at });
-const items = [
-  item('a', 'Beta', 7, '2026-01-02'),
-  item('b', 'alfa', 9.5, '2026-01-01'),
-  item('c', 'Gama', null, '2026-03-01'),
-];
+const items = [item('a', 'Beta', 7, '2026-01-02'), item('b', 'alfa', 9.5, '2026-01-01'), item('c', 'Gama', null, '2026-03-01')];
 const ids = (list) => list.map((i) => i.id);
 
 test('ordena por nota, nome, data e ordem própria', () => {
@@ -34,19 +22,8 @@ test('move antes ou depois e ignora alvo desconhecido', () => {
 });
 
 test('dados estragados não quebram a estante', () => {
-  assert.deepEqual(parseShelf(null), {
-    view: 'list',
-    order: { watched: 'score', wishlist: 'date' },
-    mine: { watched: [], wishlist: [] },
-  });
-  assert.deepEqual(
-    parseShelf({
-      view: 'x',
-      order: 1,
-      mine: { watched: ['a', 2, 'a'], wishlist: 'b' },
-    }).mine,
-    { watched: ['a'], wishlist: [] },
-  );
+  assert.deepEqual(parseShelf(null), { view: 'list', order: { watched: 'score', wishlist: 'date' }, mine: { watched: [], wishlist: [] } });
+  assert.deepEqual(parseShelf({ view: 'x', order: 1, mine: { watched: ['a', 2, 'a'], wishlist: 'b' } }).mine, { watched: ['a'], wishlist: [] });
 });
 
 test('prateleiras, aparência e nota', () => {
@@ -62,12 +39,5 @@ test('prateleiras, aparência e nota', () => {
 test('versão leve em celular fraco', () => {
   assert.equal(isLight({ memory: 4, cores: 8 }), false);
   assert.equal(isLight({}), false);
-  for (const weak of [
-    { memory: 2 },
-    { cores: 2 },
-    { saveData: true },
-    { reducedMotion: true },
-    { effects: 'leve' },
-  ])
-    assert.equal(isLight(weak), true);
+  for (const weak of [{ memory: 2 }, { cores: 2 }, { saveData: true }, { reducedMotion: true }, { effects: 'leve' }]) assert.equal(isLight(weak), true);
 });

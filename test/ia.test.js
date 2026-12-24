@@ -2,25 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { retry, AIError, WAITS } from '../public/ia.js';
 
-const refused = () =>
-  new Error('Error (429) occurred while trying to load file');
+const refused = () => new Error('Error (429) occurred while trying to load file');
 function flaky(failures, error = refused) {
   let calls = 0;
-  const task = async () => {
-    if (++calls <= failures) throw error();
-    return 'ok';
-  };
+  const task = async () => { if (++calls <= failures) throw error(); return 'ok'; };
   return { task, calls: () => calls };
 }
-const run = (task, waited = [], retries = []) =>
-  retry(
-    task,
-    () => retries.push(1),
-    WAITS,
-    async (ms) => {
-      waited.push(ms);
-    },
-  );
+const run = (task, waited = [], retries = []) => retry(task, () => retries.push(1), WAITS, async (ms) => { waited.push(ms); });
 
 test('download recusado é tentado de novo com espera crescente', async () => {
   const waited = [];
