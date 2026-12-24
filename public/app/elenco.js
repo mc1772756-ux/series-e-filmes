@@ -17,19 +17,28 @@ export const castReady = () => creditsFor === castKey(savedIds());
 let cast = { version: null, shows: null };
 async function allCast() {
   const { version, shows } = catalog;
-  if (cast.version !== version) {
-    cast = { version, shows: await loadCast(shows.map((s) => s.id)) };
-  }
-  return cast.shows;
+  if (cast.version === version) return cast.shows;
+  const read = await loadCast(shows.map((s) => s.id));
+  // Faltando arquivo (sem internet), lê de novo na próxima vez.
+  if (!read.missing) cast = { version, shows: read.shows };
+  return read.shows;
 }
 
 let loading = false;
+// Internet ruim: depois deste tempo a tela para de esperar o elenco.
+const PATIENCE = 6000;
+let slow = false;
+export const castSlow = () => slow;
 // Só roda com a aba aberta. No fim redesenha, e o desenho chama de novo se algo mudou.
 export async function addCast() {
   if (loading || tab !== 'foryou' || !catalog.version || castReady()) return;
   loading = true;
   const ids = savedIds();
   const key = castKey(ids);
+  const timer = setTimeout(() => {
+    slow = true;
+    render();
+  }, PATIENCE);
   try {
     if (ids.length) {
       const [shows, saved] = await Promise.all([allCast(), loadCredits(ids)]);
@@ -40,6 +49,8 @@ export async function addCast() {
   } catch {
     /* sem elenco as sugestões continuam; tenta de novo quando algo mudar */
   } finally {
+    clearTimeout(timer);
+    slow = false;
     loading = false;
   }
   trocarCreditsFor(key);

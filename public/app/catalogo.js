@@ -3,7 +3,7 @@ import { readDataJson } from '../dados.js';
 import { mergeCatalog, byMode, byStreaming, sortShows } from '../lib.js';
 import { recommend } from '../recommend.js';
 import { trocarIndex } from './busca-descricao.js';
-import { castReady } from './elenco.js';
+import { castReady, castSlow } from './elenco.js';
 import { custom, prefs, tab, wishlist, watched, dismissed } from './estado.js';
 import { trocarFilled } from './filtros.js';
 import { diary } from './partes.js';
@@ -43,16 +43,17 @@ export function savedShows() {
   );
 }
 // Refaz a conta só quando algo que muda o resultado mudou, não a cada letra digitada na busca.
-let suggested = { key: null, hidden: [], list: [] };
+let suggested = { key: null, base: null, hidden: [], list: [] };
 export function suggestions() {
   const mine = [watched, wishlist, diary.get(), prefs.streamings];
-  const key = JSON.stringify([
+  // O que muda a lista toda; o resto é o que foi salvo.
+  const base = JSON.stringify([
     catalog.version,
     prefs.doramaOnly,
-    creditsFor,
+    prefs.streamings,
     custom,
-    ...mine,
   ]);
+  const key = JSON.stringify([base, creditsFor, ...mine]);
   const hidden = Object.keys(dismissed);
   // "Não me interessa" não muda a nota dos outros: tira da lista pronta, sem
   // reorganizar as primeiras.
@@ -60,7 +61,8 @@ export function suggestions() {
   const back = suggested.hidden.some((id) => !Object.hasOwn(dismissed, id));
   // Salvou ou tirou um título: até o elenco dele chegar, fica a lista anterior.
   // Assim a conta, que é a parte cara, é feita uma vez só.
-  if (key !== suggested.key && suggested.list.length && !castReady()) {
+  const hold = base === suggested.base && !castReady() && !castSlow();
+  if (hold && key !== suggested.key && suggested.list.length) {
     return suggested.list.filter(
       ({ show }) =>
         !watched[show.id] &&
@@ -76,12 +78,12 @@ export function suggestions() {
       mine[2],
       dismissed,
     );
-    suggested = { key, hidden, list };
+    suggested = { key, base, hidden, list };
   } else if (hidden.length !== suggested.hidden.length) {
     const list = suggested.list.filter(
       (r) => !Object.hasOwn(dismissed, r.show.id),
     );
-    suggested = { key, hidden, list };
+    suggested = { key, base, hidden, list };
   }
   return suggested.list;
 }
