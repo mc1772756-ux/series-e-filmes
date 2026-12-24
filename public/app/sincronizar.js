@@ -42,7 +42,8 @@ export function keep(posters) {
 }
 export const listPosters = () => {
   const current = new Map(allShows().map((s) => [s.id, s.poster]));
-  return [watched, wishlist, diary.get()].flatMap((saved) =>
+  const themed = Object.values(load('lists', {})).map((list) => list.items);
+  return [watched, wishlist, diary.get(), ...themed].flatMap((saved) =>
     Object.entries(saved).map(
       ([id, entry]) => current.get(id) ?? entry?.show?.poster,
     ),

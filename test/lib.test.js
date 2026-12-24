@@ -124,6 +124,7 @@ test('backup inválido é recusado', () => {
     custom: {},
     wishlist: {},
     dismissed: {},
+    lists: {},
   });
 });
 

@@ -24,7 +24,7 @@ import { paintChosen, tagFilter } from './etiquetas.js';
 import { fillFilters } from './filtros.js';
 import { renderPhrase } from './frase.js';
 import { paintGuideButton } from './guia.js';
-import { diary, shelf } from './partes.js';
+import { diary, shelf, medalsScreen } from './partes.js';
 
 function paintBadge() {
   const news = diary.newCount();
@@ -63,6 +63,8 @@ function catalogSize() {
   return movies ? `${series} e ${count(movies, 'filme', 'filmes')}` : series;
 }
 export function render() {
+  // Antes de o catálogo chegar, faltariam dados para a conta.
+  if (!starting) medalsScreen.later();
   paintBadge();
   paintTheme();
   paintTopGuide();
@@ -163,6 +165,8 @@ export function render() {
   $('#more').hidden = found.length <= limit;
   $('#city-open').hidden = tab !== 'watched';
   $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
+  $('#medals-open').hidden = tab !== 'watched';
+  $('#themes-open').hidden = forYou;
   $('#cards-open').hidden = !forYou || !allShows().length;
   $('#empty').hidden = found.length > 0;
   $('#empty').textContent =

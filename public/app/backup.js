@@ -1,6 +1,7 @@
 // Exportar e importar o backup.
 import { isDiary, mergeDiary } from '../diary-lib.js';
 import { cleanSaved, parseBackup, parsePrefs } from '../lib.js';
+import { mergeLists } from '../listas-lib.js';
 import { parseMarathon } from '../planner.js';
 import { showPrefs } from './ajustes.js';
 import { loadTags } from './etiquetas.js';
@@ -19,7 +20,7 @@ import {
   trocarDismissed,
   trocarPrefs,
 } from './estado.js';
-import { diary, shelf } from './partes.js';
+import { diary, shelf, themeLists } from './partes.js';
 import { keep, listPosters } from './sincronizar.js';
 import { rememberAbout } from './sobre.js';
 import { changed } from './tela.js';
@@ -38,6 +39,7 @@ export function ligarBackup() {
             prefs,
             marathon: parseMarathon(load('marathon', {})),
             estante: shelf.backup(),
+            lists: load('lists', {}),
           }),
         ],
         { type: 'application/json' },
@@ -86,6 +88,7 @@ export function ligarBackup() {
         save('watched', watched),
         save('custom', custom),
         save('dismissed', dismissed),
+        save('lists', mergeLists(load('lists', {}), data.lists)),
       ].every(Boolean);
       const diarySaved = diary.set(
         mergeDiary(diary.get(), cleanSaved('diary', imported)),
@@ -111,6 +114,7 @@ export function ligarBackup() {
           settingsSaved =
             save('marathon', parseMarathon(marathon)) && settingsSaved;
       }
+      themeLists.reload();
       changed();
       loadTags();
       alert(

@@ -21,7 +21,14 @@ import {
   prefs,
   limit,
 } from './estado.js';
-import { openCity, diary, cards, shelf } from './partes.js';
+import {
+  openCity,
+  diary,
+  cards,
+  shelf,
+  medalsScreen,
+  themeLists,
+} from './partes.js';
 import { addCast } from './elenco.js';
 import { changed, render } from './tela.js';
 
@@ -104,6 +111,8 @@ export function ligarNavegacao() {
   };
   $('#add').onclick = () => openEditor(null);
   $('#city-open').onclick = openCity;
+  $('#medals-open').onclick = () => medalsScreen.open();
+  $('#themes-open').onclick = () => themeLists.open();
   $('#retro').onclick = () =>
     openRetro({
       dialog: $('#detail'),
@@ -131,6 +140,8 @@ export function ligarNavegacao() {
     trocarPrefs(parsePrefs(load('prefs', {})));
     diary.reload();
     shelf.reload();
+    // Só as listas: outra mudança apagaria o que está sendo digitado.
+    if (event.key === 'doramas.lists') themeLists.reload();
     if (event.key === 'doramas.prefs') {
       applyLook();
       applyName();
