@@ -24,7 +24,7 @@ import { paintChosen, tagFilter } from './etiquetas.js';
 import { fillFilters } from './filtros.js';
 import { renderPhrase } from './frase.js';
 import { paintGuideButton } from './guia.js';
-import { diary, shelf, medalsScreen } from './partes.js';
+import { diary, shelf, medalsScreen, pair } from './partes.js';
 
 function paintBadge() {
   const news = diary.newCount();
@@ -69,6 +69,7 @@ export function render() {
   paintTheme();
   paintTopGuide();
   paintNotices();
+  pair.refresh();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -168,6 +169,7 @@ export function render() {
   $('#medals-open').hidden = tab !== 'watched';
   $('#themes-open').hidden = forYou;
   $('#cards-open').hidden = !forYou || !allShows().length;
+  $('#pair-open').hidden = tab !== 'foryou' && tab !== 'wishlist';
   $('#empty').hidden = found.length > 0;
   $('#empty').textContent =
     forYou && !hasTaste(watched, wishlist, diary.get())

@@ -1,0 +1,66 @@
+/* Sessão a dois */
+#pair-open {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+#pair input[type='text'] {
+  width: 100%;
+  margin: 4px 0;
+}
+#pair summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+#pair .pair-names {
+  max-height: 30vh;
+  overflow-y: auto;
+  padding-left: 20px;
+}
+#pair .pair-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#pair .pair-list button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0;
+  text-align: left;
+}
+#pair .pair-list button > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#pair .pair-list .poster {
+  flex: none;
+  width: 46px;
+  height: 69px;
+}
+#pair h2:focus {
+  outline: none;
+}
+#pair .wide {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+#pair .main {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+#pair .pair-list li {
+  margin: 0;
+  padding: 0;
+}
+#pair .pair-list {
+  display: block;
+}
+#pair .pair-list button {
+  align-items: center;
+}
