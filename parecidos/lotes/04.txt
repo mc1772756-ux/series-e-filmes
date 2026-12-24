@@ -1,6 +1,6 @@
 =64840
 135894 | Uma detetive persegue um assassino num suspense que mexe com o tempo
-45018 | Outra investigação tensa, agora atrás de quem se esconde no mundo digital
+45018 | Uma investigação tensa, agora atrás de quem se esconde no mundo digital
 113622 | O futuro vem bater à porta num suspense cheio de segredos perigosos
 
 =130330
@@ -10,7 +10,7 @@
 
 =234590
 218631 | Sumiço, investigação policial e uma teia de segredos e conexões
-220074 | Outra equipe de investigação de crimes violentos, em tom divertido
+220074 | Uma equipe de investigação de crimes violentos, em tom divertido
 90403 | Três pessoas ligadas por um velho crime voltam atrás de respostas
 
 =218631
@@ -19,23 +19,23 @@
 300523 | Dois detetives atrás de assassinatos brutais e mensagens enigmáticas
 
 =300954
-209110 | Outro cônjuge acusado de um crime que precisa agir no limite
+209110 | Um cônjuge acusado de um crime que precisa agir no limite
 253905 | Um sequestrador ao telefone abala um casamento já em crise
 239385 | Homem incriminado parte para a ação contra quem armou tudo
 
 =209110
 271885 | Duas mulheres ligadas por um pacto de morte e um plano que complica
-324115 | Outro acusado de um crime brutal que precisa de uma defensora durona
+324115 | Um acusado de um crime brutal que precisa de uma defensora durona
 301418 | Uma vida perfeita desmorona entre assassinato, mentiras e chantagem
 
 =271885
-209110 | Outro acordo perigoso entre duas mulheres envolvendo um assassinato
+209110 | Um acordo perigoso entre duas mulheres envolvendo um assassinato
 110356 | Uma mulher ferida busca vingança num submundo sombrio
 281965 | Um plano criminoso feito por desespero que foge do controle
 
 =281965
 301418 | Uma família tenta esconder um crime e se enreda em chantagem
-132171 | Outro homem comum se arrisca no crime para salvar a família
+132171 | Um homem comum se arrisca no crime para salvar a família
 239385 | Uma vida virada de cabeça para baixo numa trama cheia de ação
 
 =252047
@@ -44,7 +44,7 @@
 133772 | Os escândalos de uma elite jurídica que protege os próprios interesses
 
 =324115
-253506 | Outro drama de advogados tailandês, movido por um antigo assassinato
+253506 | Um drama de advogados tailandês, movido por um antigo assassinato
 209110 | Uma acusada de assassinato recebe uma proposta arriscada para escapar
 87430 | A luta nos tribunais para inocentar alguém falsamente acusado
 
@@ -54,7 +54,7 @@
 324115 | Crime e tribunal num suspense sobre provar a própria inocência
 
 =84559
-301874 | Outra história de cadeia e crime tratada com humor
+301874 | Uma história de cadeia e crime tratada com humor
 312663 | Um ex-gângster azarado vira solucionador de encrencas, com riso
 37970 | Comédia criminal japonesa em que a Yakuza encontra o humor tradicional
 
@@ -64,7 +64,7 @@
 278338 | Os bastidores da política japonesa a partir de uma campanha em família
 
 =154030
-312663 | Outra dupla improvável às voltas com casos sujos, em tom de comédia
+312663 | Uma dupla improvável às voltas com casos sujos, em tom de comédia
 84559 | Crime japonês levado no riso, agora de dentro da prisão
 195636 | Um detetive aceita a ajuda de uma figura do submundo do crime
 
@@ -74,7 +74,7 @@
 263035 | Casos esquecidos reabertos por dois policiais de gerações diferentes
 
 =301418
-281965 | Outra família endividada em mentiras quando um plano vira crime
+281965 | Uma família endividada em mentiras quando um plano vira crime
 299124 | Segredos de família estouram no meio de uma conspiração política
 282792 | Um assassinato expõe o lado sombrio de gente com vida impecável
 
@@ -85,11 +85,11 @@
 
 =322420
 315438 | Um patologista brilhante investiga mortes que não foram naturais
-306207 | Outro mistério de assassinato que revela ligações inesperadas
+306207 | Um mistério de assassinato que revela ligações inesperadas
 226529 | Um clima enigmático e noturno, agora com fantasmas
 
 =279868
-315438 | Outra investigação japonesa que respeita o que os mortos têm a dizer
+315438 | Uma investigação japonesa que respeita o que os mortos têm a dizer
 138246 | Mistério resolvido em família, com bom humor e pistas do dia a dia
 263035 | Um novato e um veterano desenterram histórias que ficaram para trás
 
@@ -99,7 +99,7 @@
 101146 | Um pai investigador arrisca tudo num caso ligado à própria filha
 
 =138246
-74103 | Outra comédia de mistério em que a família move a investigação
+74103 | Uma comédia de mistério em que a família move a investigação
 331979 | Uma filha precisa esclarecer o crime atribuído ao próprio pai
 155231 | O sumiço de uma irmã puxa um mistério com toque de romance
 
@@ -114,13 +114,13 @@
 31422 | Dois detetives opostos precisam unir forças, com humor e romance
 
 =263035
-132604 | Outra dupla de detetives volta a um assassinato de vinte anos atrás
+132604 | Uma dupla de detetives volta a um assassinato de vinte anos atrás
 306129 | Velhos amigos revisitam um sumiço que ficou sem resposta
 31422 | Dois policiais opostos se unem num caso, com humor e romance
 
 =315438
 322420 | Restos mortais abrem um enigma complexo cheio de verdades ocultas
-202461 | Outro olhar forense sobre uma morte suspeita, agora na China
+202461 | Um olhar forense sobre uma morte suspeita, agora na China
 261792 | Um especialista de talento numa agência que resolve o inexplicável
 
 =222225
@@ -154,7 +154,7 @@
 132604 | Trabalho em dupla para desvendar um crime de décadas atrás
 
 =235349
-154207 | Outro investigador chinês em tempos turbulentos, com mais humor
+154207 | Um investigador chinês em tempos turbulentos, com mais humor
 254486 | Um herói enfrenta oficiais corruptos com lutas e conspiração
 128712 | Observação afiada resolve casos e cria uma amizade na corte
 
@@ -164,12 +164,12 @@
 86094 | Três aliados unidos para reformar a justiça de Joseon
 
 =334321
-279136 | Outro mistério romântico em torno de um noivo e de coisas ocultas
+279136 | Um mistério romântico em torno de um noivo e de coisas ocultas
 155231 | Laços interrompidos e uma busca no passado, com romance
 334323 | Um reencontro que desperta sentimentos e revela um segredo
 
 =31422
-234630 | Outra dupla de opostos em atrito, agora na área jurídica
+234630 | Uma dupla de opostos em atrito, agora na área jurídica
 97276 | Investigadores que vivem se estranhando até virarem parceiros, na Ming
 132604 | Dois detetives juntos num caso de assassinato ligado ao passado
 
@@ -189,7 +189,7 @@
 44729 | A dor de um pai detetive vira uma busca incansável por justiça
 
 =97276
-270713 | Outra garota destemida investiga ao lado de um oficial com quem briga
+270713 | Uma garota destemida investiga ao lado de um oficial com quem briga
 303289 | Investigação e artes marciais para reparar uma injustiça antiga
 156744 | Romance de época chinês embalado por um mistério de família
 

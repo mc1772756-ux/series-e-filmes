@@ -1,12 +1,12 @@
 =303745
 71349 | Promotor e estagiária caçam um assassino entre humor e romance
 281013 | Romance leve que nasce no ambiente de trabalho
-157161 | Outra acusação de assassinato a esclarecer, num jogo bem mais tenso
+157161 | Uma acusação de assassinato a esclarecer, num jogo bem mais tenso
 95485 | Romance que cresce durante uma investigação, com um dom incomum
 
 =212203
 300954 | Um sequestro que complica tudo e um homem na mira como suspeito
-213320 | Outro crime que envolve gente comum em uma tensão crescente
+213320 | Um crime que envolve gente comum em uma tensão crescente
 157161 | Alguém ameaçado precisa descobrir quem está por trás de um jogo cruel
 
 =71349
@@ -18,12 +18,12 @@
 =99480
 209407 | Uma equipe fora do padrão se forma para pegar um serial killer
 292121 | Parceria forçada entre homens que não se bicam numa caçada sombria
-300523 | Outra dupla de detetives diante de crimes brutais e enigmáticos
+300523 | Uma dupla de detetives diante de crimes brutais e enigmáticos
 96041 | Um perfilador excêntrico e policiais de estilos diferentes em ação
 
 =117378
 116612 | Caçada a um assassino em série em que ninguém fica acima de suspeita
-243248 | Outro mergulho na mente de quem mata, com ajuda da própria assassina
+243248 | Um mergulho na mente de quem mata, com ajuda da própria assassina
 79238 | O filho de um serial killer vira detetive, num romance tenso
 202783 | Gato e rato entre um homem comum e um detetive que não larga
 
@@ -34,7 +34,7 @@
 245265 | Enigmas de um assassino em série, com dose de humor
 
 =116612
-158876 | Outro investigador obstinado atrás do responsável por mortes em série
+158876 | Um investigador obstinado atrás do responsável por mortes em série
 70626 | Caça ao assassino com corrupção em volta e parceria improvável
 292121 | Dois homens que se desprezam precisam caçar o assassino juntos
 117378 | Suspense sobre psicopatas que mantém o país em pânico
@@ -48,7 +48,7 @@
 =292121
 99480 | Detetives opostos em um caso sombrio de assassinatos em série
 116612 | Um assassino que retorna obriga a desconfiar de cada envolvido
-221208 | Outro caso de época que persegue um policial por anos
+221208 | Um caso de época que persegue um policial por anos
 300523 | Dupla investiga mortes brutais cercadas de mensagens cifradas
 
 =243248
@@ -88,7 +88,7 @@
 99480 | Investigadores de estilos opostos atrás de um assassino de mulheres
 
 =129475
-245265 | Outra investigadora encara um assassino que brinca com enigmas
+245265 | Uma investigadora encara um assassino que brinca com enigmas
 99480 | Dois detetives contrastantes seguem pistas de um assassino em série
 70626 | Investigação afiada em que o perigo vai além do assassino
 210107 | Dupla fora do comum resolve casos com um tom divertido
@@ -240,7 +240,7 @@
 
 =236437
 64487 | Advogado de memória prodigiosa enfrenta uma conspiração
-201852 | Outro profissional da lei que peita clientes ricos e impunes
+201852 | Um profissional da lei que peita clientes ricos e impunes
 119772 | Justiça levada ao extremo num julgamento transmitido ao país
 284744 | Um juiz recomeça e passa a repensar o que é justiça
 

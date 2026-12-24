@@ -12,7 +12,7 @@
 
 =203344
 99489 | A elite de Seul sem escrúpulos na busca por riqueza e poder
-227190 | Outra mulher de vida perfeita que resolve cobrar justiça por conta própria
+227190 | Uma mulher de vida perfeita que resolve cobrar justiça por conta própria
 278421 | Incriminada, ela muda de aparência para executar sua vingança
 32828 | Versão moderna de Cinderela com um passado sombrio entre meias-irmãs
 
@@ -29,7 +29,7 @@
 195747 | Cinco mães divididas entre amizade, rivalidade, inveja e segredos
 
 =209751
-203344 | Outra guerra para proteger a família e acertar contas com o passado
+203344 | Uma guerra para proteger a família e acertar contas com o passado
 99480 | Dois detetives opostos investigam, num tom sombrio e tenso
 90403 | Um assassinato de 15 anos atrás mistura busca por justiça e política
 139280 | Os bastidores do poder numa campanha para eleger uma prefeita de Seul
@@ -58,7 +58,7 @@
 99489 | Riqueza e poder a qualquer preço entre moradores de um prédio de luxo
 
 =296503
-301696 | Outra mulher que volta sob nova identidade para se vingar
+301696 | Uma mulher que volta sob nova identidade para se vingar
 278421 | Infiltrada como babá, com outra aparência, numa casa do presente
 270714 | Disfarce de secretária e um casamento falso dentro da família rival
 284512 | Identidade escondida e vingança contra um antigo rival da família do chá
@@ -70,7 +70,7 @@
 270714 | Sob outro nome, ela entra na família rival atrás de vingança
 
 =297230
-301696 | Outra noiva ferida que volta disfarçada para recuperar o que é seu
+301696 | Uma noiva ferida que volta disfarçada para recuperar o que é seu
 227201 | De volta como anfitriã de dança, ela mira um senhor poderoso
 315323 | Também assume o lugar de uma morta, agora pela verdade sobre a gêmea
 270714 | Infiltrada numa casa poderosa com nome falso, em tempos de guerra
@@ -85,7 +85,7 @@
 270714 | Infiltração numa família poderosa sob outro nome e com romance
 273132 | Um ex-oficial persegue há anos a verdade sobre uma traição
 82413 | Um matemático entra numa unidade secreta para decifrar um código
-296503 | Outra infiltrada numa casa rica da era republicana para se vingar
+296503 | Uma infiltrada numa casa rica da era republicana para se vingar
 
 =270719
 301696 | Casamento sombrio na era republicana que termina em sede de vingança
@@ -100,7 +100,7 @@
 
 =270714
 296503 | Ela finge ser outra pessoa para se infiltrar na família do inimigo
-288605 | Outra herdeira de tragédia que mistura romance, política e revanche
+288605 | Uma herdeira de tragédia que mistura romance, política e revanche
 237882 | Identidade, contrato e uma mulher decidida no comando
 301696 | A tragédia familiar volta a mover uma mulher sob identidade falsa
 
@@ -131,7 +131,7 @@
 =82501
 90403 | Três vidas presas a um assassinato antigo em busca de respostas
 240942 | Um perfilador suspeita de alguém da própria casa num caso de morte
-62933 | Outro suspense romântico policial, com um perfilador e um detetive
+62933 | Um suspense romântico policial, com um perfilador e um detetive
 79238 | Um primeiro amor marcado por um crime, entre romance e perigo
 
 =240942
@@ -197,7 +197,7 @@
 64840 | Um caso antigo investigado por detetives de duas épocas diferentes
 
 =218632
-231268 | Outra mulher bem-sucedida vê a família e a vida postas em xeque
+231268 | Uma mulher bem-sucedida vê a família e a vida postas em xeque
 76715 | Ex-casal unido quando um deles vira suspeito de assassinato
 203344 | A família perfeita que uma mulher decide proteger a qualquer custo
 96164 | Uma médica de vida invejável lida com uma traição em casa
@@ -244,7 +244,7 @@
 
 =112836
 239385 | Ação e tensão com um homem que busca revanche após ser preso
-300727 | Outro plano de roubo, agora num condomínio e com mais humor
+300727 | Um plano de roubo, agora num condomínio e com mais humor
 107442 | Golpistas talentosos enfrentam governo e corporação gananciosa
 132171 | Crime e tensão quando um professor passa a trabalhar para um cartel
 

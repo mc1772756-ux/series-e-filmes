@@ -1,5 +1,5 @@
 =119769
-205082 | Outro justiceiro que pune por conta própria quem escapou da lei
+205082 | Um justiceiro que pune por conta própria quem escapou da lei
 78796 | Um advogado assombrado pela morte da mãe parte em busca de justiça
 239385 | Vingança cheia de ação de um homem que teve a vida destruída
 
@@ -15,13 +15,13 @@
 
 =205082
 119769 | Mais justiça feita à margem da lei em nome de vítimas desamparadas
-294095 | Outra vida dupla perigosa, a de uma assassina que esconde da família
+294095 | Uma vida dupla perigosa, a de uma assassina que esconde da família
 90814 | Um aluno exemplar que também leva uma vida secreta no crime
 
 =110356
 1199 | O assassinato da mãe e uma vida de agente marcada pelo desejo de vingança
 271885 | Mulheres que partem para medidas extremas num suspense sombrio
-239385 | Outra vingança cheia de ação contra quem destruiu uma vida
+239385 | Uma vingança cheia de ação contra quem destruiu uma vida
 
 =294095
 296206 | Um pai de família comum que volta a usar habilidades de agente secreto
@@ -44,19 +44,19 @@
 271885 | Um plano criminoso de duas mulheres que sai do esperado
 
 =90814
-276161 | Outro olhar sobre a escola em crise e seus lados mais duros
+276161 | Um olhar sobre a escola em crise e seus lados mais duros
 136283 | Também há segredos sombrios ligados à escola, agora numa vingança
 205082 | Mais uma vida dupla entre os estudos e ações fora da lei
 
 =246473
-210704 | Outra trama de época com infiltração e crime organizado
+210704 | Uma trama de época com infiltração e crime organizado
 97970 | Missão secreta, negócios e tráfico numa história baseada em fatos
 307923 | Um agente duplo joga entre lados rivais no submundo
 
 =97970
 210704 | Também infiltra alguém num cartel, com tensão e traições à espreita
 246473 | Espionagem e negócios perigosos na Coreia dos anos 70
-307923 | Outra operação contra o narcotráfico com um agente de duas caras
+307923 | Uma operação contra o narcotráfico com um agente de duas caras
 
 =210704
 246473 | Vida dupla e jogo de poder numa Coreia de outra década
@@ -65,7 +65,7 @@
 
 =239385
 119769 | Vingança organizada por quem a lei não soube proteger
-209110 | Outra pessoa acusada de um crime que aceita um jogo perigoso
+209110 | Uma pessoa acusada de um crime que aceita um jogo perigoso
 110356 | Uma filha decidida a se vingar mergulha no mundo do crime
 
 =290193
@@ -75,7 +75,7 @@
 
 =156888
 112888 | A insegurança com a aparência ganha versão leve com maquiagem e romance
-290193 | Outro suspense em torno de identidade, com um homem que perdeu a sua
+290193 | Um suspense em torno de identidade, com um homem que perdeu a sua
 205082 | Uma vida de dia e outra à noite, escondidas sob segredo
 
 =72690
@@ -114,13 +114,13 @@
 92983 | Um homem comum e uma agente secreta atrás da verdade sobre uma perda
 
 =92983
-127358 | Outro suspense de espionagem com um enorme vazio a ser desvendado
+127358 | Um suspense de espionagem com um enorme vazio a ser desvendado
 296206 | Um familiar desaparecido põe um homem em ação sem medir riscos
 1199 | Espionagem, luto e vingança numa vida de agentes secretos
 
 =248244
 70595 | Disfarce de agente que rende ação e romance ao lado de um astro
-99497 | Outra missão disfarçada do serviço de inteligência, com muito humor
+99497 | Uma missão disfarçada do serviço de inteligência, com muito humor
 135896 | Uma assassina treinada que também finge ser apenas mais uma colegial
 
 =127358
@@ -139,7 +139,7 @@
 92983 | O lado mais tenso do mistério, com um dublê e uma agente secreta
 
 =99497
-248244 | Outro disfarce improvável de agente rende trapalhadas e ação
+248244 | Um disfarce improvável de agente rende trapalhadas e ação
 70595 | Missão de fachada com um agente virando guarda-costas de um astro
 297712 | Antigos craques que voltam a se meter em ação, com muito riso
 
@@ -164,7 +164,7 @@
 108291 | Romance proibido atravessado pela tensão política dos anos 80
 
 =124245
-273132 | Outro agente que teve a vida arruinada e busca o verdadeiro culpado
+273132 | Um agente que teve a vida arruinada e busca o verdadeiro culpado
 292044 | Espionagem e romance com um passado que não fica enterrado
 155472 | Espionagem, vingança e romance na Xangai do início do século 20
 
@@ -179,7 +179,7 @@
 135238 | Um casal enfrenta a sombria Coreia de 1945, com monstros e ação
 
 =126485
-232616 | Outra família com poderes, num tom mais romântico
+232616 | Uma família com poderes, num tom mais romântico
 238458 | Poderes que viram alvo de vilões e cobram um preço alto
 89973 | Jovens que ganham poderes e precisam resolver um mistério
 
@@ -190,7 +190,7 @@
 
 =259837
 126485 | Superpoderes e ação com jovens e pais contra grandes perigos
-238458 | Outro herói improvável que de repente se vê com poderes e inimigos
+238458 | Um herói improvável que de repente se vê com poderes e inimigos
 113268 | Uma equipe de gente comum que caça o mal à noite
 
 =238458
@@ -199,7 +199,7 @@
 232616 | Os poderes esbarram nos problemas da vida moderna de uma família
 
 =220074
-239005 | Outra equipe policial que aprende a se entender entre risos
+239005 | Uma equipe policial que aprende a se entender entre risos
 130020 | Parceria improvável para expor a corrupção, agora em época antiga
 231280 | Ex-atletas na polícia garantem ação e humor
 

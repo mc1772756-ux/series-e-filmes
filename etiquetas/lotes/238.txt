@@ -1,0 +1,38 @@
+17287: rir fama comida
+31422: investigacao rir misterio
+41891: magia epico fantasmas epoca viagem
+62320: rir amizade lgbt familia recomeco
+70022: investigacao pensar
+71738: espaco rir recomeco
+76715: investigacao tribunal misterio tenso
+87172: familia luto aconchego recomeco
+89393: adrenalina familia recomeco
+95718: comida competicao empresa inspirador recomeco
+96425: rir poderes identidade
+97727: rir politica
+135654: tribunal tempo recomeco
+139009: rir recomeco
+156401: familia misterio recomeco
+203178: rir amadurecer empresa recomeco
+203935: esporte empresa familia recomeco
+214997: hospital traicao rir mulher-forte inspirador recomeco
+215082: amizade amadurecer familia mulher-forte recomeco
+231268: investigacao misterio tenso traicao
+250463: esporte inspirador escola rir recomeco
+251858: vinganca pensar tribunal recomeco
+252751: rir familia traicao leve recomeco
+272025: traicao tribunal mulher-forte mente familia recomeco
+273051: rir vampiros lgbt
+278701: real fama recomeco
+283579: familia aconchego recomeco
+312006: hospital inspirador recomeco
+328440: familia traicao mulher-forte inspirador recomeco
+340412: traicao nova-chance recomeco
+m1018972: amizade
+m1559982: fe comida inspirador recomeco
+m581734: pensar viagem recomeco
+m708618: inspirador nova-chance recomeco
+m1023994: magia
+m788: rir familia identidade
+m589535: pensar
+m1268976: amizade

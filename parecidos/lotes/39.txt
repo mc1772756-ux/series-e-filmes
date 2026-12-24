@@ -1,5 +1,5 @@
 =60957
-92779 | Outra visitante de outro planeta na Terra, agora ao lado de um CEO
+92779 | Uma visitante de outro planeta na Terra, agora ao lado de um CEO
 154822 | Romance entre mundos diferentes, desta vez a bordo de uma estação espacial
 281966 | Uma atriz famosa no centro de uma comédia romântica com investigação
 
@@ -22,7 +22,7 @@
 74682 | Uma suposta robô conquista um homem isolado, em tom de comédia
 71910 | Namorados robóticos sob encomenda armam um triângulo amoroso maluco
 66349 | Uma atriz divide a vida com um ser extraordinário, entre risos e romance
-281016 | Outra mulher desiludida ou exausta testa um namorado artificial
+281016 | Uma mulher desiludida ou exausta testa um namorado artificial
 
 =71910
 88514 | Um namorado artificial chega por encomenda e muda a vida amorosa dela
@@ -31,7 +31,7 @@
 
 =72548
 74682 | Alguém passando por robô mexe com um herdeiro solitário
-96160 | Outro ser artificial com rosto humano, num romance com uma mulher solitária
+96160 | Um ser artificial com rosto humano, num romance com uma mulher solitária
 112837 | Os androides dão lugar a um app de namoro num suspense de assassinato
 
 =281016
@@ -62,7 +62,7 @@
 295526 | O lado criminoso do mundo online, investigado por um policial tailandês
 
 =74682
-79064 | Outro empresário com uma condição que dificulta o contato, e um romance
+79064 | Um empresário com uma condição que dificulta o contato, e um romance
 196193 | A alergia ao toque e uma robô voltam numa comédia romântica chinesa
 96160 | Uma pessoa solitária se apega a um holograma de forma humana
 88514 | Romance cômico em que o par perfeito é uma máquina
@@ -92,7 +92,7 @@
 311025 | Um 2051 em que genética e laços afetivos ameaçam o controle sobre a vida
 
 =271001
-136443 | Outro futuro próximo em que depender da tecnologia gera crises
+136443 | Um futuro próximo em que depender da tecnologia gera crises
 96777 | Ficção científica tensa de futuro em crise, cheia de segredos
 
 =263106
@@ -122,7 +122,7 @@
 =112837
 295526 | Uma policial de crimes cibernéticos caça quem age no mundo online
 45018 | Investigação policial tensa que passa pelo mundo digital
-285838 | Outro aplicativo que esconde perigo mortal, agora entre jovens
+285838 | Um aplicativo que esconde perigo mortal, agora entre jovens
 
 =217088
 205082 | Justiça feita fora da lei, por um estudante de polícia que age à noite
@@ -155,7 +155,7 @@
 72977 | Embate entre um herdeiro e uma profissional brilhante que vira romance
 
 =85011
-196193 | Outro presidente que não tolera o toque, agora diante de uma robô
+196193 | Um presidente que não tolera o toque, agora diante de uma robô
 128926 | Um CEO frio se abre com uma psicóloga num romance leve
 78869 | A mania do chefe cede aos poucos diante de uma mulher oposta a ele
 
@@ -177,7 +177,7 @@
 =259288
 76409 | Jogos cruéis de poder entre alunas de uma academia para privilegiados
 214994 | Uma escola de prestígio onde uma garota de fora precisa se proteger
-286360 | Outra relação intensa no ambiente escolar que foge do controle
+286360 | Uma relação intensa no ambiente escolar que foge do controle
 
 =278146
 252739 | Investigação tailandesa sombria de assassinatos brutais numa floresta
@@ -200,7 +200,7 @@
 249971 | Mistério com magia e um segredo antigo, agora na China imperial
 
 =235199
-306629 | Outro romance entre rapazes no esporte, com famílias rivais no tênis
+306629 | Um romance entre rapazes no esporte, com famílias rivais no tênis
 135281 | Atletas universitários que se reencontram, com o basquete no centro
 237337 | Romance esportivo tailandês entre um médico e um lutador de Muay Thai
 

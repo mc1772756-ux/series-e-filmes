@@ -1,11 +1,11 @@
 =83612
-96115 | Outra jornada de artes marciais e vingança, com romance num império antigo
+96115 | Uma jornada de artes marciais e vingança, com romance num império antigo
 81500 | Um jovem subestimado recomeça sua força num mundo de magia e combates
 283161 | Lados opostos, afeto antigo e lutas mágicas por poder, com mais rancor
 146393 | Magia e proteção mútua enquanto forças sombrias cercam o casal
 
 =239631
-8757 | Outra viagem romântica do universo das espadas e da magia, com mistério
+8757 | Uma viagem romântica do universo das espadas e da magia, com mistério
 258280 | Um jovem sai para o mundo marcial e cresce entre amigos, sem magia
 68083 | Grupo de heróis que viaja junto, com um espadachim e uma jovem afável
 278275 | Missão pela estrada com magia e romance, num tom mais emocionante
@@ -17,13 +17,13 @@
 263034 | A jornada de herói pelo mundo marcial, vivida por quem caiu numa história
 
 =98874
-81500 | Outro jovem de clã que luta para se afirmar num mundo movido pelo poder
+81500 | Um jovem de clã que luta para se afirmar num mundo movido pelo poder
 112202 | Amadurecer lutando, entre um pai presente, amigos e uma academia mágica
 243224 | A subida de um cultivador pobre rumo à imortalidade, com romance
 99317 | Fantasia épica de combates contra um mal selado que volta a rondar
 
 =112202
-102533 | Outra escola de magia e combate, com dois órfãos rebeldes e geniais
+102533 | Uma escola de magia e combate, com dois órfãos rebeldes e geniais
 81500 | Um prodígio que perde os poderes precisa reconquistar seu lugar
 98874 | Mundo de clãs e divindades, com um jovem leal que investiga a família
 95842 | Para trocar a magia pela intriga, um herdeiro escondido e jogos de poder
@@ -34,7 +34,7 @@
 81500 | Mais lutas épicas num mundo em que o poder decide tudo
 
 =235351
-209055 | Outro herói que amadurece na arena marcial enquanto carrega uma vingança
+209055 | Um herói que amadurece na arena marcial enquanto carrega uma vingança
 216943 | Um novato cheio de vontade aprende o que é ser herói entre amigos
 95834 | Aventura no mundo das lutas, agora com uma jovem que quer ganhar a estrada
 138288 | Um sobrevivente de massacre reúne aliados em busca de justiça
@@ -46,7 +46,7 @@
 235351 | Lutas e vingança na dinastia Song, com o peso de um juramento de família
 
 =95834
-216943 | Outro jovem ansioso por explorar o mundo marcial e provar seu valor
+216943 | Um jovem ansioso por explorar o mundo marcial e provar seu valor
 119362 | Uma dupla viaja pelo mundo marcial entre conspirações e um tesouro
 235351 | Romance e adrenalina entre lutadores, em torno de um pacto de famílias
 263034 | Jornada de crescimento pelo mundo das artes marciais, com um viajante
@@ -69,13 +69,13 @@
 235351 | Amizade e romance entre espadachins, num cenário de dinastia
 
 =102533
-112202 | Outra academia onde jovens treinam magia e luta e criam laços
+112202 | Uma academia onde jovens treinam magia e luta e criam laços
 81500 | Um jovem genial enfrenta a queda e a disputa de força num mundo mágico
 96115 | Vingança movida por magia e espada na China antiga
 99317 | Fantasia épica de artes marciais contra um mal que assombra o mundo
 
 =258280
-216943 | Outro jovem estreante no mundo marcial, entre amigos e muitos desafios
+216943 | Um jovem estreante no mundo marcial, entre amigos e muitos desafios
 239631 | Sair da montanha e ganhar o mundo, agora com magia e romance
 119362 | Amizade entre artistas marciais numa viagem cheia de conspiração
 
@@ -88,11 +88,11 @@
 =263034
 216943 | O caminho árduo de um novato até virar herói das artes marciais
 243224 | Jornada de crescimento de um jovem sem talento aparente para cultivador
-233860 | Outra pessoa comum que cai no mundo marcial e descobre que não é fácil
+233860 | Uma pessoa comum que cai no mundo marcial e descobre que não é fácil
 95834 | Aventura fora dos muros para uma jovem lutadora, com romance
 
 =243224
-98874 | Outro jovem que avança entre clãs e deuses, com lutas e romance
+98874 | Um jovem que avança entre clãs e deuses, com lutas e romance
 81500 | Do fracasso à força num mundo em que cultivar poder é tudo
 234676 | Companheiros de viagem e um aprendiz que sonha em ser lendário
 216943 | A escalada de um novato, num mundo marcial sem tanta magia
@@ -118,7 +118,7 @@
 =209055
 235351 | Dois órfãos crescem lutando numa época de guerra, entre amizade e amor
 31923 | Destinos de dois rapazes muito diferentes numa saga marcial de família
-138288 | Outro filho em busca de vingança, que vence mais pela cabeça
+138288 | Um filho em busca de vingança, que vence mais pela cabeça
 271480 | Espírito cavalheiresco contra uma conspiração, com mais riso
 
 =233860
@@ -155,7 +155,7 @@
 146393 | Traição e magia empurram um ser ferido em busca do que perdeu
 
 =130147
-254476 | Outro romance imortal de muitas provações, com um selado há séculos
+254476 | Um romance imortal de muitas provações, com um selado há séculos
 80884 | Fada envolvida com o amor entre divindades e suas provas
 210638 | Um ser que ganha forma humana e paga caro entre fadas e imortais
 99651 | Um amor que dura dez vidas, proibido e de chorar
@@ -179,7 +179,7 @@
 210596 | Amor proibido entre um mestre imortal e uma aluna amaldiçoada
 
 =90761
-119362 | Outra amizade intensa entre lutadores, com conspiração e vingança
+119362 | Uma amizade intensa entre lutadores, com conspiração e vingança
 210596 | Romance de fantasia entre mestre imortal e aluna, em clima de sina
 252414 | Intrigas entre clãs com um protagonista enigmático, em tom sombrio
 
@@ -190,7 +190,7 @@
 243073 | A traição que derruba um príncipe leva a vingança e romance
 
 =130368
-99651 | Outro amor proibido entre seres de fantasia, que atravessa dez vidas
+99651 | Um amor proibido entre seres de fantasia, que atravessa dez vidas
 96128 | Romance épico com triângulo e uma guerra antiga contra demônios
 130265 | Príncipe do mar e princesa poderosa num mundo de deuses em guerra
 80884 | Uma fada sem emoções dividida entre duas divindades rivais
@@ -199,7 +199,7 @@
 130265 | Romance proibido em escala épica, entre povos e poderes em guerra
 96128 | Destinos entrelaçados em um xianxia de amor proibido e batalhas
 207668 | Um deus solitário e uma rainha guerreira num romance grandioso
-210596 | Outro laço entre mestre e discípula marcado pela proibição
+210596 | Um laço entre mestre e discípula marcado pela proibição
 
 =90819
 207668 | O último deus, solitário, e uma rainha num épico de deuses e demônios
@@ -213,7 +213,7 @@
 243224 | Cultivo espiritual e lutas rumo à imortalidade, desde o começo humilde
 
 =220261
-210638 | Outro xianxia em que um ser renasce em forma humana entre deuses
+210638 | Um xianxia em que um ser renasce em forma humana entre deuses
 254476 | Romance de reencarnação e imortais, com toque de humor
 218560 | Uma fada das flores e uma divindade fria, amor que cruza vidas
 81141 | Amor de dois mil anos entre uma monarca de Qing Qiu e um deus antigo
@@ -228,7 +228,7 @@
 218560 | Uma flor vira fada pelo toque de um deus, em romance que cruza vidas
 90819 | Guerra entre deuses e demônios como pano de fundo de um grande amor
 220261 | Reencarnação e destino desafiados por uma fênix e o Deus do Sol
-130147 | Outra criatura transformada em humana que sofre pela prova do amor
+130147 | Uma criatura transformada em humana que sofre pela prova do amor
 
 =283161
 96128 | Um laço amoroso em meio a lutas antigas entre céu e demônios
@@ -243,7 +243,7 @@
 318884 | Um casal que toma o elixir da imortalidade, num amor de milênios
 
 =258865
-252320 | Outro romance antigo entre níveis de poder desiguais, com magia
+252320 | Um romance antigo entre níveis de poder desiguais, com magia
 283161 | Atração e desconfiança entre herdeiros de lados rivais
 207668 | Uma rainha e um deus poderosos, num romance de fantasia de época
 243512 | Vidas passadas e um amor entre facções opostas
