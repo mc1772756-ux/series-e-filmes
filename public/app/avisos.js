@@ -17,6 +17,11 @@ export function announce() {
   if (!fresh.length) return;
   for (const item of fresh) open.set(item.id, item);
   paintNotices();
+  // O quadro aparece sozinho; isto faz o leitor de tela avisar.
+  $('#news-status').textContent =
+    fresh.length === 1
+      ? '1 episódio novo no quadro no alto da tela'
+      : `${fresh.length} episódios novos no quadro no alto da tela`;
 }
 
 // Só conta como avisado o que chegou a aparecer na tela.
