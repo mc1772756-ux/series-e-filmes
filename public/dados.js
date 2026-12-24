@@ -46,12 +46,17 @@ export async function readDataJson(name, fallback = null) {
 
 // A cópia guardada é a mesma da lista do servidor? (a marca de manifest-lib.mjs)
 async function same(copy, [mark, size]) {
-  if (!globalThis.crypto?.subtle) return false;
-  const bytes = await copy.arrayBuffer();
-  if (bytes.byteLength !== size) return false;
-  const hash = await crypto.subtle.digest('SHA-1', bytes);
-  const start = [...new Uint8Array(hash, 0, mark.length / 2)];
-  return start.map((b) => b.toString(16).padStart(2, '0')).join('') === mark;
+  // Sem como conferir (ou se a leitura falhar), o arquivo é baixado de novo.
+  try {
+    const bytes = await copy.arrayBuffer();
+    if (bytes.byteLength !== size) return false;
+    const hash = await crypto.subtle.digest('SHA-1', bytes);
+    const start = [...new Uint8Array(hash, 0, mark.length / 2)];
+    const hex = start.map((b) => b.toString(16).padStart(2, '0')).join('');
+    return hex === mark;
+  } catch {
+    return false;
+  }
 }
 
 // Baixa o que mudou desde a última vez. `vectors` inclui os da busca por IA (depois disso
