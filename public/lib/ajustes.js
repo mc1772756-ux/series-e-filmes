@@ -6,6 +6,8 @@ export const LOOKS = ['normal', 'genero', 'estacoes', 'ambos', 'webtoon'];
 
 export const EFFECTS = ['auto', 'completo', 'leve'];
 
+export const TEXT_SIZES = ['normal', 'grande', 'maior'];
+
 // Passo a passo para quando o navegador não abre a instalação sozinho.
 export function installSteps(userAgent, touchPoints = 0) {
   // O iPad se apresenta como Mac; só o toque o diferencia.
@@ -73,6 +75,10 @@ export function parsePrefs(saved) {
     doramaOnly: p.doramaOnly === true,
     look: LOOKS.includes(p.look) ? p.look : LOOKS[0],
     effects: EFFECTS.includes(p.effects) ? p.effects : EFFECTS[0],
+    textSize: TEXT_SIZES.includes(p.textSize) ? p.textSize : TEXT_SIZES[0],
+    contrast: p.contrast === true,
+    calm: p.calm === true,
+    buttons: p.buttons === true,
     streamings: Array.isArray(p.streamings)
       ? p.streamings.filter((s) =>
           Object.prototype.hasOwnProperty.call(PLATFORMS, s),

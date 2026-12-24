@@ -14,6 +14,8 @@ const FILES = [
   'css/ficha.css',
   'css/webtoon.css',
   'css/cidade.css',
+  'css/acessibilidade.css',
+  'acessibilidade.js',
   'temas.css',
   'temas.js',
   'cinema.css',

@@ -1,4 +1,5 @@
 // Título em tela cheia: capa em camadas, cores do pôster e a pergunta da nota.
+import { altoContraste, movimentoReduzido } from './acessibilidade.js';
 import { parseScore } from './lib.js';
 import { coverUrl } from './offline.js';
 import { mainColor, shades, tiltFrom } from './cinema-lib.js';
@@ -41,7 +42,7 @@ export async function paintFromPoster(element, path) {
   element.dataset.poster = path ?? '';
   element.style.removeProperty('--accent');
   element.style.removeProperty('--tint');
-  if (!path) return;
+  if (!path || altoContraste()) return;
   const found = await readColor(path);
   // Outro título pode ter sido aberto enquanto a capa baixava.
   if (!found || element.dataset.poster !== path) return;
@@ -86,7 +87,11 @@ export function hero(el, show, ...children) {
 
 // "Já vi": pede a nota, com opção de pular. done(nota) devolve false se não salvou.
 export function askScore(el, show, done, cancel) {
-  const input = el('input', { inputMode: 'decimal', placeholder: '0 a 10' });
+  const input = el('input', {
+    inputMode: 'decimal',
+    placeholder: '0 a 10',
+    ariaLabel: 'Sua nota, de 0 a 10',
+  });
   const status = el('p', { className: 'status', role: 'status' });
   const button = (textContent, onclick) => {
     const b = el('button', { type: 'button', textContent, onclick });
@@ -130,7 +135,6 @@ export function askScore(el, show, done, cancel) {
 let wanted = false;
 let listening = false;
 let rest = null;
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function onTilt(event) {
   if (typeof event.beta !== 'number' || typeof event.gamma !== 'number') return;
@@ -149,7 +153,13 @@ function onTilt(event) {
 
 // Chamar a partir de um toque: o iPhone só pergunta pela permissão assim.
 export async function startMotion() {
-  if (!wanted || listening || calm() || !window.DeviceOrientationEvent) return;
+  if (
+    !wanted ||
+    listening ||
+    movimentoReduzido() ||
+    !window.DeviceOrientationEvent
+  )
+    return;
   listening = true;
   const ask = window.DeviceOrientationEvent.requestPermission;
   if (ask) {

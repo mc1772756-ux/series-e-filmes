@@ -1,4 +1,5 @@
 // Cartões de deslizar: direita "Quero ver", esquerda "Não me interessa", para cima "Já vi".
+import { movimentoReduzido } from './acessibilidade.js';
 import { swipeDirection, nearEdge } from './cinema-lib.js';
 import { hero, askScore, paintFromPoster } from './cinema.js';
 
@@ -21,7 +22,6 @@ export function createCards({
   let done = [];
   let title = '';
 
-  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const asking = () => Boolean(dialog.querySelector('.ask'));
 
   function move(card, x, y) {
@@ -54,7 +54,7 @@ export function createCards({
       dialog.querySelector('.ask input').focus();
       return;
     }
-    if (still()) {
+    if (movimentoReduzido()) {
       next(way);
       return;
     }
@@ -174,6 +174,7 @@ export function createCards({
       ),
       el('span', { className: 'stamp', hidden: true }),
     );
+    card.setAttribute('role', 'group');
     card.setAttribute(
       'aria-label',
       `${show.title}. ${info(show)}. Setas: direita Quero ver, esquerda Não me interessa, para cima Já vi. Enter abre.`,
@@ -208,6 +209,14 @@ export function createCards({
       said,
       again,
     );
+    // Para quem não toca no cartão: leitor de tela, teclado ou a opção de botões.
+    const details = button(
+      'Ver detalhes',
+      `Ver detalhes de ${show.title}`,
+      () => open(show),
+      'so-leitor',
+    );
+    actions.after(details);
     theme(dialog, show);
     paintFromPoster(dialog, show.poster);
     card.focus({ preventScroll: true });
