@@ -343,9 +343,10 @@
    "titulo": "Soju",
    "coreano": "소주",
    "leitura": "soju",
-   "texto": "Bebida destilada transparente, a companhia das conversas difíceis nos doramas.",
+   "texto": "Bebida destilada transparente, muito vista nos doramas quando um personagem afoga as mágoas.",
    "fontes": [
-    "https://en.wikipedia.org/wiki/Hansik"
+    "https://en.wikipedia.org/wiki/Hansik",
+    "https://dramabeans.com/about/glossary"
    ]
   },
   {
@@ -567,7 +568,7 @@
    "titulo": "Banmal e jondaetmal",
    "coreano": "반말 / 존댓말",
    "leitura": "banmal / jondaenmal",
-   "texto": "Fala informal e fala respeitosa. Usar a informal com um desconhecido é grosseria, e combinar de \"falar sem formalidade\" marca intimidade.",
+   "texto": "Fala informal e fala respeitosa. A informal fica para amigos próximos e pessoas mais novas; com um desconhecido, é grosseria.",
    "fontes": [
     "https://en.wikipedia.org/wiki/Korean_honorifics",
     "https://dramabeans.com/about/glossary"
@@ -689,7 +690,7 @@
    "titulo": "Noraebang",
    "coreano": "노래방",
    "leitura": "noraebang",
-   "texto": "Sala de karaokê reservada para o grupo.",
+   "texto": "A sala de karaokê coreana.",
    "fontes": [
     "https://www.korea.net/NewsFocus/Society/view?articleId=264601"
    ]
@@ -744,7 +745,7 @@
    "titulo": "Ondol",
    "coreano": "온돌",
    "leitura": "ondol",
-   "texto": "Aquecimento por baixo do piso, usado há muitos séculos. Por isso o chão é um lugar tão confortável para sentar.",
+   "texto": "Aquecimento por baixo do piso, usado há muitos séculos. O calor passa por canais sob o chão e aquece pedras que o liberam aos poucos.",
    "fontes": [
     "https://www.koreatimes.co.kr/opinion/20261209/ondol-the-traditional-korean-underfloor-heating-system"
    ]
@@ -788,7 +789,7 @@
    "titulo": "Gat e binyeo",
    "coreano": "갓 / 비녀",
    "leitura": "gat / binyeo",
-   "texto": "O gat é o chapéu preto usado pelos homens na era Joseon; o binyeo é um grampo grande que prende o cabelo.",
+   "texto": "O gat é o chapéu usado pelos homens na era Joseon; o binyeo é um grampo grande que prende o cabelo.",
    "fontes": [
     "https://en.wikipedia.org/wiki/List_of_Korean_clothing"
    ]
