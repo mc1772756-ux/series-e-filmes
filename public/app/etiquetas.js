@@ -96,7 +96,7 @@ function showTag(id) {
   for (const input of ['query', 'type', 'platform', 'genre', 'country', 'year'])
     $('#' + input).value = '';
   chosen = [id];
-  $('nav button[data-tab=all]').click();
+  $('#sections [data-tab=all]').click();
 }
 // `shown` são os gêneros já escritos na ficha, para não repetir.
 export async function fillTags(box, show, shown) {
