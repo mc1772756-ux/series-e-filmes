@@ -264,11 +264,6 @@ dialog .ask button {
   width: auto;
   box-shadow: 0 0 0 100vmax #000a;
 }
-#cards-open {
-  width: 100%;
-  margin-bottom: 10px;
-  border-color: var(--accent);
-}
 
 /* Profundidade ao inclinar o celular: o fundo vai para um lado, capa e título para o outro. */
 @media (prefers-reduced-motion: no-preference) {

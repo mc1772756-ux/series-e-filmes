@@ -1,9 +1,11 @@
 /* Estante de DVD */
 #view-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 10px;
+  display: flex;
+  gap: 4px;
+}
+#view-toggle button {
+  padding: 5px 10px;
+  font-size: 0.8rem;
 }
 #view-toggle button.on,
 #box button.main {

@@ -8,15 +8,16 @@ import {
   pick,
   spinSteps,
 } from '../escolha-lib.js';
+import { startMotion } from '../cinema.js';
 import { byMode, countryName, isMovie } from '../lib.js';
 import { hasTaste } from '../recommend.js';
 import { $, el, load, save } from './base.js';
 import { poster, platformText } from './cartao.js';
-import { suggestions, visible, savedList } from './catalogo.js';
+import { suggestions, visible, savedList, allShows } from './catalogo.js';
 import { dismissed, prefs, watched, wishlist } from './estado.js';
 import { loadTags, tagIds, tagLabels } from './etiquetas.js';
 import { openDetail } from './ficha.js';
-import { diary } from './partes.js';
+import { diary, cards, pair } from './partes.js';
 import { play } from './sons.js';
 
 // Cada janela aberta invalida as esperas da anterior.
@@ -78,6 +79,36 @@ function choices(name, legend, options, value) {
         el('span', { textContent: label }),
       ),
     ),
+  );
+}
+
+// Os outros jeitos de escolher ficam juntos, dentro de "O que ver agora".
+function otherWays() {
+  const way = (id, textContent, action) =>
+    el('button', {
+      id,
+      type: 'button',
+      textContent,
+      onclick: () => {
+        $('#picker').close();
+        action();
+      },
+    });
+  const ways = [
+    allShows().length > 0 &&
+      way('cards-open', 'Ver em cartões', () => {
+        startMotion(); // o iPhone só libera o sensor a partir de um toque
+        cards.open();
+      }),
+    Object.keys(wishlist).length > 0 &&
+      way('roulette-open', 'Roleta do “Quero ver”', openRoulette),
+    way('pair-open', 'Sessão a dois', () => pair.open()),
+  ];
+  return el(
+    'div',
+    { className: 'ways' },
+    el('h3', { textContent: 'Outros jeitos de escolher' }),
+    ...ways.filter(Boolean),
   );
 }
 
@@ -186,6 +217,7 @@ export function openPicker() {
     form,
     results,
     go,
+    otherWays(),
   );
 }
 
@@ -262,7 +294,6 @@ export function openRoulette() {
 
 export function ligarEscolha() {
   $('#pick-open').onclick = openPicker;
-  $('#roulette-open').onclick = openRoulette;
   // O aviso chega depois: se a janela já reabriu, o sorteio novo continua.
   $('#picker').addEventListener('close', () => {
     if (!$('#picker').open) turn++;

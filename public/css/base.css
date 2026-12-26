@@ -45,14 +45,6 @@ h1::first-letter {
   justify-content: space-between;
   align-items: center;
 }
-#install {
-  font-size: 0.8rem;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: none;
-  flex: none;
-  white-space: nowrap;
-}
 h2 {
   font-size: 1.1rem;
 }
@@ -124,23 +116,60 @@ button {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238b8594' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E")
     14px center no-repeat;
 }
-#marathon,
-#pick-open,
-#roulette-open {
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.search-row #query {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#filters-open {
+  flex: none;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+#filters-open[aria-expanded='true'] {
+  border-color: var(--accent);
+}
+#sections {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#sections button {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 4px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--soft);
+  font-weight: 600;
+}
+#sections button[aria-pressed='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+#filters-panel {
+  margin-bottom: 8px;
+}
+#pick-open {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  margin-top: 8px;
   padding: 12px 14px;
-  border-radius: 14px;
-  font-size: 0.9rem;
+  border-radius: 12px;
   font-weight: 600;
   text-align: left;
 }
-#marathon::after,
-#pick-open::after,
-#roulette-open::after {
+#pick-open::after {
   content: '›' / '';
   color: var(--soft);
   font-size: 1.2rem;
@@ -164,31 +193,27 @@ ul.agenda {
   padding-left: 20px;
 }
 .filters {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 -16px;
-  padding: 2px 16px;
 }
 .filters select {
-  flex: none;
-  max-width: 70vw;
+  min-width: 0;
+  width: 100%;
   appearance: none;
-  field-sizing: content;
-  border-radius: 99px;
+  border-radius: 10px;
   font-size: 0.85rem;
-  padding: 7px 30px 7px 14px;
+  padding: 9px 24px 9px 10px;
   background: var(--card)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238b8594' stroke-width='1.6'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")
-    right 12px center no-repeat;
+    right 9px center no-repeat;
 }
-#list-view > label.check {
+#filters-panel > label.check {
   min-height: 40px;
   font-size: 0.85rem;
   color: var(--soft);
 }
-#list-view > label.check input {
+#filters-panel > label.check input {
   width: 17px;
   height: 17px;
 }
@@ -199,13 +224,6 @@ ul.agenda {
   margin: 12px 0 8px;
   font-size: 0.85rem;
   color: var(--soft);
-}
-#add {
-  background: none;
-  border: 0;
-  padding: 6px 0;
-  color: var(--accent);
-  font-weight: 600;
 }
 dialog li {
   margin: 6px 0;
@@ -400,4 +418,77 @@ fieldset {
 }
 [hidden] {
   display: none !important;
+}
+/* Aba Você: atalhos em lista e ajustes em grupos que abrem. */
+.menu {
+  display: grid;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 14px;
+}
+.menu button,
+#settings-view summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.menu button {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  text-align: left;
+}
+.menu button:last-of-type {
+  border-bottom: 0;
+}
+.menu button::after,
+#settings-view summary::after {
+  content: '›' / '';
+  color: var(--soft);
+  font-size: 1.2rem;
+}
+#settings-view details {
+  margin-bottom: 8px;
+}
+#settings-view summary {
+  list-style: none;
+  padding: 0 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#settings-view summary::-webkit-details-marker {
+  display: none;
+}
+#settings-view details[open] summary::after {
+  transform: rotate(90deg);
+}
+#settings-view details .group {
+  margin-top: 4px;
+}
+#settings-view .group h3 {
+  margin: 14px 0 4px;
+  font-size: 0.95rem;
+}
+/* "O que ver agora": outros jeitos de escolher */
+.ways {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+.ways h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.ways button {
+  margin: 0;
+  text-align: left;
 }

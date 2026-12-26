@@ -271,7 +271,7 @@ export function createLists({
       const box = el(
         'details',
         { className: 'theme-section' },
-        el('summary', { textContent: '📋 Listas' }),
+        el('summary', { textContent: 'Listas' }),
       );
       const paint = () => {
         const lists = Object.entries(all());

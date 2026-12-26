@@ -39,7 +39,6 @@
   <header>
     <div class="title">
       <h1>Séries e Filmes</h1>
-      <button id="install" type="button" hidden>Instalar app</button>
     </div>
   </header>
   <main>
@@ -47,7 +46,18 @@
     <p id="news-status" class="sr-only" role="status"></p>
     <section id="news" aria-label="Episódios novos" hidden></section>
     <section id="list-view">
-      <input id="query" type="search" placeholder="Pesquisar pelo nome" aria-label="Pesquisar pelo nome">
+      <div class="search-row">
+        <input id="query" type="search" placeholder="Pesquisar pelo nome" aria-label="Pesquisar pelo nome">
+        <button id="filters-open" type="button" aria-expanded="false" aria-controls="filters-panel">Filtros</button>
+      </div>
+      <div id="sections" role="group" aria-label="Seção">
+        <button type="button" data-tab="all">Catálogo</button>
+        <button type="button" data-tab="foryou">Para você</button>
+        <button type="button" data-tab="wishlist">Quero ver</button>
+        <button type="button" data-tab="watched">Assistidos</button>
+        <button id="themes-open" type="button" aria-label="Minhas listas">Listas</button>
+      </div>
+      <div id="filters-panel" hidden>
       <div class="filters">
         <select id="type" aria-label="Filmes ou séries" hidden>
           <option value="">Filmes e séries</option>
@@ -65,26 +75,22 @@
           <option value="title">Nome A–Z</option>
         </select>
       </div>
-      <p id="tags" class="chips" role="group" aria-label="Clima e tema escolhidos" hidden></p>
       <label class="check"><input type="checkbox" id="by-description"> Buscar pela descrição da história</label>
       <div id="ai-box" hidden>
         <p id="ai-status" class="small" role="status"></p>
         <button id="ai-on" type="button">Entender o sentido da frase (IA)</button>
       </div>
+      </div>
+      <p id="tags" class="chips" role="group" aria-label="Clima e tema escolhidos" hidden></p>
       <section id="phrase" hidden></section>
       <button id="pick-open" type="button">O que ver agora</button>
-      <button id="roulette-open" type="button" hidden>Roleta do “Quero ver”</button>
-      <button id="guide-open" type="button" hidden aria-label="Guia dos doramas">📚 Guia dos doramas</button>
-      <button id="marathon" type="button">Planejar maratona</button>
-      <div class="bar"><span id="count" role="status"></span><button id="add">+ Adicionar título</button></div>
-      <button id="city-open" type="button" hidden aria-label="Minha cidade">🏙️ Minha cidade</button>
-      <button id="retro" type="button" hidden aria-label="Minha retrospectiva">✨ Minha retrospectiva</button>
-      <button id="cards-open" type="button" hidden aria-label="Ver em cartões">🃏 Ver em cartões</button>
-      <div class="mine-row">
-        <button id="medals-open" type="button" hidden aria-label="Conquistas">🏅 Conquistas</button>
-        <button id="themes-open" type="button" aria-label="Minhas listas">📋 Minhas listas</button>
+      <div class="bar">
+        <span id="count" role="status"></span>
+        <div id="view-toggle" role="group" aria-label="Forma de ver" hidden>
+          <button type="button" data-view="list">Lista</button>
+          <button type="button" data-view="shelf">Estante</button>
+        </div>
       </div>
-      <button id="pair-open" type="button" hidden aria-label="Sessão a dois">👥 Sessão a dois</button>
       <p id="empty" hidden></p>
       <div id="view-toggle" role="group" aria-label="Forma de ver" hidden>
         <button type="button" data-view="list" aria-label="Lista">☰ Lista</button>
@@ -98,43 +104,32 @@
     <section id="diary-view" hidden></section>
 
     <section id="settings-view" hidden>
-      <h2>O que mostrar</h2>
-      <div class="group">
+      <h2>Seu espaço</h2>
+      <div id="space-menu" class="menu">
+        <button id="city-open" type="button">Minha cidade</button>
+        <button id="retro" type="button" hidden>Minha retrospectiva</button>
+        <button id="medals-open" type="button">Conquistas</button>
+        <button id="marathon" type="button">Planejar maratona</button>
+        <button id="guide-open" type="button" hidden>Guia dos doramas</button>
+        <button id="add" type="button">Adicionar título</button>
+        <button id="install" type="button" hidden>Instalar app</button>
+      </div>
+      <h2>Ajustes</h2>
+      <details>
+        <summary>O que mostrar e streamings</summary>
+        <div class="group">
+          <h3>O que mostrar</h3>
         <p>Vale para o Catálogo e o Para você. Suas listas e notas continuam completas.</p>
         <label class="check"><input type="radio" name="content" value="all"> Tudo: séries e filmes</label>
         <label class="check"><input type="radio" name="content" value="dorama"> Só doramas</label>
-      </div>
-      <h2>Meus streamings</h2>
-      <div class="group">
+          <h3>Meus streamings</h3>
         <p>Marque os que você assina. O catálogo mostra só o que está neles. Sem nada marcado, mostra todos.</p>
         <div id="streamings"></div>
-      </div>
-      <h2>Sem internet</h2>
-      <div class="group">
-        <p>O catálogo, as sinopses, o elenco e a busca ficam guardados no aparelho. Das capas, ficam as das suas listas e as que você já viu.</p>
-        <p id="data-status" class="small" role="status"></p>
-        <p id="space" class="small"></p>
-        <button id="covers" type="button">Baixar todas as capas</button>
-        <button id="covers-stop" type="button" hidden>Parar</button>
-        <button id="covers-clear" type="button">Apagar capas baixadas</button>
-        <p id="covers-status" class="small" role="status"></p>
-        <p class="small">No iPhone, adicione o app à Tela de Início: pelo Safari, os dados podem ser apagados depois de 7 dias sem uso.</p>
-      </div>
-      <h2>Acessibilidade</h2>
-      <div class="group">
-        <div role="radiogroup" aria-label="Tamanho das letras">
-          <p>Tamanho das letras</p>
-          <label class="check"><input type="radio" name="textSize" value="normal"> Letras normais</label>
-          <label class="check"><input type="radio" name="textSize" value="grande"> Letras grandes</label>
-          <label class="check"><input type="radio" name="textSize" value="maior"> Letras muito grandes</label>
         </div>
-        <p>Para ver, ouvir e tocar melhor</p>
-        <label class="check"><input type="checkbox" id="contrast"> Alto contraste: cores fortes, sem desenhos de fundo</label>
-        <label class="check"><input type="checkbox" id="calm"> Reduzir movimento</label>
-        <label class="check"><input type="checkbox" id="buttons"> Mostrar botões no lugar de arrastar</label>
-      </div>
-      <h2>Aparência</h2>
-      <div class="group">
+      </details>
+      <details>
+        <summary>Aparência e sons</summary>
+        <div class="group">
         <div role="radiogroup" aria-label="Estilo">
           <p>Estilo</p>
           <label class="check"><input type="radio" name="style" value="cartoes"> Cartões: lista com capas grandes</label>
@@ -163,53 +158,80 @@
           <label class="check"><input type="radio" name="effects" value="leve"> Parado</label>
         </div>
         <label class="check"><input type="checkbox" id="motion"> Capa que se move ao inclinar o celular</label>
-      </div>
-      <h2>Avisos</h2>
-      <div class="group">
+          <h3>Sons</h3>
+        <label class="check"><input type="checkbox" id="sound"> Som nos botões</label>
+        </div>
+      </details>
+      <details>
+        <summary>Acessibilidade</summary>
+        <div class="group">
+        <div role="radiogroup" aria-label="Tamanho das letras">
+          <p>Tamanho das letras</p>
+          <label class="check"><input type="radio" name="textSize" value="normal"> Letras normais</label>
+          <label class="check"><input type="radio" name="textSize" value="grande"> Letras grandes</label>
+          <label class="check"><input type="radio" name="textSize" value="maior"> Letras muito grandes</label>
+        </div>
+        <p>Para ver, ouvir e tocar melhor</p>
+        <label class="check"><input type="checkbox" id="contrast"> Alto contraste: cores fortes, sem desenhos de fundo</label>
+        <label class="check"><input type="checkbox" id="calm"> Reduzir movimento</label>
+        <label class="check"><input type="checkbox" id="buttons"> Mostrar botões no lugar de arrastar</label>
+        </div>
+      </details>
+      <details>
+        <summary>Avisos</summary>
+        <div class="group">
         <label class="check"><input type="checkbox" id="notices"> Avisar sobre episódios novos ao abrir o app</label>
         <p class="small">Vale para as séries do seu Diário. O app não avisa quando está fechado.</p>
-      </div>
-      <h2>Sons</h2>
-      <div class="group">
-        <label class="check"><input type="checkbox" id="sound"> Som nos botões</label>
-      </div>
-      <h2>Notas do IMDb e Rotten Tomatoes</h2>
-      <div class="group">
-        <p>As notas do catálogo vêm do OMDb (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>). Para atualizar uma nota na hora, cole sua chave gratuita do <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">OMDb</a>. Ela fica só neste aparelho.</p>
-        <input id="omdb-key" type="text" autocomplete="off" placeholder="Chave do OMDb" aria-label="Chave do OMDb">
-      </div>
-      <h2>Busca com IA</h2>
-      <div class="group">
-        <p>Apaga o modelo baixado para liberar espaço no aparelho.</p>
-        <button id="ai-off" type="button">Apagar a IA</button>
-      </div>
-      <h2>Não me interessa</h2>
-      <div class="group">
-        <p>Títulos que você tirou das sugestões.</p>
-        <p id="dismissed-empty" class="small">Nenhum até agora.</p>
-        <div id="dismissed"></div>
-      </div>
-      <h2>Backup</h2>
-      <div class="group">
+        </div>
+      </details>
+      <details>
+        <summary>Sem internet e backup</summary>
+        <div class="group">
+          <h3>Sem internet</h3>
+        <p>O catálogo, as sinopses, o elenco e a busca ficam guardados no aparelho. Das capas, ficam as das suas listas e as que você já viu.</p>
+        <p id="data-status" class="small" role="status"></p>
+        <p id="space" class="small"></p>
+        <button id="covers" type="button">Baixar todas as capas</button>
+        <button id="covers-stop" type="button" hidden>Parar</button>
+        <button id="covers-clear" type="button">Apagar capas baixadas</button>
+        <p id="covers-status" class="small" role="status"></p>
+        <p class="small">No iPhone, adicione o app à Tela de Início: pelo Safari, os dados podem ser apagados depois de 7 dias sem uso.</p>
+          <h3>Backup</h3>
         <p>Suas notas ficam só neste aparelho. Exporte de vez em quando para não perdê-las.</p>
         <button id="export">Exportar backup</button>
         <label class="file">Importar backup <input id="import" type="file" accept=".json,application/json"></label>
-      </div>
-      <h2>Sobre o catálogo</h2>
-      <div class="group">
+        </div>
+      </details>
+      <details>
+        <summary>Avançado</summary>
+        <div class="group">
+          <h3>Notas do IMDb e Rotten Tomatoes</h3>
+        <p>As notas do catálogo vêm do OMDb (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>). Para atualizar uma nota na hora, cole sua chave gratuita do <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">OMDb</a>. Ela fica só neste aparelho.</p>
+        <input id="omdb-key" type="text" autocomplete="off" placeholder="Chave do OMDb" aria-label="Chave do OMDb">
+          <h3>Busca com IA</h3>
+        <p>Apaga o modelo baixado para liberar espaço no aparelho.</p>
+        <button id="ai-off" type="button">Apagar a IA</button>
+          <h3>Não me interessa</h3>
+        <p>Títulos que você tirou das sugestões.</p>
+        <p id="dismissed-empty" class="small">Nenhum até agora.</p>
+        <div id="dismissed"></div>
+        </div>
+      </details>
+      <details>
+        <summary>Sobre o catálogo</summary>
+        <div class="group">
         <p id="updated"></p>
         <p class="small">This product uses the TMDB API but is not endorsed or certified by TMDB. Disponibilidade por plataforma fornecida pela JustWatch.</p>
-      </div>
+        </div>
+      </details>
     </section>
   </main>
 
   <nav aria-label="Abas">
-    <button data-tab="all" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Catálogo</span></button>
-    <button data-tab="foryou"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Para você</span></button>
-    <button data-tab="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Quero ver</span></button>
-    <button data-tab="watched"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Assistidos</span></button>
-    <button data-tab="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Diário</span></button>
-    <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Ajustes</span></button>
+    <button type="button" data-group="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+    <button type="button" data-group="minha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Minha lista</span></button>
+    <button type="button" data-tab="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Diário</span></button>
+    <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg><span>Você</span></button>
   </nav>
 
   <dialog id="picker"></dialog>

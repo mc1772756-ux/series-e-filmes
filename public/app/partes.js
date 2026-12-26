@@ -186,5 +186,4 @@ export function ligarPartes() {
         prefs.doramaOnly,
       ).map((s) => s.id),
   });
-  $('#pair-open').onclick = () => pair.open();
 }
