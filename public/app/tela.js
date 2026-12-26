@@ -26,6 +26,41 @@ import { renderPhrase } from './frase.js';
 import { paintGuideButton } from './guia.js';
 import { diary, shelf, medalsScreen, pair } from './partes.js';
 
+// Abas do rodapé que têm mais de uma seção.
+export const GROUPS = {
+  inicio: ['all', 'foryou'],
+  minha: ['wishlist', 'watched'],
+};
+
+function paintTabs() {
+  const group = Object.keys(GROUPS).find((g) => GROUPS[g].includes(tab));
+  for (const button of document.querySelectorAll('nav button')) {
+    const on = group
+      ? button.dataset.group === group
+      : button.dataset.tab === tab;
+    button.classList.toggle('on', on);
+    if (on) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+  for (const button of $('#sections').children) {
+    const its = button.dataset.tab;
+    button.hidden = !GROUPS[group]?.includes(its) && !(group === 'minha' && !its);
+    if (its) button.setAttribute('aria-pressed', String(its === tab));
+  }
+}
+// Quantos filtros estão ligados, para não ficarem escondidos sem aviso.
+function paintFilterCount() {
+  const on =
+    ['type', 'platform', 'genre', 'country', 'year'].filter(
+      (id) => $('#' + id).value,
+    ).length +
+    (tab !== 'foryou' && $('#by-description').checked ? 1 : 0);
+  $('#filters-open').textContent = on ? `Filtros (${on})` : 'Filtros';
+}
+function paintSpaceMenu() {
+  $('#retro').hidden = !Object.keys(watched).length;
+}
+
 function paintBadge() {
   const news = diary.newCount();
   $('nav button[data-tab=diary] span').textContent = news
@@ -70,6 +105,8 @@ export function render() {
   paintTopGuide();
   paintNotices();
   pair.refresh();
+  paintTabs();
+  paintGuideButton();
   $('#list-view').hidden = tab === 'settings' || tab === 'diary';
   $('#settings-view').hidden = tab !== 'settings';
   $('#diary-view').hidden = tab !== 'diary';
@@ -80,6 +117,7 @@ export function render() {
     return;
   }
   if (tab === 'settings') {
+    paintSpaceMenu();
     paintDismissed();
     paintSpace();
     $('#updated').textContent = catalog.updatedAt
@@ -90,7 +128,7 @@ export function render() {
     return;
   }
   renderPhrase();
-  paintGuideButton();
+  paintFilterCount();
   const filters = Object.fromEntries(
     ['query', 'type', 'platform', 'genre', 'country', 'year'].map((k) => [
       k,
@@ -100,16 +138,12 @@ export function render() {
   filters.tagged = tagFilter();
   paintChosen();
   const forYou = tab === 'foryou';
-  $('#marathon').hidden = Boolean(filters.query.trim());
   $('#pick-open').hidden =
-    !(tab === 'all' || forYou) ||
+    tab === 'watched' ||
     Boolean(filters.query.trim()) ||
-    !catalog.shows.length;
-  $('#roulette-open').hidden =
-    tab !== 'wishlist' || !Object.keys(wishlist).length;
+    !(catalog.shows.length || Object.keys(wishlist).length);
   $('#order').hidden = forYou;
   if (forYou) addCast();
-  $('#add').hidden = forYou;
   // O motivo só é calculado para os cartões que aparecem.
   const why = new Map(forYou ? suggestions().map((r) => [r.show.id, r]) : []);
   // Busca por descrição não se mistura com as sugestões.
@@ -167,12 +201,6 @@ export function render() {
   if (forYou && found.length && rated < 5)
     $('#count').textContent += ' · dê mais notas para acertar mais';
   $('#more').hidden = found.length <= limit;
-  $('#city-open').hidden = tab !== 'watched';
-  $('#retro').hidden = tab !== 'watched' || !Object.keys(watched).length;
-  $('#medals-open').hidden = tab !== 'watched';
-  $('#themes-open').hidden = forYou;
-  $('#cards-open').hidden = !forYou || !allShows().length;
-  $('#pair-open').hidden = tab !== 'foryou' && tab !== 'wishlist';
   $('#empty').hidden = preparing || found.length > 0;
   $('#empty').textContent =
     forYou && !hasTaste(watched, wishlist, diary.get())
@@ -185,7 +213,7 @@ export function render() {
             ? 'Nada encontrado com esses filtros.'
             : starting
               ? 'Carregando o catálogo…'
-              : 'O catálogo ainda não foi baixado. Conecte à internet e abra o app de novo, ou adicione um título.';
+              : 'O catálogo ainda não foi baixado. Conecte à internet e abra o app de novo, ou adicione um título na aba Você.';
   shelf.render(
     tab === 'watched' || tab === 'wishlist' ? tab : null,
     found.map((s) => s.id),

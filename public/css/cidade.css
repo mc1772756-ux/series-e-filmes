@@ -1,9 +1,4 @@
 /* Cidade das Histórias */
-#city-open {
-  width: 100%;
-  margin-bottom: 10px;
-  border-color: var(--accent);
-}
 #city {
   width: min(96vw, 520px);
   max-height: 94dvh;
@@ -145,9 +140,6 @@ button:disabled {
 }
 :root[data-style='webtoon'] .bar {
   border-radius: 6px;
-}
-:root[data-style='webtoon'] :is(#city-open, #cards-open) {
-  box-shadow: 4px 4px 0 var(--text);
 }
 #map strong,
 #map .graph small {

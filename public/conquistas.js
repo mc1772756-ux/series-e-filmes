@@ -42,12 +42,12 @@ export function createMedals({ el, load, save, dialog, data, show }) {
     if (!news.length) return;
     // Quem já usava o app recebe tudo de uma vez, num aviso só.
     if (news.length === 1)
-      notify(`${news[0].icon} Nova conquista: ${news[0].name}`);
+      notify(`Nova conquista: ${news[0].name}`);
     else
       notify(
         first
-          ? `🏅 Você já tem ${news.length} conquistas`
-          : `🏅 ${news.length} novas conquistas`,
+          ? `Você já tem ${news.length} conquistas`
+          : `${news.length} novas conquistas`,
       );
   }
 

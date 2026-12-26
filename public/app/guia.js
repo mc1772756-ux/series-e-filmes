@@ -2,7 +2,7 @@
 import { readDataJson } from '../dados.js';
 import { guideGroups, sourceHost } from '../lib/guia.js';
 import { $, el } from './base.js';
-import { prefs, tab } from './estado.js';
+import { prefs } from './estado.js';
 
 const FILE = 'guia.json';
 // Fora de "Só doramas" o arquivo não precisa ser baixado.
@@ -18,8 +18,7 @@ async function keepGuide() {
 
 export function paintGuideButton() {
   const button = $('#guide-open');
-  button.hidden =
-    tab !== 'all' || !prefs.doramaOnly || Boolean($('#query').value.trim());
+  button.hidden = !prefs.doramaOnly;
   if (!button.hidden) keepGuide();
 }
 

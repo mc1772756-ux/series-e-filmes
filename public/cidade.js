@@ -233,9 +233,9 @@ export function createCity(state, openShow) {
     repaint = paint;
 
     const sky = el('button', { type: 'button' });
-    const zoom = el('button', { type: 'button', textContent: '🔍 Ampliar' });
+    const zoom = el('button', { type: 'button', textContent: 'Ampliar' });
     const label = () => {
-      sky.textContent = night ? '☀️ Ver de dia' : '🌧️ Ver de noite';
+      sky.textContent = night ? 'Ver de dia' : 'Ver de noite';
     };
     sky.onclick = () => {
       night = !night;
@@ -244,7 +244,7 @@ export function createCity(state, openShow) {
     };
     zoom.onclick = () => {
       const big = stage.classList.toggle('big');
-      zoom.textContent = big ? '🔍 Ver inteira' : '🔍 Ampliar';
+      zoom.textContent = big ? 'Ver inteira' : 'Ampliar';
       paint();
       view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
       view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;

@@ -248,11 +248,11 @@ export function openDetail(show) {
     el(
       'p',
       { className: 'links' },
-      link(spotify.soundtrack, '♫ Trilha no Spotify'),
-      link(spotify.playlists, '♫ Playlists no Spotify'),
+      link(spotify.soundtrack, 'Trilha no Spotify'),
+      link(spotify.playlists, 'Playlists no Spotify'),
       el('button', {
         type: 'button',
-        textContent: '🕸 Ver no mapa',
+        textContent: 'Ver no mapa',
         onclick: () => {
           dialog.close();
           openMap(show);

@@ -81,7 +81,7 @@ export function paintChosen() {
         textContent: `${tag.name} ✕`,
         onclick: () => {
           choose(chosen.filter((id) => id !== tag.id));
-          $('#tag').focus();
+          $($('#filters-panel').hidden ? '#filters-open' : '#tag').focus();
         },
       });
       button.setAttribute('aria-label', `Tirar o filtro ${tag.name}`);

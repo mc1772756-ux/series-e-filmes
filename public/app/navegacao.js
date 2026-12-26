@@ -1,5 +1,4 @@
 // Abas, filtros, botões da tela inicial e instalação.
-import { startMotion } from '../cinema.js';
 import { cleanDismissed, parsePrefs, installSteps } from '../lib.js';
 import { openMarathon } from '../marathon.js';
 import { openRetro } from '../retro-view.js';
@@ -16,6 +15,7 @@ import {
   trocarDismissed,
   trocarPrefs,
   trocarTab,
+  tab,
   trocarLimit,
   watched,
   prefs,
@@ -24,15 +24,16 @@ import {
 import {
   openCity,
   diary,
-  cards,
   shelf,
   medalsScreen,
   themeLists,
 } from './partes.js';
 import { addCast } from './elenco.js';
-import { changed, render } from './tela.js';
+import { changed, render, GROUPS } from './tela.js';
 
 let installPrompt = null;
+// Última seção aberta em cada aba com seções.
+const last = { inicio: 'all', minha: 'wishlist' };
 const installed = () =>
   matchMedia('(display-mode: standalone)').matches ||
   navigator.standalone === true;
@@ -72,20 +73,26 @@ export function ligarNavegacao() {
     );
     dialog.showModal();
   };
-  for (const button of document.querySelectorAll('nav button')) {
+  for (const button of document.querySelectorAll(
+    '[data-tab], nav [data-group]',
+  )) {
     button.onclick = () => {
-      trocarTab(button.dataset.tab);
+      const { group, tab: wanted } = button.dataset;
+      trocarTab(wanted ?? last[group]);
+      const [current] =
+        Object.entries(GROUPS).find(([, tabs]) => tabs.includes(tab)) ?? [];
+      if (current) last[current] = tab;
       trocarLimit(PAGE);
-      for (const b of document.querySelectorAll('nav button')) {
-        b.classList.toggle('on', b === button);
-        if (b === button) b.setAttribute('aria-current', 'page');
-        else b.removeAttribute('aria-current');
-      }
       changed();
       addCast();
-      window.scrollTo(0, 0);
+      if (button.closest('nav')) window.scrollTo(0, 0);
     };
   }
+  $('#filters-open').onclick = () => {
+    const panel = $('#filters-panel');
+    panel.hidden = !panel.hidden;
+    $('#filters-open').setAttribute('aria-expanded', String(!panel.hidden));
+  };
   for (const id of [
     'query',
     'type',
@@ -101,10 +108,6 @@ export function ligarNavegacao() {
       render();
     });
   }
-  $('#cards-open').onclick = () => {
-    startMotion();
-    cards.open();
-  };
   $('#more').onclick = () => {
     trocarLimit(limit + PAGE);
     render();

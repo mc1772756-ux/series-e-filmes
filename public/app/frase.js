@@ -60,7 +60,7 @@ export function renderPhrase() {
   const status = el('p', { className: 'status', role: 'status' });
   const listen = el('button', {
     type: 'button',
-    textContent: '🔊 Ouvir',
+    textContent: 'Ouvir',
     onclick: () => speak(phrase, status),
   });
   // O som de bolha não pode tocar por cima da pronúncia.
